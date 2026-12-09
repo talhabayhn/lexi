@@ -156,14 +156,78 @@ Postponed by owner until the payment/tax situation is clear (Nov 2026): RevenueC
 - [x] A1 gap: 787 of the 850 target — owner decision: accepted, A1 stays at the current count
 - [x] **Release checklist:** no level ships with only a smoke set — satisfied, all levels have full sets
 
-## Global languages (after the v1.0 TR launch, ADR 0022)
-- [ ] Prerequisites: remove hardcoded Turkish clue language from code paths (list in ADR 0022), content translation +
-  native review pipeline (`CONTENT.md` §1), store listing localisation, brand-name check per market,
-  per-language content packs if `content.db` grows too much
-- [ ] Step 1 — X→English: new clue + UI languages, engine unchanged; candidates ES, PT-BR, DE, ID; RTL later
-- [ ] Step 2 — English→English clues for B1+
-- [ ] Step 3 — X→Y: new answer alphabets (wheel, keyboard, letter rules, answer normalisation, TTS), per-language
-  word lists; own ADR first
+## 1.1.6
+- [ ] ASO texts TR/EN: title, subtitle, keywords, description (EN page states "Turkish clues" honestly until 1.2;
+  `docs/research/ASO.md`)
+- [ ] Apple age-rating questionnaire update (due 2027-01-15)
+
+## 1.2 Global: English clues (ADR 0029)
+Plan: `docs/plans/GLOBAL-PLAN-tr.md` (rev 3). Notation "A→B" = clue language → answer language. Target: EN→EN in
+the stores by end of March 2027.
+
+### Phase 1 — decision and docs (Tiny)
+- [x] ADR 0029, this milestone, `CONTENT.md` clue standard (EN), `ANALYTICS.md` `clue_lang` (planned), design
+  (`docs/design/clue-language-notes.md`, screens 25, 25b, 26, 26b)
+
+### Phase 2 — remove Turkish hardcodes from code (Risky: plan + `code-reviewer`; engine unchanged)
+Rule: no "is Turkish" checks; `en` is on in debug builds, hidden in release behind a build-time flag until content
+passes coverage.
+- [ ] 2.1 Compiler reads `content/clues/<lang>/<level>/*.csv`; per-language coverage, length, leak, blocklist —
+  build fails if a shipping language misses a card; TR output stays bit-identical
+- [ ] 2.2 English family/stem leak check (-s, -es, -ed, -ing, -er, -ly, -ness, -tion, compounds, phrasal parts) —
+  fixtures: "teach" in the clue of "teacher" fails
+- [ ] 2.3 `ClueLanguage.EN`, language read from settings; no silent TR fallback in release — repository tests: EN
+  card comes with EN clue; missing language errors in release
+- [ ] 2.4 `exampleTranslation` nullable/empty; translation line conditional in game and notebook — Roborazzi: no
+  translation line in EN mode
+- [ ] 2.5 Category names and notebook pick by language instead of `Locale == "tr"`; per-language search folding —
+  TR search (i/ı) unchanged, EN search correct
+- [ ] 2.6 Reminder notification text in the clue language — unit test
+- [ ] 2.7 Exam packs and "coming soon" rows filtered by clue language — LGS visible in TR, hidden in EN
+- [ ] 2.8 Level test runs in the clue language — tests
+- [ ] 2.9 Settings picker + onboarding default (relevant languages) — 1:1 with screens 25–26b
+- [ ] 2.10 Analytics `clue_lang` (`ANALYTICS.md`) — event tests
+- [ ] 2.12 `LanguageNames` table (endonym + name in UI language); available clue languages read from content — a new
+  language's content files list it with no code change (test)
+- [ ] 2.13 `clue_languages` metadata on exam packs drives filtering; no "is Turkish" check left — grep test + pack
+  visibility tests
+- [ ] 2.14 Sample card `a1-kitchen` part of every clue language's coverage check (preview reads it) — build fails if
+  missing
+- [ ] 2.15 Determinism proof — engine golden snapshots unchanged, `jvmTest` green
+- [ ] 2.16 Category and exam-pack names/descriptions move to a per-language table (`category_name(category_id, lang,
+  name)`), `name_tr`/`name_en` columns removed — no code change for a new language; TR/EN screenshots unchanged
+- [ ] 2.17 Existing users: no stored `clueLanguage` after the update ⇒ TR, onboarding not shown again — migration
+  test: old settings file → TR, new install → device-language rule
+- [ ] 2.18 `tools/content-qa` scripts (clue_scan, level_audit) take a language parameter; Turkish-only checks run only
+  for `tr` — current TR reports identical
+
+### Phase 3 — English content (~4,990 cards, parallel to Phase 2; `CONTENT.md` §2 "Clue standard (EN)")
+- [ ] Pilot: first 100 B1 cards pass the gates (blind solver ≥ 90 %, editor rejects ≤ 10 %, leaks 0, ≤ 2 odd in the
+  owner's 20-card sample); 50-card golden set fixed
+- [ ] B1 · [ ] A2 · [ ] B2 · [ ] A1 · [ ] C1 · [ ] NAT (this order; batches of ~100, full QA pipeline)
+- [ ] Playtest every level in EN mode on a debug build: long-clue wrapping, 320×568 and 200 % font (Roborazzi)
+
+### Phase 4 — global UX and store (Normal)
+- [ ] Separate review pass over the English UI strings (naturalness, tone)
+- [ ] Onboarding: level test with EN clues for EN users
+- [ ] EN store listing without "Turkish clues", with "English definitions" and "American spelling"; new screenshots
+  in EN mode; ASO keywords (vocabulary, word game, spelling, ESL, English practice, alphabet quiz, word wheel),
+  `docs/research/ASO.md` extended
+- [ ] Optional: neutralise the 162 examples with Turkish names/places
+
+### Phase 5 — beta
+- [ ] TestFlight external + Play closed test (non-Turkish volunteers, ESL communities)
+- [ ] Firebase (`clue_lang = en`): wheel completion, accuracy vs TR, D1/D7 retention, level-test placement vs TR
+  (ADR 0029, level-test calibration)
+- [ ] Evaluate an in-app "report this clue" (needs design + ADR)
+**Done when:** EN→EN passes coverage in all six levels, the beta gates hold and 1.2 ships with the flag on.
+
+## New clue languages (X→EN, after 1.2, ADR 0029)
+- [ ] UI + store localisation first for the top 2–3 markets by launch data, clue language after (same QA pipeline)
+- [ ] Each language: `content/clues/<lang>/`, coverage in every shipped level; RTL (AR, FA, HE) needs a layout pass
+
+## New target languages (EN→FR, FR→FR, …; own ADR, after EN→EN is proven)
+- [ ] Same app, course model; alphabet, keyboard, letter rules, normalisation, TTS, word lists; prefixed card ids
 
 ## v1.1 — Online rooms (`MULTIPLAYER.md`)
 Design online screens → Supabase project & RLS → anonymous auth + nickname → `SupabaseRealtimeTransport` →
