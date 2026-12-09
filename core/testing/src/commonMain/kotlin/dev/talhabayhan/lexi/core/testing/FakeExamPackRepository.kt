@@ -19,6 +19,9 @@ public class FakeExamPackRepository(
     /** Failure injection: every read throws while true. */
     public var failing: Boolean = false
 
+    /** The `language` argument of every [cards] read, in order (null = the current one). */
+    public val languagesRead: MutableList<ClueLanguage?> = mutableListOf()
+
     override suspend fun packs(): List<ExamPack> {
         check(!failing) { "injected exam pack read failure" }
         return packs
@@ -26,6 +29,7 @@ public class FakeExamPackRepository(
 
     override suspend fun cards(pack: ExamPackId, language: ClueLanguage?): List<ExamPackCard> {
         check(!failing) { "injected exam pack read failure" }
+        languagesRead += language
         return cards[pack].orEmpty()
     }
 

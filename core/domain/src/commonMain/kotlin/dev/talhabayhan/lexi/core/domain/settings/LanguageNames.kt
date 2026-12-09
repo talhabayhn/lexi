@@ -30,7 +30,7 @@ public object LanguageNames {
         "zh" to "中文",
     )
 
-    /** The codes this table knows, sorted. */
+    /** The codes this table knows. */
     public val codes: Set<String> get() = endonyms.keys
 
     /** The endonym of [language], or null when the table has none. */

@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.OnboardingRepository
-import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.repository.currentOrNull
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
@@ -77,15 +77,6 @@ internal class LevelTestResultViewModel(
         mutableState.update { it.copy(page = page) }
     }
 
-    /** The clue language the player starts with, for `onboarding_complete`; null when it can't be read. */
-    private suspend fun clueLanguageOrNull(): ClueLanguage? = try {
-        clueLanguages.current()
-    } catch (e: CancellationException) {
-        throw e
-    } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-        null
-    }
-
     private fun finish(level: Level) {
         if (finishing) return
         finishing = true
@@ -101,7 +92,7 @@ internal class LevelTestResultViewModel(
                 finishing = false
                 return@launch
             }
-            analytics.track(AnalyticsEvent.OnboardingComplete(clueLanguageOrNull()))
+            analytics.track(AnalyticsEvent.OnboardingComplete(clueLanguages.currentOrNull()))
             effectChannel.send(LevelTestResultEffect.NavigateToHome)
         }
     }

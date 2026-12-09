@@ -85,6 +85,12 @@ columns of `categories.csv`. Pack texts: the `title_<lang>`/`description_<lang>`
 | 2.9 | `feature:settings`, `feature:onboarding` | Picker sheet + onboarding step 1, 1:1 with 25/25b/26/26b; relevant-language default | Roborazzi vs design PNGs | design fidelity; small screens |
 | 2.16 screens | `Category`/`ExamPack` domain → per-language maps; screens pick by UI language | Drop the 2A bridge | TR/EN screenshots unchanged | wide refactor across features |
 
+**2C follow-ups from the 2B review.**
+- Result and duel-review screens read their cards with `cards.cards(ids)` in the *current* language; once the setting can
+  change, pass the session's `clueLanguage` through `ResultRoute` / `DuelReviewRoute` so one wheel never mixes languages.
+- The onboarding must store the clue language **before** `setOnboardingCompleted(true)`: an absent key with the
+  onboarding done reads as `tr` (2.17). Add a test for that order.
+
 ## Order and gates
 2A → 2B → 2C, each: tests first, `./gradlew build` + `:androidApp:assembleDebug`, `verifyRoborazziAndroidHostTest`,
 `code-reviewer` APPROVE, push, CI green. Phase 3 content can start after 2A (the compiler accepts `clues/en/`).
@@ -96,3 +102,4 @@ columns of `categories.csv`. Pack texts: the `title_<lang>`/`description_<lang>`
 - 2.12 · 5dda8e14 · LanguageNames (codes + endonyms); a language with content files is listed with no code change. Left: 2.15, 2.17, docs.
 - 2.17 · 2d5102e3 · old settings file + onboarding done ⇒ tr; legacy "TR" ⇒ tr; new install stores nothing. Left: 2.15, docs, review.
 - 2.15 · (no code) · engine golden snapshots and `GameEngine` untouched since before 2B; `jvmTest` green. Left: docs, review, push.
+- review · code-reviewer APPROVE; minor findings fixed in the next commit, 2 logged as 2C follow-ups above. Left: push, CI.

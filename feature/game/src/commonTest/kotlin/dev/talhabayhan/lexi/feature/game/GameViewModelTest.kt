@@ -47,6 +47,7 @@ import dev.talhabayhan.lexi.core.testing.FakeSessionRepository
 import dev.talhabayhan.lexi.core.testing.FakeSettingsRepository
 import dev.talhabayhan.lexi.core.testing.FakeSpeaker
 import dev.talhabayhan.lexi.core.testing.packCards
+import dev.talhabayhan.lexi.core.testing.testAlphabetPool
 import dev.talhabayhan.lexi.core.testing.testCard
 import dev.talhabayhan.lexi.core.testing.testExamPack
 import dev.talhabayhan.lexi.feature.game.result.ResultRoute
@@ -855,6 +856,26 @@ class GameViewModelTest {
         runCurrent()
 
         assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN, ClueLanguage.EN), cards.languagesRead)
+    }
+
+    @Test
+    fun `review daily and pack wheels read every card in the current clue language`() = runTest {
+        clueLanguages.current = ClueLanguage.EN
+        val today = appClock.epochDay(appClock.nowMs())
+        progress.save(listOf(CardProgress(CardId("a1-apple"), box = 0, dueEpochDay = today)))
+        viewModel(gameRoute = GameRoute(Level.A1, GameMode.REVIEW)).also { runCurrent() }
+
+        val dailyCards = FakeCardRepository(Level.entries.flatMap { testAlphabetPool(it) })
+        val daily = GetDailyWheel(dailyCards, FakeContentVersionRepository(1), FakeDailyRepository(), appClock)
+        viewModel(gameRoute = GameRoute(Level.A1, GameMode.DAILY), getDailyWheel = daily).also { runCurrent() }
+
+        examPacks.packs = listOf(testExamPack("lgs"))
+        examPacks.cards = mapOf(ExamPackId("lgs") to packCards(listOf(testCard("APPLE"))))
+        viewModel(gameRoute = GameRoute.examPack(ExamPackId("lgs"))).also { runCurrent() }
+
+        assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN), cards.languagesRead)
+        assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN), dailyCards.languagesRead)
+        assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN), examPacks.languagesRead)
     }
 
     @Test

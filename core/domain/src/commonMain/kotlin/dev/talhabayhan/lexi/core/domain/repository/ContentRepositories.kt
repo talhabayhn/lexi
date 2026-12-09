@@ -10,6 +10,7 @@ import dev.talhabayhan.lexi.core.domain.model.ExamPackCard
 import dev.talhabayhan.lexi.core.domain.model.ExamPackId
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import kotlinx.coroutines.CancellationException
 
 /**
  * Cards of the bundled content (`ARCHITECTURE.md` §6). Content never changes while the app runs, so reads are
@@ -93,6 +94,15 @@ public interface ClueLanguageRepository {
         /** The card whose clue previews a language in the picker; every shipping language has it (compiler, 2.14). */
         public val SAMPLE_CARD: CardId = CardId("a1-kitchen")
     }
+}
+
+/** [ClueLanguageRepository.current], or null when it can't be read (e.g. for an analytics parameter). */
+public suspend fun ClueLanguageRepository.currentOrNull(): ClueLanguage? = try {
+    current()
+} catch (e: CancellationException) {
+    throw e
+} catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+    null
 }
 
 public interface ContentVersionRepository {

@@ -44,7 +44,9 @@ internal class ClueLanguageRepositoryImpl(
         val stored = settings.settings.first().clueLanguage
         val offered = available()
         if (stored != null && stored !in offered) throw ClueLanguageUnavailableException(stored, offered)
-        return resolveClueLanguage(stored, offered, deviceLanguage.tag(), target = ClueLanguage.EN)
-            ?: throw ClueLanguageUnavailableException(stored ?: ClueLanguage.EN, offered)
+        // Nothing offered at all is broken content (the compiler requires a shipping language), not a player's choice.
+        return checkNotNull(resolveClueLanguage(stored, offered, deviceLanguage.tag(), target = ClueLanguage.EN)) {
+            "content.db offers no clue language"
+        }
     }
 }

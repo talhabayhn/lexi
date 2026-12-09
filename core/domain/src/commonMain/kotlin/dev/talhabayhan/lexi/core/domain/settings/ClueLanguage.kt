@@ -41,8 +41,9 @@ public value class ClueLanguage(public val code: String) {
 
 /**
  * The stored clue language is not offered by this build's content: release builds never fall back to another
- * language silently (ADR 0029). The app asks the player to choose again (the clue-language sheet over Home) and, if the
- * sheet is closed without a choice, stores [resolveClueLanguage]'s pick.
+ * language silently (ADR 0029). Until Phase 2C callers treat it like any read failure; from 2C the app asks the player
+ * to choose again (the clue-language sheet over Home) and, if the sheet is closed without a choice, stores
+ * [resolveClueLanguage]'s pick.
  */
 public class ClueLanguageUnavailableException(
     public val language: ClueLanguage,

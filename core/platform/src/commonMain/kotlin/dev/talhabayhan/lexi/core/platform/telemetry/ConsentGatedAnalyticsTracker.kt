@@ -43,11 +43,8 @@ public class ConsentGatedAnalyticsTracker(
                 .catch { apply(false) }
                 .collect { (consent, clueLanguage) ->
                     apply(consent)
-                    if (consent &&
-                        clueLanguage != null
-                    ) {
-                        sink.setUserProperty(AnalyticsUserProperty.ClueLang(clueLanguage))
-                    }
+                    val language = clueLanguage?.takeIf { consent } ?: return@collect
+                    sink.setUserProperty(AnalyticsUserProperty.ClueLang(language))
                 }
         }
     }
