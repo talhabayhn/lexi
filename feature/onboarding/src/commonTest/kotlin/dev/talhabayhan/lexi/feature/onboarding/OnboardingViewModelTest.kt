@@ -9,6 +9,7 @@ import dev.talhabayhan.lexi.core.domain.platform.DeviceLanguage
 import dev.talhabayhan.lexi.core.domain.repository.OnboardingRepository
 import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.EnsureClueLanguageStored
 import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.testing.FakeAnalyticsTracker
@@ -64,7 +65,17 @@ class OnboardingViewModelTest {
     private fun viewModel(
         handle: SavedStateHandle = SavedStateHandle(),
         repository: OnboardingRepository = onboarding,
-    ) = OnboardingViewModel(repository, cards, settings, analytics, crashReporter, clueLanguages, choices(), handle)
+    ) = OnboardingViewModel(
+        repository,
+        cards,
+        settings,
+        analytics,
+        crashReporter,
+        clueLanguages,
+        choices(),
+        EnsureClueLanguageStored(settings, clueLanguages),
+        handle,
+    )
 
     /** Turkish and English clues are offered (the debug build with a second language). */
     private fun twoLanguages() {
@@ -500,6 +511,23 @@ class OnboardingViewModelTest {
             assertEquals(ClueLanguage.EN, settings.settings.value.clueLanguage)
             assertTrue(onboarding.onboardingCompleted.first())
         }
+
+    @Test
+    fun `finishing after a failed content read stops when the rule's language cannot be resolved`() = runTest {
+        twoLanguages()
+        cards.failing = true
+        val vm = viewModel()
+        clueLanguages.unavailable = true
+
+        vm.onIntent(OnboardingIntent.Skip)
+
+        assertFalse(onboarding.onboardingCompleted.first())
+        assertEquals(null, settings.settings.value.clueLanguage)
+
+        clueLanguages.unavailable = false
+        vm.onIntent(OnboardingIntent.Skip)
+        assertTrue(onboarding.onboardingCompleted.first())
+    }
 
     @Test
     fun `a failed content read never overwrites an already stored language`() = runTest {

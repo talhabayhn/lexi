@@ -12,6 +12,7 @@ import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
 import dev.talhabayhan.lexi.core.domain.repository.currentOrNull
 import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.EnsureClueLanguageStored
 import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
@@ -49,6 +50,7 @@ internal class OnboardingViewModel(
     private val crashReporter: CrashReporter,
     private val clueLanguages: ClueLanguageRepository,
     private val loadClueChoices: LoadClueLanguageChoices,
+    private val ensureClueLanguage: EnsureClueLanguageStored,
     private val savedState: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
     /** The content read for the picker failed: step 1 is today's page and finishing stores the rule's language. */
@@ -219,15 +221,7 @@ internal class OnboardingViewModel(
         if (picker != null) {
             settings.update { it.copy(clueLanguage = picker.selected) }
         } else if (choicesUnread) {
-            val rule = try {
-                clueLanguages.current()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                crashReporter.recordException(e, "clue language not resolved")
-                return
-            }
-            settings.update { it.copy(clueLanguage = it.clueLanguage ?: rule) }
+            ensureClueLanguage()
         }
     }
 
@@ -238,7 +232,8 @@ internal class OnboardingViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                // The finish stores it again before the onboarding completes and reports a failure there.
+                // The finish stores it again before the onboarding completes (and stops there on a failure); the level test
+                // result's finish makes sure one is stored too.
                 crashReporter.recordException(e, "clue language not saved")
             }
         }

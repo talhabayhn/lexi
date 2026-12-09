@@ -3,12 +3,15 @@ package dev.talhabayhan.lexi.feature.onboarding.result
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.repository.OnboardingRepository
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.EnsureClueLanguageStored
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.testing.FakeAnalyticsTracker
 import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
 import dev.talhabayhan.lexi.core.testing.FakeOnboardingRepository
+import dev.talhabayhan.lexi.core.testing.FakeSettingsRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -30,6 +33,7 @@ class LevelTestResultViewModelTest {
     private val onboarding = FakeOnboardingRepository()
     private val crashReporter = FakeCrashReporter()
     private val clueLanguages = FakeClueLanguageRepository()
+    private val settings = FakeSettingsRepository()
 
     @BeforeTest
     fun setUp() {
@@ -41,15 +45,19 @@ class LevelTestResultViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel(level: String = "B1", handle: SavedStateHandle = SavedStateHandle()) =
-        LevelTestResultViewModel(
-            LevelTestResultRoute(level),
-            onboarding,
-            analytics,
-            crashReporter,
-            clueLanguages,
-            handle,
-        )
+    private fun viewModel(
+        level: String = "B1",
+        handle: SavedStateHandle = SavedStateHandle(),
+        repository: OnboardingRepository = onboarding,
+    ) = LevelTestResultViewModel(
+        LevelTestResultRoute(level),
+        repository,
+        analytics,
+        crashReporter,
+        clueLanguages,
+        EnsureClueLanguageStored(settings, clueLanguages),
+        handle,
+    )
 
     @Test
     fun `shows the placement of the route on the result page`() {
@@ -100,6 +108,71 @@ class LevelTestResultViewModelTest {
             assertEquals(Level.B1, onboarding.selectedLevel.first())
             assertTrue(onboarding.onboardingCompleted.first())
             assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.OnboardingComplete(ClueLanguage.TR)), analytics.events)
+        }
+    }
+
+    /**
+     * Onboarding done with no stored language reads as Turkish (2.17): when Step 1's background store failed, this
+     * path must still store the rule's language before the completed flag is set.
+     */
+    @Test
+    fun `a clue language is stored before the onboarding is marked completed`() = runTest {
+        clueLanguages.current = ClueLanguage.EN
+        val storedWhenCompleted = mutableListOf<ClueLanguage?>()
+        val repository = object : OnboardingRepository by onboarding {
+            override suspend fun setOnboardingCompleted(completed: Boolean) {
+                storedWhenCompleted += settings.settings.value.clueLanguage
+                onboarding.setOnboardingCompleted(completed)
+            }
+        }
+        val vm = viewModel("B1", repository = repository)
+
+        vm.effects.test {
+            vm.onIntent(LevelTestResultIntent.Start)
+
+            assertEquals(LevelTestResultEffect.NavigateToHome, awaitItem())
+        }
+
+        assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN), storedWhenCompleted)
+    }
+
+    @Test
+    fun `a stored clue language is kept`() = runTest {
+        settings.update { it.copy(clueLanguage = ClueLanguage.TR) }
+        clueLanguages.current = ClueLanguage.EN
+        val vm = viewModel("B1")
+
+        vm.effects.test {
+            vm.onIntent(LevelTestResultIntent.Start)
+
+            assertEquals(LevelTestResultEffect.NavigateToHome, awaitItem())
+        }
+
+        assertEquals(ClueLanguage.TR, settings.settings.value.clueLanguage)
+    }
+
+    @Test
+    fun `a clue language that cannot be resolved or stored keeps the player on the page`() = runTest {
+        val vm = viewModel("B1")
+
+        vm.effects.test {
+            clueLanguages.unavailable = true
+            vm.onIntent(LevelTestResultIntent.Start)
+            expectNoEvents()
+            assertFalse(onboarding.onboardingCompleted.first())
+
+            clueLanguages.unavailable = false
+            settings.failingWrites = true
+            vm.onIntent(LevelTestResultIntent.Start)
+            expectNoEvents()
+            assertFalse(onboarding.onboardingCompleted.first())
+            assertEquals(2, crashReporter.recorded.size)
+            assertTrue(analytics.events.isEmpty())
+
+            settings.failingWrites = false
+            vm.onIntent(LevelTestResultIntent.Start)
+            assertEquals(LevelTestResultEffect.NavigateToHome, awaitItem())
+            assertTrue(onboarding.onboardingCompleted.first())
         }
     }
 

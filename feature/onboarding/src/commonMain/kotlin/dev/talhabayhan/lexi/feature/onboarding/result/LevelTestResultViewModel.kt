@@ -7,6 +7,7 @@ import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.OnboardingRepository
 import dev.talhabayhan.lexi.core.domain.repository.currentOrNull
+import dev.talhabayhan.lexi.core.domain.settings.EnsureClueLanguageStored
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
@@ -32,6 +33,7 @@ internal class LevelTestResultViewModel(
     private val analytics: AnalyticsTracker,
     private val crashReporter: CrashReporter,
     private val clueLanguages: ClueLanguageRepository,
+    private val ensureClueLanguage: EnsureClueLanguageStored,
     private val savedState: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
     private val mutableState = MutableStateFlow(
@@ -82,6 +84,8 @@ internal class LevelTestResultViewModel(
         finishing = true
         viewModelScope.launch {
             try {
+                // A language first: onboarding done with none stored reads as Turkish (2.17).
+                ensureClueLanguage()
                 onboarding.saveSelectedLevel(level)
                 onboarding.setOnboardingCompleted(true)
             } catch (e: CancellationException) {

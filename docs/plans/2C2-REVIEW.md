@@ -10,6 +10,8 @@ M1 should be fixed (with a regression test) before the 2C-2 batch is called a re
 ## Findings
 
 ### M1 · Medium: the level-test completion path can finish onboarding with no clue language stored
+
+**Fixed:** shared domain step `EnsureClueLanguageStored` runs before `setOnboardingCompleted(true)` on both finish paths and aborts the finish on failure (commit "2C-2 M1").
 `feature/onboarding/src/commonMain/kotlin/dev/talhabayhan/lexi/feature/onboarding/result/LevelTestResultViewModel.kt:80-87`
 (and the comment in `OnboardingViewModel.storeClueLanguageInBackground`: "The finish stores it again…")
 

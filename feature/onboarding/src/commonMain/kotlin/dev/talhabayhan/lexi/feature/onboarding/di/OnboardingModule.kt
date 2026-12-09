@@ -23,6 +23,7 @@ public val onboardingModule: Module = module {
             crashReporter = get(),
             clueLanguages = get(),
             loadClueChoices = get(),
+            ensureClueLanguage = get(),
             savedState = get(),
         )
     }
@@ -34,6 +35,7 @@ public val onboardingModule: Module = module {
             analytics = get(),
             crashReporter = get(),
             clueLanguages = get(),
+            ensureClueLanguage = get(),
             savedState = handle,
         )
     }
