@@ -53,13 +53,32 @@ duplicates and 0 open flags. G1 < 90 % ⇒ the batch is redrafted from step 2 (n
 The advisor session reads the pushed clue file and the referee log and reports odd clues to the owner (a second,
 unrelated reader). Every 3rd batch the owner may play one wheel of that level in a debug build.
 
-## 5. The prompt the owner sends per batch
+## 5. Run everything with one prompt (owner decision 2026-12-10)
 
-`/clear`, model **Sonnet 5.5 medium**, then:
+The owner sends one prompt (§6); the session runs batch after batch until every level is done, and the same prompt
+resumes after a usage-limit stop. The orchestrator:
+- picks the next batch itself: the first level in the order that still has base cards without an EN clue; batch
+  number = the next free `<LEVEL>-<nn>` folder (an unfinished folder is resumed first).
+- **Drafter model rule:** starts with Sonnet 5.5 high. If a batch fails G1 or has editor rejects > 10, it is
+  redrafted once with Opus 5.5 high, and Opus stays the drafter for the rest of that level.
+- **Stop and report** (do not continue) when: the same batch fails its gates twice, the compiler or tests are red and
+  one fix attempt did not help, or a card needs a product decision (answer spelling, wrong level, offensive content).
+- **Level done** (no card of the level left): `./gradlew :tools:content-compiler:run` shows full EN coverage for that
+  level; run the long-clue fit test (`LongClueFitTest`) with the level's 10 longest EN clues added; tick the level in
+  `docs/ROADMAP.md` Phase 3; commit "docs(content): English clues for <LEVEL> complete".
+- after every batch appends one line to `docs/content-review/en/PROGRESS.md`:
+  `date · batch · cards · G1 · rejects · changed · drafter model` (the advisor reviews from it).
+- pushes after every batch; never waits for CI; one Gradle job at a time.
+- when all six levels are done: stop, report, and do not flip `en` to `shipping` (a separate decision: Phase 5 beta).
+
+## 6. The prompt the owner sends
+
+`/clear`, model **Sonnet 5.5 high**, then:
 
 ```
-Run English clue batch B1-01 per docs/plans/PHASE3-BATCH.md (resume from the files if it was interrupted).
-Report in Turkish, max 6 lines: gate values, changed cards, drafter model used, anything for the owner.
+Run the English clue batches per docs/plans/PHASE3-BATCH.md §5 until every level is done or a stop rule hits
+(resume from the files if interrupted). Report in Turkish, max 8 lines: batches done, gate values, drafter model,
+why you stopped, anything for the owner.
 ```
 
-Change only the batch name (`B1-02`, …). If the usage limit stops the session, send the same prompt again later.
+The same text is sent again after a usage-limit stop.
