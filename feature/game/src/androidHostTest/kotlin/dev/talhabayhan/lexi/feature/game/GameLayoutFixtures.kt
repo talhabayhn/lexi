@@ -26,6 +26,18 @@ internal object GameLayoutFixtures {
     const val SIXTY_CHARS: String = "enerji kaynağı olarak kullanılan bitkisel ve hayvansal madde"
     const val LONG_WORDS: String = "bir sıvıya su katarak yoğunluğunu azaltmak, seyreltmek"
 
+    /**
+     * `content/clues/en/` pilot clues, longest first (55–60 characters; the compiler's `CardRules.MAX_CLUE_LENGTH` is
+     * 60). English text is wider per character than Turkish, so these are the widest clues the layout must hold.
+     */
+    val ENGLISH_LONGEST: List<Pair<String, String>> = listOf(
+        "SURGERY" to "an operation in a hospital where a doctor cuts the body open",
+        "OSTRICH" to "a very large bird with a long neck that is not able to fly",
+        "INFECTION" to "an illness you get when tiny living things enter your body",
+        "CERTIFICATE" to "a paper that shows you finished a course or passed an exam",
+        "CRIMINAL" to "someone who steals, hurts people or does other bad things",
+    )
+
     fun withClue(clue: String, example: String? = null): GameUiState =
         GameSamples.design.copy(turn = turn.copy(clue = clue, example = example))
 

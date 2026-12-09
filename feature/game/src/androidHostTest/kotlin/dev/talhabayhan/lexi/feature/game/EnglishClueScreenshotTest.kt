@@ -16,9 +16,9 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * English clues (ADR 0029, B1 pilot playtest): the five longest pilot clues (55–60 characters, the 60 cap) on the
  * smallest phone (320 × 568) at 100 % and 200 % font size, and at 360 × 640. The board caps the font at 1.15×, so
- * the clue keeps to its area and never pushes the keys; at 320 × 568 these clues are cut to two lines with an
- * ellipsis even at the 12sp minimum (gate report, `docs/content-review/en/B1-pilot/gates.md`). Copies live in
- * `docs/content-review/en/B1-pilot/shots/`.
+ * the clue keeps to its area and never pushes the keys. Below the design width the clue area holds three 12sp lines,
+ * so these clues are shown whole (`GameLayoutTest` asserts no ellipsis); before that fix they were cut at 320 × 568
+ * (gate report, `docs/content-review/en/B1-pilot/gates.md`). Copies live in `docs/content-review/en/B1-pilot/shots/`.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -72,13 +72,6 @@ class EnglishClueScreenshotTest {
         const val FILLER = "BKY"
         const val MAX_KEYS = 15
 
-        /** `content/clues/en/` pilot clues, longest first (`en_pilot.py check` caps clues at 60 characters). */
-        val LONGEST = listOf(
-            "SURGERY" to "an operation in a hospital where a doctor cuts the body open",
-            "OSTRICH" to "a very large bird with a long neck that is not able to fly",
-            "INFECTION" to "an illness you get when tiny living things enter your body",
-            "CERTIFICATE" to "a paper that shows you finished a course or passed an exam",
-            "CRIMINAL" to "someone who steals, hurts people or does other bad things",
-        )
+        val LONGEST = GameLayoutFixtures.ENGLISH_LONGEST
     }
 }

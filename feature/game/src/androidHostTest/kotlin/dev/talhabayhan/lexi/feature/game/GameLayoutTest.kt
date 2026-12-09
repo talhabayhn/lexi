@@ -66,6 +66,10 @@ class GameLayoutTest {
     fun `a 60-character clue is not cut on a 320 x 568 phone`() = assertLongClueFits()
 
     @Test
+    @Config(qualifiers = "tr-w320dp-h568dp-xhdpi", fontScale = 1.15f)
+    fun `a 60-character clue is not cut on a 320 x 568 phone at font scale 1_15`() = assertLongClueFits()
+
+    @Test
     fun `a 60-character clue is not cut at the design size`() = assertLongClueFits()
 
     @Test
@@ -173,12 +177,20 @@ class GameLayoutTest {
         assertTrue(actions.bottom <= onRoot().getBoundsInRoot().bottom, "actions off screen")
     }
 
-    /** The long content clues ([GameLayoutFixtures.SIXTY_CHARS] …) are shown whole (no ellipsis) inside the card. */
+    /**
+     * The long content clues are shown whole (no ellipsis) inside the card: the Turkish [GameLayoutFixtures.SIXTY_CHARS]
+     * and [GameLayoutFixtures.LONG_WORDS] and the widest English ones ([GameLayoutFixtures.ENGLISH_LONGEST]). At 390dp
+     * and wider the layout keeps the design's one-30sp-line area, which holds two 12sp lines; these cases are what
+     * backs that assumption, so a longer clue limit than [SIXTY] must fail here first.
+     */
     private fun assertLongClueFits() = runComposeUiTest {
         assertEquals(SIXTY, GameLayoutFixtures.SIXTY_CHARS.length)
+        assertEquals(SIXTY, GameLayoutFixtures.ENGLISH_LONGEST.first().second.length)
         var state by mutableStateOf(GameLayoutFixtures.withClue(GameLayoutFixtures.SIXTY_CHARS))
         setGame { state }
-        listOf(GameLayoutFixtures.SIXTY_CHARS, GameLayoutFixtures.LONG_WORDS).forEach { clue ->
+        val clues = listOf(GameLayoutFixtures.SIXTY_CHARS, GameLayoutFixtures.LONG_WORDS) +
+            GameLayoutFixtures.ENGLISH_LONGEST.map { it.second }
+        clues.forEach { clue ->
             state = GameLayoutFixtures.withClue(clue)
             waitForIdle()
             val text = onNodeWithText(clue, useUnmergedTree = true)
@@ -192,7 +204,7 @@ class GameLayoutTest {
             assertTrue(clueBounds.top >= card.top && clueBounds.bottom <= card.bottom, "$clue outside $card")
         }
         val wheel = bounds(GameTestTags.WHEEL)
-        assertTrue(wheel.bottom - wheel.top > 0.dp, "wheel collapsed")
+        assertTrue(wheel.bottom - wheel.top >= MIN_SMALL_WHEEL.dp, "wheel too small: ${wheel.bottom - wheel.top}")
         assertTrue(bounds(GameTestTags.ACTIONS).bottom <= onRoot().getBoundsInRoot().bottom, "actions off screen")
     }
 
@@ -245,6 +257,11 @@ class GameLayoutTest {
         const val BOTTOM_MINUS_TOP_PADDING = 8f
         const val RULE = "İLE BAŞLAR"
         const val LEVEL = "A1"
+
+        /** The content's clue limit (`CardRules.MAX_CLUE_LENGTH` in `tools/content-compiler`); keep in step. */
         const val SIXTY = 60
+
+        /** Floor for the wheel once the clue area takes three 12sp lines (137dp at 320 × 568, 129.5dp at 1.15×). */
+        const val MIN_SMALL_WHEEL = 120f
     }
 }

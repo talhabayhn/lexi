@@ -103,10 +103,13 @@ def read_word_list(path):
     return out
 
 
-def read_core_list(path):
-    """{word: level} from the core defining-word list; a missing file is empty. ValueError on a bad, duplicate or
-    unsorted line, so a broken list never silently allows or blocks words."""
+def read_core_list(path, required=False):
+    """{word: level} from the core defining-word list; a missing file is empty unless [required] (a path the user
+    named). ValueError on a missing required file or a bad, duplicate or unsorted line, so a broken list never
+    silently allows or blocks words."""
     if not Path(path).is_file():
+        if required:
+            raise ValueError(f"{path}: no such core list")
         return {}
     out, prev = {}, ""
     for n, line in enumerate(Path(path).read_text(encoding="utf-8-sig").splitlines(), 1):
@@ -489,7 +492,7 @@ def cmd_check(a):
     function_words = read_word_list(FUNCTION_WORDS_FILE)
     exempt = read_word_list(a.exempt)
     try:
-        core = read_core_list(a.core or Path(a.content) / CORE_FILE_NAME)
+        core = read_core_list(a.core, required=True) if a.core else read_core_list(Path(a.content) / CORE_FILE_NAME)
     except ValueError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1

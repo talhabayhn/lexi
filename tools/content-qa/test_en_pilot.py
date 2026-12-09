@@ -12,6 +12,7 @@ import en_pilot as p  # noqa: E402
 
 FUNCTION_WORDS = p.read_word_list(p.FUNCTION_WORDS_FILE)
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+OWNER_LISTED_CORE = {"law", "crime"}  # B1 answers the owner put in the core list (2026-12-10)
 
 
 def card(cid, answer, level="B1", pos="noun", rule="STARTS", letter=None, category="daily-life", clue_tr="bir şey"):
@@ -273,6 +274,8 @@ class CoreList(unittest.TestCase):
         path = self.write("# header\n\narea\tA2\nsee\tA1  # irregular forms are not derived\nway\tA1\n")
         self.assertEqual(p.read_core_list(path), {"area": "A2", "see": "A1", "way": "A1"})
         self.assertEqual(p.read_core_list(Path(path).with_name("missing-core.txt")), {})
+        with self.assertRaises(ValueError):
+            p.read_core_list(Path(path).with_name("missing-core.txt"), required=True)
 
     def test_rejects_bad_lines(self):
         for text in ("see A1\n", "see\tB1\n", "See\tA1\n", "see\tA1 # one space\n",
@@ -312,6 +315,8 @@ class CoreList(unittest.TestCase):
         self.assertEqual(sorted(set(core) & answers), [])
         self.assertEqual(sorted(set(core) & FUNCTION_WORDS), [])
         self.assertEqual(sorted(w for w in core if p.uk_spelling(w)), [])
+        higher = {c["answer"].lower() for lvl in ("B1", "B2", "C1", "NAT") for c in cards[lvl]}
+        self.assertEqual(sorted(set(core) & higher - OWNER_LISTED_CORE), [])  # phrasal parts (DIE OUT) are fine
         exempt = p.read_word_list(repo / "docs" / "content-review" / "en" / "defining-exempt.txt")
         self.assertEqual(sorted(set(core) & exempt), [])
 

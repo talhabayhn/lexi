@@ -79,8 +79,9 @@ internal fun gameLayout(
         listOf(GameLayoutTier.Short, GameLayoutTier.Compact)
     }
     val columnWidth = width - dimens.screenPaddingHorizontal * 2
-    // At the design's width every clue of the content (≤ 60 characters) fits two 12sp lines, so one 30sp line (the
-    // design) is enough; a narrower card can need all three, and the clue area wins over the wheel.
+    // At the design's width every clue of the content (≤ CardRules.MAX_CLUE_LENGTH = 60 characters, Turkish or
+    // English) fits two 12sp lines, so one 30sp line (the design) is enough; a narrower card can need all three, and
+    // the clue area wins over the wheel. GameLayoutTest.assertLongClueFits backs this; re-check it if the limit grows.
     val minClueArea = if (width < ViewportDefaults.DesignWidth) max(clue.clueLine, clue.minClueArea) else clue.clueLine
     var layout = tiers.first().layout(columnWidth, height, dimens, clue, minClueArea, duel)
     for (tier in tiers.drop(1)) {
