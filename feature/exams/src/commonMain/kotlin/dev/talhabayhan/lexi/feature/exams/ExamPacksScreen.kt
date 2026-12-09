@@ -217,6 +217,7 @@ private fun ComingSoonRow(exam: ComingSoonExamUi) {
 // design sample, not user-facing: the shipped packs with sample progress
 internal val ExamPacksSampleState = ExamPacksUiState(
     isLoaded = true,
+    comingSoon = ComingSoonExams,
     packs = persistentListOf(
         ExamPackUi(
             id = ExamPackId("lgs"),

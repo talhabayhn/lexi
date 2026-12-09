@@ -26,6 +26,7 @@ internal val PickerSampleState = CategoryPickerUiState(
         PickerCategoryUi(CategoryId("film-tv"), mapOf("tr" to "Film ve dizi", "en" to "Film and TV"), 4, 22),
         PickerCategoryUi(CategoryId("food-drink"), mapOf("tr" to "Yiyecek ve içecek", "en" to "Food and drink"), 6, 20),
     ),
+    lockedExams = LockedExamIds,
     packs = persistentListOf(
         PickerPackUi(ExamPackId("lgs"), mapOf("tr" to "LGS İngilizce", "en" to "LGS English"), 120, 600),
     ),

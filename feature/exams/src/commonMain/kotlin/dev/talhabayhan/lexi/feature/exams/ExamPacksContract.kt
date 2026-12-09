@@ -31,14 +31,15 @@ internal data class ExamPackUi(
 
 /**
  * What `10-exam-packs` shows. [isLoaded] is false until the packs are read; [hasError] after a failed read (empty state
- * with "Tekrar dene"); [comingSoon] the static, non-clickable "Yakında" exams listed under the packs.
+ * with "Tekrar dene"); [comingSoon] the static, non-clickable "Yakında" exams offered in the clue language, listed
+ * under the packs (empty until the clue language is read, so no exam of another language flashes).
  */
 @Immutable
 internal data class ExamPacksUiState(
     val packs: ImmutableList<ExamPackUi> = persistentListOf(),
     val isLoaded: Boolean = false,
     val hasError: Boolean = false,
-    val comingSoon: ImmutableList<ComingSoonExamUi> = ComingSoonExams,
+    val comingSoon: ImmutableList<ComingSoonExamUi> = persistentListOf(),
 )
 
 internal sealed interface ExamPacksIntent {

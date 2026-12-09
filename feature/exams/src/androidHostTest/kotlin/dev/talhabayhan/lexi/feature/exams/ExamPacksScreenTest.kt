@@ -86,7 +86,7 @@ class ExamPacksScreenTest {
         waitForIdle()
         onNodeWithText("Yakında").assertDoesNotExist()
 
-        state = ExamPacksUiState(isLoaded = true)
+        state = ExamPacksUiState(isLoaded = true, comingSoon = ComingSoonExams)
         waitForIdle()
         onNodeWithText("Yakında").assertExists()
     }

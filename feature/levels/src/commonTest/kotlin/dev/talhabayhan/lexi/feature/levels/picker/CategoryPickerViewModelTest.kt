@@ -305,7 +305,11 @@ class CategoryPickerViewModelTest {
     fun `an unavailable stored clue language shows the load error`() = runTest {
         clueLanguages.unavailable = true
 
-        assertTrue(viewModel().state.value.hasError)
+        val state = viewModel().state.value
+
+        assertTrue(state.hasError)
+        // No exam card of another language flashes while the clue language is unknown.
+        assertTrue(state.lockedExams.isEmpty())
     }
 
     @Test

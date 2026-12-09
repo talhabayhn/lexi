@@ -67,7 +67,8 @@ internal data class CategoryPickerUiState(
     val level: Level = Level.A1,
     val categories: ImmutableList<PickerCategoryUi> = persistentListOf(),
     val packs: ImmutableList<PickerPackUi> = persistentListOf(),
-    val lockedExams: ImmutableList<String> = LockedExamIds,
+    /** Upcoming exams offered in the clue language; empty until it is read, so no exam of another language flashes. */
+    val lockedExams: ImmutableList<String> = persistentListOf(),
     /** The last chosen category of [level]; [CategoryId.MIXED] = Karışık. */
     val selectedCategory: CategoryId = CategoryId.MIXED,
     val mode: GameMode = GameMode.CLASSIC,

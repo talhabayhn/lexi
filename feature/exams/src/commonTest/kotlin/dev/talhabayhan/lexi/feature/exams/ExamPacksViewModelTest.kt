@@ -128,6 +128,8 @@ class ExamPacksViewModelTest {
         val state = viewModel().state.value
 
         assertTrue(state.hasError)
+        // No exam row of another language flashes while the clue language is unknown.
+        assertTrue(state.comingSoon.isEmpty())
     }
 
     @Test
