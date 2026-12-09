@@ -10,6 +10,7 @@ import dev.talhabayhan.lexi.core.domain.reminder.ReminderTimes
 import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
 import dev.talhabayhan.lexi.core.domain.settings.Accent
 import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
+import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
@@ -29,13 +30,15 @@ import kotlinx.coroutines.launch
 
 /**
  * Settings (`11-settings`): settings read from and written to [SettingsRepository]. The state is always the stored
- * value, so controls only move once the write has landed; game, feedback and TTS services read the same store.
+ * value, so controls only move once the write has landed; game, feedback and TTS services read the same store. The
+ * clue language picker's choices are read once ([loadClueChoices]); a failed read keeps the single-language row.
  */
 internal class SettingsViewModel(
     private val settings: SettingsRepository,
     private val permission: NotificationPermission,
     private val analytics: AnalyticsTracker,
     private val crashReporter: CrashReporter,
+    private val loadClueChoices: LoadClueLanguageChoices,
     flags: FeatureFlags = FeatureFlags(),
 ) : ViewModel() {
     // Starts from the stored values when they are already loaded, so the screen composes once with the real ones.
@@ -50,6 +53,17 @@ internal class SettingsViewModel(
     val effects: Flow<SettingsEffect> = effectChannel.receiveAsFlow()
 
     init {
+        viewModelScope.launch {
+            val choices = try {
+                loadClueChoices()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                crashReporter.recordException(e, "clue languages not read")
+                null
+            }
+            mutableState.update { it.copy(clueChoices = choices) }
+        }
         viewModelScope.launch {
             settings.settings
                 // A broken read keeps the defaults shown; the switches still try to write.
@@ -89,6 +103,17 @@ internal class SettingsViewModel(
             SettingsIntent.CycleAccent -> write { current ->
                 val next = if (current.accent == Accent.US) Accent.UK else Accent.US
                 current.copy(accent = next)
+            }
+
+            SettingsIntent.OpenClueSheet ->
+                if (state.value.clueChoices?.offersChoice == true) {
+                    mutableState.update { it.copy(clueSheetVisible = true) }
+                }
+
+            SettingsIntent.CloseClueSheet -> mutableState.update { it.copy(clueSheetVisible = false) }
+
+            is SettingsIntent.SetClueLanguage -> if (state.value.clueChoices?.choice(intent.language) != null) {
+                write { it.copy(clueLanguage = intent.language) }
             }
 
             is SettingsIntent.SetDailyGoalWheels -> write { it.copy(dailyGoalWheels = intent.wheels) }
@@ -193,4 +218,5 @@ private fun withStored(settings: Settings, current: SettingsUiState = SettingsUi
     appLanguage = settings.appLanguage,
     accent = settings.accent,
     analyticsConsent = settings.analyticsConsent,
+    storedClueLanguage = settings.clueLanguage,
 )

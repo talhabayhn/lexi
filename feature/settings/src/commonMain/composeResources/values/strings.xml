@@ -32,7 +32,8 @@
     <string name="settings_language_en">English</string>
     <string name="settings_language_ios_restart_hint">Takes effect on restart</string>
     <string name="settings_clue_language">Clue language</string>
-    <string name="settings_accent">English accent</string>
+    <string name="settings_accent">Accent</string>
+    <string name="settings_target_language">Learning</string>
 
     <!-- Badge of the rows that arrive in a later release -->
     <string name="settings_soon">SOON</string>

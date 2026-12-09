@@ -30,6 +30,9 @@ import androidx.compose.ui.test.runComposeUiTest
 import dev.talhabayhan.lexi.core.designsystem.theme.DefaultLexiDimens
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.domain.AppInfo
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoice
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoices
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -135,6 +138,77 @@ class SettingsScreenBehaviourTest {
         assertEquals(emptyList<SettingsIntent>(), intents)
     }
 
+    private val en = ClueLanguage.EN
+    private val tr = ClueLanguage.TR
+    private val twoLanguages = ClueLanguageChoices(
+        all = listOf(
+            ClueLanguageChoice(tr, "yemek pişirilen ev bölümü", isTarget = false),
+            ClueLanguageChoice(en, "the room where you cook food", isTarget = true),
+        ),
+        relevant = listOf(tr, en),
+    )
+
+    @Test
+    fun `with two clue languages the section shows the muted learning row and the clue language picker row`() =
+        runComposeUiTest {
+            val intents = mutableListOf<SettingsIntent>()
+            setContent {
+                LexiTheme(reducedMotion = true) {
+                    SettingsScreen(
+                        SettingsUiState(clueChoices = twoLanguages, storedClueLanguage = en),
+                        onIntent = { intents += it },
+                    )
+                }
+            }
+
+            // The answer language is shown, not tappable; the old caption is gone.
+            onNodeWithText("Öğrendiğin dil").assertHasNoClickAction()
+            onNodeWithText("Yakında başka diller").assertDoesNotExist()
+            // The clue language row shows the endonym and opens the sheet.
+            onNodeWithText("İpucu dili").performClick()
+            onNodeWithText("Öğrendiğin dil").performClick()
+            assertEquals(listOf<SettingsIntent>(SettingsIntent.OpenClueSheet), intents)
+        }
+
+    @Test
+    fun `with one clue language today's row stays`() = runComposeUiTest {
+        val oneLanguage = ClueLanguageChoices(
+            all = listOf(ClueLanguageChoice(tr, "yemek pişirilen ev bölümü", isTarget = false)),
+            relevant = listOf(tr),
+        )
+        setContent {
+            LexiTheme(reducedMotion = true) {
+                SettingsScreen(SettingsUiState(clueChoices = oneLanguage), onIntent = {})
+            }
+        }
+
+        onNodeWithContentDescription("İpucu dili: Türkçe. Yakında başka diller.").assertHasNoClickAction()
+        onNodeWithText("Öğrendiğin dil").assertDoesNotExist()
+    }
+
+    @Test
+    fun `the clue language sheet marks the chosen language and a tap on another stores it`() = runComposeUiTest {
+        val intents = mutableListOf<SettingsIntent>()
+        setContent {
+            LexiTheme(reducedMotion = true) {
+                SettingsScreen(
+                    SettingsUiState(clueChoices = twoLanguages, storedClueLanguage = en, clueSheetVisible = true),
+                    onIntent = { intents += it },
+                )
+            }
+        }
+
+        onNode(hasText("English") and isSelectable()).assertIsSelected()
+        onNode(hasText("Türkçe") and isSelectable()).assertIsNotSelected()
+        // The preview of the chosen language is read from the content (hidden from screen readers: unmerged tree).
+        onNodeWithText("the room where you cook food", useUnmergedTree = true).assertExists()
+
+        onNode(hasText("Türkçe") and isSelectable()).performClick()
+        onNodeWithContentDescription("Kapat").performClick()
+
+        assertEquals(listOf(SettingsIntent.SetClueLanguage(tr), SettingsIntent.CloseClueSheet), intents)
+    }
+
     @Test
     fun `the sheet is hidden until opened`() = runComposeUiTest {
         setContent { LexiTheme(reducedMotion = true) { SettingsScreen(SettingsUiState(), onIntent = {}) } }
@@ -213,7 +287,7 @@ class SettingsScreenBehaviourTest {
 
         onNodeWithText("Günlük hedef").performClick()
         onNodeWithText("Arayüz dili").performClick()
-        onNodeWithText("İngilizce aksanı").performClick()
+        onNodeWithText("Aksan").performClick()
 
         assertEquals(
             listOf(

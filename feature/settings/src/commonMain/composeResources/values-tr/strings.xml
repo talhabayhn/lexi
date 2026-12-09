@@ -32,7 +32,8 @@
     <string name="settings_language_en">English</string>
     <string name="settings_language_ios_restart_hint">Yeniden başlatıldığında geçerli olur</string>
     <string name="settings_clue_language">İpucu dili</string>
-    <string name="settings_accent">İngilizce aksanı</string>
+    <string name="settings_accent">Aksan</string>
+    <string name="settings_target_language">Öğrendiğin dil</string>
 
     <!-- Sonraki sürümde gelecek satırların rozeti -->
     <string name="settings_soon">YAKINDA</string>

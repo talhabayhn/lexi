@@ -2,16 +2,24 @@ package dev.talhabayhan.lexi.feature.settings
 
 import app.cash.turbine.test
 import dev.talhabayhan.lexi.core.domain.config.FeatureFlags
+import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.platform.AppLinks
+import dev.talhabayhan.lexi.core.domain.platform.DeviceLanguage
 import dev.talhabayhan.lexi.core.domain.reminder.PermissionStatus
 import dev.talhabayhan.lexi.core.domain.reminder.ReminderTimes
 import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.testing.FakeAnalyticsTracker
+import dev.talhabayhan.lexi.core.testing.FakeCardRepository
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
+import dev.talhabayhan.lexi.core.testing.FakeExamPackRepository
 import dev.talhabayhan.lexi.core.testing.FakeNotificationPermission
 import dev.talhabayhan.lexi.core.testing.FakeSettingsRepository
+import dev.talhabayhan.lexi.core.testing.testCard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -32,6 +40,10 @@ class SettingsViewModelTest {
     private val crashReporter = FakeCrashReporter()
     private val repository = FakeSettingsRepository()
     private val permission = FakeNotificationPermission(PermissionStatus.GRANTED)
+    private val tr = ClueLanguage.TR
+    private val en = ClueLanguage.EN
+    private val cards = FakeCardRepository(listOf(testCard("KITCHEN", id = "a1-kitchen")))
+    private val clueLanguages = FakeClueLanguageRepository(current = tr, available = listOf(tr, en))
 
     @BeforeTest
     fun setUp() {
@@ -43,15 +55,88 @@ class SettingsViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel() = SettingsViewModel(repository, permission, analytics, crashReporter)
+    private fun viewModel(flags: FeatureFlags = FeatureFlags()) = SettingsViewModel(
+        repository,
+        permission,
+        analytics,
+        crashReporter,
+        LoadClueLanguageChoices(clueLanguages, cards, FakeExamPackRepository(), DeviceLanguage { "tr-TR" }),
+        flags,
+    )
 
     @Test
     fun `the pro card follows the pro flag`() = runTest {
-        assertFalse(SettingsViewModel(repository, permission, analytics, crashReporter).state.value.showProCard)
-        val flags = FeatureFlags(proEnabled = true)
-        assertTrue(
-            SettingsViewModel(repository, permission, analytics, crashReporter, flags = flags).state.value.showProCard,
-        )
+        assertFalse(viewModel().state.value.showProCard)
+        assertTrue(viewModel(FeatureFlags(proEnabled = true)).state.value.showProCard)
+    }
+
+    @Test
+    fun `the clue language picker is offered with two languages and shows the stored one`() = runTest {
+        cards.cluesByLanguage[en to CardId("a1-kitchen")] = "the room where you cook food"
+        repository.update { it.copy(clueLanguage = en) }
+
+        val state = viewModel().state.value
+
+        val choices = checkNotNull(state.clueChoices)
+        assertTrue(choices.offersChoice)
+        assertEquals(en, choices.effective(state.storedClueLanguage))
+        assertEquals("the room where you cook food", choices.choice(en)?.sample)
+    }
+
+    @Test
+    fun `with no stored language the device language is the one in use`() = runTest {
+        val state = viewModel().state.value
+
+        assertEquals(null, state.storedClueLanguage)
+        assertEquals(tr, state.clueChoices?.effective(state.storedClueLanguage))
+    }
+
+    @Test
+    fun `a single language offers no picker and the sheet does not open`() = runTest {
+        clueLanguages.available = listOf(tr)
+        val viewModel = viewModel()
+
+        viewModel.onIntent(SettingsIntent.OpenClueSheet)
+
+        assertFalse(checkNotNull(viewModel.state.value.clueChoices).offersChoice)
+        assertFalse(viewModel.state.value.clueSheetVisible)
+    }
+
+    @Test
+    fun `a failed content read keeps the single-language row`() = runTest {
+        cards.failing = true
+        val viewModel = viewModel()
+
+        viewModel.onIntent(SettingsIntent.OpenClueSheet)
+
+        assertEquals(null, viewModel.state.value.clueChoices)
+        assertFalse(viewModel.state.value.clueSheetVisible)
+        assertEquals(1, crashReporter.recorded.size)
+    }
+
+    @Test
+    fun `picking a clue language stores it at once and keeps the sheet open`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onIntent(SettingsIntent.OpenClueSheet)
+        assertTrue(viewModel.state.value.clueSheetVisible)
+
+        viewModel.onIntent(SettingsIntent.SetClueLanguage(en))
+
+        assertEquals(en, repository.settings.value.clueLanguage)
+        assertEquals(en, viewModel.state.value.storedClueLanguage)
+        assertTrue(viewModel.state.value.clueSheetVisible)
+
+        viewModel.onIntent(SettingsIntent.CloseClueSheet)
+        assertFalse(viewModel.state.value.clueSheetVisible)
+    }
+
+    @Test
+    fun `a language the content does not offer is not stored`() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onIntent(SettingsIntent.SetClueLanguage(ClueLanguage("de")))
+
+        assertEquals(null, repository.settings.value.clueLanguage)
     }
 
     @Test

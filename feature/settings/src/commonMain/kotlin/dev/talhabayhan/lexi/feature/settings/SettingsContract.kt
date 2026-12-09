@@ -4,6 +4,8 @@ import androidx.compose.runtime.Immutable
 import dev.talhabayhan.lexi.core.domain.reminder.ReminderTimes
 import dev.talhabayhan.lexi.core.domain.settings.Accent
 import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoices
 
 /** What `11-settings` shows: the live settings, plus the state of the reminder sheet (DESIGN-DEBT, no design). */
 @Immutable
@@ -28,6 +30,14 @@ internal data class SettingsUiState(
     val analyticsConsent: Boolean = false,
     /** The Pro card (`FeatureFlags.proEnabled`); hidden in release builds until purchases exist. */
     val showProCard: Boolean = true,
+    /** The stored clue language; null while none is stored (the effective one then follows [clueChoices]). */
+    val storedClueLanguage: ClueLanguage? = null,
+    /**
+     * What the clue language picker offers, null until read. The picker UI (the "Öğrendiğin dil" and "İpucu dili" rows
+     * and the sheet) shows only when [ClueLanguageChoices.offersChoice]; with one language the single-language row stays.
+     */
+    val clueChoices: ClueLanguageChoices? = null,
+    val clueSheetVisible: Boolean = false,
 )
 
 internal sealed interface SettingsIntent {
@@ -44,6 +54,14 @@ internal sealed interface SettingsIntent {
     data object CycleAppLanguage : SettingsIntent
 
     data object CycleAccent : SettingsIntent
+
+    /** The "İpucu dili" row: opens the clue language sheet. */
+    data object OpenClueSheet : SettingsIntent
+
+    data object CloseClueSheet : SettingsIntent
+
+    /** A row of the clue language sheet: stored at once, the sheet stays open (applies from the next wheel). */
+    data class SetClueLanguage(val language: ClueLanguage) : SettingsIntent
 
     data class SetDailyGoalWheels(val wheels: Int) : SettingsIntent
 

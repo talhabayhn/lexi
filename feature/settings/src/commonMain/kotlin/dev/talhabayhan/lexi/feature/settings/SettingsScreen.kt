@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.talhabayhan.lexi.core.designsystem.component.AdaptiveTrailingRow
+import dev.talhabayhan.lexi.core.designsystem.component.ClueLanguageSheet
 import dev.talhabayhan.lexi.core.designsystem.component.CountChip
 import dev.talhabayhan.lexi.core.designsystem.component.ListCard
 import dev.talhabayhan.lexi.core.designsystem.component.ListDefaults
@@ -40,10 +41,13 @@ import dev.talhabayhan.lexi.core.designsystem.component.ProBanner
 import dev.talhabayhan.lexi.core.designsystem.format.formatTimeOfDay
 import dev.talhabayhan.lexi.core.designsystem.icon.LexiIcons
 import dev.talhabayhan.lexi.core.designsystem.modifier.lexiHeading
+import dev.talhabayhan.lexi.core.designsystem.text.languageName
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.designsystem.theme.lexiContentWidth
 import dev.talhabayhan.lexi.core.domain.AppInfo
 import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.LanguageNames
 import dev.talhabayhan.lexi.core.platform.language.isIos
 import dev.talhabayhan.lexi.feature.settings.components.ReminderSheet
 import dev.talhabayhan.lexi.feature.settings.generated.resources.Res
@@ -79,6 +83,7 @@ import dev.talhabayhan.lexi.feature.settings.generated.resources.settings_sectio
 import dev.talhabayhan.lexi.feature.settings.generated.resources.settings_soon
 import dev.talhabayhan.lexi.feature.settings.generated.resources.settings_sound
 import dev.talhabayhan.lexi.feature.settings.generated.resources.settings_speak_on_correct
+import dev.talhabayhan.lexi.feature.settings.generated.resources.settings_target_language
 import dev.talhabayhan.lexi.feature.settings.generated.resources.settings_title
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -86,18 +91,21 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * `11-settings`: back button and title, the Lexi Pro card, then the OYUN, ÖĞRENME and DİL cards. Every row is live
- * except the Pro card (a "YAKINDA" chip until the store arrives) and the clue language, which is fixed to Turkish
- * with a "more languages coming soon" caption (no chevron, one screen-reader node, not clickable; no fake picker). The
- * reminder row shows its time ("20:00", "Kapalı" when off) and opens the [ReminderSheet]. The page scrolls on small
- * screens; the footer links open About, privacy and terms.
+ * except the Pro card (a "YAKINDA" chip until the store arrives). The DİL section has two shapes: with two or more clue
+ * languages (`26-settings-clue-language-sheet`) the muted "Öğrendiğin dil" row, "İpucu dili" (endonym and chevron,
+ * opens the [ClueLanguageSheet]), the app language and the accent; with one language today's single-language row
+ * stays (no chevron, one screen-reader node, not clickable; no fake picker). The reminder row shows its time
+ * ("20:00", "Kapalı" when off) and opens the [ReminderSheet]. The page scrolls on small screens; the footer links
+ * open About, privacy and terms.
  */
 @Composable
 internal fun SettingsScreen(state: SettingsUiState, onIntent: (SettingsIntent) -> Unit, modifier: Modifier = Modifier) {
+    val clueChoices = state.clueChoices?.takeIf { it.offersChoice }
     Box(modifier.fillMaxSize()) {
-        // The reminder sheet is modal: screen readers can't reach the page behind it.
+        // The sheets are modal: screen readers can't reach the page behind them.
         Box(
             Modifier.fillMaxSize().then(
-                if (state.reminderSheetVisible) {
+                if (state.reminderSheetVisible || state.clueSheetVisible) {
                     Modifier.clearAndSetSemantics {}
                 } else {
                     Modifier
@@ -114,6 +122,15 @@ internal fun SettingsScreen(state: SettingsUiState, onIntent: (SettingsIntent) -
             blocked = state.notificationsBlocked,
             onIntent = onIntent,
         )
+        if (clueChoices != null) {
+            ClueLanguageSheet(
+                visible = state.clueSheetVisible,
+                choices = clueChoices,
+                selected = clueChoices.effective(state.storedClueLanguage),
+                onSelect = { onIntent(SettingsIntent.SetClueLanguage(it)) },
+                onDismiss = { onIntent(SettingsIntent.CloseClueSheet) },
+            )
+        }
     }
 }
 
@@ -193,7 +210,16 @@ private fun SettingsPage(state: SettingsUiState, onIntent: (SettingsIntent) -> U
                 onCheckedChange = { onIntent(SettingsIntent.SetReviewReminders(it)) },
             )
         }
+        // The clue language picker needs a real choice (two languages); otherwise today's single-language row stays.
+        val clueChoices = state.clueChoices?.takeIf { it.offersChoice }
         Section(Res.string.settings_section_language) {
+            if (clueChoices != null) {
+                TargetLanguageRow(target = clueChoices.target)
+                ClueLanguagePickerRow(
+                    language = clueChoices.effective(state.storedClueLanguage),
+                    onClick = { onIntent(SettingsIntent.OpenClueSheet) },
+                )
+            }
             ListRow(
                 onClick = { onIntent(SettingsIntent.CycleAppLanguage) },
             ) {
@@ -227,7 +253,7 @@ private fun SettingsPage(state: SettingsUiState, onIntent: (SettingsIntent) -> U
                     },
                 )
             }
-            ClueLanguageRow()
+            if (clueChoices == null) ClueLanguageRow()
             ListRow(
                 label = stringResource(Res.string.settings_accent),
                 onClick = { onIntent(SettingsIntent.CycleAccent) },
@@ -372,6 +398,35 @@ private fun Section(title: StringResource, rows: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(LexiTheme.dimens.gap6)) {
         Text(stringResource(title), style = LexiTheme.typography.label12, modifier = Modifier.lexiHeading())
         ListCard(Modifier.fillMaxWidth(), content = rows)
+    }
+}
+
+/** "Öğrendiğin dil": the answer language, muted and not tappable while English is the only one (no chevron). */
+@Composable
+private fun TargetLanguageRow(target: ClueLanguage) {
+    val muted = LexiTheme.colors.inkMuted
+    ListRow {
+        AdaptiveTrailingRow(
+            gap = ListDefaults.RowGap,
+            stackedGap = LexiTheme.dimens.gap4,
+            modifier = Modifier.weight(1f),
+            main = {
+                Text(
+                    text = stringResource(Res.string.settings_target_language),
+                    style = LexiTheme.typography.body16SemiBold,
+                    color = muted,
+                )
+            },
+            trailing = { Text(languageName(target), style = LexiTheme.typography.bodyStrong15, color = muted) },
+        )
+    }
+}
+
+/** "İpucu dili": the endonym of the clue language in use and a chevron; opens the clue language sheet. */
+@Composable
+private fun ClueLanguagePickerRow(language: ClueLanguage?, onClick: () -> Unit) {
+    ListRow(label = stringResource(Res.string.settings_clue_language), onClick = onClick) {
+        if (language != null) ListRowValue(LanguageNames.endonymOrCode(language))
     }
 }
 
