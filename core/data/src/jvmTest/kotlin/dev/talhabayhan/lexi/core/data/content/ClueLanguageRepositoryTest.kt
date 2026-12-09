@@ -147,4 +147,66 @@ class ClueLanguageRepositoryTest {
 
         assertEquals(tr, languages(debug = true, device = "en-US").current())
     }
+
+    @Test
+    fun `a language with content files is offered with no code change`() = runTest(io) {
+        // Task 2.12: "da" is in no code table; its clue_language row and sample clue are enough.
+        val danish = ClueLanguage("da")
+        val content = TestDatabases(
+            io = io,
+            cards = listOf(
+                FixtureCard("a1-kitchen", "KITCHEN", otherClues = mapOf("da" to ("et rum til madlavning" to null))),
+                FixtureCard("a1-apple", "APPLE", otherClues = mapOf("da" to ("en rund frugt" to null))),
+            ),
+            clueLanguages = mapOf("tr" to true, "da" to false),
+        )
+        try {
+            fun repository(debug: Boolean) = ClueLanguageRepositoryImpl(
+                content.databases,
+                io,
+                settings,
+                FeatureFlags(devClueLanguages = debug),
+                DeviceLanguage {
+                    "da-DK"
+                },
+            )
+
+            assertEquals(listOf(tr, danish), repository(debug = true).available())
+            assertEquals(listOf(tr), repository(debug = false).available())
+            assertEquals(danish, repository(debug = true).current())
+            store(danish)
+            val apple = CardRepositoryImpl(content.databases, io, repository(debug = true)).wheelPool(Level.A1).first()
+            assertEquals("en rund frugt", apple.clue)
+        } finally {
+            content.close()
+        }
+    }
+
+    @Test
+    fun `a dev language without the sample card's clue is not offered`() = runTest(io) {
+        val content = TestDatabases(
+            io = io,
+            cards = listOf(
+                FixtureCard("a1-kitchen", "KITCHEN"),
+                FixtureCard("a1-apple", "APPLE", otherClues = mapOf("en" to ("a round fruit" to null))),
+            ),
+            clueLanguages = mapOf("tr" to true, "en" to false),
+        )
+        try {
+            val repository =
+                ClueLanguageRepositoryImpl(
+                    content.databases,
+                    io,
+                    settings,
+                    FeatureFlags(devClueLanguages = true),
+                    DeviceLanguage {
+                        "en"
+                    },
+                )
+
+            assertEquals(listOf(tr), repository.available())
+        } finally {
+            content.close()
+        }
+    }
 }
