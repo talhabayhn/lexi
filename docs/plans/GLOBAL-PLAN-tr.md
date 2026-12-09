@@ -1,6 +1,7 @@
 # Lexi Global Planı: İngilizce ipucu modu ve küresel büyüme
 
-Taslak, 9 Aralık 2026. Sahibin onayını bekliyor. Onaylanınca İngilizce ADR, ROADMAP ve CONTENT.md'ye işlenecek.
+Taslak, 9 Aralık 2026. Sahibin 9 Aralık kararları işlendi (§10). Onaylanınca İngilizce ADR, ROADMAP ve CONTENT.md'ye
+işlenecek.
 
 ---
 
@@ -13,8 +14,9 @@ tutuyor (`clue(card_id, lang, …)`). Yani bu bir yeniden yazım değil: **içer
 **Yapılacak sıra:**
 1. **EN→EN modu**: İpucu İngilizce tanım, cevap İngilizce, **6 seviyenin hepsinde**. Türkçe bilmeyen biri uygulamayı
    baştan sona kullanabilecek. Türk kullanıcıya da "İngilizce ipucu" seçeneği olarak sunulacak.
-2. **Gelir modeli**: Ücretli reklamdan **önce** canlıda olmalı (Pro abonelik ve/veya ödüllü reklam).
-3. **Global lansman**: Önce organik (TikTok/Reels/Shorts), sonra veriye göre ölçülü ücretli reklam.
+2. **Global lansman ve büyüme**: Organik (TikTok/Reels/Shorts) + reklam ile kullanıcı tabanı büyütülür.
+3. **Gelir modeli sonra** (sahibin kararı): Vergi/ödeme konusu bu geliştirme bitene kadar park halinde. Gelir modeli,
+   mevcut ve yeni kullanıcılara bir güncellemeyle gelecek. Bu yüzden bugünden "sonradan gelir eklemeye hazır" tasarlanır (K6).
 4. **X→EN** (İspanyolca, Portekizce… ipucu): Lansman verisine göre hangi dil önce gelecek, ona karar verilir.
 5. **EN→X** (İngilizce dışındaki dilleri öğretmek): Ayrı ürün sayılacak büyüklükte bir iş. En az 6 ay sonra
    ayrıca değerlendirilir.
@@ -47,7 +49,7 @@ içerik kalitesi (~4.990 kart).
 ### K1. Sıra: önce EN→EN, sonra X→EN
 ADR 0022 önce X→EN diyordu. **Değiştirelim.** EN→EN tek bir içerik setiyle *bütün* yabancı pazarı açar ve
 Türk kullanıcıya ileri seviye mod olarak da değer katar. X→EN dilleri ise tek tek pazar açar ve her biri için
-ana dili o olan bir kontrolcü gerekir. Hangi dilin önce geleceğine lansman verisi (ülke dağılımı) karar versin.
+o dilde ayrı bir çift kontrol hattı gerekir. Hangi dilin önce geleceğine lansman verisi (ülke dağılımı) karar versin.
 
 ### K2. Kapsam: 6 seviyenin hepsi (A1 dahil)
 Önceki önerimde "sadece B1+" demiştim. Global büyüme hedefi için **bunu geri alıyorum**:
@@ -58,11 +60,13 @@ ana dili o olan bir kontrolcü gerekir. Hangi dilin önce geleceğine lansman ve
   İngilizce arayüzlü bir uygulama kullanamaz. O kitleyi X→EN adımı kapsayacak.
 - Mevcut kural korunur: Bir ipucu dili ancak **gönderilen her seviyede kapsama testini geçince** yayına çıkar.
 
-### K3. İçerik kaynağı: kendi yazdığımız tanımlar
+### K3. İçerik kaynağı: kendi yazdığımız tanımlar, insan kontrolcü yerine çift yapay zekâ kontrolü
 - Oxford, Cambridge, Merriam-Webster, Collins, Longman tanımları **kopyalanmaz** (telif hakkı).
 - Wiktionary (CC BY-SA, paylaşım zorunluluğu getirir) ve WordNet (stil ve kalite uygun değil) de kullanılmaz.
-- Yöntem: Yapay zekâ taslak yazar → otomatik kalite kontrol → **ana dili İngilizce olan kontrolcü** + sahibin
-  örneklem kontrolü. Bu şekilde içerik tamamen bize ait olur ve ileride savunulabilir.
+- **Sahibin kararı:** Kontrolcü bütçesi yok. Kontrolü Claude, yüksek efor ve maliyetle, **birbirinden bağımsız iki ayrı
+  geçişle (double check)** yapar. Ayrıntılı hat §3 Faz 3'te. Her ipucu en az: üretim + otomatik kontroller + bağımsız
+  kalite incelemesi + kör çözücü testinden geçer. Anlaşmazlık olan kartlar üçüncü bir hakem geçişine gider.
+- Sahip haftalık küçük bir örneklemi oyun içinde oynayarak kontrol eder (zorunlu değil, önerilir).
 
 ### K4. İki ayrı dil ayarı: arayüz dili ve ipucu dili
 - **İlk açılış:** Cihaz dili `tr` ise arayüz TR, ipucu TR. Değilse arayüz EN, ipucu EN.
@@ -76,14 +80,17 @@ ana dili o olan bir kontrolcü gerekir. Hangi dilin önce geleceğine lansman ve
 - İngilizce modda `example_translation` boştur: Örnek cümlenin çeviri satırı gösterilmez.
   Defterde Türkçe anlamın yerine İngilizce tanım görünür.
 
-### K6. Gelir modeli, ücretli reklamdan önce canlıda olmalı (kritik yol)
-Uygulama tamamen ücretsiz, reklamsız ve satın alma yok. Bu durumda ücretli reklamla gelen **her indirme net zarar**.
-Ödeme/vergi engelinin (Kasım'da ertelenmişti) çözülmesi artık global planın **kritik yolunda**. Öneri:
-- **Pro abonelik** (RevenueCat, ROADMAP'te zaten tanımlı): sınırsız tekrar çarkı, +3 joker, TOEFL/IELTS paketleri.
-- **Ödüllü reklam** (+1 joker, UMP onayı ile): Abonelik almayanlardan da gelir sağlar.
-- Ücretsiz deneyim bozulmamalı. Tutundurma (retention) ilk sırada.
-
-Organik büyüme (TikTok/Reels) ise gelir modeli olmadan da başlayabilir; ödemeye bağlı değil.
+### K6. Gelir modeli sonra gelir, ama bugünden ona hazır tasarlanır (sahibin kararı)
+Önce büyüme, sonra bir güncellemeyle gelir. Bu kararın iki riski var ve ikisi de bugünden yönetilebilir:
+- **Reklam harcaması geri dönmez:** Gelir modeli gelene kadar ücretli reklamla gelen her indirme maliyettir. Önlem:
+  Küçük, tavanlı test bütçeleri; sadece tutundurma iyi olan ülke/kanallara devam (§5.2). Organik içerik önce gelir.
+- **Sonradan kısıtlama kötü yorum getirir:** Kullanıcıya bugün ücretsiz verilen bir şeyi yarın kilitlemek 1 yıldızlık
+  yorumların en yaygın sebebidir. Önlem: **Gelir modeli yalnızca yeni değer ekler, mevcut ücretsiz özellik kilitlenmez.**
+  Planlanan Pro içeriği zaten buna uygun: TOEFL/IELTS paketleri (henüz yok), sınırsız tekrar çarkı ve ekstra joker.
+  Ödüllü reklam isteğe bağlıdır (+1 joker), zorunlu reklam yok. Bu ilke ADR'ye yazılır.
+- Hazırlık: Ayarlar'daki Pro kartı "YAKINDA" olarak kalır. Analytics'te ileride ödeme duvarını ölçecek olaylar
+  (`paywall_view`, `purchase`) zaten rezerve.
+- Vergi/ödeme konusu bu geliştirme bitene kadar **park halinde**.
 
 ### K7. Marka ve yasal konular
 - "Lexi" adıyla çok sayıda uygulama var. Global lansmandan önce **ABD (USPTO) ve AB (EUIPO) marka araması** yapılmalı.
@@ -112,9 +119,9 @@ Kademe (tier) etiketleri CLAUDE.md'deki efor kademeleridir.
 ### Faz 1: Karar ve dokümanlar (Tiny, ~1 gün)
 - **ADR 0029 "English clue language"**: K1–K8, ADR 0022'yi günceller (sıra değişikliği).
 - `ROADMAP.md`: Yeni milestone "1.2 Global: English clues" ve bu planın fazları (onay kriterleriyle).
-- `CONTENT.md`: **İngilizce ipucu standardı** (§4.2), `content/clues/en/` formatı, kontrolcü süreci.
+- `CONTENT.md`: **İngilizce ipucu standardı** (§4.2), `content/clues/en/` formatı, çift kontrol hattı.
 - `ANALYTICS.md`: Olaylara `clue_lang` parametresi ve kullanıcı özelliği eklenmesi (yeni veri türü değil, beyan değişmez).
-- **Tasarım talebi**: Ayarlar'da ipucu dili seçici + onboarding'de dil adımı. Kural 3 gereği tasarım yoksa uygulanmaz.
+- **Tasarım (hazır):** `docs/design/clue-language-notes.md` + ekranlar 25, 25b, 26, 26b (§10).
 
 ### Faz 2: Koddaki Türkçe bağımlılıklarını kaldırmak (Risky, ~1,5–2 hafta, motor değişmez)
 Birden fazla modüle dokunduğu için Risky kademe: önce plan, `code-reviewer` onayı şart.
@@ -129,7 +136,7 @@ Birden fazla modüle dokunduğu için Risky kademe: önce plan, `code-reviewer` 
 | 2.6 | Hatırlatma bildirim metni ipucu dilinde | shared/reminder | Birim testi |
 | 2.7 | Sınav paketleri ve "Yakında" listesi ipucu diline göre filtrelenir | feature:exams | TR'de LGS görünür, EN'de görünmez |
 | 2.8 | Seviye testi ipucu dilinde çalışır | feature:onboarding | Testler |
-| 2.9 | Ayarlar seçici + onboarding varsayılanı (cihaz diline göre). **Tasarım gelince** yapılır | feature:settings, onboarding | Tasarımla birebir |
+| 2.9 | Ayarlar seçici + onboarding varsayılanı (cihaz diline göre). Tasarım: `clue-language-notes.md`, ekranlar 25–26b | feature:settings, onboarding | Tasarımla birebir |
 | 2.10 | Analytics `clue_lang` | core:data analytics | Olay testleri |
 | 2.11 | **Determinizm kanıtı**: Motor golden snapshot'ları değişmez | core:domain | `jvmTest` yeşil, snapshot farkı yok |
 
@@ -151,22 +158,36 @@ kadar seçici gizli kalır (özellik bayrağı). Böylece kod `main`'e erken gir
    - Tekrar: Aynı seviyede iki kart aynı ipucunu taşıyamaz.
    - **Rakip çözücü testi** (en değerli kontrol): Ayrı bir model sadece ipucu + harf + uzunluk ile cevabı tahmin eder.
      Yanlış ama geçerli bir kelime çıkıyorsa (eş anlamlı, aynı harf ve uzunlukta) kart işaretlenir.
-     Yanlış tahmin gelmesi her zaman hata değildir. Kontrolcüye "bu belirsiz olabilir" listesi olarak gider.
-3. **İnsan kontrolü:** Ana dili İngilizce olan serbest çalışan kontrolcü. İşaretli kartların hepsi + her partiden
-   %15 rastgele örneklem. Örneklemde hata oranı %5'i geçerse partinin tamamı kontrol edilir.
-   Sahip haftalık örneklemle doğal mı, oyunda adil mi diye bakar.
-4. **Oyun testi:** Her seviyede birkaç çark (debug build, EN modu).
+     Yanlış tahmin gelmesi her zaman hata değildir. Hakem geçişine "bu belirsiz olabilir" listesi olarak gider.
+3. **Çift kontrol (double check), insan kontrolcü yerine** (sahibin kararı; yüksek efor, Opus):
+   - **Geçiş A, kalite editörü:** Taslağı yazan ajandan **ayrı** bir oturum, tanım kurallarını (§4.2) ve kartın
+     anlamını (TR ipucu + örnek cümle) görerek her kartı inceler: doğru anlam mı, doğal İngilizce mi, seviyeye uygun mu,
+     ipucu cevabı ele veriyor mu, kültürel olarak nötr mü. Kart başına "onay / düzelt (öneriyle) / ret" verir.
+   - **Geçiş B, kör çözücü:** Taslağı ve cevabı **hiç görmemiş** bir oturuma sadece ipucu + harf + harf sayısı verilir.
+     Çözücü cevabı bulamıyorsa ipucu fazla zor ya da yanlış. Başka geçerli bir kelime buluyorsa ipucu belirsiz.
+   - **Hakem geçişi:** A ve B'nin anlaşmadığı ya da düzeltme önerdiği kartlar üçüncü bir oturuma gider. Hakem
+     son metni yazar, gerekçe ile kaydeder (`docs/content-review/EN-*.md`).
+   - **Kabul kriteri (parti başına):** Otomatik kontrollerin hepsi geçer + A onaylar + B doğru cevabı bulur.
+     Kör çözücünün başarısız olduğu kart oranı %10'u geçerse parti yeniden yazılır.
+   - Sahip haftalık örneklemle doğal mı, oyunda adil mi diye bakar (opsiyonel).
+4. **Oyun testi (Claude):** Her seviyede debug build'de EN modunda tam çarklar oynanır. Ekran görüntüsü + uzun ipucu
+   satır kırılması + 320×568 ve %200 font ölçeği kontrol edilir (Roborazzi).
 
 **Seviye sırası:** B1 → A2 → B2 → A1 → C1 → NAT. Önce en büyük kitlenin seviyeleri, NAT (deyimler) en zor olduğu için en son.
 
 **NAT özel durumu:** Deyimler ve phrasal verb'ler İngilizce tanımlanınca kendini ele verme riski en yüksek seviye.
 Sızıntı kontrolü phrasal verb parçalarını da kapsamalı ("give up" için "give" ve "up").
 
-**Maliyet:** Kontrolcü ücreti piyasaya göre değişiyor, ben doğrulayamıyorum. Tahminen birkaç yüz dolar aralığında
-bir bütçe ayrılmalı (~1.500 kartlık örneklem + işaretliler). Sahip birkaç teklif alarak netleştirir.
+**Maliyet:** Dış ödeme yok. Maliyet, Claude kullanım limitinden gelir. Her kart üç-dört geçişten geçtiği için
+içerik fazı, kod fazından daha çok kullanım harcar. Parti boyutu (100) bunu yönetilebilir tutar.
+
+**Bilinen sınır:** Yapay zekâ kontrolü ana dili İngilizce olan insanın yerini tamamen tutmaz. Asıl ölçüt beta ve
+lansman sonrası veri olur: Kart bazında yanlış/pas oranı TR moduna göre belirgin yüksekse o kart yeniden yazılır
+(Firebase olayı kart id'si içermiyor; bunu kişisel veri eklemeden yerel istatistikten ya da ileride anonim bir
+"kötü ipucu bildir" özelliğinden almak gerekir).
 
 ### Faz 4: Global UX ve mağaza (Normal, ~1 hafta)
-- İngilizce arayüz metinlerinin ana dili İngilizce biri tarafından gözden geçirilmesi (aynı kontrolcü).
+- İngilizce arayüz metinlerinin Claude tarafından ayrı bir geçişle gözden geçirilmesi (doğallık ve ton).
 - Onboarding akışı: EN kullanıcı için seviye testi EN ipuçlarıyla.
 - Mağaza (EN): Açıklamadan "Turkish clues" çıkar, "English definitions" ve "American spelling" notu eklenir.
   **Yeni ekran görüntüleri EN modunda çekilir** (sayfa görüntüleme oranı zaten %6'da, en büyük kaldıraç bu).
@@ -175,8 +196,9 @@ bir bütçe ayrılmalı (~1.500 kartlık örneklem + işaretliler). Sahip birka�
 - Opsiyonel ve düşük öncelikli: Türk isim ve yer adı geçen 162 örnek cümle nötrleştirilebilir.
 
 ### Faz 5: Beta (~2 hafta)
-- TestFlight harici test + Play kapalı test. **Türkçe bilmeyen 15–30 gerçek öğrenci**
-  (ESL toplulukları, tanıdık çevresi).
+- Bütçe yok: Asıl test Claude tarafından yapılır (Faz 3 adım 4: tüm seviyelerde oyun testi, ekran ve erişilebilirlik
+  kontrolleri). Ek olarak ücretsiz: TestFlight harici test + Play kapalı test, Türkçe bilmeyen tanıdıklar ve
+  ESL topluluklarından gönüllüler (sayı şart değil).
 - **Kalite kapısı:** Kart başına "kötü ipucu" bildirimi. Bunun için hafif bir uygulama içi "Bu ipucunu bildir"
   özelliği değerlendirilmeli (opsiyonel; tasarım ve ADR gerekir).
 - Firebase metrikleri (`clue_lang = en`): çark bitirme oranı, doğru oranı (TR ile karşılaştırma), D1 ve D7 tutundurma.
@@ -236,14 +258,17 @@ değişir. Ayrı ADR ve muhtemelen ayrı uygulama gerekir. **EN modunun başarı
      Tier-1 (ABD, İngiltere) pahalıdır.
 
 ### 5.2 Ücretli reklam kapıları (hepsi geçmeden bütçe artırılmaz)
+Gelir modeli sonra geleceği için (K6) "gelir canlı" kapısı yok. Onun yerine her test bütçesi **önceden belirlenmiş bir
+tavanla** harcanır ve sonuç bu kapılara göre okunur.
+
 | Kapı | Ölçüt (kaba sektör referansı, kendi verimizle güncellenir) |
 |---|---|
-| Gelir modeli canlı | Pro ve/veya ödüllü reklam yayında |
+| Bütçe tavanı | Kanal başına küçük deneme bütçesi, kapılar geçmeden artırılmaz |
 | D1 tutundurma (EN modu) | ≳ %25–30 |
 | D7 tutundurma | ≳ %8–10 |
 | Çökme yok | Crashlytics çökme yaşamayan kullanıcı ≥ %99,5 |
 | Mağaza puanı | ≥ 4,3 ve en az ~30 yorum |
-| Birim ekonomi | Kullanıcı başına beklenen gelir > edinme maliyeti (ya da bilinçli kabul edilen kayıp bütçesi) |
+| Birim maliyet | İndirme başına maliyet kanallar arasında karşılaştırılır, pahalı kanal kapatılır |
 
 Tutundurma eşikleri eğitim ve kelime oyunu kategorisi için kaba referanslar. Kesin rakam olarak alınmamalı,
 kendi beta verimizle kalibre edilmeli.
@@ -256,8 +281,9 @@ kendi beta verimizle kalibre edilmeli.
 |---|---|---|---|
 | R1 | İngilizce ipuçları belirsiz ya da çok zor (özellikle A1–A2) | Kullanıcı kaybı, kötü yorum | Tanımlama sözlüğü kontrolü, rakip çözücü testi, beta'da "kötü ipucu" bildirimi |
 | R2 | Kelime ailesi sızıntısı ("teacher" → "teach") | Oyun kolaylaşır | Kök eşleşmeli sızıntı kontrolü (2.2) |
-| R3 | Kontrolcü bulunamaması veya kalitesiz olması | Gecikme | 2 kontrolcüyle deneme partisi, iyi olanla devam |
-| R4 | Gelir modeli gecikir (vergi/ödeme) | Ücretli büyüme başlayamaz | Organik büyüme ve EN modu bundan bağımsız ilerler. Vergi ve ödeme işi ayrı yürür |
+| R3 | Yapay zekâ kontrolü, ana dili İngilizce olan insanın yakalayacağı doğallık hatalarını kaçırır | Garip ipuçları, güven kaybı | Bağımsız çift geçiş + kör çözücü + hakem. Lansman sonrası kart bazlı zorluk verisiyle düzeltme |
+| R4 | Gelir modeli gelmeden reklam harcaması | Geri dönmeyen maliyet | Tavanlı test bütçesi, organik öncelik, kapılar (§5.2) |
+| R4b | Sonradan gelir eklenince kullanıcı tepkisi | Kötü yorumlar | Mevcut ücretsiz özellik asla kilitlenmez, Pro sadece yeni değer ekler (K6) |
 | R5 | Marka çakışması ("Lexi") | Mağazadan kaldırılma, isim değişikliği | Lansmandan önce USPTO/EUIPO araması. Marka adı kodda tek noktada (`AppInfo.NAME`) |
 | R6 | Dil değişimi yarım kalan oyunu bozar | Çökme veya karışık dil | 2.3'te kayıtlı oyunun dili saklanır. Değişiklik sonraki çarkta geçerli olur. Test edilir |
 | R7 | `content.db` boyutu büyür | Uygulama boyutu | EN ipuçları ~5.000 × ~50 bayt ≈ 250 KB, ihmal edilebilir. Çok dilde bölünmüş DB'ye ADR 0022'deki gibi sonra karar verilir |
@@ -270,31 +296,44 @@ kendi beta verimizle kalibre edilmeli.
 
 | Hafta | İş |
 |---|---|
-| 0 (bu hafta) | 1.1.5 yayın. Faz 1 dokümanları. Tasarım talebi. Kontrolcü arayışı. Marka araması |
-| 1–2 | Faz 2 (compiler + data önce). Faz 3 B1 deneme partisi + kontrolcü testi |
-| 3–6 | Faz 3 içerik üretimi (seviye sırasıyla). Faz 2'nin UI kısmı (tasarım gelince) |
+| 0 (bu hafta) | 1.1.5 yayın. Faz 1 dokümanları. Tasarım (hazır, §10). Ön marka araması (yapıldı, §10) |
+| 1–2 | Faz 2 (compiler + data önce). Faz 3 B1 deneme partisi: çift kontrol hattının kalibrasyonu |
+| 3–6 | Faz 3 içerik üretimi (seviye sırasıyla). Faz 2'nin UI kısmı |
 | 6–7 | Faz 4: mağaza, ekran görüntüleri, onboarding |
 | 7–9 | Faz 5: beta. Organik video hesapları açılır ve paylaşım başlar |
 | ~9–10 | 1.2 global sürüm (EN modu). Mart'ta Xcode 27 geçişi ayrı iş |
-| Paralel | Vergi/ödeme çözümü → RevenueCat + ödüllü reklam (kendi ADR'leri ve beyan güncellemeleriyle) |
+| Sonra | Geliştirme bitince: vergi/ödeme → RevenueCat + ödüllü reklam (kendi ADR'leri ve beyan güncellemeleriyle) |
 
 ---
 
 ## 8. Sahibin kararları ve sorumlulukları
 
-| # | Karar / iş | Önerim |
+| # | Konu | Durum |
 |---|---|---|
-| S1 | Planın sırası ve kapsamı (EN→EN, 6 seviye) | Bu plandaki gibi |
-| S2 | Ayarlar ve onboarding ipucu dili seçici tasarımı | Mevcut tasarım sürecinizle hazırlanır, ben gereksinim listesi yazarım |
-| S3 | İngilizce kontrolcü (serbest çalışan) bütçesi | Önce deneme partisiyle iki aday |
-| S4 | Vergi/ödeme sorunu (gelir modelinin önündeki engel) | Global plandan bağımsız ama kritik yol. Hemen başlanmalı |
-| S5 | Marka araması (USPTO/EUIPO) ve sosyal medya hesap adları | Lansmandan önce |
-| S6 | Geçici App Store alt başlığı ("Turkish clues, English words") | Bir sonraki sürümde |
-
----
+| S1 | Planın sırası ve kapsamı (EN→EN, 6 seviye) | Onaylandı |
+| S2 | İpucu dili seçici tasarımı | Claude'a bırakıldı → **hazır** (§10) |
+| S3 | İçerik kontrolü | İnsan kontrolcü yok → Claude çift kontrol hattı (Faz 3) |
+| S4 | Vergi/ödeme ve gelir modeli | Park halinde, geliştirme bitince. Gelir sonradan güncellemeyle (K6) |
+| S5 | Marka araması | Claude ön araması yaptı (§10). Hukuki tescil kararı sahipte |
+| S6 | Geçici App Store alt başlığı ("Turkish clues, English words") | Öneri: bir sonraki sürümde |
+| S7 | Sosyal medya hesap adları | Sahip açar. Önerilen adlar §10'da |
 
 ## 9. Onaydan sonra ilk adım
 
 1. Faz 1: ADR 0029, ROADMAP milestone'u, CONTENT.md EN standardı ve ANALYTICS.md güncellemesi (İngilizce, repo kurallarına uygun).
 2. Faz 2.1–2.2 (compiler) için Claude Code / agy promptu (Risky kademe, plan + `code-reviewer`).
-3. Faz 3 için B1 deneme partisi (100 kart) promptu ve kontrolcü yönergesi.
+3. Faz 3 için B1 deneme partisi (100 kart) promptu ve çift kontrol hattının (editör, kör çözücü, hakem) yönergeleri.
+
+---
+
+## 10. Sahibin 9 Aralık kararları ve yapılanlar
+
+- **Gelir:** Önce büyüme (güncelleme + reklam), gelir modeli sonra bir güncellemeyle. Vergi/ödeme park halinde. → K6.
+- **İçerik kalitesi:** Ekstra dikkat, gerekirse çift kontrol. → Faz 3 çift kontrol hattı + hakem geçişi.
+- **Test:** Bütçe yok, Claude yüksek eforla test eder. → Faz 3 adım 4, Faz 5.
+- **Tasarım (yapıldı):** `docs/design/clue-language-notes.md` + `screens/25-onboarding-clue-language`, `25b-…-en`,
+  `26-settings-clue-language-sheet`, `26b-…-en`. Onboarding'in 1. adımı ipucu dili seçimine dönüşür (adım sayısı 3
+  kalır, ek sürtünme yok). Cihaz dili Türkçe ise Türkçe, değilse English önce gelir ve seçili olur. Her seçenekte aynı
+  kartın (KITCHEN) iki dildeki ipucu önizlemesi var, fark tek bakışta anlaşılır. Ayarlar'da satır tıklanabilir olur ve
+  aynı kartlarla bir alt sayfa açar.
+- **Marka araması:** Sonuç aşağıda (MARKA bölümü).
