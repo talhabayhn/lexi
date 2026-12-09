@@ -15,7 +15,11 @@ public class FakeSettingsRepository(initial: Settings = Settings()) : SettingsRe
 
     override val loaded: StateFlow<Settings?> = settings
 
+    /** While true, every [update] throws [IllegalStateException] without storing (a full disk; failure injection). */
+    public var failingWrites: Boolean = false
+
     override suspend fun update(transform: (Settings) -> Settings) {
+        check(!failingWrites) { "injected settings write failure" }
         state.update(transform)
     }
 }

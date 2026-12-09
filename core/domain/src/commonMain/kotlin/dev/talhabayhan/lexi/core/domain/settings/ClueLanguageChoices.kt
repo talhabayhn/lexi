@@ -79,14 +79,20 @@ public class LoadClueLanguageChoices(
         val device = deviceLanguage.tag()
         val order = clueLanguageSheetOrder(available, device, target)
         val sampleId = ClueLanguageRepository.SAMPLE_CARD
+        // With one language there is nothing to choose and no preview: no content read at all.
+        val offersChoice = available.size >= 2
         val choices = order.map { language ->
             ClueLanguageChoice(
                 language = language,
-                sample = cards.cards(listOf(sampleId), language).firstOrNull()?.clue?.takeIf { it.isNotBlank() },
+                sample = if (offersChoice) {
+                    cards.cards(listOf(sampleId), language).firstOrNull()?.clue?.takeIf { it.isNotBlank() }
+                } else {
+                    null
+                },
                 isTarget = language == target,
             )
         }
-        val packs = if (available.size < 2) {
+        val packs = if (!offersChoice) {
             emptyList()
         } else {
             examPacks.packs()

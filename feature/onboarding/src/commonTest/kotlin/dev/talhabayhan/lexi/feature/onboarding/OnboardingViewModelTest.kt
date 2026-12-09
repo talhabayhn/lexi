@@ -2,17 +2,23 @@ package dev.talhabayhan.lexi.feature.onboarding
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
+import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.platform.AppLinks
+import dev.talhabayhan.lexi.core.domain.platform.DeviceLanguage
+import dev.talhabayhan.lexi.core.domain.repository.OnboardingRepository
 import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.testing.FakeAnalyticsTracker
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
 import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
+import dev.talhabayhan.lexi.core.testing.FakeExamPackRepository
 import dev.talhabayhan.lexi.core.testing.FakeOnboardingRepository
 import dev.talhabayhan.lexi.core.testing.FakeSettingsRepository
+import dev.talhabayhan.lexi.core.testing.testCard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -46,8 +52,29 @@ class OnboardingViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel(handle: SavedStateHandle = SavedStateHandle()) =
-        OnboardingViewModel(onboarding, cards, settings, analytics, crashReporter, clueLanguages, handle)
+    private var deviceTag = "tr-TR"
+
+    private fun choices() = LoadClueLanguageChoices(
+        clueLanguages,
+        cards,
+        FakeExamPackRepository(),
+        DeviceLanguage { deviceTag },
+    )
+
+    private fun viewModel(
+        handle: SavedStateHandle = SavedStateHandle(),
+        repository: OnboardingRepository = onboarding,
+    ) = OnboardingViewModel(repository, cards, settings, analytics, crashReporter, clueLanguages, choices(), handle)
+
+    /** Turkish and English clues are offered (the debug build with a second language). */
+    private fun twoLanguages() {
+        cards.cards = listOf(testCard("KITCHEN", id = "a1-kitchen"))
+        cards.cluesByLanguage[ClueLanguage.TR to CardId("a1-kitchen")] = "yemek pişirilen ev bölümü"
+        cards.cluesByLanguage[ClueLanguage.EN to CardId("a1-kitchen")] = "the room where you cook food"
+        clueLanguages.available = listOf(ClueLanguage.TR, ClueLanguage.EN)
+    }
+
+    private fun OnboardingViewModel.picker() = state.value.clueStep as ClueStepState.Picker
 
     private fun levelChoice(handle: SavedStateHandle = SavedStateHandle()) = viewModel(handle).apply {
         repeat(3) { onIntent(OnboardingIntent.Next) }
@@ -419,7 +446,7 @@ class OnboardingViewModelTest {
     @Test
     fun `first-run routing navigates to home when already completed`() = runTest {
         val completedRepo = FakeOnboardingRepository(initialCompleted = true)
-        val vm = OnboardingViewModel(completedRepo, cards, settings, analytics, crashReporter, clueLanguages)
+        val vm = viewModel(repository = completedRepo)
 
         vm.effects.test {
             assertEquals(OnboardingEffect.NavigateToHome, awaitItem())
@@ -429,9 +456,192 @@ class OnboardingViewModelTest {
     @Test
     fun `first-run routing does not navigate away when not completed`() = runTest {
         val freshRepo = FakeOnboardingRepository(initialCompleted = false)
-        val vm = OnboardingViewModel(freshRepo, cards, settings, analytics, crashReporter, clueLanguages)
+        val vm = viewModel(repository = freshRepo)
 
         assertFalse(freshRepo.onboardingCompleted.first())
         assertEquals(OnboardingStep.Step1, vm.state.value.currentStep)
+    }
+
+    // --- Step 1: the clue language picker (2.9) ---
+
+    @Test
+    fun `with one clue language step 1 stays today's page and nothing is stored`() = runTest {
+        val vm = viewModel()
+
+        assertEquals(ClueStepState.Legacy, vm.state.value.clueStep)
+        vm.onIntent(OnboardingIntent.Next)
+        vm.onIntent(OnboardingIntent.Skip)
+
+        assertEquals(null, settings.settings.value.clueLanguage)
+    }
+
+    @Test
+    fun `a failed content read keeps today's step 1`() = runTest {
+        twoLanguages()
+        cards.failing = true
+
+        val vm = viewModel()
+
+        assertEquals(ClueStepState.Legacy, vm.state.value.clueStep)
+        assertEquals(1, crashReporter.recorded.size)
+    }
+
+    @Test
+    fun `a Turkish device sees Turkish selected and English, an English device only English`() = runTest {
+        twoLanguages()
+
+        val turkish = viewModel().picker()
+        assertEquals(ClueLanguage.TR, turkish.selected)
+        assertEquals(
+            listOf(ClueLanguage.TR, ClueLanguage.EN),
+            turkish.choices.cards(turkish.selected).map {
+                it.language
+            },
+        )
+        assertEquals("yemek pişirilen ev bölümü", turkish.choices.choice(ClueLanguage.TR)?.sample)
+
+        deviceTag = "en-US"
+        val english = viewModel().picker()
+        assertEquals(ClueLanguage.EN, english.selected)
+        assertEquals(listOf(ClueLanguage.EN), english.choices.cards(english.selected).map { it.language })
+        assertTrue(english.choices.hasMoreThan(english.choices.cards(english.selected)))
+    }
+
+    @Test
+    fun `an already stored language is the selected one`() = runTest {
+        twoLanguages()
+        settings.update { it.copy(clueLanguage = ClueLanguage.EN) }
+
+        assertEquals(ClueLanguage.EN, viewModel().picker().selected)
+    }
+
+    @Test
+    fun `selecting a card or a sheet row changes the selection but stores nothing yet`() = runTest {
+        twoLanguages()
+        val vm = viewModel()
+
+        vm.onIntent(OnboardingIntent.SelectClueLanguage(ClueLanguage.EN))
+
+        assertEquals(ClueLanguage.EN, vm.picker().selected)
+        assertEquals(null, settings.settings.value.clueLanguage)
+        // A language the content does not offer is ignored.
+        vm.onIntent(OnboardingIntent.SelectClueLanguage(ClueLanguage("de")))
+        assertEquals(ClueLanguage.EN, vm.picker().selected)
+    }
+
+    @Test
+    fun `the sheet opens and closes and a pick keeps it open`() = runTest {
+        twoLanguages()
+        val vm = viewModel()
+
+        vm.onIntent(OnboardingIntent.OpenClueSheet)
+        vm.onIntent(OnboardingIntent.SelectClueLanguage(ClueLanguage.EN))
+        assertTrue(vm.picker().sheetVisible)
+
+        vm.onIntent(OnboardingIntent.CloseClueSheet)
+        assertFalse(vm.picker().sheetVisible)
+    }
+
+    @Test
+    fun `continue stores the language when step 1 is left`() = runTest {
+        twoLanguages()
+        val vm = viewModel()
+        vm.onIntent(OnboardingIntent.SelectClueLanguage(ClueLanguage.EN))
+
+        vm.onIntent(OnboardingIntent.Next)
+
+        assertEquals(OnboardingStep.Step2, vm.state.value.currentStep)
+        assertEquals(ClueLanguage.EN, settings.settings.value.clueLanguage)
+    }
+
+    @Test
+    fun `the selection as shown is stored on continue even if nothing was tapped`() = runTest {
+        twoLanguages()
+        val vm = viewModel()
+
+        vm.onIntent(OnboardingIntent.Next)
+
+        assertEquals(ClueLanguage.TR, settings.settings.value.clueLanguage)
+    }
+
+    @Test
+    fun `back on step 1 and leaving the app on step 1 keep the shown selection`() = runTest {
+        twoLanguages()
+        val back = viewModel()
+        back.onIntent(OnboardingIntent.SelectClueLanguage(ClueLanguage.EN))
+        back.onIntent(OnboardingIntent.Back)
+        assertEquals(ClueLanguage.EN, settings.settings.value.clueLanguage)
+
+        settings.update { it.copy(clueLanguage = null) }
+        val stopped = viewModel()
+        stopped.onIntent(OnboardingIntent.SelectClueLanguage(ClueLanguage.EN))
+        stopped.onIntent(OnboardingIntent.ScreenStopped)
+        assertEquals(ClueLanguage.EN, settings.settings.value.clueLanguage)
+    }
+
+    @Test
+    fun `skip stores the shown language before the onboarding completes`() = runTest {
+        twoLanguages()
+        val vm = viewModel()
+        vm.onIntent(OnboardingIntent.SelectClueLanguage(ClueLanguage.EN))
+
+        vm.effects.test {
+            vm.onIntent(OnboardingIntent.Skip)
+            assertEquals(OnboardingEffect.NavigateToHome, awaitItem())
+        }
+
+        assertEquals(ClueLanguage.EN, settings.settings.value.clueLanguage)
+        assertTrue(onboarding.onboardingCompleted.first())
+    }
+
+    /**
+     * Onboarding done with no stored language reads as Turkish (2.17), so the language must already be stored when
+     * the completed flag is set, whichever way the onboarding ends.
+     */
+    @Test
+    fun `the clue language is stored before the onboarding is marked completed`() = runTest {
+        twoLanguages()
+        val storedWhenCompleted = mutableListOf<ClueLanguage?>()
+        val repository = object : OnboardingRepository by onboarding {
+            override suspend fun setOnboardingCompleted(completed: Boolean) {
+                storedWhenCompleted += settings.settings.value.clueLanguage
+                onboarding.setOnboardingCompleted(completed)
+            }
+        }
+
+        // Skip from step 1, and a level chip after walking through every step.
+        val skipped = viewModel(repository = repository)
+        skipped.onIntent(OnboardingIntent.SelectClueLanguage(ClueLanguage.EN))
+        skipped.onIntent(OnboardingIntent.Skip)
+        settings.update { it.copy(clueLanguage = null) }
+        val picked = viewModel(repository = repository)
+        picked.onIntent(OnboardingIntent.SelectClueLanguage(ClueLanguage.EN))
+        repeat(3) { picked.onIntent(OnboardingIntent.Next) }
+        settings.update { it.copy(clueLanguage = null) }
+        // Back to nothing stored: a level chip on the level choice still stores the shown language first.
+        picked.onIntent(OnboardingIntent.PickLevel(Level.B1))
+
+        assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN, ClueLanguage.EN), storedWhenCompleted)
+    }
+
+    @Test
+    fun `a language that cannot be stored keeps the player on the step and reports it`() = runTest {
+        twoLanguages()
+        val vm = viewModel()
+        settings.failingWrites = true
+
+        vm.onIntent(OnboardingIntent.Skip)
+
+        assertFalse(onboarding.onboardingCompleted.first())
+        assertEquals(1, crashReporter.recorded.size)
+    }
+
+    @Test
+    fun `the selection survives process death`() = runTest {
+        twoLanguages()
+        val handle = SavedStateHandle()
+        viewModel(handle).onIntent(OnboardingIntent.SelectClueLanguage(ClueLanguage.EN))
+
+        assertEquals(ClueLanguage.EN, viewModel(handle).picker().selected)
     }
 }

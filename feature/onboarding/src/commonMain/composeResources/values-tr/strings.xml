@@ -48,4 +48,12 @@
     <string name="onboarding_level_b2">İleri orta</string>
     <string name="onboarding_level_c1">İleri</string>
     <string name="onboarding_level_nat">Deyim · phrasal verb</string>
+
+    <!-- Adım 1: iki ya da daha fazla ipucu dili varken (25-onboarding-clue-language) -->
+    <string name="onboarding_clue_title_choice">İpucun hangi dilde olsun?</string>
+    <string name="onboarding_clue_title_single">İpuçların böyle görünecek</string>
+    <string name="onboarding_clue_body_choice">Kelimeyi bu ipucundan bulacaksın. İstediğin zaman değiştirebilirsin.</string>
+    <string name="onboarding_clue_body_single">Kelimeyi bu ipucundan bulacaksın. İstediğin zaman değiştirebilirsin.</string>
+    <string name="onboarding_clue_other">Başka bir dil seç</string>
+    <string name="onboarding_clue_continue">Devam</string>
 </resources>

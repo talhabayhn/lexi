@@ -2,6 +2,8 @@ package dev.talhabayhan.lexi.feature.onboarding
 
 import androidx.compose.runtime.Immutable
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoices
 
 @Immutable
 internal enum class OnboardingStep {
@@ -16,9 +18,29 @@ internal enum class OnboardingStep {
     LevelTestIntro,
 }
 
+/**
+ * What step 1 shows. [Legacy] is today's page (one clue language: nothing to choose); [Picker] the clue language step
+ * (`25-onboarding-clue-language`, `25b-…`) once two or more languages are offered; [Loading] only until the content
+ * has been read, so neither page flashes in place of the other.
+ */
+@Immutable
+internal sealed interface ClueStepState {
+    data object Loading : ClueStepState
+
+    data object Legacy : ClueStepState
+
+    /** [selected] is stored when the step is left; [sheetVisible] is the sheet of "Choose another clue language". */
+    data class Picker(
+        val choices: ClueLanguageChoices,
+        val selected: ClueLanguage,
+        val sheetVisible: Boolean = false,
+    ) : ClueStepState
+}
+
 @Immutable
 internal data class OnboardingUiState(
     val currentStep: OnboardingStep = OnboardingStep.Step1,
+    val clueStep: ClueStepState = ClueStepState.Legacy,
     val selectedLevel: Level = Level.A1,
     /** The unchecked-by-default analytics opt-in of the last step (`Settings.analyticsConsent`, KVKK). */
     val analyticsConsent: Boolean = false,
@@ -33,6 +55,14 @@ internal sealed interface OnboardingIntent {
     data class SetAnalyticsConsent(val enabled: Boolean) : OnboardingIntent
 
     data object OpenPrivacy : OnboardingIntent
+
+    /** A card of step 1 or a row of its sheet: the language that is stored when the step is left. */
+    data class SelectClueLanguage(val language: ClueLanguage) : OnboardingIntent
+
+    /** "Choose another clue language ›". */
+    data object OpenClueSheet : OnboardingIntent
+
+    data object CloseClueSheet : OnboardingIntent
 
     /** A level chip of the level choice: saves the level and finishes the onboarding. */
     data class PickLevel(val level: Level) : OnboardingIntent

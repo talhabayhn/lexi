@@ -1,0 +1,130 @@
+package dev.talhabayhan.lexi.feature.onboarding
+
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertHasNoClickAction
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.runComposeUiTest
+import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoice
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoices
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import kotlin.test.assertEquals
+
+/** Step 1's clue language cards: radio semantics, the labels screen readers get, and the intents. */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], qualifiers = "tr-w390dp-h844dp-xhdpi")
+class ClueLanguageStepBehaviourTest {
+    private val tr = ClueLanguage.TR
+    private val en = ClueLanguage.EN
+
+    private val choices = ClueLanguageChoices(
+        all = listOf(
+            ClueLanguageChoice(tr, "yemek pişirilen ev bölümü", isTarget = false),
+            ClueLanguageChoice(en, "the room where you cook food", isTarget = true),
+            ClueLanguageChoice(ClueLanguage("fr"), "la pièce où l'on prépare les repas", isTarget = false),
+        ),
+        relevant = listOf(tr, en),
+    )
+
+    private fun state(selected: ClueLanguage = tr, choices: ClueLanguageChoices = this.choices) =
+        OnboardingUiState(clueStep = ClueStepState.Picker(choices, selected))
+
+    @Test
+    fun `two cards are radio buttons that say their language and description, the chosen one selected`() =
+        runComposeUiTest {
+            setContent { LexiTheme(reducedMotion = true) { OnboardingScreen(state(), onIntent = {}) } }
+
+            onAllNodes(isSelectable()).assertCountEquals(2)
+            onNodeWithContentDescription("Türkçe. Kelimeyi Türkçe ipucundan bul.").assertIsSelected()
+            onNodeWithContentDescription("English. Kelimeyi İngilizce tanımından bul.").assertIsNotSelected()
+        }
+
+    @Test
+    fun `tapping the other card selects it`() = runComposeUiTest {
+        val intents = mutableListOf<OnboardingIntent>()
+        setContent { LexiTheme(reducedMotion = true) { OnboardingScreen(state(), onIntent = { intents += it }) } }
+
+        onNodeWithContentDescription("English. Kelimeyi İngilizce tanımından bul.").performClick()
+
+        assertEquals(listOf<OnboardingIntent>(OnboardingIntent.SelectClueLanguage(en)), intents)
+    }
+
+    @Test
+    fun `the single card is no control and has no radio`() = runComposeUiTest {
+        val intents = mutableListOf<OnboardingIntent>()
+        val single = ClueLanguageChoices(choices.all, relevant = listOf(en))
+        setContent {
+            LexiTheme(reducedMotion = true) { OnboardingScreen(state(en, single), onIntent = { intents += it }) }
+        }
+
+        onAllNodes(isSelectable()).assertCountEquals(0)
+        onNodeWithContentDescription("English. Kelimeyi İngilizce tanımından bul.").assertHasNoClickAction()
+        assertEquals(emptyList<OnboardingIntent>(), intents)
+    }
+
+    @Test
+    fun `the preview is hidden from screen readers`() = runComposeUiTest {
+        setContent { LexiTheme(reducedMotion = true) { OnboardingScreen(state(), onIntent = {}) } }
+
+        onNodeWithText("yemek pişirilen ev bölümü").assertDoesNotExist()
+        onNodeWithText("yemek pişirilen ev bölümü", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun `the link only shows when the list has a language that is not on screen`() = runComposeUiTest {
+        val intents = mutableListOf<OnboardingIntent>()
+        setContent { LexiTheme(reducedMotion = true) { OnboardingScreen(state(), onIntent = { intents += it }) } }
+
+        onNodeWithText("Başka bir dil seç").assertHasClickAction().performClick()
+        assertEquals(listOf<OnboardingIntent>(OnboardingIntent.OpenClueSheet), intents)
+    }
+
+    @Test
+    fun `without a further language there is no link`() = runComposeUiTest {
+        val two = ClueLanguageChoices(choices.all.take(2), relevant = listOf(tr, en))
+        setContent { LexiTheme(reducedMotion = true) { OnboardingScreen(state(choices = two), onIntent = {}) } }
+
+        onNodeWithText("Başka bir dil seç").assertDoesNotExist()
+    }
+
+    @Test
+    fun `continue and skip send their intents`() = runComposeUiTest {
+        val intents = mutableListOf<OnboardingIntent>()
+        setContent { LexiTheme(reducedMotion = true) { OnboardingScreen(state(), onIntent = { intents += it }) } }
+
+        onNodeWithText("Devam").performClick()
+        onNodeWithText("Atla").performClick()
+
+        assertEquals(listOf(OnboardingIntent.Next, OnboardingIntent.Skip), intents)
+    }
+
+    @Test
+    fun `the open sheet marks the chosen language and a row sends the selection`() = runComposeUiTest {
+        val intents = mutableListOf<OnboardingIntent>()
+        val open = OnboardingUiState(clueStep = ClueStepState.Picker(choices, tr, sheetVisible = true))
+        setContent { LexiTheme(reducedMotion = true) { OnboardingScreen(open, onIntent = { intents += it }) } }
+
+        onNode(hasText("Français") and isSelectable()).performClick()
+        onNodeWithContentDescription("Kapat").performClick()
+
+        assertEquals(
+            listOf(OnboardingIntent.SelectClueLanguage(ClueLanguage("fr")), OnboardingIntent.CloseClueSheet),
+            intents,
+        )
+    }
+}

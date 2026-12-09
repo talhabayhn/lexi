@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.talhabayhan.lexi.core.designsystem.component.ClueLanguageSheet
 import dev.talhabayhan.lexi.core.designsystem.component.LexiButton
 import dev.talhabayhan.lexi.core.designsystem.component.LexiButtonDefaults
 import dev.talhabayhan.lexi.core.designsystem.component.LexiButtonVariant
@@ -76,24 +77,52 @@ internal fun OnboardingScreen(
 ) {
     val dimens = LexiTheme.dimens
     val step = state.currentStep
+    val clueStep = state.clueStep
     val choicePage = step == OnboardingStep.LevelChoice || step == OnboardingStep.LevelTestIntro
-    OnboardingFrame(
-        modifier = modifier,
-        bottomPadding = if (choicePage) dimens.screenPaddingBottom else dimens.screenPaddingTop,
-    ) {
-        when (step) {
-            OnboardingStep.Step1, OnboardingStep.Step2, OnboardingStep.Step3 ->
-                OnboardingStepContent(step = step, analyticsConsent = state.analyticsConsent, onIntent = onIntent)
-
-            OnboardingStep.LevelChoice -> LevelChoiceContent(onIntent = onIntent)
-
-            OnboardingStep.LevelTestIntro -> LevelTestIntroContent(onIntent = onIntent)
+    // The clue language step (25) is drawn with the 28dp bottom padding of its design.
+    val cluePage = step == OnboardingStep.Step1 && clueStep !is ClueStepState.Legacy
+    Box(modifier.fillMaxSize()) {
+        OnboardingFrame(
+            bottomPadding = if (choicePage || cluePage) dimens.screenPaddingBottom else dimens.screenPaddingTop,
+        ) {
+            OnboardingStepPage(step = step, state = state, onIntent = onIntent)
+        }
+        // The sheet covers the whole screen, so it sits outside the frame's paddings.
+        if (step == OnboardingStep.Step1 && clueStep is ClueStepState.Picker) {
+            ClueLanguageSheet(
+                visible = clueStep.sheetVisible,
+                choices = clueStep.choices,
+                selected = clueStep.selected,
+                onSelect = { onIntent(OnboardingIntent.SelectClueLanguage(it)) },
+                onDismiss = { onIntent(OnboardingIntent.CloseClueSheet) },
+            )
         }
     }
 }
 
 @Composable
-private fun StepIndicators(step: Int, totalSteps: Int = 3, modifier: Modifier = Modifier) {
+private fun OnboardingStepPage(step: OnboardingStep, state: OnboardingUiState, onIntent: (OnboardingIntent) -> Unit) {
+    when (step) {
+        OnboardingStep.Step1 -> when (val clueStep = state.clueStep) {
+            is ClueStepState.Picker -> ClueLanguageStepContent(step = clueStep, onIntent = onIntent)
+
+            ClueStepState.Loading -> ClueLanguageStepLoading(onIntent = onIntent)
+
+            ClueStepState.Legacy ->
+                OnboardingStepContent(step = step, analyticsConsent = state.analyticsConsent, onIntent = onIntent)
+        }
+
+        OnboardingStep.Step2, OnboardingStep.Step3 ->
+            OnboardingStepContent(step = step, analyticsConsent = state.analyticsConsent, onIntent = onIntent)
+
+        OnboardingStep.LevelChoice -> LevelChoiceContent(onIntent = onIntent)
+
+        OnboardingStep.LevelTestIntro -> LevelTestIntroContent(onIntent = onIntent)
+    }
+}
+
+@Composable
+internal fun StepIndicators(step: Int, totalSteps: Int = 3, modifier: Modifier = Modifier) {
     val description = stringResource(Res.string.onboarding_step_counter, step)
     val colors = LexiTheme.colors
     Row(
@@ -137,7 +166,7 @@ private fun StepIndicators(step: Int, totalSteps: Int = 3, modifier: Modifier = 
 }
 
 @Composable
-private fun OnboardingIllustration(step: OnboardingStep, modifier: Modifier = Modifier) {
+internal fun OnboardingIllustration(step: OnboardingStep, modifier: Modifier = Modifier) {
     val colors = LexiTheme.colors
     val thickBorder = BorderStroke(LexiTheme.borders.thick, colors.ink)
     Box(
@@ -266,7 +295,7 @@ private fun OnboardingStepContent(
         else -> Triple(Res.string.onboarding_3_title, Res.string.onboarding_3_body, Res.string.onboarding_start)
     }
     OnboardingPage(
-        illustration = step,
+        illustration = { OnboardingIllustration(step) },
         title = stringResource(titleRes),
         body = stringResource(bodyRes),
         onSkip = { onIntent(OnboardingIntent.Skip) },
@@ -336,7 +365,7 @@ private fun AnalyticsConsent(checked: Boolean, onIntent: (OnboardingIntent) -> U
 @Composable
 private fun LevelChoiceContent(onIntent: (OnboardingIntent) -> Unit, modifier: Modifier = Modifier) {
     OnboardingPage(
-        illustration = OnboardingStep.LevelChoice,
+        illustration = { OnboardingIllustration(OnboardingStep.LevelChoice) },
         title = stringResource(Res.string.leveltest_choice_title),
         body = stringResource(Res.string.leveltest_choice_body),
         onSkip = { onIntent(OnboardingIntent.Skip) },
@@ -364,7 +393,7 @@ private fun LevelChoiceContent(onIntent: (OnboardingIntent) -> Unit, modifier: M
 @Composable
 private fun LevelTestIntroContent(onIntent: (OnboardingIntent) -> Unit, modifier: Modifier = Modifier) {
     OnboardingPage(
-        illustration = OnboardingStep.LevelTestIntro,
+        illustration = { OnboardingIllustration(OnboardingStep.LevelTestIntro) },
         title = stringResource(Res.string.leveltest_intro_title),
         body = stringResource(Res.string.leveltest_intro_body),
         onSkip = { onIntent(OnboardingIntent.Skip) },
@@ -414,20 +443,22 @@ internal object OnboardingTestTags {
 }
 
 /**
- * Top row ([topStart] + "Atla"), illustration, title + body (+ [extra]) in a scrolling area (with a fade cue while
+ * Top row ([topStart] + "Atla"), the optional [illustration], title + body (+ [extra]) and further [blocks] (the clue
+ * language cards, a 20dp gap apart like the rest) in a scrolling area (with a fade cue while
  * more is below the fold), and the [actions] pinned under it. The actions never scroll: when the content is taller
  * than the screen (large font / display size, long Turkish copy) it is the content that scrolls, so the primary
  * button is never cut off at the viewport edge.
  */
 @Composable
-private fun OnboardingPage(
-    illustration: OnboardingStep,
+internal fun OnboardingPage(
+    illustration: (@Composable () -> Unit)?,
     title: String,
     body: String,
     onSkip: () -> Unit,
     topStart: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     extra: (@Composable () -> Unit)? = null,
+    blocks: (@Composable ColumnScope.() -> Unit)? = null,
     actions: @Composable ColumnScope.() -> Unit,
 ) {
     val scrollState = rememberScrollState()
@@ -448,7 +479,7 @@ private fun OnboardingPage(
                     LexiTextLink(text = stringResource(Res.string.onboarding_skip), onClick = onSkip)
                 }
 
-                OnboardingIllustration(step = illustration)
+                illustration?.invoke()
 
                 Column(
                     modifier = Modifier.fillMaxWidth(),
@@ -463,6 +494,7 @@ private fun OnboardingPage(
                     Text(text = body, style = LexiTheme.typography.body16, color = LexiTheme.colors.ink)
                     extra?.invoke()
                 }
+                blocks?.invoke(this)
             }
             // Scroll cue: the content continues under the fold (small phone, large font), e.g. the analytics opt-in.
             if (scrollState.canScrollForward) ScrollCue(Modifier.align(Alignment.BottomCenter))

@@ -85,6 +85,8 @@ class LoadClueLanguageChoicesTest {
         assertEquals(listOf(tr), choices.all.map { it.language })
         assertFalse(choices.offersChoice)
         assertTrue(choices.packs.isEmpty())
+        // Nothing to preview with one language: no sample is read.
+        assertNull(choices.all.single().sample)
     }
 
     @Test

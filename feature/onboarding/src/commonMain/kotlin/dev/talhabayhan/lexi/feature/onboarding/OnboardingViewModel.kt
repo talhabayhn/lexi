@@ -11,6 +11,8 @@ import dev.talhabayhan.lexi.core.domain.repository.OnboardingRepository
 import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
 import dev.talhabayhan.lexi.core.domain.repository.currentOrNull
 import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
@@ -34,6 +36,10 @@ import kotlinx.coroutines.launch
  * covers this screen ([OnboardingIntent.ScreenStopped]) the step goes back to the level choice, where "Pes et" and a
  * test that can't start return to (`GAME_RULES.md` §9, owner decision 2). The step and whether the level test was
  * opened live in [savedState], so a process death under the level test still returns to the level choice.
+ *
+ * Step 1 is the clue language picker once [loadClueChoices] finds two or more languages (`25-onboarding-clue-language`);
+ * the chosen one is stored when the step is left and, whatever way the onboarding ends, **before**
+ * `setOnboardingCompleted(true)`: with onboarding done and no language stored, the app reads Turkish (2.17).
  */
 internal class OnboardingViewModel(
     private val onboarding: OnboardingRepository,
@@ -42,11 +48,13 @@ internal class OnboardingViewModel(
     private val analytics: AnalyticsTracker,
     private val crashReporter: CrashReporter,
     private val clueLanguages: ClueLanguageRepository,
+    private val loadClueChoices: LoadClueLanguageChoices,
     private val savedState: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
     private val mutableState = MutableStateFlow(
         OnboardingUiState(
             currentStep = restoredStep(),
+            clueStep = ClueStepState.Loading,
             analyticsConsent = settings.loaded.value?.analyticsConsent == true,
         ),
     )
@@ -57,6 +65,7 @@ internal class OnboardingViewModel(
 
     private var warmUp: Job? = null
     private var finishing = false
+    private val clueRead: Job
 
     private var levelTestStarted: Boolean
         get() = savedState.get<Boolean>(LEVEL_TEST_STARTED_KEY) == true
@@ -71,6 +80,7 @@ internal class OnboardingViewModel(
             setStep(OnboardingStep.LevelChoice)
         }
         if (state.value.currentStep == OnboardingStep.LevelTestIntro) warmUpLevelCards()
+        clueRead = viewModelScope.launch { readClueChoices() }
         viewModelScope.launch {
             if (onboarding.onboardingCompleted.first()) {
                 effectChannel.trySend(OnboardingEffect.NavigateToHome)
@@ -81,9 +91,15 @@ internal class OnboardingViewModel(
     fun onIntent(intent: OnboardingIntent) {
         when (intent) {
             OnboardingIntent.Next -> when (state.value.currentStep) {
-                OnboardingStep.Step1 -> setStep(OnboardingStep.Step2)
+                OnboardingStep.Step1 -> {
+                    setStep(OnboardingStep.Step2)
+                    storeClueLanguageInBackground()
+                }
+
                 OnboardingStep.Step2 -> setStep(OnboardingStep.Step3)
+
                 OnboardingStep.Step3 -> setStep(OnboardingStep.LevelChoice)
+
                 OnboardingStep.LevelChoice, OnboardingStep.LevelTestIntro -> Unit
             }
 
@@ -95,12 +111,23 @@ internal class OnboardingViewModel(
                 OnboardingEffect.OpenUrl(AppLinks.privacyPolicy(uiLanguage())),
             )
 
+            is OnboardingIntent.SelectClueLanguage -> selectClueLanguage(intent.language)
+
+            OnboardingIntent.OpenClueSheet -> updatePicker { it.copy(sheetVisible = true) }
+
+            OnboardingIntent.CloseClueSheet -> updatePicker { it.copy(sheetVisible = false) }
+
             OnboardingIntent.Back -> when (state.value.currentStep) {
                 OnboardingStep.LevelTestIntro -> setStep(OnboardingStep.LevelChoice)
+
                 OnboardingStep.LevelChoice -> setStep(OnboardingStep.Step3)
+
                 OnboardingStep.Step3 -> setStep(OnboardingStep.Step2)
+
                 OnboardingStep.Step2 -> setStep(OnboardingStep.Step1)
-                OnboardingStep.Step1 -> Unit
+
+                // Nothing to go back to: the choice made so far is kept before the screen is left.
+                OnboardingStep.Step1 -> storeClueLanguageInBackground()
             }
 
             is OnboardingIntent.PickLevel -> {
@@ -124,6 +151,9 @@ internal class OnboardingViewModel(
             OnboardingIntent.ScreenStopped -> if (levelTestStarted) {
                 levelTestStarted = false
                 setStep(OnboardingStep.LevelChoice)
+            } else if (state.value.currentStep == OnboardingStep.Step1) {
+                // The app was left (system back, home) on the first step.
+                storeClueLanguageInBackground()
             }
         }
     }
@@ -135,6 +165,63 @@ internal class OnboardingViewModel(
     private fun setStep(step: OnboardingStep) {
         savedState[STEP_KEY] = step.name
         mutableState.update { it.copy(currentStep = step) }
+    }
+
+    /** The picker needs a real choice; otherwise (or when the content can't be read) today's step 1 stays. */
+    private suspend fun readClueChoices() {
+        val step = try {
+            val choices = loadClueChoices()
+            val stored = settings.settings.first().clueLanguage
+            val selected = savedState.get<String>(CLUE_LANGUAGE_KEY)?.let(ClueLanguage::ofCodeOrNull)
+                ?.takeIf { choices.choice(it) != null }
+                ?: choices.effective(stored)
+            if (choices.offersChoice &&
+                selected != null
+            ) {
+                ClueStepState.Picker(choices, selected)
+            } else {
+                ClueStepState.Legacy
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            crashReporter.recordException(e, "clue languages not read")
+            ClueStepState.Legacy
+        }
+        mutableState.update { it.copy(clueStep = step) }
+    }
+
+    private fun updatePicker(transform: (ClueStepState.Picker) -> ClueStepState.Picker) {
+        mutableState.update { current ->
+            val step = current.clueStep as? ClueStepState.Picker ?: return@update current
+            current.copy(clueStep = transform(step))
+        }
+    }
+
+    private fun selectClueLanguage(language: ClueLanguage) {
+        val picker = state.value.clueStep as? ClueStepState.Picker ?: return
+        if (picker.choices.choice(language) == null) return
+        savedState[CLUE_LANGUAGE_KEY] = language.code
+        updatePicker { it.copy(selected = language) }
+    }
+
+    /** Stores the picker's choice (nothing for today's step 1, or before the content was read). */
+    private suspend fun storeClueLanguage() {
+        val picker = state.value.clueStep as? ClueStepState.Picker ?: return
+        settings.update { it.copy(clueLanguage = picker.selected) }
+    }
+
+    private fun storeClueLanguageInBackground() {
+        viewModelScope.launch {
+            try {
+                storeClueLanguage()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                // The finish stores it again before the onboarding completes and reports a failure there.
+                crashReporter.recordException(e, "clue language not saved")
+            }
+        }
     }
 
     private fun uiLanguage(): String = (settings.loaded.value?.appLanguage ?: AppLanguage.SYSTEM).uiLanguageCode()
@@ -158,6 +245,9 @@ internal class OnboardingViewModel(
         finishing = true
         viewModelScope.launch {
             try {
+                // The language first: onboarding done with no stored language reads as Turkish (2.17).
+                clueRead.join()
+                storeClueLanguage()
                 onboarding.saveSelectedLevel(level)
                 onboarding.setOnboardingCompleted(true)
             } catch (e: CancellationException) {
@@ -190,3 +280,4 @@ internal class OnboardingViewModel(
 
 private const val STEP_KEY = "step"
 private const val LEVEL_TEST_STARTED_KEY = "levelTestStarted"
+private const val CLUE_LANGUAGE_KEY = "clueLanguage"
