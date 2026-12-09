@@ -81,7 +81,8 @@ through the solver (neither card is in the golden set); `check` exit 0, no findi
 ## Rule changes (accepted 2026-12-10, a–f = 1–6; now in `CONTENT.md` §2 "Clue standard (EN)")
 
 Rule 1 (a) changed on acceptance: the core-word list is `content/defining-core-en.txt`, written by us, no third-party
-list (ROADMAP Phase 3). Rule 4's tooling part (`score` ignoring spelling-variant `also_fits`) is not done yet.
+list (ROADMAP Phase 3), now in place; see, area, part, way and store moved there from the exempt file. Rule 4's
+tooling part is done: `score` ignores an `also_fits` entry that is a UK/US spelling variant of the answer.
 
 1. **Core-word base list for the defining vocabulary.** Today the vocabulary is "answers of lower levels" only, and
    basic words no card teaches are missing: see, area, part, way, store (exempted), and law, crime, culture,

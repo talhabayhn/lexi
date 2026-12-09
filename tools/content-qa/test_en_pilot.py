@@ -183,10 +183,6 @@ class SolverPack(unittest.TestCase):
                                                "b1-great": (False, False)})
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class Score(unittest.TestCase):
     def test_runs_on_a_non_utf8_console(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -263,3 +259,80 @@ class ApplyEditor(unittest.TestCase):
                 code = p.cmd_apply_editor(types.SimpleNamespace(pilot=pilot, content=Path(tmp) / "content", lang="en"))
             self.assertEqual(code, 0)
             self.assertEqual(p.read_csv(clues / "pilot.csv")[0]["clue"], "new")
+
+
+class CoreList(unittest.TestCase):
+    def write(self, text):
+        tmp = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8", newline="\n")
+        tmp.write(text)
+        tmp.close()
+        self.addCleanup(Path(tmp.name).unlink)
+        return tmp.name
+
+    def test_reads_words_levels_and_notes(self):
+        path = self.write("# header\n\narea\tA2\nsee\tA1  # irregular forms are not derived\nway\tA1\n")
+        self.assertEqual(p.read_core_list(path), {"area": "A2", "see": "A1", "way": "A1"})
+        self.assertEqual(p.read_core_list(Path(path).with_name("missing-core.txt")), {})
+
+    def test_rejects_bad_lines(self):
+        for text in ("see A1\n", "see\tB1\n", "See\tA1\n", "see\tA1 # one space\n",
+                     "way\tA1\nsee\tA1\n", "see\tA1\nsee\tA2\n"):
+            with self.assertRaises(ValueError, msg=repr(text)):
+                p.read_core_list(self.write(text))
+
+    def test_a1_core_for_every_card_a2_core_from_b1(self):
+        levels = {lvl: [] for lvl in p.LEVELS}
+        levels["A1"].append(card("a1-shop", "SHOP", level="A1"))
+        core = {"see": "A1", "area": "A2"}
+        for lvl in ("A1", "A2"):
+            self.assertEqual(p.vocabulary(levels, lvl, core), {"shop", "see"}, lvl)
+        for lvl in ("B1", "B2", "C1", "NAT"):
+            self.assertEqual(p.vocabulary(levels, lvl, core), {"shop", "see", "area"}, lvl)
+
+    def test_core_word_passes_the_vocabulary_check(self):
+        levels = {lvl: [] for lvl in p.LEVELS}
+        core = {"area": "A2", "see": "A1"}
+        b1 = card("b1-zone", "ZONE")
+        a2 = card("a2-view", "VIEW", level="A2")
+
+        def flags(c, clue):
+            return {k for k, _, _ in p.check_card(c, clue, vocab=p.vocabulary(levels, c["level"], core),
+                                                     function_words=FUNCTION_WORDS, exempt=set(), duplicates={})}
+        self.assertNotIn("vocabulary", flags(b1, "an area you can see"))
+        self.assertNotIn("vocabulary", flags(a2, "what you see"))
+        self.assertIn("vocabulary", flags(a2, "an area you can see"))  # A2 core is not for A1-A2 clues
+
+    def test_real_list_is_valid_and_disjoint_from_a1_a2_answers(self):
+        repo = Path(__file__).resolve().parents[2]
+        core = p.read_core_list(repo / "content" / p.CORE_FILE_NAME)
+        self.assertGreater(len(core), 100)
+        self.assertEqual(set(core.values()), {"A1", "A2"})
+        cards = p.load_cards(repo / "content")
+        answers = {w for lvl in ("A1", "A2") for c in cards[lvl] for w in c["answer"].lower().split()}
+        self.assertEqual(sorted(set(core) & answers), [])
+        self.assertEqual(sorted(set(core) & FUNCTION_WORDS), [])
+        self.assertEqual(sorted(w for w in core if p.uk_spelling(w)), [])
+        exempt = p.read_word_list(repo / "docs" / "content-review" / "en" / "defining-exempt.txt")
+        self.assertEqual(sorted(set(core) & exempt), [])
+
+
+class SpellingVariantRivals(unittest.TestCase):
+    def test_variant_of_the_answer_is_not_a_rival(self):
+        self.assertEqual(p.rivals("GRAY", "GRAY"), [])
+        self.assertEqual(p.rivals("grey", "GRAY"), [])
+        self.assertEqual(p.rivals("LASAGNE", "LASAGNA"), [])
+        self.assertEqual(p.rivals("colour, HUE", "COLOR"), ["HUE"])
+        self.assertEqual(p.rivals("DISTORTED", "DECEPTIVE"), ["DISTORTED"])
+        self.assertEqual(p.rivals("", "GRAY"), [])
+
+    def test_score_does_not_queue_a_spelling_variant(self):
+        keys = [dict(n="1", id="a1-grey", answer="GRAY"), dict(n="2", id="b1-lasagna", answer="LASAGNA"),
+                dict(n="3", id="c1-deceptive", answer="DECEPTIVE")]
+        out = [dict(n="1", guess1="GREY", also_fits="GRAY"), dict(n="2", guess1="LASAGNA", also_fits="LASAGNE"),
+               dict(n="3", guess1="DECEPTIVE", also_fits="DISTORTED")]
+        self.assertEqual(p.solved(keys, out), {"a1-grey": (True, False), "b1-lasagna": (True, False),
+                                               "c1-deceptive": (True, True)})
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -6,15 +6,16 @@ Subcommands (all take --content content and --pilot docs/content-review/en/B1-pi
   select --level B1 --n 100 --seed 1 [--extra a1-kitchen] [--stress A1:5,C1:5,NAT:5]
       Deterministic card selection → selection.csv + drafter-input.csv. Never exam-pack-only cards (they live under
       content/exam-packs/, which is not read).
-  check --lang en --ids selection.csv
+  check --lang en --ids selection.csv [--core content/defining-core-en.txt]
       Automated clue checks → auto-checks.csv. Severity `error`: missing, length, leak, duplicate; `flag`:
-      vocabulary, pos, spelling. Exit 1 on any error.
+      vocabulary, pos, spelling. Exit 1 on any error (also when the core list is malformed).
   apply-editor [--lang en]
       Copies suggested_clue of every `fix` row of editor.csv into content/clues/<lang>/<LEVEL>/*.csv; lists `reject`.
   solver-pack [--only ids.csv] --out <dir> [--seed 1] [--round 1]
       <dir>/solver-input.csv (shuffled, opaque n) + <pilot>/solver-key.csv (round 2: solver-key-r2.csv).
   score --solver <file> [--round 2]
-      G1, G2, G6 → appended to gates.md; referee-queue.csv (round 2: referee-queue-r2.csv).
+      G1, G2, G6 → appended to gates.md; referee-queue.csv (round 2: referee-queue-r2.csv). A UK/US spelling
+      variant of the answer in also_fits is not an ambiguity (CONTENT.md rule) and does not queue the card.
   sample --n 20 --seed <yyyymmdd>
       Random final B1 cards → owner table appended to gates.md.
   golden --seed <yyyymmdd> --polysemous id,id,...
@@ -30,6 +31,8 @@ Design choices not fixed by the spec (kept here so the next session does not re-
   the first occurrence after the first letter; `words` is the letters per word ("3+2+2+3+3"), because the game shows
   the gaps. G1/G6 use guess1 (top-1). G6 counts every answered card (stress cards too), as the kit measures it on
   the final clues; G1/G2 are the level's cards only.
+- Defining vocabulary = answers of the DEFINING_LEVELS + core words (content/defining-core-en.txt) tagged with one
+  of those levels (A1 core for every card, A2 core from B1 up) + defining-exempt.txt.
 - Golden "changed" = editor `fix` rows + referee-changed.csv: both change the draft the golden re-run is compared to.
 """
 import argparse
@@ -61,6 +64,9 @@ SUFFIXES = ("ness", "tion", "ment", "ing", "ed", "es", "er", "ly", "s")
 WORD = re.compile(r"[a-z]+(?:-[a-z]+)*")
 HERE = Path(__file__).resolve().parent
 FUNCTION_WORDS_FILE = HERE / "data" / "function_words_en.txt"
+CORE_FILE_NAME = "defining-core-en.txt"  # under --content
+CORE_LEVELS = ("A1", "A2")
+CORE_LINE = re.compile(r"([a-z]+)\t(A1|A2)(?:  # .+)?")
 
 SELECTION_COLUMNS = ["id", "level", "answer", "letter", "rule", "pos", "category", "why"]
 DRAFTER_COLUMNS = ["id", "level", "answer", "pos", "letter", "rule", "example_en", "clue_tr"]
@@ -94,6 +100,27 @@ def read_word_list(path):
         word = line.split("#")[0].strip().lower()
         if word:
             out.add(word)
+    return out
+
+
+def read_core_list(path):
+    """{word: level} from the core defining-word list; a missing file is empty. ValueError on a bad, duplicate or
+    unsorted line, so a broken list never silently allows or blocks words."""
+    if not Path(path).is_file():
+        return {}
+    out, prev = {}, ""
+    for n, line in enumerate(Path(path).read_text(encoding="utf-8-sig").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        m = CORE_LINE.fullmatch(line)
+        if m is None:
+            raise ValueError(f"{path}:{n}: expected 'word<TAB>A1|A2[  # note]': {line!r}")
+        word, level = m.groups()
+        if word in out:
+            raise ValueError(f"{path}:{n}: duplicate word {word!r}")
+        if word < prev:
+            raise ValueError(f"{path}:{n}: not sorted: {word!r} after {prev!r}")
+        out[word], prev = level, word
     return out
 
 
@@ -357,7 +384,7 @@ UK_US_WORDS = {
     "aluminium": "aluminum", "woollen": "woolen", "manoeuvre": "maneuver", "enrol": "enroll", "fulfil": "fulfill",
     "labelled": "labeled", "labelling": "labeling", "modelled": "modeled", "modelling": "modeling",
     "fuelled": "fueled", "fuelling": "fueling", "levelled": "leveled", "signalled": "signaled",
-    "jeweller": "jeweler", "licenced": "licensed",
+    "jeweller": "jeweler", "licenced": "licensed", "lasagne": "lasagna",
 }
 
 
@@ -434,7 +461,7 @@ def check_card(card, clue, *, vocab, function_words, exempt, duplicates):
             unknown.append(w)
     if unknown:
         allowed = "|".join(DEFINING_LEVELS[card["level"]])
-        out.append(("vocabulary", "flag", f"not in {allowed}: " + " ".join(unknown)))
+        out.append(("vocabulary", "flag", f"not in {allowed} answers or core: " + " ".join(unknown)))
     starts_to = clue.lower().startswith("to ")
     if card["pos"] in VERB_POS and not starts_to:
         out.append(("pos", "flag", "verb clue must start with 'to '"))
@@ -446,11 +473,13 @@ def check_card(card, clue, *, vocab, function_words, exempt, duplicates):
     return out
 
 
-def vocabulary(cards_by_level, level):
+def vocabulary(cards_by_level, level, core=None):
+    """Words a clue of [level] may use: answers of its DEFINING_LEVELS + core words tagged with one of them."""
     out = set()
     for lvl in DEFINING_LEVELS[level]:
         for c in cards_by_level[lvl]:
             out |= set(c["answer"].lower().split())
+    out |= {w for w, lvl in (core or {}).items() if lvl in DEFINING_LEVELS[level]}
     return out
 
 
@@ -459,6 +488,11 @@ def cmd_check(a):
     index = card_index(cards)
     function_words = read_word_list(FUNCTION_WORDS_FILE)
     exempt = read_word_list(a.exempt)
+    try:
+        core = read_core_list(a.core or Path(a.content) / CORE_FILE_NAME)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
     clues = {lvl: qa_clues.load(Path(a.content) / "cards", a.lang, lvl) for lvl in LEVELS}
     dup = {}
     for lvl in LEVELS:
@@ -466,7 +500,7 @@ def cmd_check(a):
         for cid, (clue, _) in clues[lvl].items():
             groups[norm_clue(clue)].add(cid)
         dup[lvl] = groups
-    vocab = {lvl: vocabulary(cards, lvl) for lvl in LEVELS}
+    vocab = {lvl: vocabulary(cards, lvl, core) for lvl in LEVELS}
     rows, errors = [], 0
     for cid in read_ids(a.ids):
         card = index.get(cid)
@@ -588,19 +622,29 @@ def norm_answer(text):
     return re.sub(r"[\s\-]+", "", (text or "").upper())
 
 
+def same_word(guess, answer):
+    """True when [guess] is [answer] up to case, spaces, hyphens and UK/US spelling (GREY = GRAY)."""
+    return norm_answer(us_answer(guess)) == norm_answer(us_answer(answer))
+
+
+def rivals(also_fits, answer):
+    """The also_fits entries (comma, semicolon or slash separated) that are real rivals: a UK/US spelling variant of
+    the answer is the same word, not an ambiguity (CONTENT.md §2 "Spelling variants are not ambiguity")."""
+    return [w.strip() for w in re.split(r"[,;/|]", also_fits or "") if w.strip() and not same_word(w, answer)]
+
+
 def solved(key_rows, output_rows):
-    """{card id: (guess1 correct, also_fits non-empty)} for the cards the output answers.
+    """{card id: (guess1 correct, also_fits has a rival)} for the cards the output answers.
 
     A guess that differs from the answer only by UK/US spelling is correct: in the game the keys force the answer's
-    spelling (PHASE3-PILOT-KIT.md §3).
+    spelling (PHASE3-PILOT-KIT.md §3); for the same reason such a variant in also_fits is no rival.
     """
     by_n = {r["n"].strip(): r for r in output_rows}
     out = {}
     for k in key_rows:
         r = by_n.get(k["n"])
         if r is not None:
-            ok = norm_answer(us_answer(r["guess1"])) == norm_answer(us_answer(k["answer"]))
-            out[k["id"]] = (ok, bool(r["also_fits"].strip()))
+            out[k["id"]] = (same_word(r["guess1"], k["answer"]), bool(rivals(r["also_fits"], k["answer"])))
     return out
 
 
@@ -773,6 +817,7 @@ def parser():
     s.add_argument("--lang", default="en")
     s.add_argument("--ids", default="docs/content-review/en/B1-pilot/selection.csv")
     s.add_argument("--exempt", default="docs/content-review/en/defining-exempt.txt")
+    s.add_argument("--core", help=f"core defining-word list (default <content>/{CORE_FILE_NAME})")
     s.set_defaults(fn=cmd_check)
 
     s = sub.add_parser("apply-editor")

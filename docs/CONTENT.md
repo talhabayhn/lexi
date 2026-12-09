@@ -136,14 +136,16 @@ File format: `content/clues/<lang>/<level>/*.csv`, columns `id,clue,example_tran
   phrasal verbs and idioms none of the parts ("give up": neither "give" nor "up").
 - **Defining vocabulary:** A1–A2 clues use only A1 words; B1–B2 only words below the card's level; C1–NAT words up
   to B2 (function words free). Defining vocabulary = our answer lists of lower levels + a core-word list
-  (`content/defining-core-en.txt`, written by us, no third-party list); until it exists,
-  `docs/content-review/en/defining-exempt.txt`. After that the exempt file holds only one-off judgements.
+  (`content/defining-core-en.txt`, written by us, no third-party list: A1 core words for every card, A2 core words
+  for B1 and above) + `docs/content-review/en/defining-exempt.txt`, which holds only one-off judgements. A core word
+  is A1–A2, not an A1/A2 answer or derivable from one, and not itself a B1+ answer unless the owner lists it.
 - Same sense as `clue_tr` and `example_en`; no duplicate clue within a level.
 - **Name the same-pattern rival:** the drafter lists the same-letter, same-length words the clue could also fit
   (DEPRESSED/DESPERATE, SQUEAK/SQUEAL, DECEPTIVE/DISTORTED) and names the clue word that rules each out. Adjectives
   defined only by degree ("very unhappy", "looking different") are the usual misses.
 - **Spelling variants are not ambiguity:** a UK/US variant of the answer (GREY for GRAY, LASAGNE for LASAGNA) as the
-  solver's guess or in `also_fits` does not make a clue ambiguous; the keys force the US form.
+  solver's guess or in `also_fits` does not make a clue ambiguous; the keys force the US form (`en_pilot.py score`
+  ignores such `also_fits` entries).
 - Culturally neutral: no brands, people, politics or religion (same as TR). Describe people and relationships
   without gender or family roles where the word does not need them ("two people", not "a husband and a wife").
 - US spelling and usage, in the clue **and** in `example_en` (the clue's sense comes from the example; a UK example

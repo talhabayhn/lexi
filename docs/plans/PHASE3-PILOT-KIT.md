@@ -78,8 +78,10 @@ Working folder: `docs/content-review/en/B1-pilot/` (committed, so any step can r
 | `gates.md` | G1–G7 values, owner sample table | step 8 |
 | `docs/content-review/en/golden-set.csv` | `id,level,clue,kind` | step 8 |
 
-`docs/content-review/en/defining-exempt.txt`: `word  # reason` lines for words the referee allows outside the
-defining vocabulary (e.g. "liquid" in a B1 clue when no simpler word works). Kept short; every line is reviewed.
+`content/defining-core-en.txt`: core A1–A2 words that are not answers (`word<TAB>A1|A2  # note`), part of the
+defining vocabulary (CONTENT.md §2). `docs/content-review/en/defining-exempt.txt`: `word  # reason` lines for one-off
+words the referee allows outside it (e.g. "liquid" in a B1 clue when no simpler word works). Kept short; every line
+is reviewed.
 
 ## 5. Tooling spec — `tools/content-qa/en_pilot.py` (step 0)
 
@@ -93,8 +95,8 @@ Stdlib Python, same style as `qa.py` / `qa_clues.py` (reuse `qa_clues.load`). Su
 - `check --lang en --ids selection.csv` — per clue: missing clue, length > 60, leak (answer, family: -s/-es/-ed/-ing/
   -er/-ly/-ness/-tion/-ment, compound parts, every phrasal/idiom part except function words), duplicate within a
   level, defining vocabulary (content words must be answers of a *lower* level, A1–A2 cards: A1 only; C1/NAT: up to
-  B2; simple inflection stripping; function-word list in `tools/content-qa/data/function_words_en.txt`; minus
-  `defining-exempt.txt`), POS form (verb clue starts with "to "; noun clue does not start with "to "), US spelling
+  B2; plus core words of `content/defining-core-en.txt`: A1 for every card, A2 from B1 up; simple inflection
+  stripping; function-word list in `tools/content-qa/data/function_words_en.txt`; minus `defining-exempt.txt`), POS form (verb clue starts with "to "; noun clue does not start with "to "), US spelling
   (small UK→US list: -our, -ise, -yse, -tre, -ogue). Severity `error` for length/leak/duplicate/missing, `flag` for
   vocabulary/POS/spelling. Writes `auto-checks.csv`; exit 1 on any error.
 - `apply-editor` — copies `suggested_clue` of every `fix` row into the clue CSV; lists `reject` rows for redraft.
@@ -102,8 +104,8 @@ Stdlib Python, same style as `qa.py` / `qa_clues.py` (reuse `qa_clues.load`). Su
   `solver-key.csv` into the pilot folder. `position` is the 1-based index of the letter for CONTAINS, empty for STARTS; `length` and `position` count letters
   only; `words` gives the letters per word (`3+2+2+3+3`), because the game shows the word gaps.
 - `score --solver <file> [--round 2]` — normalises like `AnswerRules` (case, spaces, hyphens), computes G1, G2, G6,
-  writes `referee-queue.csv` (= editor not approve, or guess1 wrong, or `also_fits` non-empty, or a `flag`),
-  and appends the numbers to `gates.md`.
+  writes `referee-queue.csv` (= editor not approve, or guess1 wrong, or `also_fits` names a word other than a UK/US
+  variant of the answer, or a `flag`), and appends the numbers to `gates.md`.
 - `sample --n 20 --seed <today>` — random final B1 cards → markdown table `# · clue · letter · answer · odd?` in
   `gates.md` for the owner.
 - `golden --seed <yyyymmdd> --polysemous id,…` — the §8 golden set → `docs/content-review/en/golden-set.csv`. "Changed"
