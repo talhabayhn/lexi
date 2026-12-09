@@ -39,7 +39,7 @@ import dev.talhabayhan.lexi.core.designsystem.generated.resources.clue_preview_l
 import dev.talhabayhan.lexi.core.designsystem.generated.resources.clue_sheet_available
 import dev.talhabayhan.lexi.core.designsystem.generated.resources.clue_sheet_close
 import dev.talhabayhan.lexi.core.designsystem.generated.resources.clue_sheet_note
-import dev.talhabayhan.lexi.core.designsystem.generated.resources.clue_sheet_pack_note
+import dev.talhabayhan.lexi.core.designsystem.generated.resources.clue_sheet_note_pack
 import dev.talhabayhan.lexi.core.designsystem.generated.resources.clue_sheet_title
 import dev.talhabayhan.lexi.core.designsystem.icon.LexiIcons
 import dev.talhabayhan.lexi.core.designsystem.modifier.lexiHeading
@@ -308,12 +308,10 @@ private fun UnavailableNote(modifier: Modifier = Modifier) {
 /** "Applies from your next wheel." and, for a pack tied to the UI language alone, "The LGS pack is played with …". */
 @Composable
 private fun SheetNote(pack: ClueLanguagePack?) {
-    val note = stringResource(Res.string.clue_sheet_note)
     val text = if (pack == null) {
-        note
+        stringResource(Res.string.clue_sheet_note)
     } else {
-        val title = pack.title(currentUiLanguage())
-        "$note ${stringResource(Res.string.clue_sheet_pack_note, title, languageName(pack.language))}"
+        stringResource(Res.string.clue_sheet_note_pack, pack.title(currentUiLanguage()), languageName(pack.language))
     }
     Text(text = text, style = LexiTheme.typography.note13, color = LexiTheme.colors.inkMuted)
 }

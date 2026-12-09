@@ -54,6 +54,6 @@
     <string name="clue_sheet_close">Kapat</string>
     <string name="clue_sheet_available">MEVCUT DİLLER</string>
     <string name="clue_sheet_note">Bir sonraki çarktan itibaren geçerli.</string>
-    <string name="clue_sheet_pack_note">%1$s paketi %2$s ipuçlarıyla oynanır.</string>
+    <string name="clue_sheet_note_pack">Bir sonraki çarktan itibaren geçerli. %1$s paketi %2$s ipuçlarıyla oynanır.</string>
     <string name="clue_lang_unavailable_note">İpucu dilin bu sürümde yok. Oynamaya devam etmek için bir dil seç.</string>
 </resources>

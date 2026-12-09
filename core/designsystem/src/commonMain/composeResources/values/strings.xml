@@ -54,6 +54,6 @@
     <string name="clue_sheet_close">Close</string>
     <string name="clue_sheet_available">AVAILABLE LANGUAGES</string>
     <string name="clue_sheet_note">Applies from your next wheel.</string>
-    <string name="clue_sheet_pack_note">The %1$s pack is played with %2$s clues.</string>
+    <string name="clue_sheet_note_pack">Applies from your next wheel. The %1$s pack is played with %2$s clues.</string>
     <string name="clue_lang_unavailable_note">Your clue language isn't in this version. Pick one to keep playing.</string>
 </resources>

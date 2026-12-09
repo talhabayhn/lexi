@@ -103,7 +103,7 @@ Exam packs and other content tied to a country are filtered by their own `clue_l
 | `settings_clue_sheet_note` | Bir sonraki çarktan itibaren geçerli. | Applies from your next wheel. |
 | `settings_accent` | Aksan | Accent |
 | `clue_lang_unavailable_note` | İpucu dilin bu sürümde yok. Oynamaya devam etmek için bir dil seç. | Your clue language isn't in this version. Pick one to keep playing. |
-| `settings_clue_sheet_pack_note` (`%1$s` pack title, `%2$s` language name in UI language) | %1$s paketi %2$s ipuçlarıyla oynanır. | The %1$s pack is played with %2$s clues. |
+| `clue_sheet_note_pack` (`%1$s` pack title, `%2$s` language name in UI language; the whole note, one resource, never two sentences joined in code) | Bir sonraki çarktan itibaren geçerli. %1$s paketi %2$s ipuçlarıyla oynanır. | Applies from your next wheel. The %1$s pack is played with %2$s clues. |
 
 Language endonyms come from one table in code (`LanguageNames`, `core:domain`: codes and endonyms only, proper names,
 not translations). The name in the UI language ("İngilizce", "Turkish") is a string resource `language_name_<code>`

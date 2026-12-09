@@ -34,6 +34,7 @@ import dev.talhabayhan.lexi.core.domain.AppInfo
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoice
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoices
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguagePack
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -463,4 +464,22 @@ class SettingsScreenBehaviourTest {
         assertEquals(listOf<SettingsIntent>(SettingsIntent.CloseClueSheet), intents)
         assertFalse(dispatcher.hasEnabledCallbacks())
     }
+
+    @Test
+    fun `the sheet note is one sentence pair from one resource, with the pack when one is tied to the UI language`() =
+        runComposeUiTest {
+            val withPack = twoLanguages.copy(packs = listOf(ClueLanguagePack(mapOf("tr" to "LGS"), tr)))
+            setContent {
+                LexiTheme(reducedMotion = true) {
+                    SettingsScreen(
+                        SettingsUiState(clueChoices = withPack, storedClueLanguage = en, clueSheetVisible = true),
+                        onIntent = {},
+                    )
+                }
+            }
+
+            onNodeWithText(
+                "Bir sonraki çarktan itibaren geçerli. LGS paketi Türkçe ipuçlarıyla oynanır.",
+            ).assertExists()
+        }
 }
