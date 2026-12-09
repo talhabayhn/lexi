@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b1-accidentally,B1,ACCIDENTALLY,adv,A,STARTS,I accidentally broke her glasses.,"istemeden, kazara"
+b1-advantage,B1,ADVANTAGE,noun,A,STARTS,Speaking two languages is a big advantage.,"bir kişiyi öne geçiren yarar, avantaj"
+b1-affect,B1,AFFECT,verb,A,STARTS,The weather can affect how you feel.,bir şey üzerinde etki bırakmak
+b1-aim,B1,AIM,noun,A,STARTS,My aim is to pass the exam.,ulaşılmak istenen amaç
+b1-appear,B1,APPEAR,verb,A,STARTS,A rainbow will appear after the rain.,"görünür hale gelmek, ortaya çıkmak"
+b1-baggage,B1,BAGGAGE,noun,B,STARTS,Your baggage is on the next plane.,yolculukta taşınan çanta ve valizler
+b1-behaviour,B1,BEHAVIOR,noun,B,STARTS,His behavior in class is very good.,bir kişinin davranış biçimi
+b1-booking,B1,BOOKING,noun,B,STARTS,I made a booking for two nights.,otel veya bilet için önceden yaptırılan rezervasyon
+b1-doubt,B1,DOUBT,noun,B,CONTAINS,I have no doubt that she will win.,"bir şeyden emin olmama durumu, kuşku"
+b1-certain,B1,CERTAIN,adj,C,STARTS,I am certain that he is at home.,"bir konuda hiç şüphesi olmayan, emin"
+b1-cheer,B1,CHEER,verb,C,STARTS,The fans cheer when their team scores.,bir takıma bağırarak destek vermek
+b1-cigarette,B1,CIGARETTE,noun,C,STARTS,Every cigarette is bad for your health.,ağızda içilen sarılı tütün
+b1-clue,B1,CLUE,noun,C,STARTS,The police found a clue near the door.,bir gizemi çözmeye yardım eden ipucu
+b1-contact,B1,CONTACT,noun,C,STARTS,We lost contact after school.,biriyle haberleşme ve görüşme
+b1-crowd,B1,CROWD,noun,C,STARTS,A large crowd waited outside the stadium.,bir yerde toplanmış kalabalık
+b1-delight,B1,DELIGHT,noun,D,STARTS,The children shouted with delight.,büyük sevinç ve zevk
+b1-disappear,B1,DISAPPEAR,verb,D,STARTS,Some animals may disappear soon.,gözden kaybolmak
+b1-disgusting,B1,DISGUSTING,adj,D,STARTS,The smell in the kitchen is disgusting.,"insanın midesini bulandıran, iğrenç"
+b1-document,B1,DOCUMENT,noun,D,STARTS,Please sign this document.,resmî bilgiler içeren yazılı belge
+b1-earphones,B1,EARPHONES,noun,E,STARTS,I forgot my earphones at home.,kulağa takılan küçük müzik dinleme aygıtı
+b1-energetic,B1,ENERGETIC,adj,E,STARTS,My grandfather is still very energetic.,"çok enerjisi olan, hareketli"
+b1-error,B1,ERROR,noun,E,STARTS,The computer showed an error.,yapılan hata
+b1-factory,B1,FACTORY,noun,F,STARTS,My father works in a car factory.,ürünlerin makinelerle üretildiği tesis
+b1-fashionable,B1,FASHIONABLE,adj,F,STARTS,She always wears fashionable shoes.,şu anda moda olan
+b1-function,B1,FUNCTION,noun,F,STARTS,What is the function of this button?,bir şeyin görevi veya işlevi
+b1-further,B1,FURTHER,adv,F,STARTS,The station is further down the road.,"daha uzağa, daha ileriye"
+b1-genius,B1,GENIUS,noun,G,STARTS,Einstein was a genius.,"olağanüstü zeki kişi, deha"
+b1-graduate,B1,GRADUATE,verb,G,STARTS,She will graduate from university in June.,bir okulu başarıyla bitirmek
+b1-grammar,B1,GRAMMAR,noun,G,STARTS,My teacher explains English grammar very clearly.,bir dilin cümle kurma kuralları
+b1-grin,B1,GRIN,noun,G,STARTS,He had a big grin on his face after the game.,"yüzde beliren geniş, neşeli gülümseme"
+b1-handmade,B1,HANDMADE,adj,H,STARTS,She sells handmade bags.,elle yapılmış
+b1-hook,B1,HOOK,noun,H,STARTS,Hang your coat on the hook.,bir şeyi asmaya yarayan kıvrık metal çubuk
+b1-hopeful,B1,HOPEFUL,adj,H,STARTS,We are hopeful about the result.,"iyi bir sonuç bekleyen, umutlu"
+b1-hygiene,B1,HYGIENE,noun,H,STARTS,Good hygiene stops germs.,sağlığı korumak için temizliğe dikkat etme
+b1-identity,B1,IDENTITY,noun,I,STARTS,The police checked his identity card.,bir kişinin kim olduğunu gösteren kimlik
+b1-independent,B1,INDEPENDENT,adj,I,STARTS,She wants to be independent from her parents.,"başkasına bağlı olmayan, bağımsız"
+b1-intention,B1,INTENTION,noun,I,STARTS,I have no intention of leaving.,bir şeyi yapmaya yönelik niyet
+b1-item,B1,ITEM,noun,I,STARTS,Each item in the shop costs one pound.,listedeki ya da satıştaki tek bir ürün
+b1-enjoyable,B1,ENJOYABLE,adj,J,CONTAINS,It was an enjoyable evening.,"keyif veren, zevkli"
+b1-jasmine,B1,JASMINE,noun,J,STARTS,The garden smells of jasmine in summer.,beyaz ve çok güzel kokulu bir çiçek
+b1-jaw,B1,JAW,noun,J,STARTS,He hit his jaw on the table.,"ağzın alt bölümünü oluşturan kemik, çene"
+b1-marketing,B1,MARKETING,noun,K,CONTAINS,She works in marketing.,ürünlerin tanıtılıp satılması işi
+b1-skeleton,B1,SKELETON,noun,K,CONTAINS,The museum has a dinosaur skeleton.,vücudu oluşturan kemiklerin bütünü
+b1-talkative,B1,TALKATIVE,adj,K,CONTAINS,My little brother is very talkative.,çok konuşan
+b1-laughter,B1,LAUGHTER,noun,L,STARTS,The room was full of laughter.,gülen insanların çıkardığı ses
+b1-literature,B1,LITERATURE,noun,L,STARTS,She studies English literature.,"roman, şiir ve oyunlardan oluşan edebiyat"
+b1-loose,B1,LOOSE,adj,L,STARTS,These trousers are too loose.,"sıkı olmayan, bol"
+b1-loyal,B1,LOYAL,adj,L,STARTS,A dog is a loyal friend.,"bağlı, ihanet etmeyen"
+b1-manner,B1,MANNER,noun,M,STARTS,He spoke in a friendly manner.,"birinin davranış ya da konuşma tarzı, tavır"
+b1-minister,B1,MINISTER,noun,M,STARTS,The minister spoke on television.,"hükümette bir bakanlığı yöneten kişi, bakan"
+b1-myth,B1,MYTH,noun,M,STARTS,The myth tells about a brave hero.,tanrı ve kahramanları anlatan eski öykü
+b1-nasty,B1,NASTY,adj,N,STARTS,This medicine has a nasty taste.,"tadı, kokusu ya da davranışı iğrenç (sıfat)"
+b1-nearby,B1,NEARBY,adv,N,STARTS,"Is there an ATM or a pharmacy nearby, please?",yakın bir yerde (zarf; ardından isim almaz)
+b1-necktie,B1,NECKTIE,noun,N,STARTS,He wore a red necktie to the interview.,gömleğin yakasına bağlanan uzun şerit
+b1-novelist,B1,NOVELIST,noun,N,STARTS,The novelist signed my book.,roman yazan kişi
+b1-offline,B1,OFFLINE,adj,O,STARTS,My computer is offline now.,internete bağlı olmayan
+b1-orchard,B1,ORCHARD,noun,O,STARTS,They pick apples in the orchard.,meyve ağaçlarının dikildiği bahçe
+b1-organisation,B1,ORGANIZATION,noun,O,STARTS,She works for a big organization.,belli bir amaçla kurulmuş kuruluş
+b1-outline,B1,OUTLINE,noun,O,STARTS,Write an outline before your essay.,bir konunun kısa taslağı
+b1-palm,B1,PALM,noun,P,STARTS,She held the coin in her palm.,elin iç yüzü
+b1-peaceful,B1,PEACEFUL,adj,P,STARTS,The village is quiet and peaceful.,"huzurlu, sessiz ve sakin"
+b1-press,B1,PRESS,noun,P,STARTS,The press was waiting outside.,gazete ve dergiler; basın
+b1-purpose,B1,PURPOSE,noun,P,STARTS,What is the purpose of your visit?,bir şeyin yapılma amacı
+a2-require,B1,REQUIRE,verb,Q,CONTAINS,This job will require good English.,bir şeyin gerekli olmasını istemek
+b1-quit,B1,QUIT,verb,Q,STARTS,He wants to quit smoking.,bir işi veya alışkanlığı bırakmak
+b1-quote,B1,QUOTE,verb,Q,STARTS,The writer likes to quote famous poets.,bir kişinin sözlerini aynen aktarmak
+b1-refund,B1,REFUND,noun,R,STARTS,I asked for a refund.,alınan ürün iade edilince geri verilen para
+b1-release,B1,RELEASE,verb,R,STARTS,They will release the film in June.,serbest bırakmak veya yayımlamak
+b1-rhythm,B1,RHYTHM,noun,R,STARTS,I love the rhythm of this song.,müzikteki düzenli vuruş akışı
+b1-routine,B1,ROUTINE,noun,R,STARTS,My morning routine starts at seven.,her gün tekrarlanan alışkanlıklar
+b1-signal,B1,SIGNAL,noun,S,STARTS,I cannot get a signal on my phone here.,haber veren işaret veya sinyal
+b1-software,B1,SOFTWARE,noun,S,STARTS,This software is free to download.,bilgisayarda çalışan programlar
+b1-suggest,B1,SUGGEST,verb,S,STARTS,I suggest we take a taxi.,"bir fikri öne sürmek, önermek"
+b1-summary,B1,SUMMARY,noun,S,STARTS,Write a short summary of the story.,bir konunun kısa özeti
+b1-surface,B1,SURFACE,noun,S,STARTS,The surface of the table is wet.,bir şeyin dış yüzü
+b1-surround,B1,SURROUND,verb,S,STARTS,Mountains surround the village.,bir şeyin her yanını çevrelemek
+b1-teamwork,B1,TEAMWORK,noun,T,STARTS,Good teamwork helped us win the game.,bir hedef için birlikte çalışma
+b1-teenage,B1,TEENAGE,adj,T,STARTS,He has two teenage daughters.,ergenlik çağındaki gençlere ait
+b1-threat,B1,THREAT,noun,T,STARTS,The storm is a threat to the village.,zarar verme ihtimali olan tehlike
+b1-trade,B1,TRADE,noun,T,STARTS,Trade between the two countries is growing.,ülkeler veya şirketler arasında mal alım satımı
+b1-dumpling,B1,DUMPLING,noun,U,CONTAINS,She put one dumpling in each bowl of soup.,"içi dolgulu küçük hamur parçası, mantı gibi"
+b1-unlikely,B1,UNLIKELY,adj,U,STARTS,It is unlikely that it will snow today.,gerçekleşmesi pek mümkün olmayan
+b1-unnecessary,B1,UNNECESSARY,adj,U,STARTS,Do not buy unnecessary things.,"gerekli olmayan, lüzumsuz"
+b1-upload,B1,UPLOAD,verb,U,STARTS,I will upload the photos tonight.,dosyayı internete yüklemek
+a2-vote,B1,VOTE,verb,V,STARTS,Everyone can vote at eighteen.,seçimde tercihini belirtmek
+b1-reserve,B1,RESERVE,verb,V,CONTAINS,I want to reserve a table for four.,önceden yer ayırtmak
+b1-vegetarian,B1,VEGETARIAN,noun,V,STARTS,My sister is a vegetarian.,et yemeyen kişi
+b1-vocabulary,B1,VOCABULARY,noun,V,STARTS,I want to improve my English vocabulary.,bir dilde bilinen sözcüklerin tamamı
+b1-wealthy,B1,WEALTHY,adj,W,STARTS,A wealthy family lives next door.,"çok parası olan, varlıklı"
+b1-weekly,B1,WEEKLY,adj,W,STARTS,We have a weekly meeting on Mondays.,haftada bir olan
+b1-witch,B1,WITCH,noun,W,STARTS,The witch in the story had a black cat.,"masallarda süpürgeyle uçan, büyü yapan kadın"
+b1-workout,B1,WORKOUT,noun,W,STARTS,I do a short workout every morning.,vücut çalıştırma egzersizi
+a2-exchange,B1,EXCHANGE,verb,X,CONTAINS,Can I exchange this shirt for a bigger one?,karşılıklı değiş tokuş etmek
+b1-boxer,B1,BOXER,noun,X,CONTAINS,The boxer trained every morning.,yumruk yumruğa dövüşen sporcu
+b1-exist,B1,EXIST,verb,X,CONTAINS,Do ghosts really exist?,var olmak
+b1-display,B1,DISPLAY,verb,Y,CONTAINS,The shop will display the new shoes in the window.,bir şeyi herkesin görebileceği şekilde sergilemek
+b1-playful,B1,PLAYFUL,adj,Y,CONTAINS,Our puppy is very playful.,"oyun oynamayı seven, neşeli ve haylaz"
+b1-syrup,B1,SYRUP,noun,Y,CONTAINS,He poured maple syrup on his pancakes.,krepin üstüne dökülen tatlı yapışkan sıvı
+b1-blizzard,B1,BLIZZARD,noun,Z,CONTAINS,The blizzard closed all the roads.,çok şiddetli kar fırtınası
+b1-emphasize,B1,EMPHASIZE,verb,Z,CONTAINS,The teacher likes to emphasize reading.,bir noktaya özel önem verip vurgulamak
