@@ -1,6 +1,6 @@
 # Clue language picker: onboarding step 1 + settings sheet
 
-Status: **DESIGN rev 2 (2026-12-09), owner delegated the design; not implemented.** Part of the "English clues"
+Status: **DESIGN rev 3 (2026-12-09), owner delegated the design; not implemented (Phase 2C-2).** Part of the "English clues"
 milestone (`docs/plans/GLOBAL-PLAN-tr.md`, ADR to follow).
 
 | File | What |
@@ -75,8 +75,9 @@ Colors in these HTML files are the `LexiTheme` token hex values (`tokens.md`), n
   then alphabetical by endonym. The list scrolls inside the sheet when long.
 - Selecting a row stores the setting immediately, updates the preview, keeps the sheet open.
 - The list shows available languages only: no "coming soon" languages anywhere (onboarding, settings, sheet).
-- Stored language not available (a release build without it): the same sheet opens over Home with one extra note line
-  (copy: NEEDS DESIGN, Phase 2C), not the whole onboarding. Closed without a choice, the app stores the
+- Stored language not available (a release build without it): the same sheet opens over Home, not the whole
+  onboarding, with one extra note line between the title row and the preview: `bodyStrong15` `ink`, `white` box,
+  border 2 `ink`, padding 10×12 (copy `clue_lang_unavailable_note` in §5). Closed without a choice, the app stores the
   relevant-language pick (device language if available, else the target language, else the first available;
   `resolveClueLanguage`).
 - Note `caption13` `inkMuted`: "Bir sonraki çarktan itibaren geçerli." / "Applies from your next wheel." plus, only when
@@ -101,6 +102,8 @@ Exam packs and other content tied to a country are filtered by their own `clue_l
 | `settings_clue_sheet_title` / `settings_clue_available` | İpucu dili / MEVCUT DİLLER | Clue language / AVAILABLE LANGUAGES |
 | `settings_clue_sheet_note` | Bir sonraki çarktan itibaren geçerli. | Applies from your next wheel. |
 | `settings_accent` | Aksan | Accent |
+| `clue_lang_unavailable_note` | İpucu dilin bu sürümde yok. Oynamaya devam etmek için bir dil seç. | Your clue language isn't in this version. Pick one to keep playing. |
+| `settings_clue_sheet_pack_note` (`%1$s` pack title, `%2$s` language name in UI language) | %1$s paketi %2$s ipuçlarıyla oynanır. | The %1$s pack is played with %2$s clues. |
 
 Language endonyms come from one table in code (`LanguageNames`, `core:domain`: codes and endonyms only, proper names,
 not translations). The name in the UI language ("İngilizce", "Turkish") is a string resource `language_name_<code>`
