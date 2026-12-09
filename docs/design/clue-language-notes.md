@@ -112,4 +112,5 @@ every "-ca/-ce" name; check each new language).
 
 ## 6. Release gating
 Until a second clue language passes coverage for every shipped level, release builds keep today's settings row and
-onboarding step 1; the new UI is behind a feature flag, on in debug builds.
+onboarding step 1; the new UI shows only when the build offers at least two clue languages (no flag; dev languages come from
+`FeatureFlags.devClueLanguages`).

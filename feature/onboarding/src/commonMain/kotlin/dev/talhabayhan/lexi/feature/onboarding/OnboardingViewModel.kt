@@ -51,6 +51,9 @@ internal class OnboardingViewModel(
     private val loadClueChoices: LoadClueLanguageChoices,
     private val savedState: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
+    /** The content read for the picker failed: step 1 is today's page and finishing stores the rule's language. */
+    private var choicesUnread = false
+
     private val mutableState = MutableStateFlow(
         OnboardingUiState(
             currentStep = restoredStep(),
@@ -186,6 +189,7 @@ internal class OnboardingViewModel(
             throw e
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
             crashReporter.recordException(e, "clue languages not read")
+            choicesUnread = true
             ClueStepState.Legacy
         }
         mutableState.update { it.copy(clueStep = step) }
@@ -205,10 +209,26 @@ internal class OnboardingViewModel(
         updatePicker { it.copy(selected = language) }
     }
 
-    /** Stores the picker's choice (nothing for today's step 1, or before the content was read). */
+    /**
+     * Stores the picker's choice (nothing for today's step 1 or before the content was read). When the picker could not
+     * be built because the content read failed, the language the relevant-language rule picks is stored instead:
+     * onboarding done with nothing stored would read as Turkish for good.
+     */
     private suspend fun storeClueLanguage() {
-        val picker = state.value.clueStep as? ClueStepState.Picker ?: return
-        settings.update { it.copy(clueLanguage = picker.selected) }
+        val picker = state.value.clueStep as? ClueStepState.Picker
+        if (picker != null) {
+            settings.update { it.copy(clueLanguage = picker.selected) }
+        } else if (choicesUnread) {
+            val rule = try {
+                clueLanguages.current()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                crashReporter.recordException(e, "clue language not resolved")
+                return
+            }
+            settings.update { it.copy(clueLanguage = it.clueLanguage ?: rule) }
+        }
     }
 
     private fun storeClueLanguageInBackground() {

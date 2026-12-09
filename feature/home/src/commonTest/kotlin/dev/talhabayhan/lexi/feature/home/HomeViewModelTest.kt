@@ -16,6 +16,7 @@ import dev.talhabayhan.lexi.core.domain.reminder.PermissionStatus
 import dev.talhabayhan.lexi.core.domain.reminder.ReminderPrePromptPolicy
 import dev.talhabayhan.lexi.core.domain.reminder.ShouldShowReminderPrePrompt
 import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
+import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
 import dev.talhabayhan.lexi.core.domain.session.DailyResult
 import dev.talhabayhan.lexi.core.domain.session.SessionResult
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
@@ -42,6 +43,7 @@ import dev.talhabayhan.lexi.core.testing.FakeShareService
 import dev.talhabayhan.lexi.core.testing.FakeStreakRepository
 import dev.talhabayhan.lexi.core.testing.testAlphabetPool
 import dev.talhabayhan.lexi.core.testing.testExamPack
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
@@ -101,10 +103,11 @@ class HomeViewModelTest {
     private fun viewModel(
         clueRepository: ClueLanguageRepository = clueLanguages,
         choices: LoadClueLanguageChoices = loadClueChoices,
+        settingsRepository: SettingsRepository = settings,
     ): HomeViewModel = HomeViewModel(
         progress = progress,
         sessions = sessions,
-        settings = settings,
+        settings = settingsRepository,
         getDailyWheel = getDailyWheel,
         daily = daily,
         appClock = clock,
@@ -130,13 +133,17 @@ class HomeViewModelTest {
         }
     }
 
-    private fun unavailableViewModel(available: List<ClueLanguage>): HomeViewModel {
+    private fun unavailableViewModel(
+        available: List<ClueLanguage>,
+        settingsRepository: SettingsRepository = settings,
+    ): HomeViewModel {
         val repository = storedLanguageRepository(available)
         cards.cluesByLanguage[ClueLanguage.TR to ClueLanguageRepository.SAMPLE_CARD] = "yemek pişirilen ev bölümü"
         cards.cluesByLanguage[ClueLanguage.EN to ClueLanguageRepository.SAMPLE_CARD] = "the room where you cook food"
         return viewModel(
             repository,
             LoadClueLanguageChoices(repository, cards, examPacks, DeviceLanguage { "tr-TR" }, FeatureFlags()),
+            settingsRepository,
         )
     }
 
@@ -169,6 +176,42 @@ class HomeViewModelTest {
         // The device language (tr-TR) wins over the order of the build's list.
         assertEquals(ClueLanguage.TR, settings.settings.value.clueLanguage)
         assertNull(viewModel.state.value.unavailableClueLanguage)
+    }
+
+    @Test
+    fun `a quick close after a pick does not overwrite the pick`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = de) }
+        val release = CompletableDeferred<Unit>()
+        val store = settings
+        // A store that is still writing when the player taps the scrim.
+        val slow = object : SettingsRepository by store {
+            override suspend fun update(transform: (Settings) -> Settings) {
+                release.await()
+                store.update(transform)
+            }
+        }
+        val viewModel = unavailableViewModel(listOf(ClueLanguage.TR, ClueLanguage.EN), slow)
+
+        viewModel.onIntent(HomeIntent.ChooseClueLanguage(ClueLanguage.EN))
+        viewModel.onIntent(HomeIntent.CloseClueSheet)
+        release.complete(Unit)
+
+        assertEquals(ClueLanguage.EN, settings.settings.value.clueLanguage)
+        assertNull(viewModel.state.value.unavailableClueLanguage)
+    }
+
+    @Test
+    fun `a failed store keeps the sheet open to try again`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = de) }
+        val failing = object : SettingsRepository by settings {
+            override suspend fun update(transform: (Settings) -> Settings) = error("disk full")
+        }
+        val viewModel = unavailableViewModel(listOf(ClueLanguage.TR, ClueLanguage.EN), failing)
+
+        viewModel.onIntent(HomeIntent.ChooseClueLanguage(ClueLanguage.EN))
+
+        assertNotNull(viewModel.state.value.unavailableClueLanguage)
+        assertEquals(de, settings.settings.value.clueLanguage)
     }
 
     @Test

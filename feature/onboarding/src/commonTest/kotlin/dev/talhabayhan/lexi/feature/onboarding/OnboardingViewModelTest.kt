@@ -487,6 +487,34 @@ class OnboardingViewModelTest {
     }
 
     @Test
+    fun `finishing after a failed content read stores the language the rule picks and not Turkish by default`() =
+        runTest {
+            twoLanguages()
+            clueLanguages.current = ClueLanguage.EN
+            cards.failing = true
+            val vm = viewModel()
+            assertEquals(ClueStepState.Legacy, vm.state.value.clueStep)
+
+            vm.onIntent(OnboardingIntent.Skip)
+
+            assertEquals(ClueLanguage.EN, settings.settings.value.clueLanguage)
+            assertTrue(onboarding.onboardingCompleted.first())
+        }
+
+    @Test
+    fun `a failed content read never overwrites an already stored language`() = runTest {
+        twoLanguages()
+        settings.update { it.copy(clueLanguage = ClueLanguage.TR) }
+        clueLanguages.current = ClueLanguage.EN
+        cards.failing = true
+        val vm = viewModel()
+
+        vm.onIntent(OnboardingIntent.Skip)
+
+        assertEquals(ClueLanguage.TR, settings.settings.value.clueLanguage)
+    }
+
+    @Test
     fun `a Turkish device sees Turkish selected and English while an English device only English`() = runTest {
         twoLanguages()
 

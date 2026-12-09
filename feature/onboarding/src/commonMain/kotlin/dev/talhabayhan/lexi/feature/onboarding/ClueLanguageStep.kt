@@ -75,6 +75,8 @@ internal fun ClueLanguageStepContent(
 ) {
     val cards = step.choices.cards(step.selected)
     val single = cards.size == 1
+    // "Find each English word from a short definition" only fits the answer language's card.
+    val targetOnly = single && cards.single().isTarget
     val moreLanguages = step.choices.hasMoreThan(cards)
     // The sheet is modal: screen readers can't reach the page behind it.
     BoxWithConstraints(
@@ -93,7 +95,7 @@ internal fun ClueLanguageStepContent(
                 if (single) Res.string.onboarding_clue_title_single else Res.string.onboarding_clue_title_choice,
             ),
             body = stringResource(
-                if (single) Res.string.onboarding_clue_body_single else Res.string.onboarding_clue_body_choice,
+                if (targetOnly) Res.string.onboarding_clue_body_single else Res.string.onboarding_clue_body_choice,
             ),
             onSkip = { onIntent(OnboardingIntent.Skip) },
             topStart = { StepIndicators(step = 1) },

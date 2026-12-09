@@ -78,6 +78,26 @@ class ClueLanguageStepBehaviourTest {
     }
 
     @Test
+    @Config(qualifiers = "en-w390dp-h844dp-xhdpi")
+    fun `a single card that is not the answer language keeps the generic body`() = runComposeUiTest {
+        val fr = ClueLanguage("fr")
+        setContent { LexiTheme(reducedMotion = true) { OnboardingScreen(state(fr), onIntent = {}) } }
+
+        // "From a short definition" would sit above a French clue; the generic "from this clue" fits any card.
+        onNodeWithText("You'll find each English word from this clue. You can change it any time.").assertExists()
+    }
+
+    @Test
+    @Config(qualifiers = "en-w390dp-h844dp-xhdpi")
+    fun `the single answer-language card says it is a short definition`() = runComposeUiTest {
+        val single = ClueLanguageChoices(choices.all, relevant = listOf(en))
+        setContent { LexiTheme(reducedMotion = true) { OnboardingScreen(state(en, single), onIntent = {}) } }
+
+        onNodeWithText("You'll find each English word from a short definition. You can change this any time.")
+            .assertExists()
+    }
+
+    @Test
     fun `the preview is hidden from screen readers`() = runComposeUiTest {
         setContent { LexiTheme(reducedMotion = true) { OnboardingScreen(state(), onIntent = {}) } }
 

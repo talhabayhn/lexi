@@ -173,17 +173,21 @@ internal class HomeViewModel(
         }
     }
 
-    /** Stores [language] as the clue language, closes the sheet and reads what depends on it again. */
-    private fun storeClueLanguage(language: ClueLanguage) {
+    /**
+     * Stores [language] as the clue language and reads what depends on it again. The open [offer] is taken at once, so a
+     * quick second tap (a row, then the scrim) cannot start a second write that lands last; a failed write puts it back
+     * to try again.
+     */
+    private fun storeClueLanguage(language: ClueLanguage, offer: UnavailableClueLanguage? = null) {
+        mutableState.update { it.copy(unavailableClueLanguage = null) }
         viewModelScope.launch {
             try {
                 settings.update { it.copy(clueLanguage = language) }
-                mutableState.update { it.copy(unavailableClueLanguage = null) }
                 loadExamPackTitles()
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                // The sheet stays open to try again.
+                mutableState.update { it.copy(unavailableClueLanguage = offer) }
             }
         }
     }
@@ -310,11 +314,13 @@ internal class HomeViewModel(
 
             is HomeIntent.ChooseClueLanguage -> {
                 val offer = mutableState.value.unavailableClueLanguage
-                if (offer != null && offer.choices.choice(intent.language) != null) storeClueLanguage(intent.language)
+                if (offer != null && offer.choices.choice(intent.language) != null) {
+                    storeClueLanguage(intent.language, offer)
+                }
             }
 
             HomeIntent.CloseClueSheet ->
-                mutableState.value.unavailableClueLanguage?.let { storeClueLanguage(it.fallback) }
+                mutableState.value.unavailableClueLanguage?.let { storeClueLanguage(it.fallback, it) }
         }
     }
 
