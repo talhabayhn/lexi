@@ -19,10 +19,10 @@ content/blocklist.txt                   │                                  (bu
   all six before v1.0 release).
 - Production flow: open word lists → AI drafts Turkish clues/examples → **human review** (product owner) →
   CSV → compiler validation → playtest.
-- **Other clue languages (ADR 0022, after v1.0):** `content/clues/<lang>/*.csv` keyed by card `id` (clue, example
-  translation) → AI draft from the English answer + example (not from the Turkish clue) → **native-speaker review**
-  per batch (same clue rules as §2) → compiler validates per language (coverage, length, answer leak, blocklist).
-  A language ships only when its coverage check passes for every shipped level.
+- **Other clue languages (ADR 0022, ADR 0029):** `content/clues/<lang>/<level>/*.csv` keyed by card `id` → draft from
+  the English answer + example → QA pipeline (§2 "Clue standard (EN)") → compiler validates per language (coverage,
+  length, answer leak, blocklist). A language ships only when its coverage check passes for every shipped level.
+  Exception for English (ADR 0029): the drafter also sees `clue_tr`, only to pin the sense, never to translate it.
 - **Exam packs live in `content/exam-packs/`** (owner decision 2026-10, replaces the earlier private-repo plan; the
   repo goes private before release). The compiler and the app build (`generateContentDb`) read them by default;
   `--packs <dir>` or env `LEXI_PACKS_DIR` override it (the flag wins; `--packs none` compiles without packs). Format,
@@ -88,7 +88,7 @@ level-wheel/category query must filter `pack_only = 0`, and they are reachable o
 | `tags` | `a|b` | optional (e.g. `false-friend`, `exam:lgs`; `sensitive`/`mature` keep a card out of reminder notifications) |
 | `category` | category id | must exist in `content/categories.csv` (§4) |
 
-Level comes from the folder name (`A1`, `A2`, `B1`, `B2`, `C1`, `NAT`). See `content/cards/A1/sample.csv`. Clues for other languages (v2) go in `content/clues/<lang>/…` keyed by `id`.
+Level comes from the folder name (`A1`, `A2`, `B1`, `B2`, `C1`, `NAT`). See `content/cards/A1/sample.csv`. Clues for other languages go in `content/clues/<lang>/<level>/…` keyed by `id` ("Clue standard (EN)" below).
 
 ### Clue & example rules (owner review, apply to every batch)
 - **No other answer in examples:** `example_en` must not contain any other answer of the same level as a whole
@@ -115,6 +115,35 @@ A clue is judged on the card's answer, `pos` and the sense used in `example_en`.
 - **d) Fit:** the clue matches `pos` (verb → "…mak/…mek", adj → quality, adv → manner/time) and the sense in `example_en`.
 - **e) Level wording:** A1–A2 clues use only A1–A2 Turkish vocabulary and short sentences; B2+ may use a definition.
 - **f) Leak rules** (§3 "Clue leak", blocklist) stay unchanged.
+
+### Clue standard (EN) (ADR 0029; planned, compiler support is ROADMAP 1.2 Phase 2)
+File format: `content/clues/<lang>/<level>/*.csv`, columns `id,clue,example_translation`, keyed by card `id`. For `en`
+(clue language = target language) `example_translation` is empty and the app hides the translation line.
+**Card `a1-kitchen` must exist in every clue language** (the picker preview reads it; part of coverage).
+- Learner's-dictionary style, ≤ 60 chars (`MAX_CLUE_LENGTH`), a definition, not a sentence ("a large animal with a trunk").
+- Fits `pos`: verbs start with "to …"; nouns with "a/an/the …" (uncountables directly); adjectives describe a quality
+  ("…ing", "having …").
+- Never contains the answer or its word family (stem, -s/-es/-ed/-ing/-er/-ly/-ness/-tion, compounds); for
+  phrasal verbs and idioms none of the parts ("give up": neither "give" nor "up").
+- **Defining vocabulary:** A1–A2 clues use only A1 words; B1–B2 only words below the card's level; C1–NAT words up
+  to B2 (our own level lists; function words free).
+- Same sense as `clue_tr` and `example_en`; no duplicate clue within a level.
+- Culturally neutral: no brands, people, politics or religion (same as TR). US spelling and usage.
+- Original text only: no copying from Oxford, Cambridge, Merriam-Webster, Collins, Longman; no Wiktionary or WordNet.
+
+**QA pipeline** (batches of ~100 cards; levels in the order B1 → A2 → B2 → A1 → C1 → NAT):
+1. Draft (`content-curator`): answer, `pos`, `example_en`, `clue_tr` (sense only).
+2. Automated checks: length, family/stem leak, defining vocabulary, duplicates, adversarial solver (clue + letter +
+   length only; a different valid word flags the card for the referee).
+3. Editor pass (separate session, sees rules + sense): approve / fix with suggestion / reject per card.
+4. Blind solver (never saw draft or answer; preferably a different model family): clue + letter + length only.
+5. Referee for cards where 3 and 4 disagree or a fix is proposed; final text + rationale in
+   `docs/content-review/EN-*.md`.
+- Batch accepted when all automated checks pass, the editor approves and the blind solver finds the answer; more than
+  10 % blind-solver failures ⇒ the batch is rewritten.
+- **Pilot gate** (first 100 B1 cards, before series production): blind solver correct ≥ 90 %, editor rejects ≤ 10 %,
+  leaks 0, ≤ 2 "odd" cards in the owner's 20-card sample. Otherwise fix the rules and repeat the pilot.
+- A fixed 50-card golden set is re-run on every rule change; the pipeline must not get worse on it.
 
 ## 3. Validation (compiler fails the build on any error)
 - unique `id`; answer charset & length; rule consistency with `letter`; clue doesn't contain the answer (case/

@@ -29,6 +29,8 @@ exact defaults.
   (only answered cards — correct, wrong, passed — get a `lastSeenMs`, §10) and the clock, passed in (never read
   inside the generator), so the same seed + the same history give the same wheel; saved games store their cards,
   so resuming never regenerates.
+- Clue language (planned, ADR 0029): a wheel uses the clue language set when it starts. Changing it in Settings
+  applies from the next wheel; a saved game keeps the language it started with. The engine never sees the language.
 - Rotation (owner decision: heavy players saw the same cards within days): a letter's cards are all shown
   before any of them repeats (within the `STARTS`/`CONTAINS` rule above: `CONTAINS` cards still come only when no
   eligible `STARTS` card is left); after that a card comes back only once at least `max(pool − 3, 1)` other cards

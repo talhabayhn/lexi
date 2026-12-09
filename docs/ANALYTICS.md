@@ -42,6 +42,10 @@ The event list is closed: a new event or parameter is added here first, then to 
 | `worst_frame` | string | longest frame of the transition: `le_16` (≤ 16.7 ms, one 60 Hz vsync), `le_24`, `le_33` (≤ 33.4 ms), `le_50`, `le_100`, `gt_100` |
 | `motion_tier` | string | `full`, `lite`, `minimal` (the video flow's tier when the transition ended) |
 | `first_launch_of_version` | int | `1` on the first launch of the running app version (the launch with the hidden warm-up), else `0` |
+| `clue_lang` | string | **Planned (ADR 0029), not sent yet.** Clue language code of the wheel / chosen in onboarding: `tr`, `en` (later more ISO 639-1 codes). Added to `game_start`, `game_finish`, `onboarding_complete` |
+
+**Planned (ADR 0029): user property `clue_lang`** (same values) set whenever the clue language is stored, so every
+event can be split by clue language. An enum code like `level`: no new data type, no Data safety / App Privacy change.
 
 ## Crash reporting
 - Uncaught crashes are reported by Crashlytics itself. On iOS an uncaught Kotlin exception is also recorded with its
