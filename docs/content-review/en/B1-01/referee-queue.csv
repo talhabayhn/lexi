@@ -1,0 +1,14 @@
+id,reasons
+a2-judge,editor:fix
+b1-advertise,solver:also_fits
+b1-alcohol,editor:fix
+b1-backyard,editor:fix
+b1-bookcase,editor:fix
+b1-comedy,editor:fix
+b1-enquire,solver:also_fits
+b1-entertain,editor:fix
+b1-gain,solver:also_fits
+b1-judgement,editor:reject
+b1-librarian,editor:fix
+b1-reaction,editor:fix
+b1-worth,editor:fix
