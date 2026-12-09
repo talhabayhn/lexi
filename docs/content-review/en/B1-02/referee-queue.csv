@@ -1,0 +1,7 @@
+id,reasons
+b1-freezing,editor:fix
+b1-handshake,editor:fix
+b1-major,editor:fix
+b1-massive,editor:fix
+b1-shame,solver:wrong
+b1-variety,solver:wrong
