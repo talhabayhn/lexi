@@ -229,9 +229,9 @@ passes coverage.
 ## New target languages (EN→FR, FR→FR, …; own ADR, after EN→EN is proven)
 - [ ] Same app, course model; alphabet, keyboard, letter rules, normalisation, TTS, word lists; prefixed card ids
 
-## v1.1 — Online rooms (`MULTIPLAYER.md`)
+## Later — Online rooms (`MULTIPLAYER.md`)
 Design online screens → Supabase project & RLS → anonymous auth + nickname → `SupabaseRealtimeTransport` →
 rooms (create/join/lobby) → online Duel → Race (+ level handicap) → reconnect → load test with 8 clients.
 
-## v1.2
+## Later — Social (teams, async challenges, achievements, cloud backup)
 Teams, async challenge links, achievements, cloud backup.
