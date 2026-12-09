@@ -182,4 +182,27 @@ class ClueLanguageStepBehaviourTest {
         assertEquals(listOf<OnboardingIntent>(OnboardingIntent.CloseClueSheet), intents)
         assertFalse(dispatcher.hasEnabledCallbacks())
     }
+
+    @Test
+    fun `system back on the level test intro sends back and with nothing open it is left to the system`() =
+        runComposeUiTest {
+            val intents = mutableListOf<OnboardingIntent>()
+            val dispatcherOf = { (this as AndroidComposeUiTest<*>).activity!!.onBackPressedDispatcher }
+            var state by mutableStateOf(OnboardingUiState(currentStep = OnboardingStep.LevelTestIntro))
+            setContent {
+                LexiTheme(reducedMotion = true) {
+                    OnboardingBackHandling(state) { intents += it }
+                }
+            }
+            val dispatcher = dispatcherOf()
+
+            assertTrue(dispatcher.hasEnabledCallbacks())
+            runOnUiThread { dispatcher.onBackPressed() }
+            waitForIdle()
+            assertEquals(listOf<OnboardingIntent>(OnboardingIntent.Back), intents)
+
+            state = OnboardingUiState(currentStep = OnboardingStep.Step2)
+            waitForIdle()
+            assertFalse(dispatcher.hasEnabledCallbacks())
+        }
 }
