@@ -88,6 +88,7 @@ iOS: open `iosApp/iosApp.xcodeproj` in Xcode and run. (Update this section if ta
 4. UI: record Roborazzi screenshot and compare side-by-side with the design PNG; fix differences.
 5. Run `./gradlew build` before declaring done; update ROADMAP checkbox and docs if behavior changed.
 6. Commit with Conventional Commits (`feat(game): …`). Never commit secrets (`local.properties`, keys).
+7. Prefer testing on a real device with a local Release build before cutting a TestFlight/Play build (`docs/LOCAL-DEVICE-TEST.md`).
 
 ### Git workflow (details in `docs/CONVENTIONS.md` § Git)
 
@@ -103,6 +104,10 @@ iOS: open `iosApp/iosApp.xcodeproj` in Xcode and run. (Update this section if ta
 - Don't enable or suggest branch protection that requires PRs.
 - After each ROADMAP task group, give the product owner a short Turkish status: what landed, what is next,
   anything that needs their action (e.g. a Mac check).
+
+### Release batching
+
+Do not cut a TestFlight / Play build after every task. Accumulate finished work and cut one build per batch. Agents never tag or bump the version on their own: when a batch is done (code-reviewer APPROVE, CI green on main), report "release candidate ready" with the list of changes and wait for the owner's explicit "GO RELEASE". Production publishing stays in the store consoles (owner only).
 
 ### Decisions and docs
 

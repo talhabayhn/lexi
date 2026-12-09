@@ -5,6 +5,10 @@ plugins {
 
 kotlin {
     sourceSets {
+        commonMain.dependencies {
+            // System back closes the mode / time dialog (as the game screen's back handler).
+            implementation(libs.androidx.navigationevent.compose)
+        }
         getByName("androidHostTest").dependencies {
             implementation(libs.junit)
             implementation(libs.robolectric)
@@ -12,6 +16,10 @@ kotlin {
             implementation(libs.roborazzi.compose)
             implementation(libs.compose.uiTest)
             implementation(libs.androidx.compose.uiTestManifest)
+        }
+        // Pixel tests on the iOS simulator's Skia renderer (CategoryPickerEntranceIosTest), as in :core:designsystem.
+        iosTest.dependencies {
+            implementation(libs.compose.uiTest)
         }
     }
 }

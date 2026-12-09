@@ -19,8 +19,7 @@ import dev.talhabayhan.lexi.feature.game.duel.DuelRoute
 import dev.talhabayhan.lexi.feature.game.duel.DuelSetupRoute
 import dev.talhabayhan.lexi.feature.game.result.ResultRoute
 import dev.talhabayhan.lexi.feature.home.HomeRoute
-import dev.talhabayhan.lexi.feature.levels.CategoriesRoute
-import dev.talhabayhan.lexi.feature.levels.LevelSelectRoute
+import dev.talhabayhan.lexi.feature.levels.picker.CategoryPickerRoute
 import dev.talhabayhan.lexi.feature.notebook.NotebookRoute
 import dev.talhabayhan.lexi.feature.onboarding.OnboardingRoute
 import dev.talhabayhan.lexi.feature.onboarding.result.LevelTestResultRoute
@@ -106,16 +105,30 @@ internal class LexiNavigator(
         navController.popBackStack(OnboardingRoute, inclusive = false)
     }
 
-    fun openLevelSelect(mode: GameMode? = null): Boolean = ifResumed {
-        navigate(if (mode == null) LevelSelectRoute() else LevelSelectRoute(mode)) { launchSingleTop = true }
+    /** Home's play card: "Çarkını seç" on the remembered [level] (video flow). */
+    fun openCategoryPicker(level: Level): Boolean = ifResumed {
+        navigate(CategoryPickerRoute(level)) { launchSingleTop = true }
     }
 
-    fun openCategories(level: Level, mode: GameMode): Boolean = ifResumed {
-        navigate(CategoriesRoute(level, mode)) { launchSingleTop = true }
+    /**
+     * OYNA of the mode / time dialog; [timeSeconds] null = the stored choice (or untimed modes). With [awaitCover]
+     * (the letter morph, #16) the navigation also waits until the ink covers the screen and is dropped if the morph
+     * is cancelled first; [onDropped] runs whenever an accepted start ends without navigating (so the caller can take
+     * its morph down instead of leaving the ink on screen).
+     */
+    fun startGame(
+        level: Level,
+        mode: GameMode,
+        category: CategoryId? = null,
+        timeSeconds: Int? = null,
+        awaitCover: (suspend () -> Boolean)? = null,
+        onDropped: () -> Unit = {},
+    ): Boolean = openGame(GameRoute(level, mode, category, timeSeconds = timeSeconds), awaitCover, onDropped) {
+        launchSingleTop = true
     }
 
-    fun startGame(level: Level, mode: GameMode, category: CategoryId? = null): Boolean =
-        openGame(GameRoute(level, mode, category)) { launchSingleTop = true }
+    /** A game start would be accepted now (the current entry is RESUMED and no game is being prepared). */
+    fun canStartGame(): Boolean = resumedEntry() != null
 
     fun startDaily(): Boolean = openGame(GameRoute.daily()) { launchSingleTop = true }
 
@@ -204,12 +217,19 @@ internal class LexiNavigator(
      * are dropped; it navigates only if the tapped entry is still the current one and RESUMED, otherwise the
      * preparation is discarded. True when the start was accepted.
      */
-    private fun openGame(route: GameRoute, options: NavOptionsBuilder.() -> Unit): Boolean {
+    private fun openGame(
+        route: GameRoute,
+        awaitCover: (suspend () -> Boolean)? = null,
+        onDropped: () -> Unit = {},
+        options: NavOptionsBuilder.() -> Unit,
+    ): Boolean {
         val source = resumedEntry() ?: return false
         startingGame = scope.launch(start = CoroutineStart.UNDISPATCHED) {
             var navigated = false
             try {
                 gamePreparer.prepare(route)
+                // Letter morph: under the ink only; a cancelled morph leaves the dialog's screen as it is.
+                if (awaitCover != null && !awaitCover()) return@launch
                 val current = navController.currentBackStackEntry
                 if (current === source && source.lifecycle.currentState == Lifecycle.State.RESUMED) {
                     navController.navigate(route, options)
@@ -217,7 +237,10 @@ internal class LexiNavigator(
                 }
             } finally {
                 // Also when the host left the composition while preparing.
-                if (!navigated) gamePreparer.discard(route)
+                if (!navigated) {
+                    gamePreparer.discard(route)
+                    onDropped()
+                }
             }
         }
         return true

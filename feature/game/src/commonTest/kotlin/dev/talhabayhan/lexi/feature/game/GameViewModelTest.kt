@@ -211,6 +211,38 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `during the letter morph the game waits for the entrance before its clock starts`() = runTest {
+        val vm = viewModel(routeHandle())
+        vm.onIntent(GameIntent.HoldStart)
+        runCurrent()
+        vm.onIntent(GameIntent.Foreground)
+        assertTrue(vm.state.value.isStarting, "resumed under the ink: not started")
+        assertFalse(vm.state.value.inputEnabled)
+        assertTrue(analytics.events.isEmpty())
+        advance(5_000)
+        assertEquals(180_000L, vm.remainingMs, "no time is charged before the start")
+
+        vm.onIntent(GameIntent.ReleaseStart)
+        assertFalse(vm.state.value.isStarting)
+        assertTrue(vm.state.value.inputEnabled)
+        assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.GameStart(GameMode.CLASSIC, Level.A1)), analytics.events)
+    }
+
+    @Test
+    fun `a release before the screen is resumed starts the game on resume as usual`() = runTest {
+        val vm = viewModel(routeHandle())
+        vm.onIntent(GameIntent.HoldStart)
+        runCurrent()
+        vm.onIntent(GameIntent.ReleaseStart)
+        assertTrue(vm.state.value.isStarting, "not resumed yet")
+        vm.onIntent(GameIntent.ReleaseStart)
+
+        vm.onIntent(GameIntent.Foreground)
+        assertFalse(vm.state.value.isStarting)
+        assertEquals(1, analytics.events.size)
+    }
+
+    @Test
     fun `ticks charge the clock every 100 ms while playing`() = runTest {
         val vm = started()
 
@@ -434,16 +466,16 @@ class GameViewModelTest {
 
     @Test
     fun `the classic time limit comes from the settings`() = runTest {
-        settings.update { it.copy(classicTimeLimitSeconds = 120) }
+        settings.update { it.copy(classicTimeLimitSeconds = 420) }
 
         val vm = started()
 
-        assertEquals(120_000L, vm.remainingMs)
+        assertEquals(420_000L, vm.remainingMs)
     }
 
     @Test
     fun `the daily wheel ignores classic time setting and uses daily limit`() = runTest {
-        settings.update { it.copy(classicTimeLimitSeconds = 120) }
+        settings.update { it.copy(classicTimeLimitSeconds = 420) }
 
         val vm = startedIn(GameMode.DAILY)
 
@@ -451,12 +483,45 @@ class GameViewModelTest {
     }
 
     @Test
-    fun `the hardcore wheel ignores classic time setting and uses hardcore limit`() = runTest {
-        settings.update { it.copy(classicTimeLimitSeconds = 120) }
+    fun `the hardcore wheel takes the chosen time like classic`() = runTest {
+        settings.update { it.copy(classicTimeLimitSeconds = 420) }
 
         val vm = startedIn(GameMode.HARDCORE)
 
+        assertEquals(420_000L, vm.remainingMs)
+    }
+
+    @Test
+    fun `the time of the route wins over the stored choice and an unoffered one is ignored`() = runTest {
+        settings.update { it.copy(classicTimeLimitSeconds = 420) }
+
+        val hardcore = viewModel(gameRoute = GameRoute(Level.A1, GameMode.HARDCORE, timeSeconds = 300)).also {
+            runCurrent()
+            it.onIntent(GameIntent.Foreground)
+        }
+        assertEquals(300_000L, hardcore.remainingMs)
+
+        val classic = viewModel(gameRoute = GameRoute(Level.A1, GameMode.CLASSIC, timeSeconds = 240)).also {
+            runCurrent()
+            it.onIntent(GameIntent.Foreground)
+        }
+        assertEquals(420_000L, classic.remainingMs)
+    }
+
+    @Test
+    fun `a hardcore game saved before the chosen time keeps its fixed limit`() = runTest {
+        settings.update { it.copy(classicTimeLimitSeconds = 420) }
+        val handle = SavedStateHandle(
+            mapOf<String, Any?>("level" to "A1", "mode" to "HARDCORE", GameViewModel.KEY_CLASSIC_LIMIT to 420),
+        )
+
+        val vm = viewModel(handle, gameRoute = GameRoute(Level.A1, GameMode.HARDCORE)).also {
+            runCurrent()
+            it.onIntent(GameIntent.Foreground)
+        }
+
         assertEquals(config.hardcoreTimeLimitSeconds * 1_000L, vm.remainingMs)
+        assertEquals(config.hardcoreTimeLimitSeconds, handle.get<Int>(GameViewModel.KEY_HARDCORE_LIMIT))
     }
 
     @Test

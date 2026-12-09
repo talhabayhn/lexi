@@ -38,6 +38,8 @@ kotlin {
             implementation(libs.koin.compose.viewmodel)
             // Re-plan the reminders on app start/resume (ON_START).
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            // System back cancels the letter morph (video flow #16); the same catalog entry the features use.
+            implementation(libs.androidx.navigationevent.compose)
             // Debug-only speech timing logs (ADR 0015).
             implementation(libs.kermit)
         }
@@ -46,9 +48,17 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.androidx.core.ktx)
         }
+        commonTest.dependencies {
+            // ADR 0027 shared-element spike: Compose UI test on the Android host and the iOS simulator.
+            implementation(libs.compose.uiTest)
+            // Fakes and coroutine test helpers for the splash's first-launch tests (host and iOS simulator).
+            implementation(project(":core:testing"))
+        }
         getByName("androidHostTest").dependencies {
+            implementation(project(":core:testing"))
             implementation(libs.koin.test)
             implementation(libs.robolectric)
+            implementation(libs.androidx.compose.uiTestManifest)
         }
     }
 }

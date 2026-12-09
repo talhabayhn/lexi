@@ -95,6 +95,11 @@ baselineProfile {
 // own callback (applied earlier), which creates them as copies of `release`.
 val benchmarkBuildTypes = setOf("benchmarkRelease", "nonMinifiedRelease")
 androidComponents {
+    // Developer tools (motion tier switch, frame-time graph) live in src/debug; every other build type compiles the
+    // no-op twin in src/nodebug, so release-like builds contain none of it.
+    onVariants { variant ->
+        if (variant.buildType != "debug") variant.sources.kotlin?.addStaticSourceDirectory("src/nodebug/kotlin")
+    }
     finalizeDsl { android ->
         android.buildTypes.matching { it.name in benchmarkBuildTypes }.configureEach {
             signingConfig = android.signingConfigs.getByName("debug")

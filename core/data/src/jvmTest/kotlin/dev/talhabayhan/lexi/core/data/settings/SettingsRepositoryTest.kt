@@ -6,6 +6,8 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import app.cash.turbine.test
 import dev.talhabayhan.lexi.core.domain.game.GameConfig
+import dev.talhabayhan.lexi.core.domain.game.GameMode
+import dev.talhabayhan.lexi.core.domain.model.CategoryId
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.settings.Accent
 import dev.talhabayhan.lexi.core.domain.settings.Settings
@@ -55,7 +57,7 @@ class SettingsRepositoryTest {
             soundEffects = false,
             haptics = false,
             speakOnCorrect = false,
-            classicTimeLimitSeconds = 240,
+            classicTimeLimitSeconds = 300,
             dailyReminder = true,
             reminderMinuteOfDay = 21 * 60 + 30,
             reminderPrePromptAsks = 2,
@@ -68,14 +70,15 @@ class SettingsRepositoryTest {
             duelPlayerNames = listOf("Ayşe", ""),
             duelLevel = Level.B2,
             duelClockSeconds = 420,
+            warmedUpVersionCode = 10102,
         )
 
         repository.settings.test {
             assertEquals(Settings(), awaitItem())
             repository.update { changed }
             assertEquals(changed, awaitItem())
-            repository.update { it.copy(classicTimeLimitSeconds = 120) }
-            assertEquals(changed.copy(classicTimeLimitSeconds = 120), awaitItem())
+            repository.update { it.copy(classicTimeLimitSeconds = 420) }
+            assertEquals(changed.copy(classicTimeLimitSeconds = 420), awaitItem())
         }
     }
 
@@ -108,6 +111,41 @@ class SettingsRepositoryTest {
         val settings = SettingsRepositoryImpl(dataStore, GameConfig(), backgroundScope).settings.first()
 
         assertEquals(listOf("Bir çok uzun", "Can"), settings.duelPlayerNames)
+    }
+
+    @Test
+    fun `classic time stored before the 3-5-7 min options falls back to 3 min`() = runTest {
+        val dataStore = createSettingsDataStore(path, backgroundScope)
+        val repository = SettingsRepositoryImpl(dataStore, GameConfig(), backgroundScope)
+        for (stored in listOf(120, 240)) {
+            dataStore.edit { it[intPreferencesKey("classic_time_limit_seconds")] = stored }
+
+            assertEquals(180, repository.settings.first().classicTimeLimitSeconds, "stored $stored")
+        }
+    }
+
+    @Test
+    fun `an unknown or removed play mode, level or empty category reads as the defaults`() = runTest {
+        val dataStore = createSettingsDataStore(path, backgroundScope)
+        val repository = SettingsRepositoryImpl(dataStore, GameConfig(), backgroundScope)
+        dataStore.edit {
+            it[stringPreferencesKey("play_mode")] = "DUEL"
+            it[stringPreferencesKey("selected_level")] = "Z9"
+            it[stringPreferencesKey("play_category")] = ""
+        }
+
+        val settings = repository.settings.first()
+        assertEquals(GameMode.CLASSIC, settings.playMode)
+        assertEquals(Level.A1, settings.selectedLevel)
+        assertEquals(null, settings.playCategory)
+
+        repository.update {
+            it.copy(selectedLevel = Level.B2, playMode = GameMode.HARDCORE, playCategory = CategoryId("idioms"))
+        }
+        val stored = repository.settings.first()
+        assertEquals(Level.B2, stored.selectedLevel)
+        assertEquals(GameMode.HARDCORE, stored.playMode)
+        assertEquals(CategoryId("idioms"), stored.playCategory)
     }
 
     @Test
