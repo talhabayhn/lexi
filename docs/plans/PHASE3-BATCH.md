@@ -1,0 +1,65 @@
+# Phase 3 batch runbook — English clues after the pilot
+
+One batch = ~100 cards of one level, run by **one** Claude Code session (the orchestrator) that hands each role to a
+subagent with a fresh context. The owner sends one short prompt per batch (§5). Rules: `CONTENT.md` §2 "Clue standard
+(EN)"; pilot results and why the roles exist: `PHASE3-PILOT-KIT.md`, `docs/content-review/EN-B1-pilot.md`.
+
+Level order: B1 → A2 → B2 → A1 → C1 → NAT. Batch names: `<LEVEL>-<nn>` (`B1-01`, `B1-02`, …). Cards: every base card
+of the level without an EN clue; pack-only cards are not needed (their packs are Turkish-only today).
+
+## 1. Roles and models
+
+| Role | Runs as | Model | Sees |
+|---|---|---|---|
+| Orchestrator | the main session | Sonnet 5.5 medium | everything; writes no clue text itself |
+| Drafter | `content-curator` subagent | Sonnet 5.5 high (first batch: compare with the pilot; switch to Opus 5.5 high if G1 < 90 or rejects > 10) | drafter input, rules |
+| Editor | `content-curator` subagent, new instance | Opus 5.5 medium | rules, answer, sense, clue; never drafter notes |
+| Blind solver | `blind-solver` subagent (no file tools) | Haiku 5.5 | only the solver rows pasted into its prompt |
+| Referee | `content-curator` subagent, new instance | Opus 5.5 medium | everything |
+
+Why Haiku solves: it is a different model than the drafter and weaker than both writers, so a clue it solves is not
+solved only because the solver "thinks like the writer"; it is also the cheapest. Subagents start with an empty
+context, so the editor and solver are independent of the drafter without new terminal sessions.
+
+## 2. Files per batch
+
+`docs/content-review/en/<batch>/` (same files as the pilot: `selection.csv`, `drafter-input.csv`, `drafter-notes.csv`,
+`auto-checks.csv`, `editor.csv`, `solver-key.csv`, `solver-output.csv`, `referee-queue.csv`, `gates.md`) and the clue
+file `content/clues/en/<LEVEL>/<batch>.csv`. Referee log: `docs/content-review/EN-<batch>.md`. The solver input never
+touches the disk inside the repo: the orchestrator writes it to the system temp folder and pastes its rows.
+
+## 3. Steps (the orchestrator follows them in order; every step is resumable from the files)
+
+0. If `docs/content-review/en/<batch>/gates.md` says PASS, stop: the batch is done. Otherwise continue at the first
+   step whose output file is missing.
+1. `en_pilot.py select-batch --level <L> --n 100 --batch <batch>` → selection + drafter input (next cards without an
+   EN clue, letters and categories balanced, deterministic).
+2. Drafter subagent: the P3-2 drafting text of `PHASE3-PILOT-KIT.md` §6 with this batch's paths; it runs `check`
+   until exit 0. Orchestrator commits "content: draft English clues for <batch>".
+3. Editor subagent: the P3-4 editor text (independent, strict, must not read drafter notes); `apply-editor`, `check`
+   exit 0. Commit "content: editor pass on <batch>".
+4. `solver-pack --batch <batch> --out <system temp>/lexi-blind-<batch>`; paste the rows into the blind-solver prompt
+   (the P3-5 text); save its CSV answer as `solver-output.csv`; `score`. Delete the temp folder.
+5. Referee subagent: the P3-6 referee text for `referee-queue.csv`; changed cards go through step 4 again (round 2,
+   only those rows). Commit "content: referee pass on <batch>".
+6. Gates (below) into `gates.md`; compiler green; commit "docs(content): <batch> gate report"; push. Do not wait
+   for CI.
+
+Batch gates: G1 round-1 solver ≥ 90 %, G3 0 leaks, G5 compiler + `qa.py` green, G6 ≤ 3 referee exceptions, G7 0
+duplicates and 0 open flags. G1 < 90 % ⇒ the batch is redrafted from step 2 (not patched), and the report says so.
+
+## 4. After each batch (outside the batch session)
+
+The advisor session reads the pushed clue file and the referee log and reports odd clues to the owner (a second,
+unrelated reader). Every 3rd batch the owner may play one wheel of that level in a debug build.
+
+## 5. The prompt the owner sends per batch
+
+`/clear`, model **Sonnet 5.5 medium**, then:
+
+```
+Run English clue batch B1-01 per docs/plans/PHASE3-BATCH.md (resume from the files if it was interrupted).
+Report in Turkish, max 6 lines: gate values, changed cards, drafter model used, anything for the owner.
+```
+
+Change only the batch name (`B1-02`, …). If the usage limit stops the session, send the same prompt again later.
