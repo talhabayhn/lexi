@@ -64,7 +64,7 @@ Working folder: `docs/content-review/en/B1-pilot/` (committed, so any step can r
 | `drafter-notes.csv` | `id,flag,note` — flags: `SPELLING` (answer is UK spelling, e.g. ORGANISE), `SENSE` (example and `clue_tr` disagree), `HARD` (no fair clue under the vocabulary rule) | step 2 |
 | `auto-checks.csv` | `id,check,severity,detail` | step 3 (script) |
 | `editor.csv` | `id,verdict,suggested_clue,reason,note` — verdict `approve/fix/reject`; reason `SENSE/AMBIG/LEVEL/LEAK/POS/UNNATURAL/CULTURE/OTHER` | step 4 |
-| `solver-input.csv` | `n,clue,letter,rule,position,length` (shuffled; `n` opaque, no ids: ids contain the answer) | script |
+| `solver-input.csv` | `n,clue,letter,rule,position,length,words` (shuffled; `n` opaque, no ids: ids contain the answer; `words` = letters per word, e.g. `3+2+2+3+3` for NIP IT IN THE BUD, `6` for one word: the game draws the gaps) | script |
 | `solver-key.csv` | `n,id,answer` (never copied to the solver folder) | script |
 | `solver-output.csv` | `n,guess1,guess2,guess3,confidence,also_fits` | step 5 |
 | `referee-queue.csv` | `id,reasons` | script |
@@ -93,7 +93,8 @@ Stdlib Python, same style as `qa.py` / `qa_clues.py` (reuse `qa_clues.load`). Su
   vocabulary/POS/spelling. Writes `auto-checks.csv`; exit 1 on any error.
 - `apply-editor` — copies `suggested_clue` of every `fix` row into the clue CSV; lists `reject` rows for redraft.
 - `solver-pack [--only ids.csv] --out <dir>` — writes `solver-input.csv` (shuffled with the seed) into `<dir>` and
-  `solver-key.csv` into the pilot folder. `position` is the 1-based index of the letter for CONTAINS, empty for STARTS.
+  `solver-key.csv` into the pilot folder. `position` is the 1-based index of the letter for CONTAINS, empty for STARTS; `length` and `position` count letters
+  only; `words` gives the letters per word (`3+2+2+3+3`), because the game shows the word gaps.
 - `score --solver <file> [--round 2]` — normalises like `AnswerRules` (case, spaces, hyphens), computes G1, G2, G6,
   writes `referee-queue.csv` (= editor not approve, or guess1 wrong, or `also_fits` non-empty, or a `flag`),
   and appends the numbers to `gates.md`.
@@ -181,10 +182,11 @@ not in the repo.
 
 ```
 Work only in this folder. Do not open, search or list any other folder on this computer, and do not use the web.
-Do not run git. solver-input.csv has rows n,clue,letter,rule,position,length.
+Do not run git. solver-input.csv has rows n,clue,letter,rule,position,length,words.
 It is a word game: find the English word that the clue defines. rule STARTS: the word starts with letter.
 rule CONTAINS: the word contains letter at the 1-based position given. length = number of letters (spaces and
-hyphens not counted). Answers may be phrasal verbs or idioms (several words).
+hyphens not counted); words = letters per word, e.g. 3+2+2+3+3 is a five-word phrase, 6 is one word.
+position counts letters only, ignoring spaces.
 For every row write solver-output.csv with columns n,guess1,guess2,guess3,confidence,also_fits:
 guess1 = your best answer; guess2/guess3 = other candidates or empty; confidence = high/medium/low;
 also_fits = any other real English word or phrase that fits the clue, the letter rule and the length equally well
