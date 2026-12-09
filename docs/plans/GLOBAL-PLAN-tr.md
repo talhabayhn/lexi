@@ -128,7 +128,7 @@ Kademe (tier) etiketleri CLAUDE.md'deki efor kademeleridir.
 
 ### Faz 0: Bugün ve 1.1.5 süreci (paralel, 1–2 gün)
 - 1.1.5 mağaza onayları ve aşamalı yayın.
-- **ASO hızlı kazanım (1.1.6 ile, sahibin "Lexi'de kal, ASO'yu iyileştir" kararı):** TR ve EN başlık, alt başlık,
+- **ASO hızlı kazanım (sürümsüz: Play listesi ve App Store tanıtım metni şimdi, App Store adı/alt başlığı 1.2 ile; sahibin "Lexi'de kal, ASO'yu iyileştir" kararı):** TR ve EN başlık, alt başlık,
   anahtar kelimeler ve açıklama yeniden yazılır. Arama ana kaynak ve gösterimden sayfaya geçiş %6, en ucuz kaldıraç bu.
   EN sayfa bugün dürüst olmalı ("Turkish clues" açıkça yazılır). 1.2'de EN modu gelince EN sayfa yeniden yazılır.
 - Sosyal medya hesap adları **şimdi** ayrılır (ücretsiz, paylaşım sonra başlar): §11 B9.
@@ -328,7 +328,7 @@ kendi beta verimizle kalibre edilmeli.
 | Hafta | İş |
 |---|---|
 | 0 (bu hafta) | 1.1.5 yayın. Faz 1 dokümanları. Sosyal medya hesap adlarını ayırma. B12 kararı |
-| 1 | 1.1.6: ASO metinleri (TR/EN) + Apple yaş derecelendirmesi güncellemesi (son tarih 15 Ocak 2027) |
+| 1 | Sürümsüz mağaza işleri: Play listesi (TR/EN) + App Store tanıtım metni + Apple yaş derecelendirmesi (son tarih 15 Ocak 2027). 1.2'ye kadar mağazaya yeni build yok (sahibin 9 Aralık kararı) |
 | 1–3 | Faz 2 (compiler + data önce). Faz 3 B1 pilotu ve kabul ölçütleri (§11 B4). Tatil dönemi payı |
 | 3–6 | Faz 3 içerik üretimi (seviye sırasıyla). Faz 2'nin UI kısmı |
 | 6–7 | Faz 4: mağaza, ekran görüntüleri, onboarding |
