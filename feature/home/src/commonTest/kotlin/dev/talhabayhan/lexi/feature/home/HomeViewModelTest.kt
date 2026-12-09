@@ -10,13 +10,17 @@ import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.CategoryId
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.model.forLanguage
+import dev.talhabayhan.lexi.core.domain.platform.DeviceLanguage
 import dev.talhabayhan.lexi.core.domain.rating.RequestInAppReview
 import dev.talhabayhan.lexi.core.domain.reminder.PermissionStatus
 import dev.talhabayhan.lexi.core.domain.reminder.ReminderPrePromptPolicy
 import dev.talhabayhan.lexi.core.domain.reminder.ShouldShowReminderPrePrompt
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.session.DailyResult
 import dev.talhabayhan.lexi.core.domain.session.SessionResult
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageUnavailableException
+import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
@@ -51,6 +55,8 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 private const val DAY_MS = 86_400_000L
@@ -71,6 +77,8 @@ class HomeViewModelTest {
     private val grantDailyJokers = GrantDailyJokers(jokers, streaks, clock, GameConfig())
     private val examPacks = FakeExamPackRepository()
     private val clueLanguages = FakeClueLanguageRepository()
+    private val loadClueChoices =
+        LoadClueLanguageChoices(clueLanguages, cards, examPacks, DeviceLanguage { "tr-TR" }, FeatureFlags())
     private val permission = FakeNotificationPermission(PermissionStatus.CAN_ASK)
     private val shouldShowPrePrompt = ShouldShowReminderPrePrompt(settings, sessions, permission, clock)
     private val reviewRequester = FakeReviewRequester()
@@ -90,7 +98,10 @@ class HomeViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel(): HomeViewModel = HomeViewModel(
+    private fun viewModel(
+        clueRepository: ClueLanguageRepository = clueLanguages,
+        choices: LoadClueLanguageChoices = loadClueChoices,
+    ): HomeViewModel = HomeViewModel(
         progress = progress,
         sessions = sessions,
         settings = settings,
@@ -101,11 +112,103 @@ class HomeViewModelTest {
         shouldShowReminderPrePrompt = shouldShowPrePrompt,
         requestInAppReview = requestInAppReview,
         examPacks = examPacks,
-        clueLanguages = clueLanguages,
+        clueLanguages = clueRepository,
+        loadClueChoices = choices,
         flags = FeatureFlags(),
         shareService = share,
         analytics = analytics,
     )
+
+    /** A build offering [available]: reads the stored language like the real repository (no silent fallback). */
+    private fun storedLanguageRepository(available: List<ClueLanguage>) = object : ClueLanguageRepository {
+        override suspend fun available(): List<ClueLanguage> = available
+
+        override suspend fun current(): ClueLanguage {
+            val stored = settings.settings.value.clueLanguage ?: return available.first()
+            if (stored !in available) throw ClueLanguageUnavailableException(stored, available)
+            return stored
+        }
+    }
+
+    private fun unavailableViewModel(available: List<ClueLanguage>): HomeViewModel {
+        val repository = storedLanguageRepository(available)
+        cards.cluesByLanguage[ClueLanguage.TR to ClueLanguageRepository.SAMPLE_CARD] = "yemek pişirilen ev bölümü"
+        cards.cluesByLanguage[ClueLanguage.EN to ClueLanguageRepository.SAMPLE_CARD] = "the room where you cook food"
+        return viewModel(
+            repository,
+            LoadClueLanguageChoices(repository, cards, examPacks, DeviceLanguage { "tr-TR" }, FeatureFlags()),
+        )
+    }
+
+    private val de = ClueLanguage("de")
+
+    @Test
+    fun `a stored clue language this build lacks opens the sheet, a choice stores it and closes the sheet`() =
+        runHomeTest {
+            settings.update { it.copy(clueLanguage = de) }
+            val viewModel = unavailableViewModel(listOf(ClueLanguage.TR, ClueLanguage.EN))
+
+            val offer = assertNotNull(viewModel.state.value.unavailableClueLanguage)
+            assertEquals(ClueLanguage.TR, offer.fallback)
+            assertEquals(listOf(ClueLanguage.TR, ClueLanguage.EN), offer.choices.all.map { it.language })
+
+            viewModel.onIntent(HomeIntent.ChooseClueLanguage(ClueLanguage.EN))
+
+            assertEquals(ClueLanguage.EN, settings.settings.value.clueLanguage)
+            assertNull(viewModel.state.value.unavailableClueLanguage)
+        }
+
+    @Test
+    fun `closing the sheet without a choice stores the language the rules pick`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = de) }
+        val viewModel = unavailableViewModel(listOf(ClueLanguage.EN, ClueLanguage.TR))
+        assertNotNull(viewModel.state.value.unavailableClueLanguage)
+
+        viewModel.onIntent(HomeIntent.CloseClueSheet)
+
+        // The device language (tr-TR) wins over the order of the build's list.
+        assertEquals(ClueLanguage.TR, settings.settings.value.clueLanguage)
+        assertNull(viewModel.state.value.unavailableClueLanguage)
+    }
+
+    @Test
+    fun `a language outside the sheet's list is ignored`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = de) }
+        val viewModel = unavailableViewModel(listOf(ClueLanguage.TR, ClueLanguage.EN))
+
+        viewModel.onIntent(HomeIntent.ChooseClueLanguage(de))
+
+        assertEquals(de, settings.settings.value.clueLanguage)
+        assertNotNull(viewModel.state.value.unavailableClueLanguage)
+    }
+
+    @Test
+    fun `a stored language the build offers shows no sheet`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = ClueLanguage.EN) }
+        val viewModel = unavailableViewModel(listOf(ClueLanguage.TR, ClueLanguage.EN))
+
+        assertNull(viewModel.state.value.unavailableClueLanguage)
+        assertEquals(ClueLanguage.EN, settings.settings.value.clueLanguage)
+    }
+
+    @Test
+    fun `with a single language there is no picker, the one left is stored at once`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = de) }
+        val viewModel = unavailableViewModel(listOf(ClueLanguage.TR))
+
+        assertNull(viewModel.state.value.unavailableClueLanguage)
+        assertEquals(ClueLanguage.TR, settings.settings.value.clueLanguage)
+    }
+
+    @Test
+    fun `the clue sheet intents do nothing while no sheet is open`() = runHomeTest {
+        val viewModel = viewModel()
+
+        viewModel.onIntent(HomeIntent.CloseClueSheet)
+        viewModel.onIntent(HomeIntent.ChooseClueLanguage(ClueLanguage.EN))
+
+        assertNull(settings.settings.value.clueLanguage)
+    }
 
     private fun runHomeTest(block: suspend TestScope.() -> Unit) = runTest {
         block()
@@ -211,6 +314,7 @@ class HomeViewModelTest {
             requestInAppReview = requestInAppReview,
             examPacks = examPacks,
             clueLanguages = clueLanguages,
+            loadClueChoices = loadClueChoices,
             flags = FeatureFlags(),
             shareService = share,
             analytics = analytics,

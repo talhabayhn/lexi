@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.talhabayhan.lexi.core.designsystem.component.BottomBarItem
+import dev.talhabayhan.lexi.core.designsystem.component.ClueLanguageSheet
 import dev.talhabayhan.lexi.core.designsystem.component.DailyCardStatus
 import dev.talhabayhan.lexi.core.designsystem.component.DailyWheelCard
 import dev.talhabayhan.lexi.core.designsystem.component.DecorShapeKind
@@ -134,8 +135,10 @@ internal fun HomeScreen(
     val colors = LexiTheme.colors
     val dimens = LexiTheme.dimens
     val inviteMessage = stringResource(Res.string.home_invite_message, AppLinks.landing(currentUiLanguage()))
+    val clueOffer = state.unavailableClueLanguage
     Box(modifier.fillMaxSize().background(colors.cream)) {
-        Column(Modifier.fillMaxSize()) {
+        // The clue language sheet is modal: screen readers can't reach Home behind it.
+        Column(Modifier.fillMaxSize().then(if (clueOffer != null) Modifier.clearAndSetSemantics {} else Modifier)) {
             // The viewport height lets the content column be at least as tall as the space above the bar, so the
             // flexible spacer before ÇALIŞ pushes it to the bottom (a fixed 24dp above the bar); when the content is
             // taller (short screen, large font) the spacer is zero and everything scrolls as one list.
@@ -214,6 +217,17 @@ internal fun HomeScreen(
                     .windowInsetsPadding(
                         WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
                     ),
+            )
+        }
+        if (clueOffer != null) {
+            // Closing it without a choice stores the language the rules pick, so it cannot come back.
+            ClueLanguageSheet(
+                visible = true,
+                choices = clueOffer.choices,
+                selected = clueOffer.fallback,
+                onSelect = { onIntent(HomeIntent.ChooseClueLanguage(it)) },
+                onDismiss = { onIntent(HomeIntent.CloseClueSheet) },
+                unavailableNote = true,
             )
         }
         val notice = state.dailyGiftNotice

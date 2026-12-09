@@ -4,6 +4,9 @@ import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.RoborazziTaskType
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoice
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoices
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -50,6 +53,31 @@ class HomeScreenScreenshotTest {
         "HomeScreenDailyGiftNotice",
         HomeSampleState.copy(dailyGiftNotice = DailyGiftNotice(DailyGiftNoticeType.Combined, 2)),
     )
+
+    /** The sheet over Home for a stored clue language this build lacks (`clue-language-notes.md` §3). */
+    private val unavailableLanguage = HomeSampleState.copy(
+        unavailableClueLanguage = UnavailableClueLanguage(
+            choices = ClueLanguageChoices(
+                all = listOf(
+                    ClueLanguageChoice(ClueLanguage.TR, "yemek pişirilen ev bölümü", isTarget = false),
+                    ClueLanguageChoice(ClueLanguage.EN, "the room where you cook food", isTarget = true),
+                ),
+                relevant = listOf(ClueLanguage.TR, ClueLanguage.EN),
+            ),
+            fallback = ClueLanguage.TR,
+        ),
+    )
+
+    @Test
+    fun clueLanguageUnavailable() = capture("HomeScreenClueLanguageUnavailable", unavailableLanguage)
+
+    @Test
+    @Config(qualifiers = "en-w390dp-h844dp-xhdpi")
+    fun clueLanguageUnavailableEn() = capture("HomeScreenClueLanguageUnavailableEn", unavailableLanguage)
+
+    @Test
+    @Config(qualifiers = "tr-w320dp-h568dp-xhdpi")
+    fun clueLanguageUnavailable_w320h568() = capture("HomeScreenClueLanguageUnavailable_w320h568", unavailableLanguage)
 
     @Test
     @Config(qualifiers = "en-w390dp-h844dp-xhdpi")

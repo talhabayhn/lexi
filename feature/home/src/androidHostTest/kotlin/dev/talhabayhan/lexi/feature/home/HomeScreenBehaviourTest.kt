@@ -16,6 +16,7 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -24,6 +25,9 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.test.swipeUp
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoice
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoices
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -270,5 +274,43 @@ class HomeScreenBehaviourTest {
             swipeUp(durationMillis = 50)
         }
         assertEquals(listOf<HomeIntent>(HomeIntent.DismissNotice), intents)
+    }
+
+    private val clueOffer = HomeSampleState.copy(
+        unavailableClueLanguage = UnavailableClueLanguage(
+            choices = ClueLanguageChoices(
+                all = listOf(
+                    ClueLanguageChoice(ClueLanguage.TR, "yemek pişirilen ev bölümü", isTarget = false),
+                    ClueLanguageChoice(ClueLanguage.EN, "the room where you cook food", isTarget = true),
+                ),
+                relevant = listOf(ClueLanguage.TR, ClueLanguage.EN),
+            ),
+            fallback = ClueLanguage.TR,
+        ),
+    )
+
+    @Test
+    fun `the unavailable language sheet says so and a row sends the choice`() {
+        val intents = clicking(clueOffer) {
+            onNodeWithText("İpucu dilin bu sürümde yok", substring = true).assertExists()
+            onNode(hasText("English") and isSelectable()).performClick()
+        }
+        assertEquals(listOf<HomeIntent>(HomeIntent.ChooseClueLanguage(ClueLanguage.EN)), intents)
+    }
+
+    @Test
+    fun `closing the unavailable language sheet sends the close intent`() {
+        val intents = clicking(clueOffer) { onNodeWithContentDescription("Kapat").performClick() }
+        assertEquals(listOf<HomeIntent>(HomeIntent.CloseClueSheet), intents)
+    }
+
+    @Test
+    fun `home is hidden from screen readers behind the sheet`() {
+        clicking(clueOffer) { onNodeWithText("toplam puan").assertDoesNotExist() }
+    }
+
+    @Test
+    fun `without an offer there is no sheet`() {
+        clicking { onNodeWithText("İpucu dilin bu sürümde yok", substring = true).assertDoesNotExist() }
     }
 }

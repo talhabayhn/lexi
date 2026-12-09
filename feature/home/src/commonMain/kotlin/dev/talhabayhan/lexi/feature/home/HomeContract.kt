@@ -2,6 +2,8 @@ package dev.talhabayhan.lexi.feature.home
 
 import androidx.compose.runtime.Immutable
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoices
 
 /**
  * State of the daily wheel card on the home screen.
@@ -53,7 +55,16 @@ internal data class HomeUiState(
     val examPackTitles: List<Map<String, String>> = emptyList(),
     /** The level "Çarkını seç" opens on: the onboarding's choice, then the last level chip picked. */
     val selectedLevel: Level = Level.A1,
+    /**
+     * Set when the stored clue language is not offered by this build (`ClueLanguageUnavailableException`): Home shows
+     * the clue language sheet with the note until the player picks one or closes it.
+     */
+    val unavailableClueLanguage: UnavailableClueLanguage? = null,
 )
+
+/** The sheet over Home for a stored clue language this build doesn't offer: the [choices] and the one it falls back to. */
+@Immutable
+internal data class UnavailableClueLanguage(val choices: ClueLanguageChoices, val fallback: ClueLanguage)
 
 internal sealed interface HomeIntent {
     /** Periodic refresh (on resume and once per minute while STARTED). */
@@ -104,6 +115,12 @@ internal sealed interface HomeIntent {
 
     /** The "İki kişi, tek telefon" box: the hot-seat duel setup. */
     data object OpenDuel : HomeIntent
+
+    /** A row of the unavailable-language sheet: stores [language] and closes the sheet. */
+    data class ChooseClueLanguage(val language: ClueLanguage) : HomeIntent
+
+    /** The unavailable-language sheet is closed without a choice: the language the rules pick is stored. */
+    data object CloseClueSheet : HomeIntent
 }
 
 internal sealed interface HomeEffect {

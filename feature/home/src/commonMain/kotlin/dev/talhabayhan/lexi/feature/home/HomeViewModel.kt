@@ -16,6 +16,9 @@ import dev.talhabayhan.lexi.core.domain.repository.ExamPackRepository
 import dev.talhabayhan.lexi.core.domain.repository.ProgressRepository
 import dev.talhabayhan.lexi.core.domain.repository.SessionRepository
 import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageUnavailableException
+import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.stats.Stats
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
@@ -55,6 +58,7 @@ internal class HomeViewModel(
     private val requestInAppReview: RequestInAppReview,
     private val examPacks: ExamPackRepository,
     private val clueLanguages: ClueLanguageRepository,
+    private val loadClueChoices: LoadClueLanguageChoices,
     private val flags: FeatureFlags,
     private val shareService: ShareService,
     private val analytics: AnalyticsTracker,
@@ -121,23 +125,66 @@ internal class HomeViewModel(
             }
         }
 
-        viewModelScope.launch {
-            // Only packs the player can open in this build (Pro packs stay out of release builds) and that have cards
-            // in the clue language; a read failure keeps the generic subtitle.
-            val titles = try {
-                val clueLanguage = clueLanguages.current().code
-                examPacks.packs().filter { (flags.proEnabled || !it.isPro) && it.isOfferedIn(clueLanguage) }
-                    .map { it.titles }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                emptyList()
-            }
-            mutableState.update { it.copy(examPackTitles = titles) }
-        }
+        viewModelScope.launch { loadExamPackTitles() }
 
         viewModelScope.launch {
             checkDailyGift()
+        }
+    }
+
+    /**
+     * Only packs the player can open in this build (Pro packs stay out of release builds) and that have cards in the
+     * clue language; a read failure keeps the generic subtitle. A stored clue language this build doesn't offer opens
+     * the sheet over Home ([offerClueLanguage]).
+     */
+    private suspend fun loadExamPackTitles() {
+        val titles = try {
+            val clueLanguage = clueLanguages.current().code
+            examPacks.packs().filter { (flags.proEnabled || !it.isPro) && it.isOfferedIn(clueLanguage) }
+                .map { it.titles }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: ClueLanguageUnavailableException) {
+            offerClueLanguage()
+            emptyList()
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            emptyList()
+        }
+        mutableState.update { it.copy(examPackTitles = titles) }
+    }
+
+    /**
+     * The stored language is gone from this build: with a real choice the player picks one in the sheet; with a single
+     * language there is no picker, so the one left is stored right away.
+     */
+    private suspend fun offerClueLanguage() {
+        val choices = try {
+            loadClueChoices()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            return
+        }
+        val fallback = choices.fallback ?: return
+        if (choices.offersChoice) {
+            mutableState.update { it.copy(unavailableClueLanguage = UnavailableClueLanguage(choices, fallback)) }
+        } else {
+            storeClueLanguage(fallback)
+        }
+    }
+
+    /** Stores [language] as the clue language, closes the sheet and reads what depends on it again. */
+    private fun storeClueLanguage(language: ClueLanguage) {
+        viewModelScope.launch {
+            try {
+                settings.update { it.copy(clueLanguage = language) }
+                mutableState.update { it.copy(unavailableClueLanguage = null) }
+                loadExamPackTitles()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                // The sheet stays open to try again.
+            }
         }
     }
 
@@ -260,6 +307,14 @@ internal class HomeViewModel(
             HomeIntent.OpenExamPacks -> effectChannel.trySend(HomeEffect.NavigateToExamPacks)
 
             is HomeIntent.Invite -> invite(intent.message)
+
+            is HomeIntent.ChooseClueLanguage -> {
+                val offer = mutableState.value.unavailableClueLanguage
+                if (offer != null && offer.choices.choice(intent.language) != null) storeClueLanguage(intent.language)
+            }
+
+            HomeIntent.CloseClueSheet ->
+                mutableState.value.unavailableClueLanguage?.let { storeClueLanguage(it.fallback) }
         }
     }
 
