@@ -2,7 +2,12 @@
 """English clue pilot tooling (docs/plans/PHASE3-PILOT-KIT.md §4–§5, docs/CONTENT.md §2 "Clue standard (EN)").
 Stdlib only; same style as qa.py / qa_clues.py. Paths are relative to the repo root.
 
-Subcommands (all take --content content and --pilot docs/content-review/en/B1-pilot):
+Subcommands (all take --content content and --pilot docs/content-review/en/B1-pilot; check, apply-editor,
+solver-pack, score and sample also take --batch <LEVEL-nn> instead, docs/plans/PHASE3-BATCH.md):
+  select-batch --level B1 --n 100 --batch B1-01
+      The next base cards of the level without an EN clue (and not in another batch's selection) → selection.csv +
+      drafter-input.csv in docs/content-review/en/<batch>/; letters, categories, CONTAINS and POS in proportion to
+      what is left, deterministic (seed = batch number). The drafter writes content/clues/en/<LEVEL>/<batch>.csv.
   select --level B1 --n 100 --seed 1 [--extra a1-kitchen] [--stress A1:5,C1:5,NAT:5]
       Deterministic card selection → selection.csv + drafter-input.csv. Never exam-pack-only cards (they live under
       content/exam-packs/, which is not read).
@@ -12,7 +17,8 @@ Subcommands (all take --content content and --pilot docs/content-review/en/B1-pi
   apply-editor [--lang en]
       Copies suggested_clue of every `fix` row of editor.csv into content/clues/<lang>/<LEVEL>/*.csv; lists `reject`.
   solver-pack [--only ids.csv] --out <dir> [--seed 1] [--round 1]
-      <dir>/solver-input.csv (shuffled, opaque n) + <pilot>/solver-key.csv (round 2: solver-key-r2.csv).
+      <dir>/solver-input.csv (shuffled, opaque n) + <pilot>/solver-key.csv (round 2: solver-key-r2.csv). <dir> must
+      be outside the repository, so no agent working in the repo can find the solver's input next to the key.
   score --solver <file> [--round 2]
       G1, G2, G6 → appended to gates.md; referee-queue.csv (round 2: referee-queue-r2.csv). A UK/US spelling
       variant of the answer in also_fits is not an ambiguity (CONTENT.md rule) and does not queue the card.
@@ -31,6 +37,11 @@ Design choices not fixed by the spec (kept here so the next session does not re-
   the first occurrence after the first letter; `words` is the letters per word ("3+2+2+3+3"), because the game shows
   the gaps. G1/G6 use guess1 (top-1). G6 counts every answered card (stress cards too), as the kit measures it on
   the final clues; G1/G2 are the level's cards only.
+- Batch selection balances letters/categories/CONTAINS/POS against their share of the cards still without a clue,
+  so every batch of a level looks alike and the last one is not all leftovers; a remainder under BATCH_TAIL joins
+  the batch before it.
+- Irregular forms (went → go, children → child) come from data/irregular_forms_en.txt and count as a word's family
+  in both the vocabulary and the leak check.
 - Defining vocabulary = answers of the DEFINING_LEVELS + core words (content/defining-core-en.txt) tagged with one
   of those levels (A1 core for every card, A2 core from B1 up) + defining-exempt.txt.
 - Golden "changed" = editor `fix` rows + referee-changed.csv: both change the draft the golden re-run is compared to.
@@ -64,6 +75,11 @@ SUFFIXES = ("ness", "tion", "ment", "ing", "ed", "es", "er", "ly", "s")
 WORD = re.compile(r"[a-z]+(?:-[a-z]+)*")
 HERE = Path(__file__).resolve().parent
 FUNCTION_WORDS_FILE = HERE / "data" / "function_words_en.txt"
+IRREGULAR_FILE = HERE / "data" / "irregular_forms_en.txt"
+REPO = HERE.parents[1]
+REVIEW_ROOT = Path("docs/content-review/en")
+BATCH_NAME = re.compile(r"(A1|A2|B1|B2|C1|NAT)-(\d{2})")
+BATCH_TAIL = 25
 CORE_FILE_NAME = "defining-core-en.txt"  # under --content
 CORE_LEVELS = ("A1", "A2")
 CORE_LINE = re.compile(r"([a-z]+)\t(A1|A2)(?:  # .+)?")
@@ -125,6 +141,25 @@ def read_core_list(path, required=False):
             raise ValueError(f"{path}:{n}: not sorted: {word!r} after {prev!r}")
         out[word], prev = level, word
     return out
+
+
+def read_irregular(path=IRREGULAR_FILE):
+    """({form: {base, …}}, {form: {base, …}} for leaks) from the irregular-forms table: a form marked `vocab` (also a
+    word of its own, like "lives") is left out of the leak map. ValueError on a malformed line."""
+    vocab, leak = defaultdict(set), defaultdict(set)
+    for n, line in enumerate(Path(path).read_text(encoding="utf-8-sig").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        m = re.fullmatch(r"([a-z]+)\t([a-z]+)(\tvocab)?", line)
+        if m is None:
+            raise ValueError(f"{path}:{n}: expected 'form<TAB>base[<TAB>vocab]': {line!r}")
+        vocab[m.group(1)].add(m.group(2))
+        if not m.group(3):
+            leak[m.group(1)].add(m.group(2))
+    return dict(vocab), dict(leak)
+
+
+IRREGULAR, IRREGULAR_LEAK = read_irregular()
 
 
 def load_cards(content):
@@ -292,6 +327,79 @@ def summary(picked, level):
     return "\n".join(lines)
 
 
+def parse_batch(name):
+    """(level, number) of a batch name like B1-01; SystemExit on anything else."""
+    m = BATCH_NAME.fullmatch(name or "")
+    if m is None:
+        raise SystemExit(f"bad batch name {name!r}: expected <LEVEL>-<nn>, e.g. B1-01")
+    return m.group(1), int(m.group(2))
+
+
+def batch_taken(review_root, level, batch):
+    """Ids of [level] already in another folder's selection.csv (an earlier batch still in progress, or the pilot)."""
+    out = set()
+    for f in sorted(Path(review_root).glob("*/selection.csv")):
+        if f.parent.name != batch:
+            out |= {r["id"] for r in read_csv(f) if r.get("level", level) == level}
+    return out
+
+
+def select_batch(cards, n, seed):
+    """Deterministic pick of [n] of [cards] (the ones still without a clue). Every pick serves the letter, category,
+    CONTAINS and POS that are furthest below their share of [cards]; ties fall to the seeded shuffle. A remainder of
+    fewer than BATCH_TAIL cards is taken too, so no level ends with a tiny batch."""
+    pool = sorted(cards, key=lambda c: c["id"])
+    random.Random(seed).shuffle(pool)
+    if len(pool) - n < BATCH_TAIL:
+        return sorted(pool, key=lambda c: (c["letter"], c["id"]))
+    total = len(pool)
+    keys = (("letter", 1.0), ("category", 1.0), ("rule", 1.0), ("pos", 0.5))
+    target = {k: {v: n * m / total for v, m in Counter(c[k] for c in pool).items()} for k, _ in keys}
+    count = {k: Counter() for k, _ in keys}
+    rank = {c["id"]: i for i, c in enumerate(pool)}
+    left, chosen = list(pool), []
+    for _ in range(n):
+        c = max(left, key=lambda c: (sum(w * (target[k][c[k]] - count[k][c[k]]) for k, w in keys), -rank[c["id"]]))
+        left.remove(c)
+        chosen.append(c)
+        for k, _ in keys:
+            count[k][c[k]] += 1
+    return sorted(chosen, key=lambda c: (c["letter"], c["id"]))
+
+
+def cmd_select_batch(a):
+    level, number = parse_batch(a.batch)
+    if a.level and a.level != level:
+        raise SystemExit(f"--level {a.level} does not match batch {a.batch}")
+    folder = Path(a.review) / a.batch
+    if (folder / "selection.csv").is_file() and not a.force:
+        print(f"{folder / 'selection.csv'} exists; the batch is resumed from it (--force to select again)")
+        return 0
+    if a.n < 1:
+        raise SystemExit("--n must be at least 1")
+    cards = load_cards(a.content)[level]
+    with_clue = set()  # this batch's own clue file does not count, so --force after drafting picks the same cards
+    for f in sorted((Path(a.content) / "clues" / a.lang / level).glob("*.csv")):
+        if f.stem != a.batch:
+            with_clue |= set(read_ids(f))
+    taken = batch_taken(a.review, level, a.batch)
+    left = [c for c in cards if c["id"] not in with_clue and c["id"] not in taken]
+    if not left:
+        print(f"{level}: every base card has an {a.lang} clue or is in a batch; nothing to select")
+        return 2
+    picked = select_batch(left, a.n, number)
+    write_csv(folder / "selection.csv", SELECTION_COLUMNS, [dict(c, why="batch") for c in picked])
+    write_csv(folder / "drafter-input.csv", DRAFTER_COLUMNS, picked)
+    letters = Counter(c["letter"] for c in picked)
+    print(f"{a.batch}: {len(picked)} of {len(left)} {level} cards without a clue, {len(letters)} letters "
+          f"(min {min(letters.values())}, max {max(letters.values())}), "
+          f"CONTAINS {sum(c['rule'] == 'CONTAINS' for c in picked)}, "
+          f"categories {len({c['category'] for c in picked})}; left after: {len(left) - len(picked)}")
+    print(f"wrote {folder / 'selection.csv'} and {folder / 'drafter-input.csv'}; "
+          f"clue file: content/clues/{a.lang}/{level}/{a.batch}.csv")
+    return 0
+
+
 def cmd_select(a):
     cards = load_cards(a.content)
     picked = select(cards, a.level, a.n, a.seed, [x for x in (a.extra or "").split(",") if x], parse_stress(a.stress))
@@ -315,9 +423,10 @@ def words(text):
     return out
 
 
-def stems(word):
-    """The word and its simple inflection/derivation bases (-s/-es/-ed/-ing/-er/-ly/-ness/-tion/-ment)."""
-    out = {word}
+def stems(word, irregular=None):
+    """The word, its simple inflection/derivation bases (-s/-es/-ed/-ing/-er/-ly/-ness/-tion/-ment) and the base of an
+    irregular form (went → go; [irregular] defaults to IRREGULAR, the leak check passes IRREGULAR_LEAK)."""
+    out = {word} | (IRREGULAR if irregular is None else irregular).get(word, set())
     for suf in SUFFIXES:
         if not word.endswith(suf):
             continue
@@ -350,11 +459,11 @@ def leaks(answer, pos, clue, function_words):
     found = []
     clue_words = words(clue)
     for part in parts:
-        part_stems = stems(part)
+        part_stems = stems(part, IRREGULAR_LEAK)
         for w in clue_words:
-            w_stems = stems(w)
+            w_stems = stems(w, IRREGULAR_LEAK)
             if part in function_words or len(part) < 3:
-                hit = w == part
+                hit = w == part or part in IRREGULAR_LEAK.get(w, ())  # "gone" ~ GO
             else:
                 hit = bool(part_stems & w_stems) or any(
                     _compound(s, t) or _compound(t, s) for s in part_stems for t in w_stems)
@@ -505,7 +614,7 @@ def cmd_check(a):
         dup[lvl] = groups
     vocab = {lvl: vocabulary(cards, lvl, core) for lvl in LEVELS}
     rows, errors = [], 0
-    for cid in read_ids(a.ids):
+    for cid in read_ids(a.ids or Path(a.pilot) / "selection.csv"):
         card = index.get(cid)
         if card is None:
             rows.append(dict(id=cid, check="missing", severity="error", detail="no such card"))
@@ -598,6 +707,12 @@ def load_clues(content, lang, cards):
     return out
 
 
+def inside(path, folder):
+    """True when [path] is [folder] or below it (symlinks and .. resolved)."""
+    path, folder = Path(path).resolve(), Path(folder).resolve()
+    return path == folder or folder in path.parents
+
+
 def cmd_solver_pack(a):
     index = card_index(load_cards(a.content))
     ids = read_ids(a.only or Path(a.pilot) / "selection.csv")
@@ -609,8 +724,8 @@ def cmd_solver_pack(a):
         return 1
     inputs, keys = solver_pack(cards, clues, a.seed)
     out = Path(a.out) / "solver-input.csv"
-    if out.resolve().parent == Path(a.pilot).resolve():
-        print("error: --out must not be the pilot folder (the solver must not see the key)")
+    if inside(out, REPO) or inside(out, Path(a.pilot)):
+        print("error: --out must be outside the repository (the solver must not find the key or the cards)")
         return 1
     write_csv(out, SOLVER_COLUMNS, inputs)
     write_csv(key_path(a.pilot, a.round), KEY_COLUMNS, keys)
@@ -805,8 +920,17 @@ def cmd_golden(a):
 def parser():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--content", default="content")
-    p.add_argument("--pilot", default="docs/content-review/en/B1-pilot")
+    p.add_argument("--pilot", default=str(REVIEW_ROOT / "B1-pilot"))
+    p.add_argument("--review", default=str(REVIEW_ROOT), help="folder of the pilot and batch folders")
     sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("select-batch")
+    s.add_argument("--lang", default="en")
+    s.add_argument("--level", choices=LEVELS)
+    s.add_argument("--n", type=int, default=100)
+    s.add_argument("--batch", required=True)
+    s.add_argument("--force", action="store_true", help="select again although selection.csv exists")
+    s.set_defaults(fn=cmd_select_batch)
 
     s = sub.add_parser("select")
     s.add_argument("--level", default="B1", choices=LEVELS)
@@ -818,13 +942,15 @@ def parser():
 
     s = sub.add_parser("check")
     s.add_argument("--lang", default="en")
-    s.add_argument("--ids", default="docs/content-review/en/B1-pilot/selection.csv")
+    s.add_argument("--ids", help="ids to check (default <pilot or batch folder>/selection.csv)")
     s.add_argument("--exempt", default="docs/content-review/en/defining-exempt.txt")
     s.add_argument("--core", help=f"core defining-word list (default <content>/{CORE_FILE_NAME})")
+    s.add_argument("--batch")
     s.set_defaults(fn=cmd_check)
 
     s = sub.add_parser("apply-editor")
     s.add_argument("--lang", default="en")
+    s.add_argument("--batch")
     s.set_defaults(fn=cmd_apply_editor)
 
     s = sub.add_parser("solver-pack")
@@ -833,12 +959,14 @@ def parser():
     s.add_argument("--out", required=True)
     s.add_argument("--seed", type=int, default=1)
     s.add_argument("--round", type=int, default=1)
+    s.add_argument("--batch")
     s.set_defaults(fn=cmd_solver_pack)
 
     s = sub.add_parser("score")
     s.add_argument("--solver", required=True)
     s.add_argument("--round", type=int, default=1)
     s.add_argument("--level", default="B1", choices=LEVELS)
+    s.add_argument("--batch")
     s.set_defaults(fn=cmd_score)
 
     s = sub.add_parser("sample")
@@ -846,6 +974,7 @@ def parser():
     s.add_argument("--level", default="B1", choices=LEVELS)
     s.add_argument("--n", type=int, default=20)
     s.add_argument("--seed", type=int, required=True)
+    s.add_argument("--batch")
     s.set_defaults(fn=cmd_sample)
 
     s = sub.add_parser("golden")
@@ -858,9 +987,28 @@ def parser():
     return p
 
 
+BATCH_COMMANDS = ("check", "apply-editor", "solver-pack", "score", "sample")
+
+
+def apply_batch(a):
+    """--batch <LEVEL-nn>: the folder becomes <review>/<batch> and --level the batch's level."""
+    if getattr(a, "batch", None) is None or a.cmd not in BATCH_COMMANDS:
+        return a
+    level, _ = parse_batch(a.batch)
+    if Path(a.pilot) != REVIEW_ROOT / "B1-pilot":
+        raise SystemExit("give --batch or --pilot, not both")
+    a.pilot = str(Path(a.review) / a.batch)
+    if hasattr(a, "level"):
+        a.level = level
+    if not (Path(a.pilot) / "selection.csv").is_file():
+        raise SystemExit(f"{a.pilot}/selection.csv not found: run select-batch --batch {a.batch} first")
+    return a
+
+
 def main(argv=None):
-    a = parser().parse_args(argv)
-    return a.fn(a)
+    p = parser()
+    a = p.parse_args(argv)
+    return a.fn(apply_batch(a))
 
 
 if __name__ == "__main__":

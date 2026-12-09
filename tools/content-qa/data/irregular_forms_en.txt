@@ -1,0 +1,116 @@
+# Irregular English forms and their base word (docs/plans/PHASE3-BATCH.md, en_pilot.py `stems`).
+# The suffix rules cannot derive these, so without this table "went" is outside the defining vocabulary even when GO
+# is an A1 answer, and "children" in a clue for CHILD is not seen as a leak. Used by the vocabulary and leak checks.
+# Format: form<TAB>base, lowercase, sorted by form; a form may have more than one base (one line each).
+# A third column `vocab` marks a form that is also a common word of its own (lives, leaves, left, felt, saw,
+# found, rose): it counts for the vocabulary check only, never as a leak, so "the time that someone lives"
+# stays a fair clue for LIFE. Forms that are mostly another word stay out (bit, lay, lie), and so do
+# comparatives (worse, best): "more bad" is a fair clue for WORSE, not a leak;
+# auxiliaries already in function_words_en.txt (was, were, did, has ...) are not needed.
+ate	eat
+became	become
+began	begin
+begun	begin
+bought	buy
+broke	break
+broken	break
+brought	bring
+built	build
+came	come
+caught	catch
+children	child
+chose	choose
+chosen	choose
+drank	drink
+drawn	draw
+drew	draw
+driven	drive
+drove	drive
+drunk	drink
+eaten	eat
+fallen	fall
+fed	feed
+feet	foot
+fell	fall
+felt	feel	vocab
+flew	fly
+flown	fly
+forgot	forget
+forgotten	forget
+found	find	vocab
+froze	freeze
+frozen	freeze
+gave	give
+geese	goose
+given	give
+gone	go
+got	get
+gotten	get
+grew	grow
+grown	grow
+halves	half
+held	hold
+hid	hide
+hidden	hide
+hung	hang
+kept	keep
+knew	know
+knives	knife
+known	know
+leaves	leaf	vocab
+led	lead
+left	leave	vocab
+lives	life	vocab
+lost	lose
+made	make
+meant	mean
+men	man
+met	meet
+mice	mouse
+paid	pay
+people	person
+ran	run
+rang	ring
+ridden	ride
+risen	rise
+rode	ride
+rose	rise	vocab
+said	say
+sang	sing
+sat	sit
+saw	see	vocab
+seen	see
+sent	send
+shelves	shelf
+shook	shake
+shot	shoot
+slept	sleep
+sold	sell
+spent	spend
+spoke	speak
+spoken	speak
+stood	stand
+stuck	stick
+sung	sing
+swam	swim
+taken	take
+taught	teach
+teeth	tooth
+thieves	thief
+thought	think
+threw	throw
+thrown	throw
+told	tell
+took	take
+tore	tear
+torn	tear
+understood	understand
+went	go
+wives	wife
+woke	wake
+women	woman
+won	win
+wore	wear
+worn	wear
+written	write
+wrote	write

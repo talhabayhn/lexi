@@ -5,6 +5,7 @@ import types
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -337,6 +338,128 @@ class SpellingVariantRivals(unittest.TestCase):
                dict(n="3", guess1="DECEPTIVE", also_fits="DISTORTED")]
         self.assertEqual(p.solved(keys, out), {"a1-grey": (True, False), "b1-lasagna": (True, False),
                                                "c1-deceptive": (True, True)})
+
+
+class IrregularForms(unittest.TestCase):
+    def test_table_is_valid(self):
+        lines = [x for x in p.IRREGULAR_FILE.read_text("utf-8").splitlines() if x and not x.startswith("#")]
+        self.assertLess(set(p.IRREGULAR_LEAK), set(p.IRREGULAR))
+        self.assertEqual(lines, sorted(lines))
+        self.assertGreaterEqual(len(lines), 80)
+        for form, bases in p.IRREGULAR.items():
+            self.assertNotIn(form, bases)
+            self.assertNotIn(form, FUNCTION_WORDS)
+
+    def test_rejects_a_bad_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "irr.txt"
+            for text in ("went go\n", "went\tgo\tleak\n"):
+                f.write_text(text, encoding="utf-8")
+                with self.assertRaises(ValueError, msg=text):
+                    p.read_irregular(f)
+
+    def test_irregular_form_is_in_the_vocabulary(self):
+        c = card("b1-journey", "JOURNEY")
+        for clue in ("a trip that people made", "where children went"):
+            found = {k for k, _, _ in p.check_card(c, clue, vocab={"trip", "where", "person", "make", "child", "go"},
+                                                    function_words=FUNCTION_WORDS, exempt=set(), duplicates={})}
+            self.assertNotIn("vocabulary", found, clue)
+
+    def test_irregular_form_leaks(self):
+        self.assertTrue(p.leaks("CHILD", "noun", "one of the children", FUNCTION_WORDS))
+        self.assertTrue(p.leaks("GO OUT", "phrasal", "to have gone to a party", FUNCTION_WORDS))
+        self.assertEqual(p.leaks("WORSE", "adj", "more bad than before", FUNCTION_WORDS), [])
+        self.assertEqual(p.leaks("LIFE", "noun", "the time during which someone lives", FUNCTION_WORDS), [])
+        self.assertEqual(p.leaks("LEAVE", "verb", "to go away, not right or left", FUNCTION_WORDS), [])
+        self.assertEqual(p.leaks("LEAF", "noun", "a tree drops it; it leaves the branch", FUNCTION_WORDS), [])
+        self.assertIn("left", p.IRREGULAR)  # still counts for the vocabulary
+
+
+class Batch(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.content, self.review = self.root / "content", self.root / "review"
+        cols = ["id", "answer", "letter", "rule", "pos", "clue_tr", "example_en", "category"]
+        p.write_csv(self.content / "cards" / "B1" / "x.csv", cols, fixture_cards()["B1"])  # 156 cards
+        p.write_csv(self.content / "clues" / "en" / "B1" / "pilot.csv", ["id", "clue", "example_translation"],
+                    [dict(id="b1-aword", clue="a clue", example_translation="")])
+        p.write_csv(self.review / "B1-pilot" / "selection.csv", ["id", "level"],
+                    [dict(id="b1-bword", level="B1"), dict(id="a1-aword", level="A1")])
+
+    def run_cmd(self, *argv):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            code = p.main(["--content", str(self.content), "--review", str(self.review), *argv])
+        return code, out.getvalue()
+
+    def ids(self, batch):
+        return p.read_ids(self.review / batch / "selection.csv")
+
+    def test_selects_cards_without_clue_and_not_in_another_batch(self):
+        self.assertEqual(self.run_cmd("select-batch", "--level", "B1", "--n", "40", "--batch", "B1-01")[0], 0)
+        first = self.ids("B1-01")
+        self.assertEqual(len(first), 40)
+        self.assertNotIn("b1-aword", first)  # has a clue
+        self.assertNotIn("b1-bword", first)  # in the pilot selection
+        self.assertTrue((self.review / "B1-01" / "drafter-input.csv").is_file())
+        self.run_cmd("select-batch", "--n", "40", "--batch", "B1-02")
+        self.assertEqual(set(first) & set(self.ids("B1-02")), set())
+
+    def test_deterministic_and_resumable(self):
+        self.run_cmd("select-batch", "--n", "40", "--batch", "B1-01")
+        first = self.ids("B1-01")
+        self.run_cmd("select-batch", "--n", "40", "--batch", "B1-01")  # exists: kept as it is
+        self.assertEqual(self.ids("B1-01"), first)
+        self.run_cmd("select-batch", "--n", "40", "--batch", "B1-01", "--force")
+        self.assertEqual(self.ids("B1-01"), first)
+        p.write_csv(self.content / "clues" / "en" / "B1" / "B1-01.csv", ["id", "clue", "example_translation"],
+                    [dict(id=cid, clue="drafted", example_translation="") for cid in first])
+        self.run_cmd("select-batch", "--n", "40", "--batch", "B1-01", "--force")  # after drafting: same cards
+        self.assertEqual(self.ids("B1-01"), first)
+
+    def test_balanced_letters_categories_and_rules(self):
+        cards = fixture_cards()["B1"]
+        picked = p.select_batch(cards, 52, seed=1)
+        letters = Counter(c["letter"] for c in picked)
+        self.assertEqual(set(letters.values()), {2})  # 6 per letter in the pool → 2 of each in a third
+        cats = Counter(c["category"] for c in picked)
+        self.assertLessEqual(max(cats.values()) - min(cats.values()), 2)
+        self.assertAlmostEqual(sum(c["rule"] == "CONTAINS" for c in picked), 52 / 6, delta=2)
+        self.assertEqual([c["id"] for c in picked], [c["id"] for c in p.select_batch(cards, 52, seed=1)])
+
+    def test_small_remainder_joins_the_batch(self):
+        cards = fixture_cards()["B1"][:110]
+        self.assertEqual(len(p.select_batch(cards, 100, seed=1)), 110)
+        self.assertEqual(len(p.select_batch(cards, 80, seed=1)), 80)
+
+    def test_level_and_name_are_checked(self):
+        for argv in (["--batch", "B1-1"], ["--batch", "X1-01"], ["--level", "A2", "--batch", "B1-01"],
+                     ["--n", "0", "--batch", "B1-01"]):
+            with self.assertRaises(SystemExit, msg=argv):
+                self.run_cmd("select-batch", *argv)
+
+    def test_batch_sets_folder_and_level(self):
+        self.run_cmd("select-batch", "--n", "40", "--batch", "B1-01")
+        a = p.apply_batch(p.parser().parse_args(["--review", str(self.review), "score", "--solver", "x",
+                                                 "--batch", "B1-01"]))
+        self.assertEqual((Path(a.pilot), a.level), (self.review / "B1-01", "B1"))
+        with self.assertRaises(SystemExit):  # no selection yet
+            p.apply_batch(p.parser().parse_args(["--review", str(self.review), "check", "--batch", "B1-07"]))
+        with self.assertRaises(SystemExit):  # --pilot and --batch together
+            p.apply_batch(p.parser().parse_args(["--review", str(self.review), "--pilot", "x", "check",
+                                                 "--batch", "B1-01"]))
+        pilot = p.apply_batch(p.parser().parse_args(["check"]))
+        self.assertEqual(Path(pilot.pilot), p.REVIEW_ROOT / "B1-pilot")  # the pilot keeps working
+
+    def test_solver_pack_refuses_a_folder_in_the_repo(self):
+        self.assertTrue(p.inside(p.REPO / "build" / "x" / "solver-input.csv", p.REPO))
+        self.assertFalse(p.inside(Path(tempfile.gettempdir()) / "lexi-blind" / "solver-input.csv", p.REPO))
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            code = p.main(["solver-pack", "--out", str(p.REPO / "build" / "lexi-blind")])
+        self.assertEqual(code, 1)
+        self.assertIn("outside the repository", out.getvalue())
+        self.assertFalse((p.REPO / "build" / "lexi-blind").exists())
 
 
 if __name__ == "__main__":
