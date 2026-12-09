@@ -45,6 +45,12 @@ role, and the solver never sees the repo.
 | 7 | Blind solver, round 2 (changed cards only) | **agy (Gemini)**, fresh session, empty folder | new `solver-input.csv` | `solver-output-r2.csv` |
 | 8 | Gates, owner sample, golden set, playtest, commit | **Sonnet 5.5 high** | repo | `gates.md`, `golden-set.csv`, ROADMAP tick |
 
+Owner decision 2026-12-09: the blind solver runs in **Claude Code with Sonnet 5.5 medium**, started inside the
+blind folder (never the repo), instead of agy. A different model than the drafter (Opus) keeps errors less
+correlated, though less than another model family would (§11 B3); agy can still spot-check a later batch.
+A guess that differs from the answer only by UK/US spelling (GREY/GRAY) counts as correct: in the game the keys
+force the answer's spelling.
+
 Why these models: drafting and refereeing decide quality (Opus high). The editor is a checklist judgement (Opus
 medium). The solver is a different model family on purpose (§11 B3: its mistakes are less correlated with Claude's).
 Tooling and the gate report are routine (Sonnet). Escalate one level after two failures, as usual.

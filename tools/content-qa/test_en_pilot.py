@@ -95,8 +95,17 @@ class Checks(unittest.TestCase):
     def test_uk_spelling(self):
         for w in ("colour", "favourite", "organised", "analyse", "centre", "catalogue", "realisation"):
             self.assertTrue(p.uk_spelling(w), w)
-        for w in ("your", "hours", "exercise", "surprised", "otherwise", "rogue", "analyses", "street"):
+        for w in ("your", "hours", "exercise", "surprised", "otherwise", "rogue", "analyses", "street", "gray",
+                  "dismiss", "oasis", "exquisite", "uprising"):
             self.assertFalse(p.uk_spelling(w), w)
+        self.assertTrue(p.uk_spelling("grey"))
+
+    def test_to_us(self):
+        pairs = {"colour": "color", "colours": "colors", "favourite": "favorite", "organised": "organized",
+                 "organising": "organizing", "realisation": "realization", "analyse": "analyze", "centre": "center",
+                 "catalogue": "catalog", "grey": "gray", "practise": "practice", "your": "your", "street": "street"}
+        for uk, us in pairs.items():
+            self.assertEqual(p.to_us(uk), us, uk)
 
 
 class Selection(unittest.TestCase):
@@ -161,6 +170,17 @@ class SolverPack(unittest.TestCase):
         keys = [dict(n="1", id="nat-give-up", answer="GIVE UP"), dict(n="2", id="b1-job", answer="JOB")]
         out = [dict(n="1", guess1="give-up", also_fits=""), dict(n="2", guess1="work", also_fits="occupation")]
         self.assertEqual(p.solved(keys, out), {"nat-give-up": (True, False), "b1-job": (False, True)})
+
+    def test_score_accepts_uk_us_spelling_variants(self):
+        keys = [dict(n="1", id="b1-grey", answer="GREY"), dict(n="2", id="b1-colour", answer="COLOUR"),
+                dict(n="3", id="b1-organize", answer="ORGANIZE"), dict(n="4", id="nat-theatre", answer="THEATRE GOER"),
+                dict(n="5", id="b1-great", answer="GREAT")]
+        out = [dict(n="1", guess1="GRAY", also_fits=""), dict(n="2", guess1="color", also_fits=""),
+               dict(n="3", guess1="ORGANISE", also_fits=""), dict(n="4", guess1="theater-goer", also_fits=""),
+               dict(n="5", guess1="GRATE", also_fits="")]
+        self.assertEqual(p.solved(keys, out), {"b1-grey": (True, False), "b1-colour": (True, False),
+                                               "b1-organize": (True, False), "nat-theatre": (True, False),
+                                               "b1-great": (False, False)})
 
 
 if __name__ == "__main__":

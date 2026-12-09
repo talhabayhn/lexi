@@ -336,24 +336,71 @@ UK_EXCEPT = {
             "promise", "compromise", "premise", "enterprise", "revise", "supervise", "televise", "devise", "despise",
             "disguise", "expertise", "franchise", "merchandise", "noise", "poise", "praise", "raise", "arise",
             "cruise", "bruise", "concise", "precise", "paradise", "chastise", "excise", "demise", "anise", "porpoise",
-            "tortoise", "turquoise", "guise", "comprise", "improvise", "sunrise", "moonrise", "incise", "treatise"},
+            "tortoise", "turquoise", "guise", "comprise", "improvise", "sunrise", "moonrise", "incise", "treatise",
+            "fundraise", "uprise", "malaise"},
     "ogue": {"vogue", "rogue", "brogue", "synagogue", "demagogue"},
 }
 
 
-def uk_spelling(word):
-    """True for the small UK pattern list: -our, -ise/-isation, -yse, -tre, -ogue (with common US exceptions)."""
+# Whole-word UK -> US pairs the suffix rules below cannot derive (GREY/GRAY, PRACTISE is not PRACTIZE).
+UK_US_WORDS = {
+    "grey": "gray", "greys": "grays", "practise": "practice", "practised": "practiced", "practising": "practicing",
+    "programme": "program", "programmes": "programs", "jewellery": "jewelry", "pyjamas": "pajamas",
+    "moustache": "mustache", "plough": "plow", "cheque": "check", "cheques": "checks", "kerb": "curb",
+    "travelled": "traveled", "travelling": "traveling", "traveller": "traveler", "travellers": "travelers",
+    "cancelled": "canceled", "cancelling": "canceling", "licence": "license", "defence": "defense",
+    "offence": "offense", "judgement": "judgment", "ageing": "aging", "sceptical": "skeptical",
+    "aluminium": "aluminum", "woollen": "woolen", "manoeuvre": "maneuver", "enrol": "enroll", "fulfil": "fulfill",
+}
+
+
+def _our_ise_to_us(cand):
+    """US form of one -our / -ise candidate, or None (common US exceptions kept)."""
+    if cand.endswith("our") and cand not in UK_EXCEPT["our"] and len(cand) > 4:
+        return cand[:-3] + "or"
+    if cand.endswith("ise") and cand not in UK_EXCEPT["ise"] and len(cand) > 5:
+        return cand[:-3] + "ize"
+    return None
+
+
+def to_us(word):
+    """US spelling of one lower-case word under the spelling check's UK -> US rules; unchanged if none applies.
+
+    Rules: the UK_US_WORDS pairs, -our -> -or, -ise -> -ize, -isation -> -ization, -yse -> -yze, -tre -> -ter,
+    -ogue -> -og; -our/-ise also behind a -s/-ed/-ing/-ite/-able/-er ending (COLOURS, ORGANISED, FAVOURITE).
+    """
+    word = word.lower()
+    if word in UK_US_WORDS:
+        return UK_US_WORDS[word]
     base = re.sub(r"(s|ed|ing|ite|able|er)$", "", word) if len(word) > 5 else word
-    for cand in {word, base, base + "e"}:
-        if cand.endswith("our") and cand not in UK_EXCEPT["our"] and len(cand) > 4:
-            return True
-        if cand.endswith("ise") and cand not in UK_EXCEPT["ise"] and len(cand) > 5:
-            return True
-    if re.search(r"isation", word) or re.search(r"yse[sd]?$|ysing$", word) and word not in {"analyses", "paralyses"}:
-        return True
+    tail = word[len(base):]
+    cands = [(word, "", False), (base, tail, False)]
+    if tail in ("ed", "ing", "er", "able"):  # ORGANISED -> organise+d; not DISMISS, OASIS, EXQUISITE
+        cands.append((base + "e", tail, True))
+    for cand, rest, drop_e in cands:
+        us = _our_ise_to_us(cand)
+        if us is not None:
+            return (us[:-1] if drop_e else us) + rest
+    if "isation" in word:
+        return word.replace("isation", "ization")
+    if re.search(r"yse[sd]?$|ysing$", word) and word not in {"analyses", "paralyses"}:
+        return re.sub(r"ys(e[sd]?|ing)$", r"yz\1", word)
     if re.search(r"tres?$", word):
-        return True
-    return word.rstrip("s").endswith("ogue") and word.rstrip("s") not in UK_EXCEPT["ogue"]
+        return re.sub(r"tre(s?)$", r"ter\1", word)
+    stem = word.rstrip("s")
+    if stem.endswith("ogue") and stem not in UK_EXCEPT["ogue"]:
+        return stem[:-2] + word[len(stem):]
+    return word
+
+
+def uk_spelling(word):
+    """True when the word has a UK spelling under to_us's rules (COLOUR, ORGANISED, GREY)."""
+    return to_us(word) != word.lower()
+
+
+def us_answer(text):
+    """An answer or guess with every word in US spelling, so GREY and GRAY compare equal."""
+    return re.sub(r"[A-Za-z]+", lambda m: to_us(m.group(0)), text or "")
 
 
 def norm_clue(clue):
@@ -535,13 +582,18 @@ def norm_answer(text):
 
 
 def solved(key_rows, output_rows):
-    """{card id: (guess1 correct, also_fits non-empty)} for the cards the output answers."""
+    """{card id: (guess1 correct, also_fits non-empty)} for the cards the output answers.
+
+    A guess that differs from the answer only by UK/US spelling is correct: in the game the keys force the answer's
+    spelling (PHASE3-PILOT-KIT.md §3).
+    """
     by_n = {r["n"].strip(): r for r in output_rows}
     out = {}
     for k in key_rows:
         r = by_n.get(k["n"])
         if r is not None:
-            out[k["id"]] = (norm_answer(r["guess1"]) == norm_answer(k["answer"]), bool(r["also_fits"].strip()))
+            ok = norm_answer(us_answer(r["guess1"])) == norm_answer(us_answer(k["answer"]))
+            out[k["id"]] = (ok, bool(r["also_fits"].strip()))
     return out
 
 
