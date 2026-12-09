@@ -1,0 +1,7 @@
+id,flag,note
+b1-casual,SPELLING,"answer fine; example_en uses UK usage ""at weekends"" (US: ""on weekends""); card file not changed"
+b1-khaki,SPELLING,"answer fine; example_en uses UK ""trousers"" (US: ""pants""); card file not changed"
+b1-owe,SPELLING,"answer fine; example_en uses UK currency ""ten pounds"" (US: ""ten dollars""); card file not changed"
+b1-sight,HARD,"""see"", ""seen"", ""saw"" and ""blind"" are not in the A1-A2 lists; clue uses ""look with your eyes"", which is weaker"
+b1-criminal,HARD,"""law"" and ""crime"" are not in the A1-A2 lists; clue falls back on ""very bad things, like stealing"", which also fits THIEF (other letter)"
+b1-civilization,HARD,"""culture"", ""society"" and ""way of life"" are not in the A1-A2 lists; clue relies on ""a people"" (nation sense), which a B1 player may misread"
