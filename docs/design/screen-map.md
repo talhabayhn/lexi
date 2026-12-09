@@ -109,13 +109,16 @@ before shipping.
     The clue (max 3 lines) and the joker's example (max 2 lines, never larger than the clue) shrink in 1sp steps
     down to 12sp / 11sp until they fit, centred vertically; below that they are cut with an ellipsis. Height left
     over with the wheel at its maximum (tall phones, e.g. 412 × 915) widens the clue area by up to one more 30sp line.
+  - Narrower than the design (< 390dp): the clue area is at least three 12sp lines, so every clue of the content
+    (≤ 60 characters) fits whole; the wheel gives up the difference (≈ 7–12dp at 320 × 568, 360 × 640, 360 × 800 at
+    1.15×). At 390dp and wider two 12sp lines already hold every clue, so the design stays pixel-identical.
   - Keys: three rows (15 keys) are always reserved under the answer boxes, with at least 12dp (scaled with the gaps)
     to the actions; a two-row turn leaves the third row empty. At 390 × 844 this is exactly the design's free space,
     so the design stays pixel-identical (wheel 320, card 420–498, boxes 518, keys 582, actions 760).
   - The wheel gets what is left, up to its maximum. Tiers: regular (≥ 760dp) → short → compact, each taken only when
     the previous one leaves the wheel under 240dp. Compact (very short phones, e.g. 320 × 568, 360 × 640;
     DESIGN-DEBT, derived from `04-game`): padding 12 top / 16 bottom, gaps 8, answer margin 2, HUD 44, answer boxes
-    40 high, keys 44 high with 6 gaps, actions 48. At 320 × 568 the wheel is ~144dp.
+    40 high, keys 44 high with 6 gaps, actions 48. At 320 × 568 the wheel is ~137dp.
 - **Level select never scrolls (normally).** `FitToHeight` (feature:levels) steps down `LevelSelectTier`s inside the safe-drawing insets: Regular (the design; padding 24 / 24, gaps 18 / 12), Compact (DESIGN-DEBT: padding 12 / 16, gaps 12 / 10, card min 112, card padding 10), Tight (padding 8 / 12, gaps 8, content-sized cards with padding 8, mode picker 48); the category row is 48 in every tier. BAŞLA is pinned above the bottom padding; only if even Tight does not fit (tiny screen / huge font) the part above it scrolls. `LevelSelectLayoutTest` covers 360 × 640, 390 × 844, 412 × 915.
 - **Home never scrolls.** (Until `02c-home-v2` ships; v2 keeps OYNA and the footer pinned and scrolls only the part above them, tiers Regular / Compact / Tight in `home-v2-notes.md` §1.) `FitToHeight` (feature:home) measures the home for each tier (`HomeTier`) inside the safe-drawing
   insets and keeps the first that fits: Regular (the design, 390 × 844 pixel-identical; the spacer absorbs spare height

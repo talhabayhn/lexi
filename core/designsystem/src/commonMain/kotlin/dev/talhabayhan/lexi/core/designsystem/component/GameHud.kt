@@ -84,10 +84,12 @@ public object GameHudDefaults {
 
 /**
  * Heights that size a [ClueCard] with a fixed clue area: [chrome] is everything but the clue area (borders, padding,
- * the one-line label and its gap), [clueLine] one line of the clue at its full size (30sp × font scale).
+ * the one-line label and its gap), [clueLine] one line of the clue at its full size (30sp × font scale),
+ * [minClueArea] [GameHudDefaults.CLUE_MAX_LINES] lines at [GameHudDefaults.ClueMinFontSize], the area a long clue
+ * needs on a card narrower than the design's.
  */
 @Immutable
-public data class ClueCardMetrics(val chrome: Dp, val clueLine: Dp) {
+public data class ClueCardMetrics(val chrome: Dp, val clueLine: Dp, val minClueArea: Dp) {
     /** The card's height around a clue area of [clueArea]. */
     public fun cardHeight(clueArea: Dp): Dp = chrome + clueArea
 }
@@ -104,9 +106,14 @@ public fun rememberClueCardMetrics(): ClueCardMetrics {
         with(density) {
             val label = measurer.measure(METRICS_SAMPLE, typography.label12, maxLines = 1).size.height
             val line = measurer.measure(METRICS_SAMPLE, typography.clue, maxLines = 1).size.height
+            val minLines = measurer.measure(
+                List(GameHudDefaults.CLUE_MAX_LINES) { METRICS_SAMPLE }.joinToString("\n"),
+                typography.clue.resized(GameHudDefaults.ClueMinFontSize),
+                maxLines = GameHudDefaults.CLUE_MAX_LINES,
+            ).size.height
             val chrome = 2 * border.roundToPx() + 2 * GameHudDefaults.CluePaddingVertical.roundToPx() + label +
                 gap.roundToPx()
-            ClueCardMetrics(chrome = chrome.toDp(), clueLine = line.toDp())
+            ClueCardMetrics(chrome = chrome.toDp(), clueLine = line.toDp(), minClueArea = minLines.toDp())
         }
     }
 }

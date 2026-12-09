@@ -19,6 +19,13 @@ internal object GameLayoutFixtures {
     /** Three lines at 30sp (the longest clues of the content are ~58 characters). */
     const val THREE_LINES: String = "(soygun, saldırı) kısa sürede sel gibi patlak veren çokluk"
 
+    /**
+     * Content clues a one-30sp-line clue area cut on narrow phones: a 60-character one (the content's maximum) and a
+     * 54-character one whose long words wrap onto a third 12sp line at 360 × 800 and font scale 1.15.
+     */
+    const val SIXTY_CHARS: String = "enerji kaynağı olarak kullanılan bitkisel ve hayvansal madde"
+    const val LONG_WORDS: String = "bir sıvıya su katarak yoğunluğunu azaltmak, seyreltmek"
+
     fun withClue(clue: String, example: String? = null): GameUiState =
         GameSamples.design.copy(turn = turn.copy(clue = clue, example = example))
 

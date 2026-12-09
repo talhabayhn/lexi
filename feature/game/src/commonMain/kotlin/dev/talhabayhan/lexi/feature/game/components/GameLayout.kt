@@ -3,6 +3,7 @@ package dev.talhabayhan.lexi.feature.game.components
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceAtLeast
+import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
 import dev.talhabayhan.lexi.core.designsystem.component.AnswerSlotDefaults
 import dev.talhabayhan.lexi.core.designsystem.component.ClueCardMetrics
@@ -13,6 +14,7 @@ import dev.talhabayhan.lexi.core.designsystem.component.IconButtonDefaults
 import dev.talhabayhan.lexi.core.designsystem.component.LetterKeyDefaults
 import dev.talhabayhan.lexi.core.designsystem.component.LetterWheelDefaults
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiDimens
+import dev.talhabayhan.lexi.core.designsystem.theme.ViewportDefaults
 
 /** Density tiers of the game screen (`screen-map.md` § Responsive rules). */
 internal enum class GameLayoutTier {
@@ -30,7 +32,8 @@ internal enum class GameLayoutTier {
  * The game screen's geometry, computed once from the space inside the system bars (and the font scale through
  * [ClueCardMetrics]) and independent of the turn: the clue area is fixed (the text shrinks instead), three key rows
  * are always reserved, so nothing moves while clues, answers and keys change. [wheelSize] is what the column gives the
- * wheel; [clueAreaHeight] is the clue card's text area (one 30sp line, plus up to one more line on tall phones).
+ * wheel; [clueAreaHeight] is the clue card's text area (one 30sp line; on screens narrower than the design at least three
+ * 12sp lines; up to two 30sp lines on tall phones).
  */
 @Immutable
 internal data class GameLayout(
@@ -59,7 +62,7 @@ internal data class GameLayout(
  * Lays the game screen out in [width] × [height] (the screen inside the safe-drawing insets). Tiers are tried from the
  * one the height allows (regular from 760dp) to compact until the wheel gets at least
  * [GameScreenDefaults.ComfortableWheelSize]; the wheel is `min(320 | 280, width − 40)` or what is left. Height left over
- * with the wheel at its maximum widens the clue area by up to one more clue line; beyond that the row gaps grow (up to
+ * with the wheel at its maximum widens the clue area up to two clue lines; beyond that the row gaps grow (up to
  * 2×) and the column is centred, so the actions stay attached to the keys. Large viewports are first scaled as a
  * whole by `LexiViewport` (Expanded tier). A [duel] board has the taller duel HUD (`19-duel-game`).
  */
@@ -76,10 +79,13 @@ internal fun gameLayout(
         listOf(GameLayoutTier.Short, GameLayoutTier.Compact)
     }
     val columnWidth = width - dimens.screenPaddingHorizontal * 2
-    var layout = tiers.first().layout(columnWidth, height, dimens, clue, duel)
+    // At the design's width every clue of the content (≤ 60 characters) fits two 12sp lines, so one 30sp line (the
+    // design) is enough; a narrower card can need all three, and the clue area wins over the wheel.
+    val minClueArea = if (width < ViewportDefaults.DesignWidth) max(clue.clueLine, clue.minClueArea) else clue.clueLine
+    var layout = tiers.first().layout(columnWidth, height, dimens, clue, minClueArea, duel)
     for (tier in tiers.drop(1)) {
         if (layout.wheelSize >= GameScreenDefaults.ComfortableWheelSize) break
-        layout = tier.layout(columnWidth, height, dimens, clue, duel)
+        layout = tier.layout(columnWidth, height, dimens, clue, minClueArea, duel)
     }
     return layout
 }
@@ -92,6 +98,7 @@ private fun GameLayoutTier.layout(
     height: Dp,
     dimens: LexiDimens,
     clue: ClueCardMetrics,
+    minClueArea: Dp,
     duel: Boolean,
 ): GameLayout {
     val compact = this == GameLayoutTier.Compact
@@ -118,8 +125,8 @@ private fun GameLayoutTier.layout(
             columnWidth,
         ),
         wheelSize = LetterWheelDefaults.Size,
-        clueAreaHeight = clue.clueLine,
-        clueCardHeight = clue.cardHeight(clue.clueLine),
+        clueAreaHeight = minClueArea,
+        clueCardHeight = clue.cardHeight(minClueArea),
         slotHeight = if (compact) GameScreenDefaults.CompactSlotHeight else AnswerSlotDefaults.Height,
         keyHeight = if (compact) GameScreenDefaults.CompactKeyHeight else LetterKeyDefaults.Height,
         keyGap = if (compact) GameScreenDefaults.CompactKeyGap else LetterKeyDefaults.GridGap,
@@ -131,7 +138,7 @@ private fun GameLayoutTier.layout(
         base.slotHeight + base.keysHeight + base.keysActionsGap + base.actionSize + base.paddingBottom
     val free = (height - fixed).coerceAtLeast(Dp(0f))
     val wheel = min(base.maxWheelSize, free)
-    val extra = min(free - wheel, clue.clueLine)
+    val extra = min(free - wheel, (clue.clueLine * 2 - minClueArea).coerceAtLeast(Dp(0f)))
     // Still more height (taller than the design's proportions): the four row gaps grow up to twice their size, then
     // the column is centred. The actions stay attached to the keys instead of leaving a hole above them.
     val rest = free - wheel - extra
@@ -142,7 +149,7 @@ private fun GameLayoutTier.layout(
         paddingBottom = base.paddingBottom + centring,
         gap = base.gap + gapGrowth,
         wheelSize = wheel,
-        clueAreaHeight = clue.clueLine + extra,
-        clueCardHeight = clue.cardHeight(clue.clueLine + extra),
+        clueAreaHeight = minClueArea + extra,
+        clueCardHeight = clue.cardHeight(minClueArea + extra),
     )
 }

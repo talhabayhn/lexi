@@ -3,6 +3,7 @@ package dev.talhabayhan.lexi.feature.game
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.getBoundsInRoot
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
@@ -22,6 +24,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.math.abs
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
@@ -48,6 +51,26 @@ class GameLayoutTest {
     @Test
     @Config(qualifiers = "tr-w412dp-h915dp-xhdpi", fontScale = 1.3f)
     fun `clues do not move the other rows at font scale 1_3`() = assertStableAcrossClues()
+
+    /** Regression: a one-30sp-line clue area holds only two 12sp lines, which cut long clues on narrow phones. */
+    @Test
+    @Config(qualifiers = "tr-w360dp-h640dp-xhdpi")
+    fun `a 60-character clue is not cut on a 360 x 640 phone`() = assertLongClueFits()
+
+    @Test
+    @Config(qualifiers = "tr-w360dp-h800dp-xhdpi", fontScale = 1.15f)
+    fun `a 60-character clue is not cut on a 360 x 800 phone at font scale 1_15`() = assertLongClueFits()
+
+    @Test
+    @Config(qualifiers = "tr-w320dp-h568dp-xhdpi")
+    fun `a 60-character clue is not cut on a 320 x 568 phone`() = assertLongClueFits()
+
+    @Test
+    fun `a 60-character clue is not cut at the design size`() = assertLongClueFits()
+
+    @Test
+    @Config(qualifiers = "tr-w390dp-h844dp-xhdpi", fontScale = 1.15f)
+    fun `a 60-character clue is not cut at the design size at font scale 1_15`() = assertLongClueFits()
 
     /** `04-game.html`: HUD at 20, wheel 84–404, clue card from 420, boxes from 518, keys from 582, actions from 760. */
     @Test
@@ -150,6 +173,29 @@ class GameLayoutTest {
         assertTrue(actions.bottom <= onRoot().getBoundsInRoot().bottom, "actions off screen")
     }
 
+    /** The long content clues ([GameLayoutFixtures.SIXTY_CHARS] …) are shown whole (no ellipsis) inside the card. */
+    private fun assertLongClueFits() = runComposeUiTest {
+        assertEquals(SIXTY, GameLayoutFixtures.SIXTY_CHARS.length)
+        var state by mutableStateOf(GameLayoutFixtures.withClue(GameLayoutFixtures.SIXTY_CHARS))
+        setGame { state }
+        listOf(GameLayoutFixtures.SIXTY_CHARS, GameLayoutFixtures.LONG_WORDS).forEach { clue ->
+            state = GameLayoutFixtures.withClue(clue)
+            waitForIdle()
+            val text = onNodeWithText(clue, useUnmergedTree = true)
+            val results = mutableListOf<TextLayoutResult>()
+            text.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
+            val layout = results.single()
+            assertFalse(layout.didOverflowHeight, "$clue overflows")
+            assertFalse(layout.isLineEllipsized(layout.lineCount - 1), "$clue is cut (${layout.lineCount} lines)")
+            val card = bounds(GameTestTags.CLUE)
+            val clueBounds = text.getBoundsInRoot()
+            assertTrue(clueBounds.top >= card.top && clueBounds.bottom <= card.bottom, "$clue outside $card")
+        }
+        val wheel = bounds(GameTestTags.WHEEL)
+        assertTrue(wheel.bottom - wheel.top > 0.dp, "wheel collapsed")
+        assertTrue(bounds(GameTestTags.ACTIONS).bottom <= onRoot().getBoundsInRoot().bottom, "actions off screen")
+    }
+
     /** The rows that never move with the clue, plus the wheel's rule label and the card's level column. */
     private fun ComposeUiTest.rows(): Map<String, DpRect> = mapOf(
         GameTestTags.HUD to bounds(GameTestTags.HUD),
@@ -199,5 +245,6 @@ class GameLayoutTest {
         const val BOTTOM_MINUS_TOP_PADDING = 8f
         const val RULE = "İLE BAŞLAR"
         const val LEVEL = "A1"
+        const val SIXTY = 60
     }
 }
