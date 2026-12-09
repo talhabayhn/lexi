@@ -25,6 +25,11 @@ class LocalizedTextTest {
     }
 
     @Test
+    fun `a blank requested row falls back to English before any other row`() {
+        assertEquals("Home", linkedMapOf("de" to " ", "tr" to "Ev", "en" to "Home").forLanguage("de"))
+    }
+
+    @Test
     fun `a blank text counts as missing`() {
         assertEquals("Home", linkedMapOf("tr" to " ", "en" to "Home").forLanguage("tr"))
     }

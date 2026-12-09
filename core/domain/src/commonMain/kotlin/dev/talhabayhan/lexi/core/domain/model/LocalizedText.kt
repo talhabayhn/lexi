@@ -9,6 +9,7 @@ private const val FALLBACK_LANGUAGE = "en"
  * (categories, exam packs) live in such tables, so a new language needs content only (`docs/plans/PHASE2-PLAN.md`).
  */
 public fun Map<String, String>.forLanguage(language: String): String =
-    (this[language] ?: this[FALLBACK_LANGUAGE])?.takeIf { it.isNotBlank() }
+    this[language]?.takeIf { it.isNotBlank() }
+        ?: this[FALLBACK_LANGUAGE]?.takeIf { it.isNotBlank() }
         ?: values.firstOrNull { it.isNotBlank() }
         ?: ""
