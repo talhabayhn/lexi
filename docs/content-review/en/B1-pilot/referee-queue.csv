@@ -1,0 +1,14 @@
+id,reasons
+a1-grey,solver:also_fits
+b1-brilliant,editor:fix
+b1-burglar,editor:fix
+b1-criminal,editor:fix
+b1-depressed,editor:fix
+b1-feeling,editor:fix
+b1-kennel,editor:fix
+b1-lasagna,solver:also_fits
+b1-marriage,editor:fix
+b1-squeak,editor:fix
+b1-textbook,editor:fix
+b1-veteran,editor:fix
+c1-deceptive,solver:also_fits
