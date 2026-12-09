@@ -1,6 +1,6 @@
 # Lexi Global Planı: İngilizce ipucu modu ve küresel büyüme
 
-Taslak, 9 Aralık 2026. Sahibin 9 Aralık kararları işlendi (§10). Onaylanınca İngilizce ADR, ROADMAP ve CONTENT.md'ye
+Taslak rev 3, 9 Aralık 2026. Sahibin kararları işlendi (§10), bağımsız gözden geçirme bulguları uygulandı (§11). Onaylanınca İngilizce ADR, ROADMAP ve CONTENT.md'ye
 işlenecek.
 
 ---
@@ -17,9 +17,13 @@ tutuyor (`clue(card_id, lang, …)`). Yani bu bir yeniden yazım değil: **içer
 2. **Global lansman ve büyüme**: Organik (TikTok/Reels/Shorts) + reklam ile kullanıcı tabanı büyütülür.
 3. **Gelir modeli sonra** (sahibin kararı): Vergi/ödeme konusu bu geliştirme bitene kadar park halinde. Gelir modeli,
    mevcut ve yeni kullanıcılara bir güncellemeyle gelecek. Bu yüzden bugünden "sonradan gelir eklemeye hazır" tasarlanır (K6).
-4. **X→EN** (İspanyolca, Portekizce… ipucu): Lansman verisine göre hangi dil önce gelecek, ona karar verilir.
-5. **EN→X** (İngilizce dışındaki dilleri öğretmek): Ayrı ürün sayılacak büyüklükte bir iş. En az 6 ay sonra
-   ayrıca değerlendirilir.
+4. **Yeni ipucu dilleri** (İspanyolca, Portekizce… ipucu → İngilizce kelime): Lansman verisine göre sıra belirlenir.
+   Arayüz ve mağaza çevirisi bundan **önce ve ayrı** gelebilir, çünkü çok daha ucuz (§11, B1).
+5. **Yeni öğrenilen diller** (ör. İngilizce ipucu → Fransızca kelime, Fransızca → Fransızca): Aynı uygulamada, aynı kurs
+   modeliyle (K4). Ama alfabe, klavye ve kelime listesi işi büyük. EN modu kanıtlanmadan başlanmaz.
+
+**Gösterim:** Bu planda "A→B" her zaman **ipucu dili → kelime (öğrenilen) dili** demektir. TR→EN bugünkü oyun,
+EN→EN İngilizce tanımlı mod, FR→FR Fransızca öğrenen bir Fransız.
 
 **Tahmini süre:** EN→EN modunun mağazaya çıkması **8–10 hafta** (Şubat–Mart 2027). Belirleyici olan kod değil,
 içerik kalitesi (~4.990 kart).
@@ -46,8 +50,8 @@ içerik kalitesi (~4.990 kart).
 
 ## 2. Stratejik kararlar (önerimle birlikte)
 
-### K1. Sıra: önce EN→EN, sonra X→EN
-ADR 0022 önce X→EN diyordu. **Değiştirelim.** EN→EN tek bir içerik setiyle *bütün* yabancı pazarı açar ve
+### K1. Sıra: önce EN→EN, sonra yeni ipucu dilleri
+ADR 0022 önce yeni ipucu dillerini (X→EN) koyuyordu. **Değiştirelim.** EN→EN tek bir içerik setiyle *bütün* yabancı pazarı açar ve
 Türk kullanıcıya ileri seviye mod olarak da değer katar. X→EN dilleri ise tek tek pazar açar ve her biri için
 o dilde ayrı bir çift kontrol hattı gerekir. Hangi dilin önce geleceğine lansman verisi (ülke dağılımı) karar versin.
 
@@ -103,12 +107,11 @@ o dilde ayrı bir çift kontrol hattı gerekir. Hangi dilin önce geleceğine la
 - Vergi/ödeme konusu bu geliştirme bitene kadar **park halinde**.
 
 ### K7. Marka ve yasal konular
-- "Lexi" adıyla çok sayıda uygulama var. Global lansmandan önce **ABD (USPTO) ve AB (EUIPO) marka araması** yapılmalı.
-  TÜRKPATENT kontrolü zaten beklemede. Mağaza adı ("Lexi: English Alphabet Quiz") kalabilir.
+- Ön marka araması yapıldı (§10 MARKA). Sahibin kararı: Lexi ile devam, tescile şimdilik girilmez. LEXILE ve
+  TÜRKPATENT kontrolü açık. Mağaza adı ("Lexi: English Alphabet Quiz") kalır.
 - Gizlilik politikası İngilizce sürümüyle global için yeterli. GDPR (AB) için Firebase izin akışı zaten var.
 - Kod tarafı yeni bir SDK eklemiyor. Bu yüzden Play Data safety ve App Privacy beyanları değişmiyor.
   Ama ileride reklam SDK'sı eklenirse (K6) beyanlar güncellenmeli (CLAUDE.md kural 11).
-
 - **Sahibin kararı (9 Aralık):** "Lexi" adıyla devam. Başlık, alt başlık, açıklama ve anahtar kelimeler (ASO)
   iyileştirilecek (Faz 4, istenirse daha önce 1.1.6 ile).
 
@@ -125,8 +128,10 @@ Kademe (tier) etiketleri CLAUDE.md'deki efor kademeleridir.
 
 ### Faz 0: Bugün ve 1.1.5 süreci (paralel, 1–2 gün)
 - 1.1.5 mağaza onayları ve aşamalı yayın.
-- App Store İngilizce alt başlığı bir sonraki sürümde geçici olarak "Turkish clues, English words" olabilir.
-  (EN modu ~8 hafta uzakta, puanları korumak için.) Play'in kısa açıklamasında "Turkish clues" zaten yazıyor.
+- **ASO hızlı kazanım (1.1.6 ile, sahibin "Lexi'de kal, ASO'yu iyileştir" kararı):** TR ve EN başlık, alt başlık,
+  anahtar kelimeler ve açıklama yeniden yazılır. Arama ana kaynak ve gösterimden sayfaya geçiş %6, en ucuz kaldıraç bu.
+  EN sayfa bugün dürüst olmalı ("Turkish clues" açıkça yazılır). 1.2'de EN modu gelince EN sayfa yeniden yazılır.
+- Sosyal medya hesap adları **şimdi** ayrılır (ücretsiz, paylaşım sonra başlar): §11 B9.
 - Firebase'de ülke filtresiyle yabancı kullanıcıların `game_start` olayı tetikleyip tetiklemediğine bakılır (sinyal).
 
 ### Faz 1: Karar ve dokümanlar (Tiny, ~1 gün)
@@ -154,7 +159,10 @@ Birden fazla modüle dokunduğu için Risky kademe: önce plan, `code-reviewer` 
 | 2.12 | Dil adları tek tabloda (`LanguageNames`: endonim + arayüz dilindeki adı). Seçilebilir ipucu dilleri listesi içerikten okunur | core:domain, core:data | Yeni bir dilin içerik dosyası eklenince kod değişmeden listede çıkar (test) |
 | 2.13 | Sınav paketlerine `clue_languages` meta verisi; süzme bununla. Kodda "Türkçe mi?" kontrolü kalmaz | compiler, feature:exams | grep testi + paket görünürlük testleri |
 | 2.14 | Örnek kart (`a1-kitchen`) her ipucu dilinin kapsama testine dahil (önizleme bunu okur) | compiler | Eksikse build kırılır |
-| 2.11 | **Determinizm kanıtı**: Motor golden snapshot'ları değişmez | core:domain | `jvmTest` yeşil, snapshot farkı yok |
+| 2.16 | Kategori adları ve sınav paketi adları/açıklamaları dil tablosuna taşınır (`category_name(category_id, lang, name)`); bugünkü `name_tr`/`name_en` sütunları kalkar | compiler, core:data, feature:levels | Yeni dil için kod değişmez; TR/EN ekran görüntüleri aynı kalır |
+| 2.17 | **Mevcut kullanıcılar:** Güncellemeden sonra `clueLanguage` kayıtlı değilse TR atanır, onboarding tekrar gösterilmez | core:data settings | Migrasyon testi: eski ayar dosyası → TR, yeni kurulum → cihaz diline göre |
+| 2.18 | `tools/content-qa` betikleri (clue_scan, level_audit) dil parametresi alır; Türkçeye özel kontroller sadece `tr` için çalışır | tools | Mevcut TR raporları birebir aynı |
+| 2.15 | **Determinizm kanıtı**: Motor golden snapshot'ları değişmez | core:domain | `jvmTest` yeşil, snapshot farkı yok |
 
 Not: İçerik henüz hazır değilken geliştirme ve test için `en` dili **debug build'de** açılır. Release'de içerik tamamlanana
 kadar seçici gizli kalır (özellik bayrağı). Böylece kod `main`'e erken girebilir ve 1.1.x sürümlerini bloklamaz.
@@ -180,6 +188,7 @@ kadar seçici gizli kalır (özellik bayrağı). Böylece kod `main`'e erken gir
      anlamını (TR ipucu + örnek cümle) görerek her kartı inceler: doğru anlam mı, doğal İngilizce mi, seviyeye uygun mu,
      ipucu cevabı ele veriyor mu, kültürel olarak nötr mü. Kart başına "onay / düzelt (öneriyle) / ret" verir.
    - **Geçiş B, kör çözücü:** Taslağı ve cevabı **hiç görmemiş** bir oturuma sadece ipucu + harf + harf sayısı verilir.
+     Tercihen **farklı model ailesi** (agy'deki Gemini) ile çalıştırılır, hatalar daha az ilişkili olur (§11 B3).
      Çözücü cevabı bulamıyorsa ipucu fazla zor ya da yanlış. Başka geçerli bir kelime buluyorsa ipucu belirsiz.
    - **Hakem geçişi:** A ve B'nin anlaşmadığı ya da düzeltme önerdiği kartlar üçüncü bir oturuma gider. Hakem
      son metni yazar, gerekçe ile kaydeder (`docs/content-review/EN-*.md`).
@@ -188,6 +197,8 @@ kadar seçici gizli kalır (özellik bayrağı). Böylece kod `main`'e erken gir
    - Sahip haftalık örneklemle doğal mı, oyunda adil mi diye bakar (opsiyonel).
 4. **Oyun testi (Claude):** Her seviyede debug build'de EN modunda tam çarklar oynanır. Ekran görüntüsü + uzun ipucu
    satır kırılması + 320×568 ve %200 font ölçeği kontrol edilir (Roborazzi).
+
+**Pilot:** İlk 100 B1 kartı, §11 B4'teki ölçütleri geçmeden seri üretime geçilmez.
 
 **Seviye sırası:** B1 → A2 → B2 → A1 → C1 → NAT. Önce en büyük kitlenin seviyeleri, NAT (deyimler) en zor olduğu için en son.
 
@@ -217,19 +228,23 @@ lansman sonrası veri olur: Kart bazında yanlış/pas oranı TR moduna göre be
   ESL topluluklarından gönüllüler (sayı şart değil).
 - **Kalite kapısı:** Kart başına "kötü ipucu" bildirimi. Bunun için hafif bir uygulama içi "Bu ipucunu bildir"
   özelliği değerlendirilmeli (opsiyonel; tasarım ve ADR gerekir).
-- Firebase metrikleri (`clue_lang = en`): çark bitirme oranı, doğru oranı (TR ile karşılaştırma), D1 ve D7 tutundurma.
+- Firebase metrikleri (`clue_lang = en`): çark bitirme oranı, doğru oranı (TR ile karşılaştırma), D1 ve D7 tutundurma,
+  seviye testi sonuç dağılımı (§11 B5). Not: Analytics izinli kullanıcılardan gelir, örneklem eğilimli olabilir.
 
 ### Faz 6: Global lansman ve büyüme (sürekli)
 Ayrıntılar §5'te.
 
-### Faz 7: X→EN dilleri (veriye göre, her dil ~3–4 hafta içerik)
+### Faz 7: Yeni ipucu dilleri (X→EN; veriye göre, her dil ~3–4 hafta içerik)
+Önce arayüz + mağaza çevirisi (ucuz), ipucu dili sonra (§11 B1).
 Aday sırası ADR 0022'de ES, PT-BR, DE, ID. Asıl sırayı lansman sonrası ülke dağılımı belirler.
 Kod tarafı Faz 2'den sonra neredeyse sıfır: yeni `content/clues/<lang>/`, arayüz çevirisi, mağaza lokalizasyonu.
 Sağdan sola yazılan diller (AR, FA, HE) ayrı bir RTL düzen çalışması gerektirir.
 
-### Faz 8: EN→X (başka dillerin öğretilmesi)
+### Faz 8: Yeni öğrenilen diller (ör. EN→FR, FR→FR)
 Alfabe, klavye, harf kuralları, aksan normalizasyonu, telaffuz sesi, seviyeli kelime listeleri ve oyun motoru kuralları
-değişir. Ayrı ADR ve muhtemelen ayrı uygulama gerekir. **EN modunun başarısı kanıtlanmadan başlanmamalı.**
+değişir. Ayrı ADR gerekir. Ürün olarak **aynı uygulama, kurs modeliyle** (K4: Ayarlar'daki "Öğrendiğin dil" satırı
+seçiciye dönüşür). Mağaza başlığı ("English Alphabet Quiz") o zaman yeniden düşünülür. **EN modunun başarısı
+kanıtlanmadan başlanmamalı.** Bugünden tek hazırlık: ADR'de kart kimliği kuralı (§11 B6).
 
 ---
 
@@ -300,7 +315,7 @@ kendi beta verimizle kalibre edilmeli.
 | R3 | Yapay zekâ kontrolü, ana dili İngilizce olan insanın yakalayacağı doğallık hatalarını kaçırır | Garip ipuçları, güven kaybı | Bağımsız çift geçiş + kör çözücü + hakem. Lansman sonrası kart bazlı zorluk verisiyle düzeltme |
 | R4 | Gelir modeli gelmeden reklam harcaması | Geri dönmeyen maliyet | Tavanlı test bütçesi, organik öncelik, kapılar (§5.2) |
 | R4b | Sonradan gelir eklenince kullanıcı tepkisi | Kötü yorumlar | Mevcut ücretsiz özellik asla kilitlenmez, Pro sadece yeni değer ekler (K6) |
-| R5 | Marka çakışması ("Lexi") | Mağazadan kaldırılma, isim değişikliği | Lansmandan önce USPTO/EUIPO araması. Marka adı kodda tek noktada (`AppInfo.NAME`) |
+| R5 | Marka çakışması ("Lexi") | Mağazadan kaldırılma, isim değişikliği | Ön arama yapıldı (§10): orta risk. Logo/renk LEXIA ve LEXI LOOT'a benzemez. Marka adı kodda tek noktada (`AppInfo.NAME`) |
 | R6 | Dil değişimi yarım kalan oyunu bozar | Çökme veya karışık dil | 2.3'te kayıtlı oyunun dili saklanır. Değişiklik sonraki çarkta geçerli olur. Test edilir |
 | R7 | `content.db` boyutu büyür | Uygulama boyutu | EN ipuçları ~5.000 × ~50 bayt ≈ 250 KB, ihmal edilebilir. Çok dilde bölünmüş DB'ye ADR 0022'deki gibi sonra karar verilir |
 | R8 | Xcode 27 SDK zorunluluğu (Nisan 2027) | iOS yayınları durur | Global planla çakışmasın: Mart'ta ayrı iş olarak planlanır |
@@ -312,12 +327,13 @@ kendi beta verimizle kalibre edilmeli.
 
 | Hafta | İş |
 |---|---|
-| 0 (bu hafta) | 1.1.5 yayın. Faz 1 dokümanları. Tasarım (hazır, §10). Ön marka araması (yapıldı, §10) |
-| 1–2 | Faz 2 (compiler + data önce). Faz 3 B1 deneme partisi: çift kontrol hattının kalibrasyonu |
+| 0 (bu hafta) | 1.1.5 yayın. Faz 1 dokümanları. Sosyal medya hesap adlarını ayırma. B12 kararı |
+| 1 | 1.1.6: ASO metinleri (TR/EN) + Apple yaş derecelendirmesi güncellemesi (son tarih 15 Ocak 2027) |
+| 1–3 | Faz 2 (compiler + data önce). Faz 3 B1 pilotu ve kabul ölçütleri (§11 B4). Tatil dönemi payı |
 | 3–6 | Faz 3 içerik üretimi (seviye sırasıyla). Faz 2'nin UI kısmı |
 | 6–7 | Faz 4: mağaza, ekran görüntüleri, onboarding |
 | 7–9 | Faz 5: beta. Organik video hesapları açılır ve paylaşım başlar |
-| ~9–10 | 1.2 global sürüm (EN modu). Mart'ta Xcode 27 geçişi ayrı iş |
+| ~9–12 | 1.2 global sürüm (EN modu), üst sınır Mart sonu. Mart'ta Xcode 27 geçişi ayrı iş (Nisan zorunluluğu) |
 | Sonra | Geliştirme bitince: vergi/ödeme → RevenueCat + ödüllü reklam (kendi ADR'leri ve beyan güncellemeleriyle) |
 
 ---
@@ -332,7 +348,8 @@ kendi beta verimizle kalibre edilmeli.
 | S4 | Vergi/ödeme ve gelir modeli | Park halinde, geliştirme bitince. Gelir sonradan güncellemeyle (K6) |
 | S5 | Marka araması | Claude ön araması yaptı (§10). Hukuki tescil kararı sahipte |
 | S6 | Geçici App Store alt başlığı ("Turkish clues, English words") | Öneri: bir sonraki sürümde |
-| S7 | Sosyal medya hesap adları | Sahip açar. Önerilen adlar §10'da |
+| S7 | Sosyal medya hesap adları | Sahip şimdi ayırır (§11 B9) |
+| S8 | Değişikliklerin `main`'e alınması | **Karar gerekli** (§11 B12) |
 
 ## 9. Onaydan sonra ilk adım
 
@@ -376,3 +393,67 @@ açılamadı, oradaki bilgiler arama motoru sonuçlarına dayanıyor.
   açılmış hesaplar. (2) Lexi'de kalıp avukatla tam tescil araması yaptırmak ve dar kapsamlı ("vocabulary quiz game
   app") kendi başvurumuzu yapmak. (3) Lexi'de kalıp tescile girmemek (kalabalık isim, düşük takip riski, ama koruma yok).
 - Ek kontrol: LEXILE (MetaMetrics, bilinen okuma seviyesi markası) bakılmadı. TÜRKPATENT kontrolü hâlâ açık.
+
+---
+
+## 11. Bağımsız gözden geçirme (rev 3)
+
+Plan, sahibin istekleriyle tek tek karşılaştırıldı, sonra eksik, tutarsız ve iyileştirilebilir noktalar arandı.
+
+### 11.1 İsterlerin karşılanması
+| İster | Karşılanıyor mu | Not |
+|---|---|---|
+| Türkçe bilmeyen biri oyunu baştan sona oynayabilsin | **Evet, bir şartla** | İpucu ve içerik tarafı tam. Arayüz yalnızca TR/EN; İngilizce bilmeyen A2 öğrencisi için arayüz dili engel olabilir → B1 |
+| Türkçe hiçbir bağlamda görünmesin | Evet | K4 + tasarım rev 2. Kodda "Türkçe mi?" yasağı (2.13) |
+| Farklı dil → İngilizce, İngilizce → farklı dil, Fransızca → Fransızca | **Evet, mimari olarak** | Kurs modeli (K4). Yeni öğrenilen dil Faz 8, büyük iş; bugünden tek hazırlık kart kimliği kuralı → B6 |
+| İçerikte ekstra dikkat, çift kontrol | Evet, güçlendirildi | Çift geçiş + kör çözücü + hakem. Farklı model ailesi önerisi → B3 |
+| Test bütçesi yok, Claude test etsin | Evet | Faz 3 adım 4, Faz 5. Pilot kabul ölçütleri → B4 |
+| Gelir sonra, vergi park | Evet | K6: ücretsizi asla kilitleme ilkesi |
+| Lexi'de kal, ASO iyileştir | Evet, öne çekildi | Faz 0'a taşındı (1.1.6) |
+| Instagram/TikTok ile global büyüme | Kısmen → B9 | Hesaplar şimdi ayrılmalı, içerik üretimi kimde belli değildi |
+
+### 11.2 Bulgular ve iyileştirmeler (plana işlendi)
+- **B1. Arayüz/mağaza çevirisi ile ipucu dilini ayırın.** Arayüz çevirisi birkaç yüz metin satırı, ipucu dili ise ~5.000
+  kart. EN→EN modu dünyaya İngilizce arayüzle açılır. Ama İspanyolca, Portekizce gibi büyük pazarlarda **arayüz ve
+  mağaza sayfası çevirisi** dönüşümü ve App Store aramasını ciddi etkiler ve ucuzdur. Öneri: 1.2'den sonra veriye göre
+  ilk 2–3 dil için önce arayüz + mağaza çevirisi, ipucu dili sonra. (Arayüz metinleri de çift kontrol hattından geçer.)
+- **B2. Gösterim tutarsızlığı düzeltildi.** "EN→X" bazen "İngilizce ipucu → X kelime", bazen "X öğretmek" anlamında
+  kullanılıyordu. Artık her yerde "ipucu dili → kelime dili" (§0). Faz 8'deki "muhtemelen ayrı uygulama" ifadesi kurs
+  modeliyle çelişiyordu: aynı uygulama olarak düzeltildi.
+- **B3. Çift kontrolde gerçek bağımsızlık: farklı model ailesi.** Aynı modelin iki oturumu benzer hatalar yapar.
+  Taslak ve hakem Claude ile, **kör çözücü agy'deki Gemini ile** çalıştırılırsa hatalar daha az ilişkili olur ve ek
+  bütçe gerekmez (sahip zaten iki aracı kullanıyor).
+- **B4. B1 pilotu için ölçülebilir başarı ölçütü.** 100 kartlık pilot ancak şunlarla geçer: kör çözücü doğru cevap
+  ≥ %90, editör reddi ≤ %10, sızıntı 0, sahibin 20 kartlık örnekleminde "garip" bulunan ≤ 2. Geçmezse kurallar
+  (§4.2) düzeltilip pilot tekrarlanır, seri üretime geçilmez. Ayrıca 50 kartlık sabit bir "altın set" tutulur: kurallar
+  her değiştiğinde hattın bu sette kötüleşmediği kontrol edilir.
+- **B5. Seviye testi kalibrasyonu.** Seviye testi Türkçe ipuçlarıyla ayarlandı. İngilizce tanımlar özellikle düşük
+  seviyede daha zor olabilir ve kullanıcıyı olduğundan düşük seviyeye yerleştirebilir. Beta'da EN modunda seviye testi
+  dağılımı TR ile karşılaştırılır. Fark büyükse EN için eşikler ayrı ayarlanır (`GameConfig`, motor değişmez).
+- **B6. Kart kimliği kuralı (gelecek için bugün, kod yok).** Bugünkü kimlikler (`a1-apple`) öğrenilen dili içermiyor.
+  ADR'de kural: Kimliği öneksiz kartlar İngilizce hedeflidir; ileride başka hedef dil gelirse `fr:` gibi önek alır.
+  Kullanıcı verisi (defter, SRS) kimliğe bağlı olduğu için bu kural şimdi yazılırsa ileride migrasyon gerekmez.
+- **B7. Kategori ve paket adları iki sütunla sınırlı.** `name_tr`/`name_en` yapısı 3. dili kaldırmaz. Dil tablosuna
+  taşınması Faz 2'ye eklendi (2.16).
+- **B8. Mevcut kullanıcılar.** Güncellemeden sonra Türk kullanıcılar Türkçe ipucuyla devam etmeli, onboarding tekrar
+  çıkmamalı (2.17). Yeni modu tanıtmak için "Yenilikler" metni ve Ayarlar yeterli. Ana ekranda tanıtım kartı istenirse
+  ayrı tasarım gerekir.
+- **B9. Sosyal medya: hesapları şimdi ayırın, içerik hattını tanımlayın.** Hesap adları (TikTok, Instagram, YouTube)
+  ücretsiz ve kapılabilir, şimdi alınmalı. Bütçe olmadığı için içerik hattı: Claude 30 günlük içerik takvimi ve video
+  senaryoları yazar, sahip telefonda ekran kaydı alır, kısa düzenleme yapar. Paylaşım Faz 5'te başlar.
+  13 yaş altını hedefleyen reklam yapılmaz (COPPA/GDPR çocuk kuralları, ileride reklam SDK'sı da gelecek).
+- **B10. Takvim gerçekçiliği.** Aralık sonu ve Ocak başı tatil dönemi, Apple ve Google inceleme süreleri uzayabilir.
+  Ayrıca bu dönemde iki dış zorunluluk var: **Apple yaş derecelendirmesi güncellemesi (15 Ocak 2027'ye kadar)** ve
+  **Xcode 27 SDK geçişi (Nisan 2027)**. İkisi takvime eklendi. 8–10 hafta tahmini korunuyor ama Mart sonu daha
+  gerçekçi üst sınır.
+- **B11. İçerik QA betikleri Türkçeye özel.** `tools/content-qa` altındaki taramalar dil parametresi almalı (2.18).
+- **B12. Değişikliklerin `main`'e alınması (karar gerekli).** CLAUDE.md trunk tabanlı çalışmayı (`main`) söylüyor.
+  Bu bulut oturumu ise yalnızca `claude/…` dalına push edebiliyor. Seçenekler: (a) Sahip bu dalı kendi makinesinde
+  `main`'e birleştirir; (b) sahip bu oturuma `main`'e push izni verir; (c) Faz 1'den itibaren işler sahibin makinesinde
+  (Claude Code / agy) yapılır, bu oturum plan ve prompt hazırlar. Öneri: (c), mevcut çalışma düzeninize uygun ve
+  build/test sahibin makinesinde koşuyor.
+
+### 11.3 Bilinçli olarak plana alınmayanlar
+- Uzaktan özellik bayrağı (Remote Config): Yeni SDK ve beyan gerektirir. Bayraklar derleme zamanında kalır.
+- Alternatif İngiliz yazımı (COLOUR): Talep görülmeden yapılmaz (K8).
+- Ana ekranda yeni mod tanıtım kartı: Tasarım ve fayda belirsiz, veri görülünce değerlendirilir.
