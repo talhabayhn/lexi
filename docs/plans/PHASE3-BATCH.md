@@ -11,7 +11,7 @@ of the level without an EN clue; pack-only cards are not needed (their packs are
 
 | Role | Runs as | Model | Sees |
 |---|---|---|---|
-| Orchestrator | the main session | Sonnet 5.5 medium | everything; writes no clue text itself |
+| Orchestrator | the main session | Sonnet 5.5 high | everything; writes no clue text itself |
 | Drafter | `content-curator` subagent | Sonnet 5.5 high (first batch: compare with the pilot; switch to Opus 5.5 high if G1 < 90 or rejects > 10) | drafter input, rules |
 | Editor | `content-curator` subagent, new instance | Opus 5.5 medium | rules, answer, sense, clue; never drafter notes |
 | Blind solver | `blind-solver` subagent (no file tools) | Haiku 5.5 | only the solver rows pasted into its prompt |
