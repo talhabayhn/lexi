@@ -92,7 +92,7 @@ internal class SettingsRepositoryImpl(
             reviewReminders = this[REVIEW_REMINDERS] ?: defaults.reviewReminders,
             reminderShowWord = this[REMINDER_SHOW_WORD] ?: defaults.reminderShowWord,
             appLanguage = enumOrNull<UiLanguage>(this[UI_LANGUAGE]) ?: defaults.appLanguage,
-            clueLanguage = clueLanguageOf(this[CLUE_LANGUAGE]),
+            clueLanguage = clueLanguageOf(this[CLUE_LANGUAGE], this[ONBOARDING_COMPLETED] == true),
             accent = enumOrNull<Accent>(this[ACCENT]) ?: defaults.accent,
             analyticsConsent = this[ANALYTICS_CONSENT] ?: defaults.analyticsConsent,
             duelPlayerNames = DUEL_NAMES.map { key ->
@@ -141,10 +141,14 @@ internal class SettingsRepositoryImpl(
 
     /**
      * The stored clue language code; up to 1.1 the key held the enum name `TR` (written with every settings update).
-     * Absent or invalid = none stored.
+     * Absent or invalid: an install from before 1.2 (onboarding finished, ADR 0029 "Existing users") reads as Turkish,
+     * the only clue language it ever had, and is never sent through the onboarding again; a new install has none until
+     * the onboarding stores one (Phase 2C stores it before marking the onboarding completed).
      */
-    private fun clueLanguageOf(stored: String?): ClueLanguage? =
-        if (stored == LEGACY_CLUE_LANGUAGE_TR) ClueLanguage.TR else ClueLanguage.ofCodeOrNull(stored)
+    private fun clueLanguageOf(stored: String?, onboardingCompleted: Boolean): ClueLanguage? = when {
+        stored == LEGACY_CLUE_LANGUAGE_TR -> ClueLanguage.TR
+        else -> ClueLanguage.ofCodeOrNull(stored) ?: ClueLanguage.TR.takeIf { onboardingCompleted }
+    }
 
     private inline fun <reified E : Enum<E>> enumOrNull(name: String?): E? =
         enumValues<E>().firstOrNull { it.name == name }
@@ -177,6 +181,9 @@ internal class SettingsRepositoryImpl(
 
         /** Version code whose first launch ran the hidden GPU warm-up (absent = none: no migration needed). */
         val WARMED_UP_VERSION = intPreferencesKey("warmed_up_version_code")
+
+        /** Owned by `OnboardingRepositoryImpl`; read here for the clue language of installs from before 1.2. */
+        val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
 
         /** Shared with `OnboardingRepositoryImpl`: the onboarding's level choice seeds "Çarkını seç". */
         val SELECTED_LEVEL = stringPreferencesKey("selected_level")

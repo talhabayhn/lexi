@@ -81,3 +81,4 @@ columns of `categories.csv`. Pack texts: the `title_<lang>`/`description_<lang>`
 - 2.3 · c8185143 · clue language read per query, typed unavailable error, saved game keeps its language. Left: 2.4, 2.10, 2.12, 2.15, 2.17, docs.
 - 2.4 · 5c01102d · Card.exampleTranslation nullable (empty/NULL ⇒ null); notebook unchanged until 2C. Left: 2.10, 2.12, 2.15, 2.17, docs.
 - 2.10 · a999998d · clue_lang on game_start/game_finish/onboarding_complete + consent-gated user property. Left: 2.12, 2.15, 2.17, docs.
+- 2.12 · 5dda8e14 · LanguageNames (codes + endonyms); a language with content files is listed with no code change. Left: 2.15, 2.17, docs.
