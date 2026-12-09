@@ -31,6 +31,7 @@ import dev.talhabayhan.lexi.core.testing.FakeAppClock
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
 import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeContentVersionRepository
+import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
 import dev.talhabayhan.lexi.core.testing.FakeDailyRepository
 import dev.talhabayhan.lexi.core.testing.FakeExamPackRepository
 import dev.talhabayhan.lexi.core.testing.FakeJokerRepository
@@ -86,6 +87,7 @@ class HomeViewModelTest {
     private val reviewRequester = FakeReviewRequester()
     private var share = FakeShareService()
     private val analytics = FakeAnalyticsTracker()
+    private val crashReporter = FakeCrashReporter()
     private val requestInAppReview =
         RequestInAppReview(settings, sessions, reviewRequester, FakeAnalyticsTracker(), clock)
 
@@ -120,6 +122,7 @@ class HomeViewModelTest {
         flags = FeatureFlags(),
         shareService = share,
         analytics = analytics,
+        crashReporter = crashReporter,
     )
 
     /** A build offering [available]: reads the stored language like the real repository (no silent fallback). */
@@ -212,6 +215,53 @@ class HomeViewModelTest {
 
         assertNotNull(viewModel.state.value.unavailableClueLanguage)
         assertEquals(de, settings.settings.value.clueLanguage)
+    }
+
+    @Test
+    fun `a failed store is reported`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = de) }
+        val failing = object : SettingsRepository by settings {
+            override suspend fun update(transform: (Settings) -> Settings) = error("disk full")
+        }
+        val viewModel = unavailableViewModel(listOf(ClueLanguage.TR, ClueLanguage.EN), failing)
+
+        viewModel.onIntent(HomeIntent.ChooseClueLanguage(ClueLanguage.EN))
+
+        assertEquals(listOf("clue language not saved"), crashReporter.recorded.map { it.second })
+    }
+
+    @Test
+    fun `a failed single-language store is reported`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = de) }
+        val failing = object : SettingsRepository by settings {
+            override suspend fun update(transform: (Settings) -> Settings) = error("disk full")
+        }
+
+        unavailableViewModel(listOf(ClueLanguage.TR), failing)
+
+        assertEquals(listOf("clue language not saved"), crashReporter.recorded.map { it.second })
+    }
+
+    @Test
+    fun `an unreadable language list is reported and offers nothing`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = de) }
+        cards.failing = true
+
+        val viewModel = unavailableViewModel(listOf(ClueLanguage.TR, ClueLanguage.EN))
+
+        assertNull(viewModel.state.value.unavailableClueLanguage)
+        assertEquals(listOf("clue languages not read"), crashReporter.recorded.map { it.second })
+    }
+
+    @Test
+    fun `the exam pack titles are those of the repaired language after a single-language repair`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = de) }
+        examPacks.packs = listOf(testExamPack("lgs", sort = 0))
+
+        val viewModel = unavailableViewModel(listOf(ClueLanguage.TR))
+
+        assertEquals(ClueLanguage.TR, settings.settings.value.clueLanguage)
+        assertEquals(listOf("lgs"), viewModel.state.value.examPackTitles.map { it.forLanguage("tr") })
     }
 
     @Test
@@ -361,6 +411,7 @@ class HomeViewModelTest {
             flags = FeatureFlags(),
             shareService = share,
             analytics = analytics,
+            crashReporter = crashReporter,
         )
         vm.state.test {
             val state = awaitItem()

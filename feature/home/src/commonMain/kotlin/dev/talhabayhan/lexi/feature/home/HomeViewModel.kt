@@ -22,6 +22,7 @@ import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.stats.Stats
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
+import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
 import dev.talhabayhan.lexi.core.domain.time.AppClock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -62,6 +63,7 @@ internal class HomeViewModel(
     private val flags: FeatureFlags,
     private val shareService: ShareService,
     private val analytics: AnalyticsTracker,
+    private val crashReporter: CrashReporter,
 ) : ViewModel() {
     private val mutableState = MutableStateFlow(HomeUiState())
     val state: StateFlow<HomeUiState> = mutableState.asStateFlow()
@@ -145,8 +147,11 @@ internal class HomeViewModel(
         } catch (e: CancellationException) {
             throw e
         } catch (e: ClueLanguageUnavailableException) {
+            // The titles first: a single-language build stores its language inside the offer and reloads the titles
+            // from there, which must not be overwritten by this call afterwards.
+            mutableState.update { it.copy(examPackTitles = emptyList()) }
             offerClueLanguage()
-            emptyList()
+            return
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
             emptyList()
         }
@@ -163,6 +168,7 @@ internal class HomeViewModel(
         } catch (e: CancellationException) {
             throw e
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            crashReporter.recordException(e, "clue languages not read")
             return
         }
         val fallback = choices.fallback ?: return
@@ -187,6 +193,7 @@ internal class HomeViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                crashReporter.recordException(e, "clue language not saved")
                 mutableState.update { it.copy(unavailableClueLanguage = offer) }
             }
         }

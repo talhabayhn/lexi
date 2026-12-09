@@ -37,6 +37,8 @@ M1 should be fixed (with a regression test) before the 2C-2 batch is called a re
 - **Fix:** Always compose the sheet with `visible = clueOffer != null`, keeping the last offer for the exit (e.g. `remember` the last non-null value), or use a `MutableTransitionState(false)` target.
 
 ### L2 · Low: ordering race and silent failures in Home's clue offer
+
+**Fixed:** the titles are written before the offer (no overwrite after a single-language repair) and both swallowed failures go to `crashReporter` (commit "2C-2 L2"). The title race can't be reproduced under the nested-unconfined test dispatcher, so its test guards the end state only.
 `feature/home/src/commonMain/kotlin/dev/talhabayhan/lexi/feature/home/HomeViewModel.kt` (`loadExamPackTitles` / `offerClueLanguage` / `storeClueLanguage`)
 
 - **Ordering:** In the single-language branch, `storeClueLanguage(fallback)` launches a reload from inside `loadExamPackTitles`. The outer call then writes `examPackTitles = emptyList()`. If the store and reload finish without suspending (`Main.immediate` plus a non-suspending repository), the outer empty list overwrites the correct titles. With DataStore it works only because the write suspends.
