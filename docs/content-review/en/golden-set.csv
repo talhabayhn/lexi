@@ -1,0 +1,51 @@
+id,level,clue,kind
+b1-brilliant,B1,extremely smart and good at what you do,changed
+b1-burglar,B1,someone who breaks into a building to steal things,changed
+b1-criminal,B1,"someone who steals, hurts people or does other bad things",changed
+b1-depressed,B1,feeling so sad for a long time that nothing is fun,changed
+b1-feeling,B1,"an idea about what will happen, with no clear reason",changed
+b1-kennel,B1,a small house or box where a dog can sleep,changed
+b1-marriage,B1,the life two people share after their wedding,changed
+b1-squeak,B1,"a short, high sound that a mouse or an old door makes",changed
+b1-textbook,B1,a printed guide that students study from in class,changed
+b1-veteran,B1,someone who was a soldier in the past,changed
+c1-deceptive,C1,"looking simple, safe or true when it really is not",changed
+b1-snooze,B1,"to sleep for a short time, often in the day",contains
+b1-tuxedo,B1,a black suit a man wears to weddings and big parties,contains
+b1-overseas,B1,"in or to another country, far from home",contains
+b1-exhausted,B1,so tired that you are not able to do any more,contains
+b1-bazaar,B1,"a market with many small shops, often in the street",contains
+b1-enormous,B1,"very, very big; much bigger than normal",synonym
+b1-tough,B1,"hard to cut and eat, like old meat",synonym
+b1-documentary,B1,a film or show that tells true stories about the world,synonym
+a2-invent,B1,to make or think of something new for the first time,synonym
+b1-frightened,B1,feeling afraid,synonym
+b1-quiche,B1,an open pie filled with eggs and cheese,hard-letter
+b1-joint,B1,shared by two or more people,hard-letter
+a2-explore,B1,to travel around a new place to learn about it,hard-letter
+b1-buckle,B1,the metal piece on a belt that keeps it closed,hard-letter
+a2-except,B1,but not; not counting,hard-letter
+b1-link,B1,words on a page that take you to another page,polysemous
+b1-sight,B1,the power to see with your eyes,polysemous
+b1-produce,B1,"to make or grow something, often in large amounts",polysemous
+b1-steady,B1,moving or happening at the same speed all the time,polysemous
+b1-grain,B1,"one very small piece of rice, sand or salt",polysemous
+b1-highway,B1,"a wide, fast road between cities",random
+b1-violent,B1,full of fighting and hurting people,random
+b1-zone,B1,"an area for one special use, like parking",random
+b1-cardboard,B1,thick brown paper for making boxes,random
+b1-yearly,B1,happening once every twelve months,random
+a1-grey,A1,between black and white in color,stress-A1
+a1-music,A1,the sounds people make when they sing or play the piano,stress-A1
+a1-puppy,A1,a very young dog,stress-A1
+a1-sky,A1,"what you see above you, where the clouds are",stress-A1
+a1-watch,A1,to look at a film or a game for some time,stress-A1
+c1-breed,C1,to keep animals in order to produce young ones,stress-C1
+c1-foster,C1,to encourage a feeling or skill to grow,stress-C1
+c1-perpetrator,C1,the person who commits a crime,stress-C1
+c1-token,C1,a small sign or gift that shows how you feel,stress-C1
+nat-act-up,NAT,"to behave badly, often to get attention",stress-NAT
+nat-jump-the-gun,NAT,"to start something early, before the right time",stress-NAT
+nat-nip-it-in-the-bud,NAT,"to stop a problem early, before it grows",stress-NAT
+nat-opaque,NAT,not allowing light to pass through,stress-NAT
+nat-next-to-nothing,NAT,"a very, very small amount; almost zero",stress-NAT

@@ -106,6 +106,8 @@ Stdlib Python, same style as `qa.py` / `qa_clues.py` (reuse `qa_clues.load`). Su
   and appends the numbers to `gates.md`.
 - `sample --n 20 --seed <today>` — random final B1 cards → markdown table `# · clue · letter · answer · odd?` in
   `gates.md` for the owner.
+- `golden --seed <yyyymmdd> --polysemous id,…` — the §8 golden set → `docs/content-review/en/golden-set.csv`. "Changed"
+  = editor `fix` rows + `referee-changed.csv`; polysemous cards are hand-picked (the tool cannot tell senses apart).
 
 Unit tests in `tools/content-qa/test_en_pilot.py` (like `test_fill_blank_scan.py`): leak fixture "teach" in the clue of
 TEACHER fails, "young" in YOUNGSTER fails, "give"/"up" in GIVE UP fail; selection is identical for the same seed;

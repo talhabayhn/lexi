@@ -17,6 +17,8 @@ Subcommands (all take --content content and --pilot docs/content-review/en/B1-pi
       G1, G2, G6 → appended to gates.md; referee-queue.csv (round 2: referee-queue-r2.csv).
   sample --n 20 --seed <yyyymmdd>
       Random final B1 cards → owner table appended to gates.md.
+  golden --seed <yyyymmdd> --polysemous id,id,...
+      Kit §8 golden set (changed, contains, synonym, hard-letter, polysemous, random, stress) → golden-set.csv.
 
 Design choices not fixed by the spec (kept here so the next session does not re-derive them):
 - "hard" card: its answer is also an answer at another level, or one of its clue_tr head words (last word of each
@@ -26,7 +28,9 @@ Design choices not fixed by the spec (kept here so the next session does not re-
 - Compound leak: a stem of ≥ 4 letters that starts or ends the other word with ≥ 3 letters left ("young" in YOUNGSTER).
 - Solver: `length` and `position` count letters only (AnswerRules.letterCount, spaces are fixed gaps); `position` is
   the first occurrence after the first letter; `words` is the letters per word ("3+2+2+3+3"), because the game shows
-  the gaps. G1/G6 use guess1 (top-1).
+  the gaps. G1/G6 use guess1 (top-1). G6 counts every answered card (stress cards too), as the kit measures it on
+  the final clues; G1/G2 are the level's cards only.
+- Golden "changed" = editor `fix` rows + referee-changed.csv: both change the draft the golden re-run is compared to.
 """
 import argparse
 import csv
@@ -331,13 +335,13 @@ def leaks(answer, pos, clue, function_words):
 
 UK_EXCEPT = {
     "our": {"our", "your", "four", "hour", "pour", "tour", "flour", "sour", "detour", "devour", "scour", "contour",
-            "dour", "amour", "velour"},
+            "dour", "amour", "velour", "downpour"},
     "ise": {"rise", "wise", "otherwise", "likewise", "clockwise", "advise", "advertise", "exercise", "surprise",
             "promise", "compromise", "premise", "enterprise", "revise", "supervise", "televise", "devise", "despise",
             "disguise", "expertise", "franchise", "merchandise", "noise", "poise", "praise", "raise", "arise",
             "cruise", "bruise", "concise", "precise", "paradise", "chastise", "excise", "demise", "anise", "porpoise",
             "tortoise", "turquoise", "guise", "comprise", "improvise", "sunrise", "moonrise", "incise", "treatise",
-            "fundraise", "uprise", "malaise"},
+            "fundraise", "uprise", "malaise", "reprise", "chemise", "circumcise", "valise"},
     "ogue": {"vogue", "rogue", "brogue", "synagogue", "demagogue"},
 }
 
@@ -351,6 +355,9 @@ UK_US_WORDS = {
     "cancelled": "canceled", "cancelling": "canceling", "licence": "license", "defence": "defense",
     "offence": "offense", "judgement": "judgment", "ageing": "aging", "sceptical": "skeptical",
     "aluminium": "aluminum", "woollen": "woolen", "manoeuvre": "maneuver", "enrol": "enroll", "fulfil": "fulfill",
+    "labelled": "labeled", "labelling": "labeling", "modelled": "modeled", "modelling": "modeling",
+    "fuelled": "fueled", "fuelling": "fueling", "levelled": "leveled", "signalled": "signaled",
+    "jeweller": "jeweler", "licenced": "licensed",
 }
 
 
@@ -672,6 +679,80 @@ def cmd_sample(a):
     return 0
 
 
+# ---------------------------------------------------------------------------------------------------- golden
+
+GOLDEN_COLUMNS = ["id", "level", "clue", "kind"]
+GOLDEN_KIND_SIZE = 5
+GOLDEN_FROM_LEVEL = 35
+HARD_LETTERS = set("QXZYJK")
+
+
+def golden(selection, cards_by_level, changed, polysemous, seed, level="B1"):
+    """Kit §8 golden set → [(card, kind)]. [selection] = selection.csv rows (with "level"), [changed] = ids whose clue
+    the editor or referee changed (all kept, any level, as long as they fit the [level] quota of 35), [polysemous] =
+    hand-picked ids in priority order (no tool can tell senses apart). The other kinds are seeded picks among
+    [level] cards not taken yet; every stress card follows as stress-<LEVEL> unless it is already in as changed."""
+    rng = random.Random(seed)
+    index = card_index(cards_by_level)
+    own = [r["id"] for r in selection if r["level"] == level]
+    stress = [r["id"] for r in selection if r["why"].startswith("stress")]
+    other_answers = defaultdict(set)
+    for lvl, cards in cards_by_level.items():
+        for c in cards:
+            other_answers[c["answer"]].add(lvl)
+    synonym = {cid for cid, why in hard_reasons(cards_by_level[level], other_answers).items()
+               if why.startswith("synonym")}
+    out, taken = [], set()
+
+    def add(cid, kind):
+        out.append((index[cid], kind))
+        taken.add(cid)
+
+    pilot_ids = set(own) | set(stress)
+    for cid in sorted(set(changed) & pilot_ids, key=lambda i: (i not in own, i))[:15]:
+        add(cid, "changed")
+    kinds = [
+        ("contains", lambda cid: index[cid]["rule"] == "CONTAINS"),
+        ("synonym", lambda cid: cid in synonym),
+        ("hard-letter", lambda cid: index[cid]["letter"] in HARD_LETTERS),
+    ]
+    for kind, fits in kinds:
+        pool = [cid for cid in own if cid not in taken and fits(cid)]
+        for cid in rng.sample(pool, min(GOLDEN_KIND_SIZE, len(pool))):
+            add(cid, kind)
+    for cid in polysemous:
+        if cid not in own:
+            print(f"warning: --polysemous {cid} is not a {level} pilot card, skipped")
+    for cid in [cid for cid in polysemous if cid in own and cid not in taken][:GOLDEN_KIND_SIZE]:
+        add(cid, "polysemous")
+    rest = [cid for cid in own if cid not in taken]
+    need = GOLDEN_FROM_LEVEL - sum(c["id"] in own for c, _ in out)
+    for cid in rng.sample(rest, max(0, min(need, len(rest)))):
+        add(cid, "random")
+    for cid in stress:
+        if cid not in taken:
+            add(cid, "stress-" + index[cid]["level"])
+    return out
+
+
+def cmd_golden(a):
+    pilot = Path(a.pilot)
+    cards = load_cards(a.content)
+    changed = set(read_ids(pilot / "referee-changed.csv")) if (pilot / "referee-changed.csv").is_file() else set()
+    if (pilot / "editor.csv").is_file():
+        changed |= {r["id"] for r in read_csv(pilot / "editor.csv") if r["verdict"].strip() == "fix"}
+    selection = read_csv(pilot / "selection.csv")
+    picked = golden(selection, cards, changed, [x for x in a.polysemous.split(",") if x], a.seed, a.level)
+    clues = load_clues(a.content, a.lang, [c for c, _ in picked])
+    missing = [c["id"] for c, _ in picked if c["id"] not in clues]
+    if missing:
+        raise SystemExit("no final clue for " + " ".join(missing))
+    rows = [dict(id=c["id"], level=c["level"], clue=clues[c["id"]], kind=k) for c, k in picked]
+    write_csv(Path(a.out), GOLDEN_COLUMNS, rows)
+    print(", ".join(f"{k} {v}" for k, v in Counter(k for _, k in picked).items()) + f" -> {a.out} ({len(rows)} cards)")
+    return 0
+
+
 # ------------------------------------------------------------------------------------------------------ main
 
 def parser():
@@ -718,6 +799,14 @@ def parser():
     s.add_argument("--n", type=int, default=20)
     s.add_argument("--seed", type=int, required=True)
     s.set_defaults(fn=cmd_sample)
+
+    s = sub.add_parser("golden")
+    s.add_argument("--lang", default="en")
+    s.add_argument("--level", default="B1", choices=LEVELS)
+    s.add_argument("--seed", type=int, required=True)
+    s.add_argument("--polysemous", default="", help="comma-separated ids in priority order (hand-picked)")
+    s.add_argument("--out", default="docs/content-review/en/golden-set.csv")
+    s.set_defaults(fn=cmd_golden)
     return p
 
 

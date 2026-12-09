@@ -96,14 +96,14 @@ class Checks(unittest.TestCase):
         for w in ("colour", "favourite", "organised", "analyse", "centre", "catalogue", "realisation"):
             self.assertTrue(p.uk_spelling(w), w)
         for w in ("your", "hours", "exercise", "surprised", "otherwise", "rogue", "analyses", "street", "gray",
-                  "dismiss", "oasis", "exquisite", "uprising"):
+                  "dismiss", "oasis", "exquisite", "uprising", "downpour", "reprise"):
             self.assertFalse(p.uk_spelling(w), w)
         self.assertTrue(p.uk_spelling("grey"))
 
     def test_to_us(self):
         pairs = {"colour": "color", "colours": "colors", "favourite": "favorite", "organised": "organized",
                  "organising": "organizing", "realisation": "realization", "analyse": "analyze", "centre": "center",
-                 "catalogue": "catalog", "grey": "gray", "practise": "practice", "your": "your", "street": "street"}
+                 "catalogue": "catalog", "grey": "gray", "labelled": "labeled", "practise": "practice", "your": "your", "street": "street"}
         for uk, us in pairs.items():
             self.assertEqual(p.to_us(uk), us, uk)
 
@@ -209,6 +209,41 @@ class Score(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("G1 blind solver top-1 correct (B1, round 1): 1/2", (pilot / "gates.md").read_text("utf-8"))
             self.assertEqual(p.read_csv(pilot / "referee-queue.csv"), [dict(id="b1-job", reasons="solver:wrong")])
+
+
+class Golden(unittest.TestCase):
+    def build(self, seed=1, changed=("b1-bword", "c1-aword"), polysemous=("b1-cword", "b1-zzz")):
+        cards = fixture_cards()
+        for c in cards["B1"]:
+            if c["id"] in ("b1-mword", "b1-pword"):  # a synonym pair on answers no other level uses
+                c["clue_tr"] = c["id"] + " şey, yetenek"
+        selection = [dict(c, why="letter") for c in cards["B1"]] + [dict(cards["A1"][-1], why="extra")]
+        selection += [dict(c, why="stress") for lvl in ("A1", "C1", "NAT") for c in cards[lvl][:5]]
+        with contextlib.redirect_stdout(io.StringIO()):  # the unknown polysemous id prints a warning
+            return selection, p.golden(selection, cards, set(changed), list(polysemous), seed)
+
+    def test_kit_quotas(self):
+        selection, out = self.build()
+        kinds = [k for _, k in out]
+        self.assertEqual(len(out), 50)
+        self.assertEqual(len({c["id"] for c, _ in out}), 50)
+        self.assertEqual(sum(c["level"] == "B1" for c, _ in out), 35)
+        for kind in ("contains", "hard-letter", "random"):
+            self.assertGreater(kinds.count(kind), 0, kind)
+        self.assertEqual({c["id"] for c, k in out if k == "synonym"}, {"b1-mword", "b1-pword"})
+        self.assertEqual([c["id"] for c, k in out if k == "polysemous"], ["b1-cword"])  # unknown id ignored
+        self.assertEqual({c["id"] for c, k in out if k == "changed"}, {"b1-bword", "c1-aword"})
+        stress = {r["id"] for r in selection if r["why"].startswith("stress")}
+        self.assertEqual({c["id"] for c, k in out if k.startswith("stress")}, stress - {"c1-aword"})
+        self.assertNotIn("a1-kitchen", [c["id"] for c, _ in out])
+        for c, k in out:
+            if k == "contains":
+                self.assertEqual(c["rule"], "CONTAINS")
+            if k == "hard-letter":
+                self.assertIn(c["letter"], p.HARD_LETTERS)
+
+    def test_same_seed_same_set(self):
+        self.assertEqual([(c["id"], k) for c, k in self.build()[1]], [(c["id"], k) for c, k in self.build()[1]])
 
 
 class ApplyEditor(unittest.TestCase):
