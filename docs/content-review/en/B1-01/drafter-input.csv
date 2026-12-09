@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b1-act,B1,ACT,verb,A,STARTS,You must act quickly when you see danger.,"bir durumda harekete geçmek, davranmak"
+b1-advertise,B1,ADVERTISE,verb,A,STARTS,They advertise their shop on the radio.,bir ürünü duyurmak için reklam yapmak
+b1-agent,B1,AGENT,noun,A,STARTS,The travel agent booked our hotel.,başkası adına iş yapan aracı kişi
+b1-alcohol,B1,ALCOHOL,noun,A,STARTS,Drivers must not drink alcohol.,bira ve şarapta bulunan sarhoş edici sıvı
+b1-attitude,B1,ATTITUDE,noun,A,STARTS,He has a great attitude to work.,bir konudaki tutum ve bakış açısı
+b1-beat,B1,BEAT,verb,B,STARTS,Our team will beat them tomorrow.,bir oyunda rakibi yenmek
+b1-birth,B1,BIRTH,noun,B,STARTS,The birth of her son made her happy.,"bir bebeğin dünyaya gelişi, doğum"
+b1-bookcase,B1,BOOKCASE,noun,B,STARTS,The bookcase is full of old novels.,"raflı, ayaklı kitap dolabı, kitaplık"
+b1-disabled,B1,DISABLED,adj,B,CONTAINS,The building has a lift for disabled people.,bedensel bir engeli olan
+b1-publish,B1,PUBLISH,verb,B,CONTAINS,They will publish her first novel next year.,bir kitabı veya yazıyı basıp yayımlamak
+b1-cancel,B1,CANCEL,verb,C,STARTS,They had to cancel the concert because of rain.,planlanan bir şeyi iptal etmek
+b1-certainly,B1,CERTAINLY,adv,C,STARTS,You can certainly borrow my bike.,"kuşkusuz, elbette"
+b1-clerk,B1,CLERK,noun,C,STARTS,The hotel clerk gave me the key.,ofis veya mağazada kayıt tutan memur
+b1-client,B1,CLIENT,noun,C,STARTS,The bank manager is meeting a client now.,"avukat veya danışmandan hizmet alan kişi, müvekkil"
+b1-comedy,B1,COMEDY,noun,C,STARTS,We watched a comedy last night.,insanları güldürmek için yapılan oyun veya film
+b1-comfort,B1,COMFORT,noun,C,STARTS,They live in comfort in a big house.,rahatlık ve huzur hissi
+b1-department,B1,DEPARTMENT,noun,D,STARTS,She works in the sales department.,bir kurumun veya mağazanın bölümü
+b1-depend,B1,DEPEND,verb,D,STARTS,Prices depend on the season.,bir başkasına veya şeye bağlı olmak
+b1-desperate,B1,DESPERATE,adj,D,STARTS,He is desperate for a job.,"çaresiz, umutsuz; bir şeye çok ihtiyaç duyan"
+b1-downtown,B1,DOWNTOWN,adv,D,STARTS,We usually go downtown at weekends.,şehrin merkez kısmına doğru
+b1-duty,B1,DUTY,noun,D,STARTS,It is your duty to help others.,"ahlaki ya da yasal görev, sorumluluk"
+b1-entertain,B1,ENTERTAIN,verb,E,STARTS,The clown will entertain the children.,insanları eğlendirmek veya konuk ağırlamak
+b1-enthusiasm,B1,ENTHUSIASM,noun,E,STARTS,She worked with great enthusiasm.,"bir işe duyulan büyük istek, coşku"
+b1-episode,B1,EPISODE,noun,E,STARTS,I stayed up late to watch the final episode of the show.,bir dizinin tek bölümü
+b1-flavour,B1,FLAVOR,noun,F,STARTS,Which flavor of ice cream do you want?,yiyeceğin kendine özgü tadı
+b1-forehead,B1,FOREHEAD,noun,F,STARTS,He wiped his forehead with a towel.,kaşlarla saç çizgisi arasındaki yüz bölümü
+b1-freedom,B1,FREEDOM,noun,F,STARTS,Everyone wants freedom of speech.,özgür olma durumu
+b1-gadget,B1,GADGET,noun,G,STARTS,This gadget saves a lot of time.,"küçük, pratik elektronik araç"
+b1-gain,B1,GAIN,verb,G,STARTS,You can gain skills by working here.,"zamanla deneyim, beceri ya da kilo kazanmak"
+b1-galaxy,B1,GALAXY,noun,G,STARTS,Our galaxy is called the Milky Way.,milyarlarca yıldızdan oluşan gök topluluğu
+b1-greenhouse,B1,GREENHOUSE,noun,G,STARTS,We grow tomatoes in the greenhouse.,bitki yetiştirilen camdan yapılmış sıcak yapı
+b1-handwriting,B1,HANDWRITING,noun,H,STARTS,His handwriting is very neat.,bir kişinin elle yazış biçimi
+b1-highlight,B1,HIGHLIGHT,verb,H,STARTS,Use a pen to highlight the key words.,önemli yeri belirgin kılmak
+b1-homeless,B1,HOMELESS,adj,H,STARTS,The homeless man sleeps in the park.,barınacak yeri olmayan
+b1-humour,B1,HUMOR,noun,H,STARTS,I love his dry humor.,insanları güldürme yeteneği
+b1-illegal,B1,ILLEGAL,adj,I,STARTS,It is illegal to park here.,yasalara aykırı
+b1-image,B1,IMAGE,noun,I,STARTS,The image on the screen is not clear.,"görüntü, resim"
+b1-improvement,B1,IMPROVEMENT,noun,I,STARTS,There is a big improvement in his English.,bir şeyin daha iyi hale gelmesi
+b1-influence,B1,INFLUENCE,noun,I,STARTS,Friends have a strong influence on teenagers.,bir kişinin ya da şeyin başkaları üzerindeki etkisi
+a2-judge,B1,JUDGE,noun,J,STARTS,The judge asked the man to stand up.,mahkemede karar veren kişi
+b1-adjust,B1,ADJUST,verb,J,CONTAINS,You can adjust the height of the chair.,bir şeyi yeni duruma uyacak şekilde ayarlamak
+b1-judgement,B1,JUDGEMENT,noun,J,STARTS,Trust your own judgement.,"doğru karar verebilme yeteneği, sağduyu"
+b1-backyard,B1,BACKYARD,noun,K,CONTAINS,The children are playing in the backyard.,evin arkasındaki bahçe
+b1-knob,B1,KNOB,noun,K,STARTS,Turn the knob and push the door.,kapıyı çevirerek açtığımız yuvarlak tutamak
+b1-knowledge,B1,KNOWLEDGE,noun,K,STARTS,Reading adds to your knowledge.,öğrenilmiş şeylerin tümü
+b1-legend,B1,LEGEND,noun,L,STARTS,The legend says a dragon lived here.,"geçmişten kalan, doğruluğu kesin olmayan efsane"
+b1-librarian,B1,LIBRARIAN,noun,L,STARTS,The librarian helped me find the book.,kütüphanede çalışan görevli
+b1-lively,B1,LIVELY,adj,L,STARTS,The street is lively at night.,"hareketli, neşeli"
+b1-locate,B1,LOCATE,verb,L,STARTS,I cannot locate my keys.,bir şeyin yerini bulmak
+b1-male,B1,MALE,adj,M,STARTS,The male bird has bright feathers.,erkek cinsiyetinde
+b1-medical,B1,MEDICAL,adj,M,STARTS,He needs medical help.,tıpla ve hastalıkla ilgili
+b1-mention,B1,MENTION,verb,M,STARTS,Don't mention it to her.,bir şeyi kısaca söz ederek anmak
+b1-mood,B1,MOOD,noun,M,STARTS,She is in a good mood today.,o anki ruh hali
+b1-negative,B1,NEGATIVE,adj,N,STARTS,Try not to be so negative.,"olumsuz, kötü yönde"
+b1-nightmare,B1,NIGHTMARE,noun,N,STARTS,I had a nightmare last night.,korkutucu kötü rüya
+b1-noodle,B1,NOODLE,noun,N,STARTS,There was a long noodle in my soup.,uzun ince hamur şeritlerinden yapılan yemek
+b1-unique,B1,UNIQUE,adj,N,CONTAINS,Every fingerprint is unique.,"dünyada bir benzeri olmayan, eşsiz"
+b1-operation,B1,OPERATION,noun,O,STARTS,He had an operation on his knee.,doktorun yaptığı ameliyat; bir makinenin çalışması
+b1-original,B1,ORIGINAL,adj,O,STARTS,This is the original painting.,"ilk ve gerçek olan, özgün"
+b1-oval,B1,OVAL,adj,O,STARTS,They bought an oval mirror for the hall.,yumurta gibi uzun yuvarlak şekilli
+b1-pressure,B1,PRESSURE,noun,P,STARTS,Students feel pressure before exams.,bir kişi üzerindeki baskı
+b1-process,B1,PROCESS,noun,P,STARTS,Making cheese is a slow process.,bir sonuca götüren işlem adımları
+b1-production,B1,PRODUCTION,noun,P,STARTS,Car production has fallen this year.,bir şeyin üretilmesi
+b1-property,B1,PROPERTY,noun,P,STARTS,This land is my family's property.,bir kişiye ait mal veya mülk
+b1-banquet,B1,BANQUET,noun,Q,CONTAINS,The king gave a banquet for his guests.,"çok kişinin katıldığı resmî yemek, ziyafet"
+b1-enquire,B1,INQUIRE,verb,Q,CONTAINS,Please inquire at the front desk.,resmî olarak bilgi sormak
+b1-quantity,B1,QUANTITY,noun,Q,STARTS,A large quantity of rice was sold.,sayılan ya da ölçülen nicelik
+b1-reaction,B1,REACTION,noun,R,STARTS,What was her reaction to the news?,bir olaya verilen tepki
+b1-remove,B1,REMOVE,verb,R,STARTS,Remove your shoes at the door.,bir şeyi bulunduğu yerden almak veya çıkarmak
+b1-respect,B1,RESPECT,noun,R,STARTS,Children should show respect to older people.,birine duyulan saygı
+b1-rough,B1,ROUGH,adj,R,STARTS,The sea was rough that night.,pürüzlü; sert; dalgalı (deniz)
+a2-salary,B1,SALARY,noun,S,STARTS,Her new job has a much better salary.,çalışanın her ay aldığı maaş
+b1-scenery,B1,SCENERY,noun,S,STARTS,The scenery in the mountains is beautiful.,bir bölgenin doğal görünümü
+b1-shelter,B1,SHELTER,noun,S,STARTS,We found shelter under a tree.,yağmurdan ya da soğuktan korunacak sığınak
+b1-social,B1,SOCIAL,adj,S,STARTS,Teenagers need a good social life.,toplumla veya insan ilişkileriyle ilgili
+b1-spelling,B1,SPELLING,noun,S,STARTS,Her spelling is perfect.,bir sözcüğün harflerle yazılışı
+b1-storage,B1,STORAGE,noun,S,STARTS,There is a lot of storage in the attic.,"eşyaların saklandığı yer, depo alanı"
+b1-technology,B1,TECHNOLOGY,noun,T,STARTS,Modern technology makes life easier.,bilimsel bilginin araçlara uygulanması
+b1-terrified,B1,TERRIFIED,adj,T,STARTS,She was terrified of the dark.,"dehşete düşmüş, çok korkmuş"
+b1-theory,B1,THEORY,noun,T,STARTS,Einstein's theory changed physics.,bir olayı açıklamaya çalışan kuram
+b1-trend,B1,TREND,noun,T,STARTS,Short hair is the latest trend.,zamanla yaygınlaşan akım
+b1-cuddle,B1,CUDDLE,verb,U,CONTAINS,The child wanted to cuddle her toy.,sevgiyle kucaklamak
+b1-underwater,B1,UNDERWATER,adj,U,STARTS,We took photos of underwater fish.,suyun altında olan
+b1-unit,B1,UNIT,noun,U,STARTS,We finished unit three today.,bir bütünü oluşturan birim veya bölüm
+b1-unpleasant,B1,UNPLEASANT,adj,U,STARTS,There was an unpleasant smell in the room.,"hoşa gitmeyen, nahoş"
+b1-servant,B1,SERVANT,noun,V,CONTAINS,The servant brought tea to the guests.,evde hizmet için çalışan kişi
+b1-vacancy,B1,VACANCY,noun,V,STARTS,The hotel has no vacancy tonight.,boş iş pozisyonu ya da boş otel odası
+b1-valuable,B1,VALUABLE,adj,V,STARTS,The ring is very valuable.,"çok değerli, kıymetli"
+b1-warning,B1,WARNING,noun,W,STARTS,There was a warning on the box.,tehlikeyi bildiren uyarı
+b1-weird,B1,WEIRD,adj,W,STARTS,I had a weird dream last night.,"tuhaf, garip"
+b1-widely,B1,WIDELY,adv,W,STARTS,English is widely spoken in Europe.,geniş bir alanda veya birçok kişi tarafından
+b1-worth,B1,WORTH,adj,W,STARTS,This old car is worth about a thousand euros.,"belli bir değerde olan, ... eden (fiyat)"
+a2-express,B1,EXPRESS,verb,X,CONTAINS,Music helps me express my feelings.,duygu ya da düşünceyi dile getirmek
+b1-fax,B1,FAX,noun,X,CONTAINS,The company still sends a fax to some clients.,belgeyi telefon hattıyla gönderen makine
+b1-maximum,B1,MAXIMUM,adj,X,CONTAINS,The maximum speed here is fifty.,ulaşılabilecek en yüksek
+b1-eyelid,B1,EYELID,noun,Y,CONTAINS,The doctor looked at my red eyelid.,gözü kapatan ince deri
+b1-identify,B1,IDENTIFY,verb,Y,CONTAINS,Can you identify this bird?,bir şeyin ne olduğunu belirleyip tanımak
+b1-yolk,B1,YOLK,noun,Y,STARTS,Do not break the yolk when you fry the egg.,yumurtanın sarı kısmı
+b1-fuzzy,B1,FUZZY,adj,Z,CONTAINS,The puppy has fuzzy ears.,tüylü ve yumuşak; bulanık
+b1-zoom,B1,ZOOM,verb,Z,STARTS,You can zoom in on the map.,hızla geçmek; görüntüyü yakınlaştırmak

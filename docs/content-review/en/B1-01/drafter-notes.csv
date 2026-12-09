@@ -1,0 +1,8 @@
+id,flag,note
+b1-disabled,SPELLING,"example_en uses UK 'lift'; US usage is 'elevator'"
+b1-downtown,SPELLING,"example_en uses UK 'at weekends'; US usage is 'on weekends'"
+b1-worth,SPELLING,"example_en uses 'euros'; US-context example would use 'dollars'"
+b1-judgement,SPELLING,"answer JUDGEMENT is the UK form; US spelling is JUDGMENT (answer and example_en)"
+b1-theory,SENSE,"example_en names a real person (Einstein); content rules prefer no people"
+b1-depend,SENSE,"clue avoids 'be different' because DIFFER (D, 6) would fit it"
+b1-reaction,SENSE,"RESPONSE (R, 8) is a near rival; clue stresses feelings to favour REACTION"
