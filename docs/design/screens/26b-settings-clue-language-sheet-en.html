@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Lexi – Settings – clue language</title>
+<!-- Values are LexiTheme tokens (docs/design/tokens.md): cream #F7F4EE, white, ink #1F242D, red #E0534C, blue #3D68B2,
+     yellow #E29E2E, inkMuted #606673; shadows s3/s4/s6; borders thin 2 / regular 3 / thick 4. 1 CSS px = 1 dp. -->
+<style>
+@font-face{font-family:Jost;font-weight:500;src:url(../fonts/Jost-Medium.ttf)}
+@font-face{font-family:Jost;font-weight:600;src:url(../fonts/Jost-SemiBold.ttf)}
+@font-face{font-family:Jost;font-weight:700;src:url(../fonts/Jost-Bold.ttf)}
+@font-face{font-family:Jost;font-weight:800;src:url(../fonts/Jost-ExtraBold.ttf)}
+body{margin:0}
+*{box-sizing:border-box}
+.frame{position:relative;width:390px;height:844px;background:#F7F4EE;color:#1F242D;font-family:Jost,sans-serif;overflow:hidden}
+/* ClueLanguageOption: the shared option card (onboarding step 1 and the settings sheet) */
+.opt{display:flex;flex-direction:column;gap:12px;padding:14px;border:3px solid #1F242D;background:#FFFFFF;text-align:left}
+.opt.sel{box-shadow:4px 4px 0 #1F242D}
+.opt .top{display:flex;align-items:flex-start;gap:12px}
+.radio{width:28px;height:28px;flex-shrink:0;margin-top:1px;border:3px solid #1F242D;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center}
+.opt.sel .radio{background:#3D68B2}
+.opt.sel .radio::after{content:"";width:12px;height:12px;border-radius:50%;background:#E29E2E;border:2px solid #1F242D}
+.opt .txt{flex:1;display:flex;flex-direction:column;gap:2px}
+.opt .name{font-weight:800;font-size:20px;line-height:1.2}
+.opt .desc{font-weight:500;font-size:14px;line-height:1.4;color:#606673}
+.prev{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid #1F242D;background:#F7F4EE}
+.chip{width:36px;height:36px;flex-shrink:0;background:#1F242D;color:#F7F4EE;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.prev .col{flex:1;display:flex;flex-direction:column;gap:2px}
+.lbl{font-weight:700;font-size:11px;letter-spacing:.14em}
+.clue{font-weight:800;font-size:17px;line-height:1.15}
+.note{font-weight:500;font-size:13px;line-height:1.45;color:#606673}
+.btn-red{height:64px;width:100%;background:#E0534C;color:#FFFFFF;border:3px solid #1F242D;box-shadow:6px 6px 0 #1F242D;font-family:Jost,sans-serif;font-weight:800;font-size:24px;letter-spacing:.06em}
+.icon-btn{width:44px;height:44px;border:3px solid #1F242D;background:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:0}
+.row{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 12px}
+.row+.row{border-top:2px solid #1F242D}
+.row .l{flex:1;font-weight:600;font-size:16px}
+.row .v{font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px}
+.sec{font-weight:700;font-size:12px;letter-spacing:.14em}
+</style>
+</head>
+<body>
+<div class="frame">
+  <!-- page behind the sheet: 11-settings scrolled so the DİL section sits under the title; the İpucu dili row now has a chevron and no caption -->
+  <div style="padding:24px 20px 20px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:12px"><div class="icon-btn" aria-label="Back"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F242D" stroke-width="3" stroke-linecap="square"><path d="M15 5l-7 7 7 7"></path></svg></div><span style="font-weight:800;font-size:28px">Settings</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="sec">LANGUAGE</span>
+      <div style="border:3px solid #1F242D;background:#FFFFFF">
+        <div class="row"><span class="l">App language</span><span class="v">System<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F242D" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"></path></svg></span></div>
+        <div class="row"><span class="l">Clue language</span><span class="v">English<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F242D" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"></path></svg></span></div>
+        <div class="row"><span class="l">English accent</span><span class="v">US<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F242D" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"></path></svg></span></div>
+      </div></div>
+  </div>
+  <div style="position:absolute;inset:0;background:rgba(31,36,45,.55)"></div>
+  <div role="dialog" aria-label="Clue language" style="position:absolute;left:0;right:0;bottom:0;padding:20px 20px 28px;background:#F7F4EE;border-top:4px solid #1F242D;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <span style="font-weight:800;font-size:24px">Clue language</span>
+      <button class="icon-btn" aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F242D" stroke-width="3" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <div role="radiogroup" style="display:flex;flex-direction:column;gap:14px">
+      <div class="opt sel" role="radio" aria-checked="true" aria-label="English. Find the word from a short English definition.">
+      <div class="top"><div class="radio" aria-hidden="true"></div>
+        <div class="txt"><span class="name">English</span><span class="desc">Find the word from a short English definition.</span></div></div>
+      <div class="prev" aria-hidden="true"><div class="chip">K</div>
+        <div class="col"><span class="lbl">CLUE · NOUN</span><span class="clue">the room where you cook food</span></div></div>
+    </div>
+      <div class="opt" role="radio" aria-checked="false" aria-label="Türkçe. Turkish clues, for Turkish speakers.">
+      <div class="top"><div class="radio" aria-hidden="true"></div>
+        <div class="txt"><span class="name">Türkçe</span><span class="desc">Turkish clues, for Turkish speakers.</span></div></div>
+      <div class="prev" aria-hidden="true"><div class="chip">K</div>
+        <div class="col"><span class="lbl">CLUE · NOUN</span><span class="clue">yemek pişirilen ev bölümü</span></div></div>
+    </div>
+    </div>
+    <span class="note">Applies from your next wheel. The LGS pack is available with Turkish clues only.</span>
+  </div>
+</div>
+</body></html>
