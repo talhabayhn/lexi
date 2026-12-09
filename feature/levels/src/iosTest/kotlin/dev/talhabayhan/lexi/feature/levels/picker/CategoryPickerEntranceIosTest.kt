@@ -34,10 +34,15 @@ class CategoryPickerEntranceIosTest {
     private val state = CategoryPickerUiState(
         level = Level.B2,
         categories = persistentListOf(
-            PickerCategoryUi(CategoryId.MIXED, "Karışık", "Mixed", 412, 850),
-            PickerCategoryUi(CategoryId("daily-life"), "Günlük hayat", "Daily life", 120, 240),
-            PickerCategoryUi(CategoryId("business"), "İş İngilizcesi", "Business English", 40, 125),
-            PickerCategoryUi(CategoryId("travel"), "Seyahat", "Travel", 20, 53),
+            PickerCategoryUi(CategoryId.MIXED, mapOf("tr" to "Karışık", "en" to "Mixed"), 412, 850),
+            PickerCategoryUi(CategoryId("daily-life"), mapOf("tr" to "Günlük hayat", "en" to "Daily life"), 120, 240),
+            PickerCategoryUi(
+                CategoryId("business"),
+                mapOf("tr" to "İş İngilizcesi", "en" to "Business English"),
+                40,
+                125,
+            ),
+            PickerCategoryUi(CategoryId("travel"), mapOf("tr" to "Seyahat", "en" to "Travel"), 20, 53),
         ),
         isLoaded = true,
     )

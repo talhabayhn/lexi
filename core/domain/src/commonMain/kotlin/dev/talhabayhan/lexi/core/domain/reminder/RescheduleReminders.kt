@@ -5,9 +5,12 @@ import dev.talhabayhan.lexi.core.domain.model.Card
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.random.Seeds
 import dev.talhabayhan.lexi.core.domain.repository.CardRepository
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.ProgressRepository
 import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
 import dev.talhabayhan.lexi.core.domain.repository.StreakRepository
+import dev.talhabayhan.lexi.core.domain.repository.currentOrNull
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.domain.time.AppClock
@@ -40,6 +43,7 @@ public class RescheduleReminders(
     private val texts: ReminderTextProvider,
     private val clock: AppClock,
     private val cards: CardRepository,
+    private val clueLanguages: ClueLanguageRepository,
     private val streakBonusEvery: Int = JokerGiftConfig().streakBonusEvery,
 ) {
     private val mutex = Mutex()
@@ -107,8 +111,10 @@ public class RescheduleReminders(
             ),
         )
         val today = clock.epochDay(now)
+        // The texts and the word's meaning are in the clue language; null (not readable) gets the English copy.
+        val language = clueLanguages.currentOrNull()
         val wordSlots = plan.withIndex().filter { (_, p) -> p.carriesWord(today) }.map { it.index }
-        val words = if (inputs.showWord) pickWords(inputs, today, wordSlots.size) else emptyList()
+        val words = if (inputs.showWord) pickWords(inputs, today, wordSlots.size, language) else emptyList()
         return plan.mapIndexed { index, planned ->
             val slot = wordSlots.indexOf(index)
             val word = slot.takeIf { it >= 0 }?.let(words::getOrNull)
@@ -117,9 +123,10 @@ public class RescheduleReminders(
                     word = ReminderWordPicker.displayWord(word.answer),
                     meaning = ReminderWordPicker.displayMeaning(word.clue),
                     index = slot,
+                    language = language,
                 )
             } else {
-                texts.text(planned.variant, planned.count)
+                texts.text(planned.variant, planned.count, language)
             }
             ScheduledReminder(
                 id = ScheduledReminder.FIRST_ID + index,
@@ -140,7 +147,7 @@ public class RescheduleReminders(
      * rebuilding on the same day with the same progress gives the same words. A failing content read shows no words
      * (the regular texts are used).
      */
-    private suspend fun pickWords(inputs: Inputs, today: Long, slots: Int): List<Card> {
+    private suspend fun pickWords(inputs: Inputs, today: Long, slots: Int, language: ClueLanguage?): List<Card> {
         if (slots == 0 || inputs.answeredIds.isEmpty()) return emptyList()
         val due = inputs.dueWords.filter { it.second <= today }.map { it.first }
         val ids = ReminderWordPicker.pick(
@@ -151,7 +158,7 @@ public class RescheduleReminders(
         )
         val order = ids.withIndex().associate { (i, id) -> id to i }
         return try {
-            cards.cards(ids).filter(ReminderWordPicker::isShowable).sortedBy { order[it.id] }.take(slots)
+            cards.cards(ids, language).filter(ReminderWordPicker::isShowable).sortedBy { order[it.id] }.take(slots)
         } catch (e: CancellationException) {
             throw e
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
@@ -167,6 +174,8 @@ public class RescheduleReminders(
         val playDays: List<Long>,
         val dueDays: List<Long>,
         val showWord: Boolean,
+        /** The stored clue language: a change rebuilds the texts (null = none stored, the resolved one is used). */
+        val clueLanguage: ClueLanguage?,
         /** Ids of answered cards (`seen > 0`) when [showWord], else empty: only a new word reschedules. */
         val answeredIds: List<CardId>,
         /** Notebook cards that can fall due, with their due day, when [showWord]. */
@@ -179,6 +188,7 @@ public class RescheduleReminders(
             playDays = playDays,
             dueDays = cards.dueDays(),
             showWord = settings.reminderShowWord,
+            clueLanguage = settings.clueLanguage,
             answeredIds = if (settings.reminderShowWord) {
                 cards.filter { it.seen > 0 }.map { it.cardId }.sortedBy { it.value }
             } else {

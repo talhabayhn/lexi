@@ -2,10 +2,12 @@ package dev.talhabayhan.lexi.core.domain.reminder
 
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.testing.FakeAppClock
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeNotificationPermission
 import dev.talhabayhan.lexi.core.testing.FakeProgressRepository
 import dev.talhabayhan.lexi.core.testing.FakeReminderScheduler
@@ -33,6 +35,8 @@ class RescheduleRemindersTest {
     private val progress = FakeProgressRepository()
     private val permission = FakeNotificationPermission(current = PermissionStatus.GRANTED)
     private val scheduler = FakeReminderScheduler()
+    private val texts = FakeReminderTextProvider()
+    private val clueLanguages = FakeClueLanguageRepository()
     private val cards = FakeCardRepository(
         (0 until 12).map { testCard("WORD${'A' + it}", id = "a$it", clue = "anlam$it") } +
             testCard("RUDE", id = "rude", tags = setOf("sensitive")),
@@ -43,9 +47,10 @@ class RescheduleRemindersTest {
         progress = progress,
         permission = permission,
         scheduler = scheduler,
-        texts = FakeReminderTextProvider(),
+        texts = texts,
         clock = clock,
         cards = cards,
+        clueLanguages = clueLanguages,
     )
 
     @Test
@@ -95,6 +100,52 @@ class RescheduleRemindersTest {
 
         assertEquals(emptyList(), scheduler.scheduled)
         assertEquals(1, scheduler.cancelCalls)
+    }
+
+    @Test
+    fun `the texts are asked for in the clue language`() = runTest {
+        clueLanguages.current = ClueLanguage.EN
+
+        reschedule()
+
+        assertTrue(texts.languages.isNotEmpty())
+        assertTrue(texts.languages.all { it == ClueLanguage.EN })
+    }
+
+    @Test
+    fun `an unreadable clue language asks for no language so the English copy is used`() = runTest {
+        clueLanguages.unavailable = true
+
+        reschedule()
+
+        assertTrue(scheduler.scheduled.isNotEmpty())
+        assertTrue(texts.languages.all { it == null })
+    }
+
+    @Test
+    fun `the words are read in the clue language`() = runTest {
+        clueLanguages.current = ClueLanguage.EN
+        progress.save(List(3) { CardProgress(CardId("a$it"), box = 1, dueEpochDay = today - 1, seen = 1) })
+        settings.update { it.copy(reminderShowWord = true) }
+
+        reschedule()
+
+        assertTrue(cards.languagesRead.isNotEmpty())
+        assertTrue(cards.languagesRead.all { it == ClueLanguage.EN })
+    }
+
+    @Test
+    fun `run rebuilds the texts when the stored clue language changes`() = runTest {
+        startRun()
+        advanceTimeBy(RescheduleReminders.DEFAULT_DEBOUNCE_MS + 1)
+        assertEquals(ClueLanguage.TR, texts.languages.last())
+
+        // The fake texts do not depend on the language, so the plan is equal; what counts is that they are asked again.
+        clueLanguages.current = ClueLanguage.EN
+        settings.update { it.copy(clueLanguage = ClueLanguage.EN) }
+        advanceTimeBy(RescheduleReminders.DEFAULT_DEBOUNCE_MS + 1)
+
+        assertEquals(ClueLanguage.EN, texts.languages.last())
     }
 
     @Test
@@ -233,9 +284,10 @@ class RescheduleRemindersTest {
         progress = progress,
         permission = permission,
         scheduler = scheduler,
-        texts = FakeReminderTextProvider(),
+        texts = texts,
         clock = clock,
         cards = cards,
+        clueLanguages = clueLanguages,
     )
 
     private fun TestScope.startRun() {

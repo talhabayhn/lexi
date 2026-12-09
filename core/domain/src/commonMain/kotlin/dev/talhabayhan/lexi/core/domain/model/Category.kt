@@ -16,13 +16,18 @@ public value class CategoryId(public val value: String) {
     }
 }
 
-/** Secondary content axis (`CONTENT.md` §4). Names are content, not UI strings. */
+/**
+ * Secondary content axis (`CONTENT.md` §4). [names] maps a language code to the category's name in it (content, not UI
+ * strings); read it with [name].
+ */
 @Serializable
 public data class Category(
     val id: CategoryId,
-    val nameTr: String,
-    val nameEn: String,
+    val names: Map<String, String>,
     val levels: Set<Level>,
     val sort: Int,
     val isPro: Boolean,
-)
+) {
+    /** The name in [language] (the UI language): that row, else English, else the first row. */
+    public fun name(language: String): String = names.forLanguage(language)
+}

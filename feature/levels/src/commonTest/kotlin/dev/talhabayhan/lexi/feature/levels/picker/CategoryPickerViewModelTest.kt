@@ -8,10 +8,12 @@ import dev.talhabayhan.lexi.core.domain.model.CategoryId
 import dev.talhabayhan.lexi.core.domain.model.ExamPackCard
 import dev.talhabayhan.lexi.core.domain.model.ExamPackId
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
 import dev.talhabayhan.lexi.core.testing.FakeCategoryRepository
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
 import dev.talhabayhan.lexi.core.testing.FakeExamPackRepository
 import dev.talhabayhan.lexi.core.testing.FakeProgressRepository
@@ -56,8 +58,12 @@ class CategoryPickerViewModelTest {
             testCategory("general", "Genel", "General", setOf(Level.NAT), sort = 99),
         ),
     )
+    private val clueLanguages = FakeClueLanguageRepository()
     private val examPacks = FakeExamPackRepository(
-        packs = listOf(testExamPack("lgs", sort = 0, titleTr = "LGS İngilizce"), testExamPack("yds", isPro = true)),
+        packs = listOf(
+            testExamPack("lgs", sort = 0, titleTr = "LGS İngilizce", clueLanguages = setOf("tr")),
+            testExamPack("yds", isPro = true),
+        ),
         cards = mapOf(ExamPackId("lgs") to listOf(ExamPackCard(apple, unit = null))),
     )
     private val progress = FakeProgressRepository()
@@ -78,6 +84,7 @@ class CategoryPickerViewModelTest {
         cards = cards,
         categories = categories,
         examPacks = examPacks,
+        clueLanguages = clueLanguages,
         progress = progress,
         settings = settings,
         config = config,
@@ -95,7 +102,7 @@ class CategoryPickerViewModelTest {
         // daily-life and travel are listed for A1 but have no A1 card: not shown.
         assertEquals(listOf("mixed", "food-drink", "home"), state.categories.map { it.id.value })
         assertEquals(
-            PickerCategoryUi(CategoryId.MIXED, "Karışık", "Mixed", learned = 2, total = 3),
+            PickerCategoryUi(CategoryId.MIXED, mapOf("tr" to "Karışık", "en" to "Mixed"), learned = 2, total = 3),
             state.categories[0],
         )
         assertEquals(1 to 2, state.categories[1].let { it.learned to it.total })
@@ -282,6 +289,32 @@ class CategoryPickerViewModelTest {
             viewModel.onIntent(CategoryPickerIntent.Play)
             expectNoEvents()
         }
+    }
+
+    @Test
+    fun `English clues hide the Turkish-only pack and the Turkish-only upcoming exams`() = runTest {
+        clueLanguages.current = ClueLanguage.EN
+
+        val state = viewModel().state.value
+
+        assertEquals(emptyList(), state.packs.map { it.id.value })
+        assertEquals(listOf("toefl", "ielts"), state.lockedExams)
+    }
+
+    @Test
+    fun `an unavailable stored clue language shows the load error`() = runTest {
+        clueLanguages.unavailable = true
+
+        assertTrue(viewModel().state.value.hasError)
+    }
+
+    @Test
+    fun `a card name and a pack title are kept per language for the screen to pick`() = runTest {
+        val state = viewModel().state.value
+
+        assertEquals("Yiyecek ve içecek", state.categories.first { it.id.value == "food-drink" }.name("tr"))
+        assertEquals("Food and drink", state.categories.first { it.id.value == "food-drink" }.name("en"))
+        assertEquals("LGS İngilizce", state.packs.single().title("tr"))
     }
 
     @Test

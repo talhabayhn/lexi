@@ -18,6 +18,7 @@ import dev.talhabayhan.lexi.core.domain.game.MatchPhase
 import dev.talhabayhan.lexi.core.domain.game.MatchState
 import dev.talhabayhan.lexi.core.domain.game.SlotState
 import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
@@ -76,6 +77,9 @@ internal class DuelViewModel(
     val effects: Flow<DuelEffect> = effectChannel.receiveAsFlow()
 
     private var engine: MatchEngine? = null
+
+    /** The clue language the match's cards were read in; the result and the answer review read them again in it. */
+    private var matchLanguage: ClueLanguage? = null
     private var games: GameEngine? = null
     private var match: MatchState? = null
     private var foreground = false
@@ -197,8 +201,9 @@ internal class DuelViewModel(
             mutableState.value = DuelUiState(isLoading = false, loadError = GameLoadError.NoCards)
             return
         }
-        val (matchEngine, initial) = opened
+        val (matchEngine, initial, language) = opened
         engine = matchEngine
+        matchLanguage = language
         games = GameEngine(matchEngine.config)
         match = initial
         handle[KEY_ACTIVE] = true
@@ -368,7 +373,7 @@ internal class DuelViewModel(
         syncTicker()
         handle.remove<Boolean>(KEY_ACTIVE)
         val result = checkNotNull(final.result)
-        val outcome = DuelOutcomes.of(final, route, timeLimitMs())
+        val outcome = DuelOutcomes.of(final, route, timeLimitMs(), matchLanguage)
         analytics.track(
             AnalyticsEvent.DuelFinish(
                 when {

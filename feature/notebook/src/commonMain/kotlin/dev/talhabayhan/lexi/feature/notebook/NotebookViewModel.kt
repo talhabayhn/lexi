@@ -9,10 +9,13 @@ import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.CategoryId
 import dev.talhabayhan.lexi.core.domain.repository.CardRepository
 import dev.talhabayhan.lexi.core.domain.repository.CategoryRepository
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.ProgressRepository
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.domain.srs.Srs
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
+import dev.talhabayhan.lexi.core.domain.text.SearchFolding
 import dev.talhabayhan.lexi.core.domain.time.AppClock
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -32,13 +35,14 @@ import kotlinx.coroutines.launch
 
 /**
  * Kelime Defterim (`08-notebook`): the notebook cards (progress rows with a Leitner box) joined with their content,
- * split into the Tekrar / Tümü / Zor tabs, filtered by the search text (English or Turkish). The review wheel itself
+ * split into the Tekrar / Tümü / Zor tabs, filtered by the search text (the English word or the clue in the clue language). The review wheel itself
  * is built by the game from the due cards; this screen only starts it. Days are epoch days of the player's zone.
  */
 internal class NotebookViewModel(
     private val progress: ProgressRepository,
     private val cards: CardRepository,
     private val categories: CategoryRepository,
+    private val clueLanguages: ClueLanguageRepository,
     private val appClock: AppClock,
     private val speaker: Speaker,
     private val crashReporter: CrashReporter,
@@ -53,9 +57,16 @@ internal class NotebookViewModel(
     private val query = MutableStateFlow("")
     private val openId = MutableStateFlow<CardId?>(null)
 
-    /** Content never changes while the app runs, so cards and category names are read once per id. */
+    /**
+     * Content never changes while the app runs, so cards and category names are read once per id; the cards (their
+     * clues) are kept for [cacheLanguage] only, so a changed clue language never serves the old clues.
+     */
     private val cardCache = HashMap<CardId, Card>()
-    private var categoryNames: Map<CategoryId, Pair<String, String>>? = null
+    private var cacheLanguage: ClueLanguage? = null
+    private var categoryNames: Map<CategoryId, Map<String, String>>? = null
+
+    /** The clue language of the cached cards: the search folds by it. */
+    private var searchLanguage: ClueLanguage = ClueLanguage.TR
 
     private class Entry(val progress: CardProgress, val card: Card)
 
@@ -104,12 +115,18 @@ internal class NotebookViewModel(
 
     private suspend fun entriesOf(all: List<CardProgress>): List<Entry> {
         val inNotebook = all.filter { it.inNotebook }
+        // An unreadable content or clue language throws: the flow ends in the error state.
+        val language = clueLanguages.current()
+        if (language != cacheLanguage) {
+            cardCache.clear()
+            cacheLanguage = language
+        }
+        searchLanguage = language
         val missing = inNotebook.map { it.cardId }.filter { it !in cardCache }
-        // Unreadable content throws: the flow ends in the error state.
-        if (missing.isNotEmpty()) cards.cards(missing).forEach { cardCache[it.id] = it }
+        if (missing.isNotEmpty()) cards.cards(missing, language).forEach { cardCache[it.id] = it }
         if (categoryNames == null) {
             categoryNames = try {
-                categories.categories().associate { it.id to (it.nameTr to it.nameEn) }
+                categories.categories().associate { it.id to it.names }
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
@@ -140,11 +157,14 @@ internal class NotebookViewModel(
             NotebookTab.All -> all
             NotebookTab.Hard -> hard
         }
-        val needle = fold(query.trim())
+        val needle = SearchFolding.fold(query.trim(), searchLanguage)
         val matching = if (needle.isEmpty()) {
             shown
         } else {
-            shown.filter { fold(it.card.answer).contains(needle) || fold(it.card.clue).contains(needle) }
+            shown.filter {
+                SearchFolding.fold(it.card.answer, searchLanguage).contains(needle) ||
+                    SearchFolding.fold(it.card.clue, searchLanguage).contains(needle)
+            }
         }
         val detail = open?.let { id -> entries.firstOrNull { it.card.id == id }?.let { detailOf(it, today) } }
         return NotebookUiState(
@@ -183,10 +203,8 @@ internal class NotebookViewModel(
         return WordDetailUi(
             word = wordOf(entry, today),
             example = entry.card.example,
-            // The screen's conditional translation line comes in Phase 2C (task 2.4 UI); until then it is unchanged.
-            exampleTranslation = entry.card.exampleTranslation.orEmpty(),
-            categoryNameTr = names?.first ?: entry.card.category.value,
-            categoryNameEn = names?.second ?: entry.card.category.value,
+            exampleTranslation = entry.card.exampleTranslation,
+            categoryNames = names ?: mapOf("en" to entry.card.category.value),
             box = checkNotNull(entry.progress.box),
             seen = entry.progress.seen,
             correct = entry.progress.correct,
@@ -254,9 +272,6 @@ internal class NotebookViewModel(
 
     private companion object {
         private val log = Logger.withTag("NotebookViewModel")
-
-        /** Search folding: Turkish dotted/dotless i all match plain i, so "İstanbul" is found by "istanbul". */
-        fun fold(text: String): String = text.replace('İ', 'i').replace('I', 'i').replace('ı', 'i').lowercase()
 
         /** Memory-strength bars of a word row. */
         const val STRENGTH_STEPS = 4

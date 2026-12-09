@@ -111,7 +111,7 @@ abstract class CategoryPickerContentLayoutChecks(private val turkish: Boolean, p
         return problems
     }
 
-    private fun PickerCategoryUi.name() = if (turkish) nameTr else nameEn
+    private fun PickerCategoryUi.name() = name(if (turkish) "tr" else "en")
 
     /** Records the card names' final font size (the auto-size result, in sp before the font scale) and problems. */
     private class NameProbe(private val names: Set<String>) : TextLayoutProbe {
@@ -164,7 +164,13 @@ internal object ShippedPicker {
             }
             val cards = (listOf(mixed) + listed).mapIndexed { index, row ->
                 val total = 40 + index * 37
-                PickerCategoryUi(CategoryId(row[0]), row[1], row[2], learned = total / (index + 2), total = total)
+                PickerCategoryUi(
+                    CategoryId(row[0]),
+                    mapOf("tr" to row[1], "en" to row[2]),
+                    learned =
+                    total / (index + 2),
+                    total = total,
+                )
             }
             level to cards
         }

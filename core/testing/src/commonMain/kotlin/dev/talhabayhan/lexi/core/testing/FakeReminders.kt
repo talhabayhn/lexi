@@ -7,6 +7,7 @@ import dev.talhabayhan.lexi.core.domain.reminder.ReminderText
 import dev.talhabayhan.lexi.core.domain.reminder.ReminderTextProvider
 import dev.talhabayhan.lexi.core.domain.reminder.ReminderVariant
 import dev.talhabayhan.lexi.core.domain.reminder.ScheduledReminder
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 
 /** Holds what is "scheduled"; counts the calls. While [failure] is set, every call throws it (and counts). */
 public class FakeReminderScheduler : ReminderScheduler {
@@ -61,13 +62,25 @@ public class FakeNotificationPermission(
     }
 }
 
-/** Texts that show the variant and count: title `notif_daily_1_title`, body `notif_daily_1_body:5`. */
+/**
+ * Texts that show the variant and count: title `notif_daily_1_title`, body `notif_daily_1_body:5`. [languages] records
+ * the clue language of every call, in order.
+ */
 public class FakeReminderTextProvider : ReminderTextProvider {
-    override suspend fun text(variant: ReminderVariant, count: Int?): ReminderText =
-        ReminderText(title = "${variant.key}_title", body = "${variant.key}_body" + (count?.let { ":$it" } ?: ""))
+    public val languages: MutableList<ClueLanguage?> = mutableListOf()
 
-    override suspend fun wordText(word: String, meaning: String, index: Int): ReminderText =
-        ReminderText(title = "notif_word_${index % WORD_VARIANTS + 1}_title", body = "$word — $meaning")
+    override suspend fun text(variant: ReminderVariant, count: Int?, language: ClueLanguage?): ReminderText {
+        languages += language
+        return ReminderText(
+            title = "${variant.key}_title",
+            body = "${variant.key}_body" + (count?.let { ":$it" } ?: ""),
+        )
+    }
+
+    override suspend fun wordText(word: String, meaning: String, index: Int, language: ClueLanguage?): ReminderText {
+        languages += language
+        return ReminderText(title = "notif_word_${index % WORD_VARIANTS + 1}_title", body = "$word — $meaning")
+    }
 
     private companion object {
         const val WORD_VARIANTS = 3

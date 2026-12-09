@@ -101,13 +101,17 @@ public enum class AppLanguage(public val localeTag: String?) {
     EN("en"),
     ;
 
-    /** Whether the UI is Turkish: the chosen language, or for [SYSTEM] the device language ([deviceLanguageTag]). */
-    public fun isTurkish(deviceLanguageTag: String): Boolean = when (this) {
-        TR -> true
-        EN -> false
-        SYSTEM -> deviceLanguageTag.substringBefore('-').equals("tr", ignoreCase = true)
-    }
+    /**
+     * The ISO 639 code of the UI language: the chosen language, or for [SYSTEM] the language part of
+     * [deviceLanguageTag] (`en` when the device reports none). Used to pick content names and localized links; the UI
+     * itself only ships Turkish and English resources, so other codes fall back to English there.
+     */
+    public fun languageCode(deviceLanguageTag: String): String =
+        localeTag ?: ClueLanguage.ofLocaleTagOrNull(deviceLanguageTag)?.code ?: DEFAULT_UI_LANGUAGE_CODE
 }
+
+/** The UI language code when the device reports none: English, the default of the resources. */
+private const val DEFAULT_UI_LANGUAGE_CODE = "en"
 
 public typealias UiLanguage = AppLanguage
 

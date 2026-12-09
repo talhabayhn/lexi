@@ -20,7 +20,9 @@ import dev.talhabayhan.lexi.core.domain.leveltest.LevelTestRunner
 import dev.talhabayhan.lexi.core.domain.model.Card
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.repository.CardRepository
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
@@ -59,7 +61,7 @@ internal sealed interface LevelTestEffect {
 
 /**
  * Runs the onboarding level test (`GAME_RULES.md` §9) on the game screen. Loads the level cards
- * ([CardRepository.levelCards]) asynchronously, owns the [LevelTestRunner] run and time like [GameViewModel] (a
+ * ([CardRepository.levelCards], in the clue language) asynchronously, owns the [LevelTestRunner] run and time like [GameViewModel] (a
  * 100 ms ticker over [timeSource] only while a card is playing, unpaused and in the foreground; background ⇒ final
  * tick + Pause; a restored run comes back paused, ADR 0019) and maps it with [LevelTestUiMapper].
  *
@@ -71,6 +73,7 @@ internal sealed interface LevelTestEffect {
 internal class LevelTestViewModel(
     private val handle: SavedStateHandle,
     private val cards: CardRepository,
+    private val clueLanguages: ClueLanguageRepository?,
     private val settings: SettingsRepository,
     private val appClock: AppClock,
     private val speaker: Speaker,
@@ -207,9 +210,12 @@ internal class LevelTestViewModel(
 
     private suspend fun load() {
         val loaded = try {
-            val levelCards = cards.levelCards()
             val saved = handle.get<String>(KEY_RUN)?.let(SavedGameCodec::decodeOrNull)
-            withContext(cpu) { open(levelCards, saved) }
+            // A restored run keeps the language it started with (the settings can open over the paused test); a new
+            // one reads the current clue language, once. Null only without the repository (tests).
+            val language = saved?.clueLanguageOrLegacy ?: clueLanguages?.current()
+            val levelCards = cards.levelCards(language)
+            withContext(cpu) { open(levelCards, saved, language) }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -225,7 +231,7 @@ internal class LevelTestViewModel(
      * depend only on the seed, the start time is only recorded), so starting on resume changes nothing on screen. A
      * snapshot that no longer replays (the content changed) starts a new test.
      */
-    private fun open(levelCards: List<Card>, saved: SavedGame?): Loaded {
+    private fun open(levelCards: List<Card>, saved: SavedGame?, language: ClueLanguage?): Loaded {
         val start = saved?.events?.firstOrNull() as? GameEvent.Start
         if (saved != null && start != null) {
             val replayed = try {
@@ -242,15 +248,16 @@ internal class LevelTestViewModel(
             if (replayed != null) return Loaded(levelCards, saved, replayed)
         }
         val seed = saved?.takeIf { start == null }?.seed ?: seeds.nextSeed()
-        return Loaded(levelCards, newSnapshot(seed), runner.start(seed, levelCards, timestampMs = 0L).state)
+        return Loaded(levelCards, newSnapshot(seed, language), runner.start(seed, levelCards, timestampMs = 0L).state)
     }
 
-    private fun newSnapshot(seed: Long) = SavedGame(
+    private fun newSnapshot(seed: Long, language: ClueLanguage?) = SavedGame(
         seed = seed,
         mode = GameMode.LEVEL_TEST,
         level = LevelTest.START_LEVEL,
         slots = emptyList(),
         jokers = JokerInventory(),
+        clueLanguage = language,
     )
 
     private fun show(loaded: Loaded) {

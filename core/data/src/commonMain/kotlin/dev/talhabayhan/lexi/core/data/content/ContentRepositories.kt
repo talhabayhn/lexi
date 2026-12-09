@@ -109,14 +109,6 @@ internal class CardRepositoryImpl(
     }
 }
 
-/**
- * Bridge until Phase 2C (`docs/plans/PHASE2-PLAN.md`): category and pack texts live in per-language tables, the domain
- * models still carry fixed Turkish/English fields for the two UI languages. 2C replaces both fields with a
- * per-language lookup.
- */
-private const val UI_TR = "tr"
-private const val UI_EN = "en"
-
 internal class CategoryRepositoryImpl(databases: Databases, io: CoroutineDispatcher) :
     ContentReader(databases, io),
     CategoryRepository {
@@ -124,15 +116,7 @@ internal class CategoryRepositoryImpl(databases: Databases, io: CoroutineDispatc
         val names = categoryNames().executeAsList().groupBy({ it.category_id }, { it.lang to it.name })
             .mapValues { (_, pairs) -> pairs.toMap() }
         categories { id, levels, sort, isPro ->
-            val name = names[id].orEmpty()
-            Category(
-                CategoryId(id),
-                name[UI_TR].orEmpty(),
-                name[UI_EN].orEmpty(),
-                levelsOf(levels),
-                sort.toInt(),
-                isPro != 0L,
-            )
+            Category(CategoryId(id), names[id].orEmpty(), levelsOf(levels), sort.toInt(), isPro != 0L)
         }.executeAsList().filter { level == null || level in it.levels }
     }
 }
@@ -145,26 +129,19 @@ internal class ExamPackRepositoryImpl(
 ) : ContentReader(databases, io),
     ExamPackRepository {
     override suspend fun packs(): List<ExamPack> = read {
-        val texts = examPackTexts().executeAsList().groupBy { it.pack_id }.mapValues { (_, rows) ->
-            rows.associateBy { it.lang }
-        }
-        examPacks { id, isPro, sort, levelRange, cardTarget, freePreviewLetters, _ ->
-            val tr = texts[id]?.get(UI_TR)
-            val en = texts[id]?.get(UI_EN)
-            val titleTr = tr?.title.orEmpty()
-            val descriptionTr = tr?.description.orEmpty()
+        val texts = examPackTexts().executeAsList().groupBy { it.pack_id }
+        examPacks { id, isPro, sort, levelRange, cardTarget, freePreviewLetters, languages ->
+            val rows = texts[id].orEmpty()
             ExamPack(
                 id = ExamPackId(id),
-                name = titleTr,
-                description = descriptionTr,
                 isPro = isPro != 0L,
                 sort = sort.toInt(),
-                titleTr = titleTr,
-                titleEn = en?.title.orEmpty(),
-                descriptionTr = descriptionTr,
+                titles = rows.associate { it.lang to it.title },
+                descriptions = rows.filter { it.description.isNotEmpty() }.associate { it.lang to it.description },
                 levelRange = levelRange,
                 cardTarget = cardTarget.toInt(),
                 freePreviewLetters = freePreviewLetters,
+                clueLanguages = languages.split(CLUE_LANGUAGE_SEPARATOR).filter { it.isNotEmpty() }.toSet(),
             )
         }.executeAsList()
     }
@@ -204,3 +181,6 @@ internal class ContentVersionRepositoryImpl(databases: Databases, io: CoroutineD
         metaValue(ContentDatabaseInstaller.CONTENT_VERSION_KEY).executeAsOneOrNull()?.toLongOrNull() ?: 0L
     }
 }
+
+/** Separator of the `exam_pack.clue_languages` codes (`tr|de`). */
+private const val CLUE_LANGUAGE_SEPARATOR = '|'

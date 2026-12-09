@@ -77,7 +77,7 @@ class ExamPacksScreenTest {
     }
 
     @Test
-    fun `the coming soon section is hidden while loading, on error and when there are no packs`() = runComposeUiTest {
+    fun `the coming soon section hides while loading or failed, shows with no packs`() = runComposeUiTest {
         var state by mutableStateOf(ExamPacksUiState(isLoaded = false))
         setContent { LexiTheme(reducedMotion = true) { ExamPacksScreen(state, onIntent = {}) } }
         onNodeWithText("Yakında").assertDoesNotExist()
@@ -88,7 +88,7 @@ class ExamPacksScreenTest {
 
         state = ExamPacksUiState(isLoaded = true)
         waitForIdle()
-        onNodeWithText("Yakında").assertDoesNotExist()
+        onNodeWithText("Yakında").assertExists()
     }
 
     @Test
@@ -123,7 +123,7 @@ class ExamPacksScreenTest {
                     ExamPacksSampleState.copy(
                         packs = persistentListOf(
                             ExamPacksSampleState.packs.single().copy(
-                                titleTr = "LGS İngilizce · 8. sınıf deneme sınavı hazırlık paketi",
+                                titles = mapOf("tr" to "LGS İngilizce · 8. sınıf deneme sınavı hazırlık paketi"),
                             ),
                         ),
                     ),

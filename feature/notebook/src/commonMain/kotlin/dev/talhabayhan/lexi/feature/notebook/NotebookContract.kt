@@ -3,6 +3,7 @@ package dev.talhabayhan.lexi.feature.notebook
 import androidx.compose.runtime.Immutable
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.model.forLanguage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -36,21 +37,24 @@ internal data class WordUi(
 )
 
 /**
- * Word detail sheet (DESIGN-DEBT: no design). Category names are content in both languages, the UI picks one;
- * [box] is the Leitner box 0-4.
+ * Word detail sheet (DESIGN-DEBT: no design). [categoryNames] are content per language (read with [categoryName] for
+ * the UI language); [exampleTranslation] is null when the card has none in the clue language (the sheet then shows no
+ * translation line); [box] is the Leitner box 0-4.
  */
 @Immutable
 internal data class WordDetailUi(
     val word: WordUi,
     val example: String,
-    val exampleTranslation: String,
-    val categoryNameTr: String,
-    val categoryNameEn: String,
+    val exampleTranslation: String?,
+    val categoryNames: Map<String, String>,
     val box: Int,
     val seen: Int,
     val correct: Int,
     val wrong: Int,
-)
+) {
+    /** The category name in [language] (the UI language): that row, else English, else the first row. */
+    fun categoryName(language: String): String = categoryNames.forLanguage(language)
+}
 
 @Immutable
 internal data class NotebookUiState(

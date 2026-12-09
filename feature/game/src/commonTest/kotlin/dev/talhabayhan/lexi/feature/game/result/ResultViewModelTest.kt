@@ -8,6 +8,7 @@ import dev.talhabayhan.lexi.core.domain.game.GameMode
 import dev.talhabayhan.lexi.core.domain.game.GameOverReason
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.share.ShareCaption
 import dev.talhabayhan.lexi.core.domain.share.ShareCell
 import dev.talhabayhan.lexi.core.domain.share.SlotOutcome
@@ -108,6 +109,20 @@ class ResultViewModelTest {
         assertEquals(12, state.remainingSeconds, "rounded up like the game clock")
         assertEquals(listOf(19, 3, 4), listOf(state.correct, state.wrong, state.passed))
         assertEquals(7, state.addedToNotebook)
+    }
+
+    @Test
+    fun `the review reads its cards in the language the game was played in`() = runTest {
+        viewModel(route().copy(clueLanguage = "en"))
+
+        assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN), cards.languagesRead)
+    }
+
+    @Test
+    fun `a route without a language reads the current one`() = runTest {
+        viewModel(route())
+
+        assertEquals(listOf<ClueLanguage?>(null), cards.languagesRead)
     }
 
     @Test

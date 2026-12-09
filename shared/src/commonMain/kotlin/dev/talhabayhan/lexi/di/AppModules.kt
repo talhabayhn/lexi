@@ -73,6 +73,7 @@ internal val appCoreModule: Module = module {
             texts = get(),
             clock = get(),
             cards = get(),
+            clueLanguages = get(),
         )
     }
 }

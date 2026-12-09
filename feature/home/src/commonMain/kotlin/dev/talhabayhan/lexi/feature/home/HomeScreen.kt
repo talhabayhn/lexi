@@ -50,7 +50,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.talhabayhan.lexi.core.designsystem.component.BottomBarItem
@@ -70,9 +69,11 @@ import dev.talhabayhan.lexi.core.designsystem.component.WithCappedFontScale
 import dev.talhabayhan.lexi.core.designsystem.component.studyTileMinWidth
 import dev.talhabayhan.lexi.core.designsystem.icon.LexiIcons
 import dev.talhabayhan.lexi.core.designsystem.modifier.lexiHeading
+import dev.talhabayhan.lexi.core.designsystem.text.currentUiLanguage
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.designsystem.theme.lexiContentWidth
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.model.forLanguage
 import dev.talhabayhan.lexi.core.domain.platform.AppLinks
 import dev.talhabayhan.lexi.feature.home.generated.resources.Res
 import dev.talhabayhan.lexi.feature.home.generated.resources.home_bar_invite
@@ -132,10 +133,7 @@ internal fun HomeScreen(
 ) {
     val colors = LexiTheme.colors
     val dimens = LexiTheme.dimens
-    val inviteMessage = stringResource(
-        Res.string.home_invite_message,
-        AppLinks.landing(turkish = Locale.current.language == "tr"),
-    )
+    val inviteMessage = stringResource(Res.string.home_invite_message, AppLinks.landing(currentUiLanguage()))
     Box(modifier.fillMaxSize().background(colors.cream)) {
         Column(Modifier.fillMaxSize()) {
             // The viewport height lets the content column be at least as tall as the space above the bar, so the
@@ -335,7 +333,9 @@ private fun StudyTiles(state: HomeUiState, onIntent: (HomeIntent) -> Unit) {
     val colors = LexiTheme.colors
     val notebook = stringResource(Res.string.home_tile_notebook)
     val exams = stringResource(Res.string.home_tile_exams)
-    val examSubtitle = state.examPackNames.takeIf { it.isNotEmpty() }?.joinToString(" · ")
+    val language = currentUiLanguage()
+    val examSubtitle = state.examPackTitles.takeIf { it.isNotEmpty() }
+        ?.joinToString(" · ") { it.forLanguage(language) }
         ?: stringResource(Res.string.home_tile_exams_subtitle)
     val tiles: List<@Composable (Modifier) -> Unit> = listOf(
         { modifier ->
@@ -562,7 +562,7 @@ private const val NOTICE_VISIBLE_MILLIS = 6_000L
 internal val HomeSampleState: HomeUiState = HomeUiState(
     totalScore = 12_480L,
     dueReviews = 24,
-    examPackNames = listOf("LGS İngilizce"),
+    examPackTitles = listOf(mapOf("tr" to "LGS İngilizce", "en" to "LGS English")),
     selectedLevel = Level.B2,
 )
 

@@ -9,11 +9,14 @@ import dev.talhabayhan.lexi.core.domain.game.GameConfig
 import dev.talhabayhan.lexi.core.domain.game.JokerType
 import dev.talhabayhan.lexi.core.domain.model.Card
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.testing.FakeAnalyticsTracker
 import dev.talhabayhan.lexi.core.testing.FakeAppClock
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
 import dev.talhabayhan.lexi.core.testing.FakeSettingsRepository
 import dev.talhabayhan.lexi.core.testing.FakeSpeaker
@@ -63,9 +66,13 @@ class LevelTestViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun TestScope.viewModel(handle: SavedStateHandle = SavedStateHandle()) = LevelTestViewModel(
+    private fun TestScope.viewModel(
+        handle: SavedStateHandle = SavedStateHandle(),
+        clueLanguages: ClueLanguageRepository? = null,
+    ) = LevelTestViewModel(
         handle = handle,
         cards = cards,
+        clueLanguages = clueLanguages,
         settings = settings,
         appClock = appClock,
         speaker = speaker,
@@ -222,6 +229,32 @@ class LevelTestViewModelTest {
         vm.onIntent(GameIntent.Resume)
         advance(1_000L)
         assertEquals(116_000L, vm.remainingMs)
+    }
+
+    @Test
+    fun `a new test reads its cards once in the clue language`() = runTest {
+        val vm = viewModel(clueLanguages = FakeClueLanguageRepository(ClueLanguage.EN))
+        runCurrent()
+
+        assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN), cards.languagesRead)
+        assertTrue(vm.state.value.isLevelTest)
+    }
+
+    @Test
+    fun `a restored test keeps the language it started with`() = runTest {
+        val handle = SavedStateHandle()
+        val first = viewModel(handle, FakeClueLanguageRepository(ClueLanguage.EN))
+        runCurrent()
+        first.onIntent(GameIntent.Foreground)
+        runCurrent()
+        val saved = assertNotNull(handle.get<String>(LevelTestViewModel.KEY_RUN))
+        cards.languagesRead.clear()
+
+        // The setting changed while the test was paused (the pause dialog opens the settings).
+        viewModel(SavedStateHandle(mapOf(LevelTestViewModel.KEY_RUN to saved)), FakeClueLanguageRepository())
+        runCurrent()
+
+        assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN), cards.languagesRead)
     }
 
     @Test

@@ -22,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.tooling.preview.Preview
 import dev.talhabayhan.lexi.core.designsystem.component.EmptyState
 import dev.talhabayhan.lexi.core.designsystem.component.ExamIntroCard
@@ -34,6 +33,7 @@ import dev.talhabayhan.lexi.core.designsystem.component.NavSquareButton
 import dev.talhabayhan.lexi.core.designsystem.icon.LexiIcons
 import dev.talhabayhan.lexi.core.designsystem.modifier.dashedBorder
 import dev.talhabayhan.lexi.core.designsystem.modifier.lexiHeading
+import dev.talhabayhan.lexi.core.designsystem.text.currentUiLanguage
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.designsystem.theme.lexiContentWidth
 import dev.talhabayhan.lexi.core.domain.model.ExamPackId
@@ -112,7 +112,11 @@ internal fun ExamPacksScreen(
                         modifier = Modifier.fillMaxWidth(),
                     )
 
-                    state.packs.isEmpty() -> EmptyState(stringResource(Res.string.exams_empty), Modifier.fillMaxWidth())
+                    state.packs.isEmpty() -> {
+                        EmptyState(stringResource(Res.string.exams_empty), Modifier.fillMaxWidth())
+                        // No pack in this clue language, but its upcoming exams are still announced.
+                        ComingSoonSection(state.comingSoon)
+                    }
 
                     else -> {
                         PackList(state, onIntent)
@@ -126,20 +130,20 @@ internal fun ExamPacksScreen(
 
 @Composable
 private fun PackList(state: ExamPacksUiState, onIntent: (ExamPacksIntent) -> Unit) {
-    // TODO(M7): follow Settings.uiLanguage once the in-app language setting is applied (as on the categories).
-    val turkish = Locale.current.language == TURKISH
+    val language = currentUiLanguage()
     Column(verticalArrangement = Arrangement.spacedBy(LexiTheme.dimens.gap10)) {
         state.packs.forEach { pack ->
             val styles = ExamPackBadgeStyle.entries
             ExamPackRow(
                 badge = pack.badge,
                 badgeStyle = styles[pack.badgeIndex % styles.size],
-                title = if (turkish) pack.titleTr else pack.titleEn,
-                subtitle = when {
-                    turkish && pack.descriptionTr.isNotEmpty() ->
-                        stringResource(Res.string.exams_subtitle, pack.descriptionTr, pack.cardCount)
-
-                    else -> stringResource(Res.string.exams_subtitle_count, pack.cardCount)
+                title = pack.title(language),
+                subtitle = pack.description(language).let { description ->
+                    if (description.isNotEmpty()) {
+                        stringResource(Res.string.exams_subtitle, description, pack.cardCount)
+                    } else {
+                        stringResource(Res.string.exams_subtitle_count, pack.cardCount)
+                    }
                 },
                 onClick = { onIntent(ExamPacksIntent.OpenPack(pack.id)) },
                 onClickLabel = stringResource(Res.string.exams_play_action),
@@ -210,8 +214,6 @@ private fun ComingSoonRow(exam: ComingSoonExamUi) {
     }
 }
 
-private const val TURKISH = "tr"
-
 // design sample, not user-facing: the shipped packs with sample progress
 internal val ExamPacksSampleState = ExamPacksUiState(
     isLoaded = true,
@@ -220,9 +222,8 @@ internal val ExamPacksSampleState = ExamPacksUiState(
             id = ExamPackId("lgs"),
             badge = "LGS",
             badgeIndex = 0,
-            titleTr = "LGS İngilizce",
-            titleEn = "LGS English",
-            descriptionTr = "8. sınıf · ünite bazlı",
+            titles = mapOf("tr" to "LGS İngilizce", "en" to "LGS English"),
+            descriptions = mapOf("tr" to "8. sınıf · ünite bazlı"),
             cardCount = 573,
             learnedPercent = 34,
         ),

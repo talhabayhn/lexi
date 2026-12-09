@@ -17,6 +17,7 @@ import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.CategoryId
 import dev.talhabayhan.lexi.core.domain.model.ExamPackId
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.share.ShareCardBuilder
 import dev.talhabayhan.lexi.core.domain.share.ShareCell
 import dev.talhabayhan.lexi.core.domain.share.SlotOutcome
@@ -59,7 +60,15 @@ data class ResultRoute(
     val wheelLetters: String = "",
     /** The `SlotOutcome` name of each of [wheelLetters], same order. */
     val wheelOutcomes: List<String> = emptyList(),
+    /**
+     * The clue language code the game was played in (the session's, ADR 0029): the review reads its cards in it, so
+     * one wheel never mixes languages after the setting changed. Null in a route from an older build (the current
+     * language is used).
+     */
+    val clueLanguage: String? = null,
 ) {
+    internal val clueLanguageOrNull: ClueLanguage? get() = ClueLanguage.ofCodeOrNull(clueLanguage)
+
     internal val gameLevel: Level get() = Level.valueOf(level)
 
     internal val gameMode: GameMode get() = GameMode.valueOf(mode)
@@ -78,7 +87,13 @@ data class ResultRoute(
 
     internal companion object {
         /** The result of the finished [state]; [category] and [pack] are the game route's. */
-        fun of(state: GameState, category: CategoryId?, recorded: Boolean, pack: ExamPackId? = null): ResultRoute {
+        fun of(
+            state: GameState,
+            category: CategoryId?,
+            recorded: Boolean,
+            pack: ExamPackId? = null,
+            clueLanguage: ClueLanguage? = null,
+        ): ResultRoute {
             val summary = checkNotNull(state.summary) { "the game is not finished" }
             val passedCardsList = state.wheel.slots
                 .filter { it.state == SlotState.PASSED }
@@ -114,6 +129,7 @@ data class ResultRoute(
                 timeUpCards = timeUpCardsList,
                 wheelLetters = cells.map { it.letter }.joinToString(""),
                 wheelOutcomes = cells.map { it.outcome.name },
+                clueLanguage = clueLanguage?.code,
             )
         }
     }

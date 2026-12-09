@@ -9,12 +9,14 @@ import dev.talhabayhan.lexi.core.domain.joker.GrantDailyJokers
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.CategoryId
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.model.forLanguage
 import dev.talhabayhan.lexi.core.domain.rating.RequestInAppReview
 import dev.talhabayhan.lexi.core.domain.reminder.PermissionStatus
 import dev.talhabayhan.lexi.core.domain.reminder.ReminderPrePromptPolicy
 import dev.talhabayhan.lexi.core.domain.reminder.ShouldShowReminderPrePrompt
 import dev.talhabayhan.lexi.core.domain.session.DailyResult
 import dev.talhabayhan.lexi.core.domain.session.SessionResult
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
@@ -22,6 +24,7 @@ import dev.talhabayhan.lexi.core.domain.time.AppClock
 import dev.talhabayhan.lexi.core.testing.FakeAnalyticsTracker
 import dev.talhabayhan.lexi.core.testing.FakeAppClock
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeContentVersionRepository
 import dev.talhabayhan.lexi.core.testing.FakeDailyRepository
 import dev.talhabayhan.lexi.core.testing.FakeExamPackRepository
@@ -67,6 +70,7 @@ class HomeViewModelTest {
     private val getDailyWheel = GetDailyWheel(cards, contentVersion, daily, clock)
     private val grantDailyJokers = GrantDailyJokers(jokers, streaks, clock, GameConfig())
     private val examPacks = FakeExamPackRepository()
+    private val clueLanguages = FakeClueLanguageRepository()
     private val permission = FakeNotificationPermission(PermissionStatus.CAN_ASK)
     private val shouldShowPrePrompt = ShouldShowReminderPrePrompt(settings, sessions, permission, clock)
     private val reviewRequester = FakeReviewRequester()
@@ -97,6 +101,7 @@ class HomeViewModelTest {
         shouldShowReminderPrePrompt = shouldShowPrePrompt,
         requestInAppReview = requestInAppReview,
         examPacks = examPacks,
+        clueLanguages = clueLanguages,
         flags = FeatureFlags(),
         shareService = share,
         analytics = analytics,
@@ -114,8 +119,19 @@ class HomeViewModelTest {
         examPacks.packs = listOf(testExamPack("lgs", sort = 0), testExamPack("yds", isPro = true, sort = 1))
         viewModel().state.test {
             var state = awaitItem()
-            while (state.examPackNames.isEmpty()) state = awaitItem()
-            assertEquals(listOf("lgs"), state.examPackNames)
+            while (state.examPackTitles.isEmpty()) state = awaitItem()
+            assertEquals(listOf("lgs"), state.examPackTitles.map { it.forLanguage("tr") })
+        }
+    }
+
+    @Test
+    fun `exam tile hides packs without cards in the clue language`() = runHomeTest {
+        examPacks.packs = listOf(testExamPack("lgs", sort = 0, clueLanguages = setOf("tr")))
+        clueLanguages.current = ClueLanguage.EN
+        val viewModel = viewModel()
+        viewModel.state.test {
+            // The pack read is done once the Unconfined scope has run; nothing is listed.
+            assertEquals(emptyList(), expectMostRecentItem().examPackTitles)
         }
     }
 
@@ -194,6 +210,7 @@ class HomeViewModelTest {
             shouldShowReminderPrePrompt = shouldShowPrePrompt,
             requestInAppReview = requestInAppReview,
             examPacks = examPacks,
+            clueLanguages = clueLanguages,
             flags = FeatureFlags(),
             shareService = share,
             analytics = analytics,

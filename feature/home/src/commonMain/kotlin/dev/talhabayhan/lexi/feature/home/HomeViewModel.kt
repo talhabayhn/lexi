@@ -10,6 +10,7 @@ import dev.talhabayhan.lexi.core.domain.joker.JokerGrantReason
 import dev.talhabayhan.lexi.core.domain.platform.ShareService
 import dev.talhabayhan.lexi.core.domain.rating.RequestInAppReview
 import dev.talhabayhan.lexi.core.domain.reminder.ShouldShowReminderPrePrompt
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.DailyRepository
 import dev.talhabayhan.lexi.core.domain.repository.ExamPackRepository
 import dev.talhabayhan.lexi.core.domain.repository.ProgressRepository
@@ -53,6 +54,7 @@ internal class HomeViewModel(
     private val shouldShowReminderPrePrompt: ShouldShowReminderPrePrompt,
     private val requestInAppReview: RequestInAppReview,
     private val examPacks: ExamPackRepository,
+    private val clueLanguages: ClueLanguageRepository,
     private val flags: FeatureFlags,
     private val shareService: ShareService,
     private val analytics: AnalyticsTracker,
@@ -120,16 +122,18 @@ internal class HomeViewModel(
         }
 
         viewModelScope.launch {
-            // Only packs the player can open in this build (Pro packs stay out of release builds); a read failure keeps
-            // the generic subtitle.
-            val names = try {
-                examPacks.packs().filter { flags.proEnabled || !it.isPro }.map { it.name }
+            // Only packs the player can open in this build (Pro packs stay out of release builds) and that have cards
+            // in the clue language; a read failure keeps the generic subtitle.
+            val titles = try {
+                val clueLanguage = clueLanguages.current().code
+                examPacks.packs().filter { (flags.proEnabled || !it.isPro) && it.isOfferedIn(clueLanguage) }
+                    .map { it.titles }
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                 emptyList()
             }
-            mutableState.update { it.copy(examPackNames = names) }
+            mutableState.update { it.copy(examPackTitles = titles) }
         }
 
         viewModelScope.launch {

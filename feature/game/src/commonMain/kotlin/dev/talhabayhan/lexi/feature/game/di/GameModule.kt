@@ -75,6 +75,7 @@ val gameModule: Module = module {
         LevelTestViewModel(
             handle = get(),
             cards = get(),
+            clueLanguages = get(),
             settings = get(),
             appClock = get(),
             speaker = get(),
@@ -85,7 +86,7 @@ val gameModule: Module = module {
             crashReporter = get(),
         )
     }
-    single { DuelLoader(cards = get(), config = get(), seeds = get()) }
+    single { DuelLoader(cards = get(), config = get(), seeds = get(), clueLanguages = get()) }
     viewModel { DuelSetupViewModel(settings = get(), config = get(), crashReporter = get()) }
     viewModel {
         val handle = get<SavedStateHandle>()

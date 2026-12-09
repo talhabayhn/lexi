@@ -5,7 +5,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class ExamPackTest {
-    private fun pack(isPro: Boolean) = ExamPack(ExamPackId("p"), name = "P", description = "", isPro = isPro, sort = 0)
+    private fun pack(isPro: Boolean) = ExamPack(ExamPackId("p"), isPro = isPro, sort = 0)
 
     @Test
     fun `a pro pack is locked only without pro`() {

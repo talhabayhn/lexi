@@ -48,7 +48,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
@@ -77,6 +76,7 @@ import dev.talhabayhan.lexi.core.designsystem.motion.TransitionKeys
 import dev.talhabayhan.lexi.core.designsystem.motion.animateScrollToTop
 import dev.talhabayhan.lexi.core.designsystem.motion.perspective
 import dev.talhabayhan.lexi.core.designsystem.motion.rememberMotionTier
+import dev.talhabayhan.lexi.core.designsystem.text.currentUiLanguage
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.designsystem.theme.lexiContentWidth
 import dev.talhabayhan.lexi.core.domain.model.Level
@@ -123,7 +123,7 @@ internal fun CategoryPickerScreen(
     val colors = LexiTheme.colors
     val dimens = LexiTheme.dimens
     val gridState = rememberLazyGridState()
-    val turkish = Locale.current.language == "tr"
+    val language = currentUiLanguage()
     val dialogUp = state.dialog != null || flip.dialogShown
     Box(modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().background(colors.cream)) {
@@ -178,12 +178,12 @@ internal fun CategoryPickerScreen(
                 if (state.hasError) {
                     ErrorState(onRetry = { onIntent(CategoryPickerIntent.Retry) })
                 } else {
-                    PickerGrid(state, gridState, turkish, entrance, flip, onIntent)
+                    PickerGrid(state, gridState, language, entrance, flip, onIntent)
                 }
             }
             // Behind the scrim while the dialog is open: not shown, so a screen reader cannot reach it either.
             if (!dialogUp) ScrollTopButton(gridState, Modifier.align(Alignment.BottomEnd))
-            PlayDialog(state, turkish, onIntent, flip)
+            PlayDialog(state, language, onIntent, flip)
         }
     }
 }
@@ -192,7 +192,7 @@ internal fun CategoryPickerScreen(
 private fun PickerGrid(
     state: CategoryPickerUiState,
     gridState: LazyGridState,
-    turkish: Boolean,
+    language: String,
     entrance: Boolean,
     flip: PickerDialogFlip,
     onIntent: (CategoryPickerIntent) -> Unit,
@@ -226,7 +226,7 @@ private fun PickerGrid(
             val flippingRow = row.any { flip.dialogShown && flip.card?.id == it.id }
             CardRow(row.size, if (flippingRow) Modifier.zIndex(1f) else Modifier) { column, modifier ->
                 val card = row[column]
-                val name = (if (turkish) card.nameTr else card.nameEn).ifEmpty {
+                val name = card.name(language).ifEmpty {
                     if (card.isMixed) mixedFallback else ""
                 }
                 DisposableEffect(flip, card.id) { onDispose { flip.cardRects.remove(card.id) } }
@@ -277,7 +277,7 @@ private fun PickerGrid(
                 when (val entry = row[column]) {
                     is ExamEntry.Open -> {
                         val pack = entry.pack
-                        val title = if (turkish) pack.titleTr else pack.titleEn
+                        val title = pack.title(language)
                         PickerCard(
                             name = title,
                             contentDescription = stringResource(

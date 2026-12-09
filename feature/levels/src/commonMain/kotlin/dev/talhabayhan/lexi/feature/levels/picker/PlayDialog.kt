@@ -106,7 +106,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun PlayDialog(
     state: CategoryPickerUiState,
-    turkish: Boolean,
+    language: String,
     onIntent: (CategoryPickerIntent) -> Unit,
     flip: PickerDialogFlip,
 ) {
@@ -133,7 +133,7 @@ internal fun PlayDialog(
         Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).lexiContentWidth(),
         contentAlignment = Alignment.Center,
     ) {
-        DialogPanel(card, state, turkish, onIntent, flip)
+        DialogPanel(card, state, language, onIntent, flip)
     }
     if (closing) ReopenCatcher(card, flip, onIntent)
 }
@@ -148,7 +148,7 @@ internal fun PlayDialog(
  * tier's Y flip (Lite devices play a scale + fade, which it does not draw).
  */
 @Composable
-internal fun PickerDialogWarmUp(card: PickerCategoryUi, state: CategoryPickerUiState, turkish: Boolean) {
+internal fun PickerDialogWarmUp(card: PickerCategoryUi, state: CategoryPickerUiState, language: String) {
     val motion = LexiTheme.motion
     val flip = remember {
         PickerDialogFlip(
@@ -167,7 +167,7 @@ internal fun PickerDialogWarmUp(card: PickerCategoryUi, state: CategoryPickerUiS
             ).lexiContentWidth().clearAndSetSemantics {
             },
         ) {
-            Box(Modifier.align(Alignment.Center)) { DialogPanel(card, state, turkish, {}, flip) }
+            Box(Modifier.align(Alignment.Center)) { DialogPanel(card, state, language, {}, flip) }
         }
     }
 }
@@ -300,7 +300,7 @@ private fun Modifier.inputWhen(enabled: () -> Boolean): Modifier = pointerInput(
 private fun DialogPanel(
     card: PickerCategoryUi,
     state: CategoryPickerUiState,
-    turkish: Boolean,
+    language: String,
     onIntent: (CategoryPickerIntent) -> Unit,
     flip: PickerDialogFlip,
 ) {
@@ -308,7 +308,7 @@ private fun DialogPanel(
     val dimens = LexiTheme.dimens
     val typography = LexiTheme.typography
     val flow = LexiTheme.motion.flow
-    val name = (if (turkish) card.nameTr else card.nameEn)
+    val name = card.name(language)
         .ifEmpty { if (card.isMixed) stringResource(Res.string.picker_mixed_fallback) else "" }
     val animating = flip.animating
     val rise = flow.dialogItemOffset

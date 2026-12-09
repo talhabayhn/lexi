@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.talhabayhan.lexi.core.designsystem.component.DecorShape
@@ -31,6 +30,7 @@ import dev.talhabayhan.lexi.core.designsystem.component.WheelLetter
 import dev.talhabayhan.lexi.core.designsystem.component.WheelLetterState
 import dev.talhabayhan.lexi.core.designsystem.component.rememberWheelLetterLabels
 import dev.talhabayhan.lexi.core.designsystem.modifier.lexiSurface
+import dev.talhabayhan.lexi.core.designsystem.text.currentUiLanguage
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.domain.game.GameMode
 import dev.talhabayhan.lexi.core.domain.platform.AppLinks
@@ -210,7 +210,7 @@ private fun SlotOutcome.chipState(): WheelLetterState = when (this) {
  * share text both use it, so the two always show the same link.
  */
 @Composable
-internal fun shareLink(): String = AppLinks.landing(turkish = Locale.current.language == "tr")
+internal fun shareLink(): String = AppLinks.landing(currentUiLanguage())
 
 /**
  * The text shared with the card: the caption, then "Lexi'de oynuyorum." or, with a [link], "Lexi'de oynuyorum: link".

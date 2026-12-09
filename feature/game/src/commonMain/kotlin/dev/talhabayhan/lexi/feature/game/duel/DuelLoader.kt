@@ -10,6 +10,8 @@ import dev.talhabayhan.lexi.core.domain.model.CategoryId
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.random.SeededRandom
 import dev.talhabayhan.lexi.core.domain.repository.CardRepository
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.feature.game.SeedSource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -26,10 +28,16 @@ internal class DuelLoader(
     private val config: GameConfig,
     private val seeds: SeedSource,
     private val cpu: CoroutineDispatcher = Dispatchers.Default,
+    private val clueLanguages: ClueLanguageRepository? = null,
 ) {
-    /** A new match, or null when a wheel has no playable letter (no cards for the level). Read failures throw. */
-    suspend fun open(level: Level, clockSeconds: Int): Pair<MatchEngine, MatchState>? {
-        val pool = cards.wheelPool(level, CategoryId.MIXED)
+    /**
+     * A new match, or null when a wheel has no playable letter (no cards for the level). Read failures throw. Both
+     * wheels are read in one clue language, which the result and the answer review read again.
+     */
+    suspend fun open(level: Level, clockSeconds: Int): OpenedDuel? {
+        // Null only without the repository (tests): the card reads then use their own current language.
+        val language = clueLanguages?.current()
+        val pool = cards.wheelPool(level, CategoryId.MIXED, language)
         return withContext(cpu) {
             val clock = clockSeconds.takeIf { it in config.duelClockOptionsSeconds } ?: config.duelClockSeconds
             val engine = MatchEngine(config.copy(duelClockSeconds = clock))
@@ -45,7 +53,17 @@ internal class DuelLoader(
                     config = config,
                 )
             }
-            if (wheels.any { it.playableSlots.isEmpty() }) null else engine to engine.newMatch(seed, level, wheels)
+            if (wheels.any {
+                    it.playableSlots.isEmpty()
+                }
+            ) {
+                null
+            } else {
+                OpenedDuel(engine, engine.newMatch(seed, level, wheels), language)
+            }
         }
     }
 }
+
+/** A new match from [DuelLoader.open]: its [engine], the first [state] and the [clueLanguage] its cards were read in. */
+internal data class OpenedDuel(val engine: MatchEngine, val state: MatchState, val clueLanguage: ClueLanguage?)

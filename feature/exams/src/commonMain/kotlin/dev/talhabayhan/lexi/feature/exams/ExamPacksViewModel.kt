@@ -3,7 +3,9 @@ package dev.talhabayhan.lexi.feature.exams
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.talhabayhan.lexi.core.domain.model.CardId
+import dev.talhabayhan.lexi.core.domain.model.ComingSoonExam
 import dev.talhabayhan.lexi.core.domain.model.ExamPack
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.ExamPackRepository
 import dev.talhabayhan.lexi.core.domain.repository.ProgressRepository
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
@@ -29,6 +31,7 @@ import kotlinx.coroutines.launch
 internal class ExamPacksViewModel(
     private val examPacks: ExamPackRepository,
     private val progress: ProgressRepository,
+    private val clueLanguages: ClueLanguageRepository,
     private val crashReporter: CrashReporter,
 ) : ViewModel() {
     private val mutableState = MutableStateFlow(ExamPacksUiState())
@@ -64,9 +67,16 @@ internal class ExamPacksViewModel(
 
     private class PackContent(val pack: ExamPack, val cardIds: Set<CardId>)
 
-    /** Content never changes while the app runs; null when it cannot be read. */
+    /**
+     * Content never changes while the app runs; null when it cannot be read (the stored clue language not being
+     * offered counts as a failed read until the clue-language sheet handles it, ADR 0029). Packs without cards in the
+     * clue language (LGS is Turkish-only) are left out, like the upcoming exams.
+     */
     private suspend fun loadContent(): List<PackContent>? = try {
-        examPacks.packs().filter { !it.isPro }.map { PackContent(it, examPacks.cardIds(it.id).toSet()) }
+        val clueLanguage = clueLanguages.current().code
+        mutableState.update { it.copy(comingSoon = ComingSoonExam.offeredIn(clueLanguage).toUi()) }
+        examPacks.packs().filter { !it.isPro && it.isOfferedIn(clueLanguage) }
+            .map { PackContent(it, examPacks.cardIds(it.id).toSet()) }
     } catch (e: CancellationException) {
         throw e
     } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
@@ -82,9 +92,8 @@ internal class ExamPacksViewModel(
                 id = pack.id,
                 badge = badgeOf(pack),
                 badgeIndex = badgeIndexOf(pack, index),
-                titleTr = pack.titleTr,
-                titleEn = pack.titleEn,
-                descriptionTr = pack.descriptionTr,
+                titles = pack.titles,
+                descriptions = pack.descriptions,
                 cardCount = entry.cardIds.size,
                 learnedPercent = percent(entry.cardIds.count { it in learned }, entry.cardIds.size),
             )

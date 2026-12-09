@@ -15,6 +15,7 @@ val levelsModule: Module = module {
             cards = get(),
             categories = get(),
             examPacks = get(),
+            clueLanguages = get(),
             progress = get(),
             settings = get(),
             config = get(),

@@ -14,7 +14,7 @@ import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
-import dev.talhabayhan.lexi.core.platform.language.isTurkishUi
+import dev.talhabayhan.lexi.core.platform.language.uiLanguageCode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -92,7 +92,7 @@ internal class OnboardingViewModel(
             is OnboardingIntent.SetAnalyticsConsent -> setAnalyticsConsent(intent.enabled)
 
             OnboardingIntent.OpenPrivacy -> effectChannel.trySend(
-                OnboardingEffect.OpenUrl(AppLinks.privacyPolicy(uiIsTurkish())),
+                OnboardingEffect.OpenUrl(AppLinks.privacyPolicy(uiLanguage())),
             )
 
             OnboardingIntent.Back -> when (state.value.currentStep) {
@@ -137,7 +137,7 @@ internal class OnboardingViewModel(
         mutableState.update { it.copy(currentStep = step) }
     }
 
-    private fun uiIsTurkish(): Boolean = (settings.loaded.value?.appLanguage ?: AppLanguage.SYSTEM).isTurkishUi()
+    private fun uiLanguage(): String = (settings.loaded.value?.appLanguage ?: AppLanguage.SYSTEM).uiLanguageCode()
 
     private fun setAnalyticsConsent(enabled: Boolean) {
         mutableState.update { it.copy(analyticsConsent = enabled) }

@@ -129,6 +129,20 @@ class NotebookScreenshotTest {
         }
     }
 
+    /** English clues have no translated example: the sheet shows the English sentence only (ADR 0029). */
+    @Test
+    @Config(qualifiers = "en-w390dp-h844dp-xhdpi")
+    fun wordSheetWithoutTranslation() {
+        captureRoboImage("src/androidHostTest/screenshots/NotebookWordSheetEnNoTranslation.png") {
+            LexiTheme(reducedMotion = true) {
+                NotebookScreen(
+                    state = NotebookSampleState.copy(detail = NotebookSampleDetail.copy(exampleTranslation = null)),
+                    onIntent = {},
+                )
+            }
+        }
+    }
+
     /** Design debt: the notebook could not be read; an empty state with a retry in place of the list. */
     @Test
     fun readFailed() {

@@ -2,11 +2,12 @@ package dev.talhabayhan.lexi.feature.exams
 
 import androidx.compose.runtime.Immutable
 import dev.talhabayhan.lexi.core.domain.model.ExamPackId
+import dev.talhabayhan.lexi.core.domain.model.forLanguage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
 /**
- * One pack row of `10-exam-packs`. Titles are content in both languages (picked by the UI language); [cardCount] is
+ * One pack row of `10-exam-packs`. Titles are content per language (picked by the UI language); [cardCount] is
  * the real number of cards (the design's "600 kelime" is a placeholder, owner decision) and [learnedPercent] the share
  * of them the player has answered correctly at least once.
  */
@@ -16,12 +17,17 @@ internal data class ExamPackUi(
     val badge: String,
     /** Position in the design's badge cycle (`ExamPackBadgeStyle`). */
     val badgeIndex: Int,
-    val titleTr: String,
-    val titleEn: String,
-    val descriptionTr: String,
+    val titles: Map<String, String>,
+    val descriptions: Map<String, String>,
     val cardCount: Int,
     val learnedPercent: Int,
-)
+) {
+    /** The title in [language] (the UI language): that row, else English, else the first row. */
+    fun title(language: String): String = titles.forLanguage(language)
+
+    /** The description in [language]; empty when the pack has none in it. */
+    fun description(language: String): String = descriptions[language].orEmpty()
+}
 
 /**
  * What `10-exam-packs` shows. [isLoaded] is false until the packs are read; [hasError] after a failed read (empty state

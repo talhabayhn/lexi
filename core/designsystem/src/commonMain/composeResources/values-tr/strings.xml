@@ -24,4 +24,25 @@
     <!-- Ekran klavyesindeki harf tuşları -->
     <string name="letter_key_description">Harf %1$s</string>
     <string name="letter_key_description_used">Harf %1$s, kullanıldı</string>
+
+    <!-- Dil adları, arayüz dilinde (ipucu dili seçici); karşılığı olmayan kod kendi adıyla gösterilir -->
+    <string name="language_name_ar">Arapça</string>
+    <string name="language_name_de">Almanca</string>
+    <string name="language_name_en">İngilizce</string>
+    <string name="language_name_es">İspanyolca</string>
+    <string name="language_name_fa">Farsça</string>
+    <string name="language_name_fr">Fransızca</string>
+    <string name="language_name_hi">Hintçe</string>
+    <string name="language_name_id">Endonezce</string>
+    <string name="language_name_it">İtalyanca</string>
+    <string name="language_name_ja">Japonca</string>
+    <string name="language_name_ko">Korece</string>
+    <string name="language_name_nl">Felemenkçe</string>
+    <string name="language_name_pl">Lehçe</string>
+    <string name="language_name_pt">Portekizce</string>
+    <string name="language_name_ru">Rusça</string>
+    <string name="language_name_tr">Türkçe</string>
+    <string name="language_name_uk">Ukraynaca</string>
+    <string name="language_name_vi">Vietnamca</string>
+    <string name="language_name_zh">Çince</string>
 </resources>

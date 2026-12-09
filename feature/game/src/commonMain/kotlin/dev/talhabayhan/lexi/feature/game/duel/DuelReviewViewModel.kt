@@ -116,7 +116,7 @@ internal class DuelReviewViewModel(
             return
         }
         val byId = try {
-            cards.cards(ids).associateBy { it.id }
+            cards.cards(ids, route.clueLanguageOrNull).associateBy { it.id }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

@@ -2,6 +2,7 @@ package dev.talhabayhan.lexi.feature.game.duel
 
 import dev.talhabayhan.lexi.core.designsystem.component.ReviewOutcome
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
 import dev.talhabayhan.lexi.core.testing.FakeSpeaker
@@ -62,6 +63,26 @@ class DuelReviewViewModelTest {
 
     private fun DuelReviewViewModel.wordsBy(outcome: ReviewOutcome): List<String> =
         state.value.groups.firstOrNull { it.outcome == outcome }?.rows?.map { it.word }.orEmpty()
+
+    @Test
+    fun `the review reads the cards in the language of the match`() = runTest {
+        val repository = FakeCardRepository(pool)
+        val route = DuelReviewRoute.of(
+            DuelResultRoute.of(outcome.copy(clueLanguage = ClueLanguage.EN)).outcome,
+            player = 0,
+        )
+        DuelReviewViewModel(route, repository, speaker, crashReporter).also { runCurrent() }
+
+        assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN), repository.languagesRead)
+    }
+
+    @Test
+    fun `a match from an older build reads the current language`() = runTest {
+        val repository = FakeCardRepository(pool)
+        review(player = 0, repository)
+
+        assertEquals(listOf<ClueLanguage?>(null), repository.languagesRead)
+    }
 
     @Test
     fun `the first player's review lists their correct wrong and passed cards in wheel order`() = runTest {

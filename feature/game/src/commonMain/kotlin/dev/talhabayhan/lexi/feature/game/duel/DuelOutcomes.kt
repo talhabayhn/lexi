@@ -4,6 +4,7 @@ import dev.talhabayhan.lexi.core.domain.game.GameOverReason
 import dev.talhabayhan.lexi.core.domain.game.MatchEndReason
 import dev.talhabayhan.lexi.core.domain.game.MatchState
 import dev.talhabayhan.lexi.core.domain.game.SlotState
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 
 /** The finished match as the result screen shows it (`20-duel-result`). */
 internal object DuelOutcomes {
@@ -12,7 +13,7 @@ internal object DuelOutcomes {
      * repeats a stale route value). After a forfeit the other player's game may still be running (or not
      * started): their counts come from the wheel and their clock stands where it was.
      */
-    fun of(match: MatchState, route: DuelRoute, timeLimitMs: Long): DuelOutcome {
+    fun of(match: MatchState, route: DuelRoute, timeLimitMs: Long, clueLanguage: ClueLanguage? = null): DuelOutcome {
         val result = checkNotNull(match.result) { "the match is not finished" }
         val players = match.players.mapIndexed { index, game ->
             val summary = game.summary
@@ -46,6 +47,7 @@ internal object DuelOutcomes {
             end = end,
             winner = result.winner,
             players = players,
+            clueLanguage = clueLanguage,
         )
     }
 }

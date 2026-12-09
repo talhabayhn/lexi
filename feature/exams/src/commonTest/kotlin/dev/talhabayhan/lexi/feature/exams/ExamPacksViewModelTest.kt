@@ -4,7 +4,9 @@ import app.cash.turbine.test
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.ExamPackId
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
 import dev.talhabayhan.lexi.core.testing.FakeExamPackRepository
 import dev.talhabayhan.lexi.core.testing.FakeProgressRepository
@@ -30,7 +32,13 @@ class ExamPacksViewModelTest {
     private val yds = ExamPackId("yds-yokdil")
     private val examPacks = FakeExamPackRepository(
         packs = listOf(
-            testExamPack("lgs", titleTr = "LGS İngilizce", titleEn = "LGS English", descriptionTr = "8. sınıf"),
+            testExamPack(
+                "lgs",
+                titleTr = "LGS İngilizce",
+                titleEn = "LGS English",
+                descriptionTr = "8. sınıf",
+                clueLanguages = setOf("tr"),
+            ),
             testExamPack("yds-yokdil", isPro = true, sort = 1, freePreviewLetters = "ABCDE"),
         ),
         cards = mapOf(
@@ -39,6 +47,7 @@ class ExamPacksViewModelTest {
         ),
     )
     private val progress = FakeProgressRepository()
+    private val clueLanguages = FakeClueLanguageRepository()
     private val crashReporter = FakeCrashReporter()
 
     @BeforeTest
@@ -51,7 +60,7 @@ class ExamPacksViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel() = ExamPacksViewModel(examPacks, progress, crashReporter)
+    private fun viewModel() = ExamPacksViewModel(examPacks, progress, clueLanguages, crashReporter)
 
     @Test
     fun `lists the packs with real card counts and learned share and design badges`() = runTest {
@@ -66,7 +75,17 @@ class ExamPacksViewModelTest {
 
         assertTrue(state.isLoaded)
         assertEquals(
-            listOf(ExamPackUi(lgs, "LGS", 0, "LGS İngilizce", "LGS English", "8. sınıf", 3, 33)),
+            listOf(
+                ExamPackUi(
+                    lgs,
+                    "LGS",
+                    0,
+                    mapOf("tr" to "LGS İngilizce", "en" to "LGS English"),
+                    mapOf("tr" to "8. sınıf"),
+                    3,
+                    33,
+                ),
+            ),
             state.packs,
         )
     }
@@ -88,6 +107,35 @@ class ExamPacksViewModelTest {
 
         assertTrue(state.isLoaded)
         assertEquals(listOf("yds-yokdil", "yks-dil", "toefl", "ielts"), state.comingSoon.map { it.id })
+    }
+
+    @Test
+    fun `English clues hide the Turkish-only pack and its upcoming exams`() = runTest {
+        clueLanguages.current = ClueLanguage.EN
+
+        val state = viewModel().state.value
+
+        assertTrue(state.isLoaded)
+        assertFalse(state.hasError)
+        assertEquals(emptyList(), state.packs.map { it.id })
+        assertEquals(listOf("toefl", "ielts"), state.comingSoon.map { it.id })
+    }
+
+    @Test
+    fun `an unavailable stored clue language is a failed read`() = runTest {
+        clueLanguages.unavailable = true
+
+        val state = viewModel().state.value
+
+        assertTrue(state.hasError)
+    }
+
+    @Test
+    fun `every upcoming exam of the domain table has its texts`() {
+        assertEquals(
+            dev.talhabayhan.lexi.core.domain.model.ComingSoonExam.ALL.map { it.id },
+            ComingSoonExams.map { it.id },
+        )
     }
 
     @Test

@@ -19,7 +19,7 @@ public class FakeCategoryRepository(public var categories: List<Category> = empt
     }
 }
 
-/** Test category with defaults; [levels] defaults to every level. */
+/** Test category with defaults (Turkish and English names); [levels] defaults to every level. */
 public fun testCategory(
     id: String,
     nameTr: String = id,
@@ -27,4 +27,4 @@ public fun testCategory(
     levels: Set<Level> = Level.entries.toSet(),
     sort: Int = 1,
     isPro: Boolean = false,
-): Category = Category(CategoryId(id), nameTr, nameEn, levels, sort, isPro)
+): Category = Category(CategoryId(id), mapOf("tr" to nameTr, "en" to nameEn), levels, sort, isPro)

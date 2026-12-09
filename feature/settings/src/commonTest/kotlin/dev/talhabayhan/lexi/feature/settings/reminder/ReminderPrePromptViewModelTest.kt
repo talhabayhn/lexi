@@ -9,6 +9,7 @@ import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.testing.FakeAnalyticsTracker
 import dev.talhabayhan.lexi.core.testing.FakeAppClock
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeNotificationPermission
 import dev.talhabayhan.lexi.core.testing.FakeProgressRepository
 import dev.talhabayhan.lexi.core.testing.FakeReminderScheduler
@@ -56,6 +57,7 @@ class ReminderPrePromptViewModelTest {
             texts = FakeReminderTextProvider(),
             clock = clock,
             cards = FakeCardRepository(),
+            clueLanguages = FakeClueLanguageRepository(),
         )
         return ReminderPrePromptViewModel(
             settings,

@@ -10,10 +10,12 @@ import dev.talhabayhan.lexi.core.domain.game.KeyState
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.session.FinishGame
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.testing.FakeAppClock
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
 import dev.talhabayhan.lexi.core.testing.FakeCategoryRepository
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
 import dev.talhabayhan.lexi.core.testing.FakeProgressRepository
 import dev.talhabayhan.lexi.core.testing.FakeSessionRepository
@@ -51,6 +53,7 @@ class NotebookViewModelTest {
             testCard("APPLE").copy(clue = "elma"),
         ),
     )
+    private val clueLanguages = FakeClueLanguageRepository()
     private val categories = FakeCategoryRepository(listOf(testCategory("food-drink", "Yiyecek", "Food")))
     private val progress = FakeProgressRepository(
         listOf(
@@ -78,7 +81,8 @@ class NotebookViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel() = NotebookViewModel(progress, cards, categories, clock, speaker, crashReporter)
+    private fun viewModel() =
+        NotebookViewModel(progress, cards, categories, clueLanguages, clock, speaker, crashReporter)
 
     private val NotebookViewModel.ids: List<String> get() = state.value.words.map { it.id.value }
 
@@ -167,6 +171,52 @@ class NotebookViewModelTest {
     }
 
     @Test
+    fun `English search does not merge the Turkish dotted and dotless i`() {
+        clueLanguages.current = ClueLanguage.EN
+        cards.cards = cards.cards.map { if (it.answer == "EGG") it.copy(clue = "a thin ılık thing") else it }
+        val vm = viewModel()
+        vm.onIntent(NotebookIntent.SelectTab(NotebookTab.All))
+
+        vm.onIntent(NotebookIntent.QueryChanged("ılık"))
+        assertEquals(listOf("a1-egg"), vm.ids)
+        vm.onIntent(NotebookIntent.QueryChanged("ilik"))
+        assertTrue(vm.state.value.words.isEmpty())
+        vm.onIntent(NotebookIntent.QueryChanged("THIN"))
+        assertEquals(listOf("a1-egg"), vm.ids)
+    }
+
+    @Test
+    fun `cards are read in the clue language`() {
+        clueLanguages.current = ClueLanguage.EN
+
+        viewModel()
+
+        assertTrue(cards.languagesRead.isNotEmpty())
+        assertTrue(cards.languagesRead.all { it == ClueLanguage.EN })
+    }
+
+    @Test
+    fun `an unavailable clue language shows the error`() {
+        clueLanguages.unavailable = true
+
+        assertTrue(viewModel().state.value.hasError)
+    }
+
+    @Test
+    fun `a card without a translation has none in its detail`() {
+        cards.cards = cards.cards.map { if (it.answer == "EGG") it.copy(exampleTranslation = null) else it }
+        val vm = viewModel()
+
+        vm.onIntent(NotebookIntent.OpenWord(CardId("a1-egg")))
+        assertNull(assertNotNull(vm.state.value.detail).exampleTranslation)
+
+        cards.cards = cards.cards.map { if (it.answer == "EGG") it.copy(exampleTranslation = "Yumurta.") else it }
+        val withTranslation = viewModel()
+        withTranslation.onIntent(NotebookIntent.OpenWord(CardId("a1-egg")))
+        assertEquals("Yumurta.", assertNotNull(withTranslation.state.value.detail).exampleTranslation)
+    }
+
+    @Test
     fun `a card that left the content is hidden`() {
         cards.cards = cards.cards.filter { it.answer != "EGG" }
 
@@ -181,7 +231,8 @@ class NotebookViewModelTest {
             assertEquals(NotebookEffect.StartReview, awaitItem())
         }
 
-        val none = NotebookViewModel(FakeProgressRepository(), cards, categories, clock, speaker, crashReporter)
+        val none =
+            NotebookViewModel(FakeProgressRepository(), cards, categories, clueLanguages, clock, speaker, crashReporter)
         none.effects.test {
             none.onIntent(NotebookIntent.StartReview)
             expectNoEvents()
@@ -195,8 +246,9 @@ class NotebookViewModelTest {
 
         val detail = assertNotNull(vm.state.value.detail)
         assertEquals("egg", detail.word.word)
-        assertEquals("Yiyecek", detail.categoryNameTr)
-        assertEquals("Food", detail.categoryNameEn)
+        assertEquals("Yiyecek", detail.categoryName("tr"))
+        assertEquals("Food", detail.categoryName("en"))
+        assertEquals("Food", detail.categoryName("de"))
         assertEquals("An example with EGG.", detail.example)
         assertEquals(0, detail.box)
         assertEquals(3, detail.seen)
@@ -236,7 +288,8 @@ class NotebookViewModelTest {
 
     @Test
     fun `an empty notebook is loaded and empty`() {
-        val vm = NotebookViewModel(FakeProgressRepository(), cards, categories, clock, speaker, crashReporter)
+        val vm =
+            NotebookViewModel(FakeProgressRepository(), cards, categories, clueLanguages, clock, speaker, crashReporter)
 
         assertTrue(vm.state.value.isLoaded)
         assertTrue(vm.state.value.words.isEmpty())
@@ -334,6 +387,7 @@ class NotebookViewModelTest {
                 store,
                 FakeCardRepository(listOf(testCard("BREAD"))),
                 categories,
+                clueLanguages,
                 clock,
                 speaker,
                 crashReporter,

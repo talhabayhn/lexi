@@ -1,6 +1,7 @@
 package dev.talhabayhan.lexi.feature.game.duel
 
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import kotlinx.serialization.Serializable
 
 /** The duel setup (`17-duel-setup`): names, one shared level, the clock per player. */
@@ -48,6 +49,8 @@ data class DuelResultRoute(
     val slots2: String,
     val cards1: List<String> = emptyList(),
     val cards2: List<String> = emptyList(),
+    /** The clue language code the match was played in (null in a route from an older build). */
+    val clueLanguage: String? = null,
 ) {
     internal val outcome: DuelOutcome
         get() = DuelOutcome(
@@ -75,6 +78,7 @@ data class DuelResultRoute(
                     cards2,
                 ),
             ),
+            clueLanguage = ClueLanguage.ofCodeOrNull(clueLanguage),
         )
 
     companion object {
@@ -99,6 +103,7 @@ data class DuelResultRoute(
                 slots2 = second.slots.joinToString("") { it.code.toString() },
                 cards1 = first.cards,
                 cards2 = second.cards,
+                clueLanguage = outcome.clueLanguage?.code,
             )
         }
     }
@@ -119,7 +124,11 @@ data class DuelReviewRoute(
     val correctCards: List<String> = emptyList(),
     val wrongCards: List<String> = emptyList(),
     val passedCards: List<String> = emptyList(),
+    /** The clue language code the match was played in; the review reads its cards in it (null: the current one). */
+    val clueLanguage: String? = null,
 ) {
+    internal val clueLanguageOrNull: ClueLanguage? get() = ClueLanguage.ofCodeOrNull(clueLanguage)
+
     internal val duelLevel: Level get() = Level.valueOf(level)
 
     internal val duelEnd: DuelEnd get() = DuelEnd.valueOf(end)
@@ -138,6 +147,7 @@ data class DuelReviewRoute(
                 correctCards = cardsWith(DuelSlotOutcome.CORRECT),
                 wrongCards = cardsWith(DuelSlotOutcome.WRONG),
                 passedCards = cardsWith(DuelSlotOutcome.PASSED),
+                clueLanguage = outcome.clueLanguage?.code,
             )
         }
     }
@@ -194,4 +204,6 @@ internal data class DuelOutcome(
     val end: DuelEnd,
     val winner: Int?,
     val players: List<DuelPlayerOutcome>,
+    /** The clue language the match's cards were read in; null when unknown (the current one is used). */
+    val clueLanguage: ClueLanguage? = null,
 )

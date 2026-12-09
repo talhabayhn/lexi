@@ -34,7 +34,15 @@ class ContentRepositoriesTest {
             FixtureCard("a1-cup", "CUP", category = "things", difficulty = 9),
         ),
         packs = listOf(
-            FixturePack("lgs", "LGS", sort = 2, cards = mapOf("b1-exam" to "Ünite 2", "a1-apple" to "Ünite 1")),
+            FixturePack(
+                "lgs",
+                "LGS İngilizce",
+                sort = 2,
+                cards = mapOf("b1-exam" to "Ünite 2", "a1-apple" to "Ünite 1"),
+                titleEn = "LGS English",
+                descriptionTr = "8. sınıf",
+                clueLanguages = "tr",
+            ),
             FixturePack("yds", "YDS", sort = 1, cards = emptyMap()),
         ),
     )
@@ -141,7 +149,8 @@ class ContentRepositoriesTest {
         val travel = categories.categories(Level.B1).last()
         assertEquals(setOf(Level.B1), travel.levels)
         assertEquals(true, travel.isPro)
-        assertEquals("Seyahat", travel.nameTr)
+        assertEquals(mapOf("tr" to "Seyahat", "en" to "Travel"), travel.names)
+        assertEquals("Travel", travel.name("de"))
     }
 
     @Test
@@ -151,12 +160,17 @@ class ContentRepositoriesTest {
         assertEquals(listOf("yds", "lgs"), packs.packs().map { it.id.value })
         val yds = packs.packs().first()
         assertEquals("yds", yds.id.value)
-        assertEquals("YDS", yds.name)
-        assertEquals("YDS", yds.titleTr)
-        assertEquals("YDS", yds.titleEn)
+        assertEquals(mapOf("tr" to "YDS", "en" to "YDS"), yds.titles)
+        assertEquals(emptySet(), yds.clueLanguages)
         assertEquals("A1-B1", yds.levelRange)
         assertEquals(100, yds.cardTarget)
         assertEquals(true, yds.isPro)
+        val lgsPack = packs.packs().last()
+        assertEquals("LGS İngilizce", lgsPack.title("tr"))
+        assertEquals("LGS English", lgsPack.title("en"))
+        assertEquals("8. sınıf", lgsPack.description("tr"))
+        assertEquals("", lgsPack.description("en"))
+        assertEquals(setOf("tr"), lgsPack.clueLanguages)
         val lgs = packs.cards(ExamPackId("lgs"))
         assertEquals(listOf("a1-apple" to "Ünite 1", "b1-exam" to "Ünite 2"), lgs.map { it.card.id.value to it.unit })
     }

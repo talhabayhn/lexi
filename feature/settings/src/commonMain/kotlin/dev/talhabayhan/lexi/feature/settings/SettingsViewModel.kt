@@ -14,8 +14,8 @@ import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
-import dev.talhabayhan.lexi.core.platform.language.isTurkishUi
 import dev.talhabayhan.lexi.core.platform.language.syncPlatformAppLanguage
+import dev.talhabayhan.lexi.core.platform.language.uiLanguageCode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -127,16 +127,16 @@ internal class SettingsViewModel(
             SettingsIntent.OpenAbout -> effectChannel.trySend(SettingsEffect.NavigateToAbout)
 
             SettingsIntent.OpenPrivacy -> effectChannel.trySend(
-                SettingsEffect.OpenUrl(AppLinks.privacyPolicy(uiIsTurkish())),
+                SettingsEffect.OpenUrl(AppLinks.privacyPolicy(uiLanguage())),
             )
 
             SettingsIntent.OpenTerms -> effectChannel.trySend(
-                SettingsEffect.OpenUrl(AppLinks.termsOfService(uiIsTurkish())),
+                SettingsEffect.OpenUrl(AppLinks.termsOfService(uiLanguage())),
             )
         }
     }
 
-    private fun uiIsTurkish(): Boolean = state.value.appLanguage.isTurkishUi()
+    private fun uiLanguage(): String = state.value.appLanguage.uiLanguageCode()
 
     /** Granted: on. Can ask: our pre-prompt (it asks the OS and turns the reminder on). Blocked: stays off, hint. */
     private fun turnReminderOn() {

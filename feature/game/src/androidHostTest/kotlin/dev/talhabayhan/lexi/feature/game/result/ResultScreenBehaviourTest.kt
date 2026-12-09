@@ -136,7 +136,7 @@ class ResultScreenBehaviourTest {
         val bitmap = assertNotNull(BitmapFactory.decodeByteArray(shared.png, 0, shared.png.size))
         assertEquals(1080 to 1350, bitmap.width to bitmap.height)
         assertEquals(
-            "A'dan Z'ye 34 sn kala bitirdim. Yenebilir misin?\nLexi'de oynuyorum: ${AppLinks.LANDING_TR}",
+            "A'dan Z'ye 34 sn kala bitirdim. Yenebilir misin?\nLexi'de oynuyorum: ${AppLinks.landing("tr")}",
             shared.text,
         )
         // Never visible and not in the accessibility tree.

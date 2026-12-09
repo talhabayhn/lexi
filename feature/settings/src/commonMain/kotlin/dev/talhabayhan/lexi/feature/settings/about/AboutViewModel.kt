@@ -5,7 +5,7 @@ import dev.talhabayhan.lexi.core.domain.platform.AppLinks
 import dev.talhabayhan.lexi.core.domain.rating.ReviewRequester
 import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
 import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
-import dev.talhabayhan.lexi.core.platform.language.isTurkishUi
+import dev.talhabayhan.lexi.core.platform.language.uiLanguageCode
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,13 +25,13 @@ internal class AboutViewModel(reviewRequester: ReviewRequester, private val sett
         when (intent) {
             AboutIntent.Back -> effectChannel.trySend(AboutEffect.NavigateBack)
             AboutIntent.Rate -> openUrl(state.value.storePageUrl)
-            AboutIntent.OpenPrivacy -> openUrl(AppLinks.privacyPolicy(uiIsTurkish()))
-            AboutIntent.OpenTerms -> openUrl(AppLinks.termsOfService(uiIsTurkish()))
-            AboutIntent.OpenSupport -> openUrl(AppLinks.support(uiIsTurkish()))
+            AboutIntent.OpenPrivacy -> openUrl(AppLinks.privacyPolicy(uiLanguage()))
+            AboutIntent.OpenTerms -> openUrl(AppLinks.termsOfService(uiLanguage()))
+            AboutIntent.OpenSupport -> openUrl(AppLinks.support(uiLanguage()))
         }
     }
 
-    private fun uiIsTurkish(): Boolean = (settings.loaded.value?.appLanguage ?: AppLanguage.SYSTEM).isTurkishUi()
+    private fun uiLanguage(): String = (settings.loaded.value?.appLanguage ?: AppLanguage.SYSTEM).uiLanguageCode()
 
     /** A blank URL (no store listing) opens nothing. */
     private fun openUrl(url: String) {

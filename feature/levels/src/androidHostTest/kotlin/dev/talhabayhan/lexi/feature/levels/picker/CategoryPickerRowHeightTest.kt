@@ -56,7 +56,7 @@ abstract class CategoryPickerRowHeightChecks {
                 val targets = categories.map { card ->
                     SemanticsMatcher("card ${card.id}") { node ->
                         node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
-                            .any { it.startsWith("${card.nameTr}, ") || it.startsWith("${card.nameEn}, ") }
+                            .any { card.names.values.any { name -> it.startsWith("$name, ") } }
                     }
                 } + hasContentDescription(LOCKED_LAST, substring = true)
                 targets.forEach { target ->

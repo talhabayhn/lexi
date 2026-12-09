@@ -22,13 +22,13 @@ class ShareCardScreenshotTest {
     @Test
     fun designSample() = capture("ShareCard", ShareCardSamples.design, ShareCardSamples.DESIGN_LINK)
 
-    /** Daily: "GÜNÜN ÇARKI", no level segment; the real footer link (`AppLinks.LANDING_TR`). */
+    /** Daily: "GÜNÜN ÇARKI", no level segment; the real footer link (`AppLinks.landing("tr")`). */
     @Test
-    fun daily() = capture("ShareCardDaily", ShareCardSamples.daily, link = AppLinks.LANDING_TR)
+    fun daily() = capture("ShareCardDaily", ShareCardSamples.daily, link = AppLinks.landing("tr"))
 
     /** Time up without a streak: "süre bitti", unanswered letters as cream circles. */
     @Test
-    fun timeUp() = capture("ShareCardTimeUp", ShareCardSamples.timeUp, link = AppLinks.LANDING_TR)
+    fun timeUp() = capture("ShareCardTimeUp", ShareCardSamples.timeUp, link = AppLinks.landing("tr"))
 
     @Test
     @Config(qualifiers = "en-w432dp-h540dp-xhdpi")

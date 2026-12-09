@@ -123,9 +123,9 @@ class AboutViewModelTest {
             AppLinks.PRIVACY_POLICY,
             AppLinks.TERMS_OF_SERVICE,
             AppLinks.SUPPORT,
-            AppLinks.PRIVACY_POLICY_TR,
-            AppLinks.TERMS_OF_SERVICE_TR,
-            AppLinks.SUPPORT_TR,
+            AppLinks.privacyPolicy("tr"),
+            AppLinks.termsOfService("tr"),
+            AppLinks.support("tr"),
         )
         links.forEach { assertTrue(it.startsWith("https://talhabayhn.github.io/lexi/"), it) }
         assertTrue(StoreLinks.ANDROID_STORE_URL.startsWith("https://play.google.com/"))

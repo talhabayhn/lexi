@@ -36,7 +36,7 @@ public class FakeExamPackRepository(
     override suspend fun cardIds(pack: ExamPackId): List<CardId> = cards(pack).map { it.card.id }.sortedBy { it.value }
 }
 
-/** Test pack with defaults (free unless [isPro]). */
+/** Test pack with defaults (free unless [isPro]; Turkish and English texts; no clue-language restriction). */
 public fun testExamPack(
     id: String,
     isPro: Boolean = false,
@@ -45,18 +45,17 @@ public fun testExamPack(
     titleEn: String = id,
     descriptionTr: String = "",
     freePreviewLetters: String = "",
+    clueLanguages: Set<String> = emptySet(),
 ): ExamPack = ExamPack(
     id = ExamPackId(id),
-    name = titleTr,
-    description = descriptionTr,
     isPro = isPro,
     sort = sort,
-    titleTr = titleTr,
-    titleEn = titleEn,
-    descriptionTr = descriptionTr,
+    titles = mapOf("tr" to titleTr, "en" to titleEn),
+    descriptions = if (descriptionTr.isEmpty()) emptyMap() else mapOf("tr" to descriptionTr),
     levelRange = "A1-NAT",
     cardTarget = 1,
     freePreviewLetters = freePreviewLetters,
+    clueLanguages = clueLanguages,
 )
 
 /** [cards] as members of one pack, all in [unit]. */

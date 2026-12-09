@@ -46,8 +46,11 @@ internal data class HomeUiState(
     val dailyState: DailyCardState = DailyCardState.Available,
     /** Daily joker gift notice (toast) when GrantDailyJokers gives a gift or streak bonus. */
     val dailyGiftNotice: DailyGiftNotice? = null,
-    /** Names of the exam packs playable in this build, in display order; the Sınavlar tile lists them. */
-    val examPackNames: List<String> = emptyList(),
+    /**
+     * Titles (language code to title) of the exam packs playable in this build in the clue language, in display
+     * order; the Sınavlar tile lists them in the UI language.
+     */
+    val examPackTitles: List<Map<String, String>> = emptyList(),
     /** The level "Çarkını seç" opens on: the onboarding's choice, then the last level chip picked. */
     val selectedLevel: Level = Level.A1,
 )

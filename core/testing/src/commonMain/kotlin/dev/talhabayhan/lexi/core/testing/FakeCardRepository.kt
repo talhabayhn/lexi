@@ -9,6 +9,7 @@ import dev.talhabayhan.lexi.core.domain.repository.CardRepository
 import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.ContentVersionRepository
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageUnavailableException
 
 /**
  * In-memory [CardRepository] over level [cards] (no exam-pack-only cards); results are sorted by id. While [failing]
@@ -61,14 +62,23 @@ public class FakeCardRepository(cards: Collection<Card> = emptyList()) : CardRep
         read().let { cards }.filter { it.level == level }.associate { it.id to it.category }
 }
 
-/** [ClueLanguageRepository] with fixed [available] languages and a [current] one (TR by default). */
+/**
+ * [ClueLanguageRepository] with fixed [available] languages and a [current] one (TR by default). While [unavailable]
+ * is true [current] throws like a stored language this build does not offer.
+ */
 public class FakeClueLanguageRepository(
     public var current: ClueLanguage = ClueLanguage.TR,
     public var available: List<ClueLanguage> = listOf(current),
 ) : ClueLanguageRepository {
+    /** Failure injection: [current] throws [ClueLanguageUnavailableException] while true. */
+    public var unavailable: Boolean = false
+
     override suspend fun available(): List<ClueLanguage> = available
 
-    override suspend fun current(): ClueLanguage = current
+    override suspend fun current(): ClueLanguage {
+        if (unavailable) throw ClueLanguageUnavailableException(current, available)
+        return current
+    }
 }
 
 public class FakeContentVersionRepository(public var version: Long = 1L) : ContentVersionRepository {

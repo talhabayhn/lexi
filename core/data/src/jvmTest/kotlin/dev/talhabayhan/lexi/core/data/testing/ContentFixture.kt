@@ -28,7 +28,16 @@ object ContentFixture {
         val otherClues: Map<String, Pair<String, String?>> = emptyMap(),
     )
 
-    data class FixturePack(val id: String, val name: String, val sort: Int, val cards: Map<String, String?>)
+    data class FixturePack(
+        val id: String,
+        val name: String,
+        val sort: Int,
+        val cards: Map<String, String?>,
+        val titleEn: String = name,
+        val descriptionTr: String = "",
+        /** `clue_languages` column: `|`-separated codes, empty = every language. */
+        val clueLanguages: String = "",
+    )
 
     val CATEGORIES: List<List<Any>> = listOf(
         listOf("mixed", "Karışık", "Mixed", "A1|A2|B1|B2|C1|NAT", 0, 0),
@@ -80,10 +89,16 @@ object ContentFixture {
                 "A1-B1",
                 100,
                 "",
-                "",
+                pack.clueLanguages,
             )
-            driver.insert("INSERT INTO exam_pack_text VALUES (?, ?, ?, ?)", pack.id, "tr", pack.name, "")
-            driver.insert("INSERT INTO exam_pack_text VALUES (?, ?, ?, ?)", pack.id, "en", pack.name, "")
+            driver.insert(
+                "INSERT INTO exam_pack_text VALUES (?, ?, ?, ?)",
+                pack.id,
+                "tr",
+                pack.name,
+                pack.descriptionTr,
+            )
+            driver.insert("INSERT INTO exam_pack_text VALUES (?, ?, ?, ?)", pack.id, "en", pack.titleEn, "")
             pack.cards.forEach { (cardId, unit) ->
                 driver.insert("INSERT INTO exam_pack_card VALUES (?, ?, ?)", pack.id, cardId, unit)
             }

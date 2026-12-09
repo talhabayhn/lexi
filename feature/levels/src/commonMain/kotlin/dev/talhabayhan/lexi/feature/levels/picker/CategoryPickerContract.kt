@@ -4,8 +4,10 @@ import androidx.compose.runtime.Immutable
 import dev.talhabayhan.lexi.core.domain.game.GameConfig
 import dev.talhabayhan.lexi.core.domain.game.GameMode
 import dev.talhabayhan.lexi.core.domain.model.CategoryId
+import dev.talhabayhan.lexi.core.domain.model.ComingSoonExam
 import dev.talhabayhan.lexi.core.domain.model.ExamPackId
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.model.forLanguage
 import dev.talhabayhan.lexi.core.domain.settings.Settings
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -13,13 +15,12 @@ import kotlinx.collections.immutable.toImmutableList
 
 /**
  * One card of "Çarkını seç": Karışık ([id] = [CategoryId.MIXED], the level's mixed wheel) or a category of the level.
- * Names are content in both languages (picked by the UI language); [learned] of its [total] cards.
+ * [names] are content per language (read with [name] for the UI language); [learned] of its [total] cards.
  */
 @Immutable
 internal data class PickerCategoryUi(
     val id: CategoryId,
-    val nameTr: String,
-    val nameEn: String,
+    val names: Map<String, String>,
     val learned: Int,
     val total: Int,
     /**
@@ -30,6 +31,9 @@ internal data class PickerCategoryUi(
 ) {
     val fraction: Float get() = if (total <= 0) 0f else (learned.toFloat() / total).coerceIn(0f, 1f)
 
+    /** The name in [language] (the UI language): that row, else English, else the first row; empty when none. */
+    fun name(language: String): String = names.forLanguage(language)
+
     val isMixed: Boolean get() = id == CategoryId.MIXED
 }
 
@@ -37,16 +41,21 @@ internal data class PickerCategoryUi(
 @Immutable
 internal data class PickerPackUi(
     val id: ExamPackId,
-    val titleTr: String,
-    val titleEn: String,
+    val titles: Map<String, String>,
     val learned: Int,
     val total: Int,
 ) {
+    /** The title in [language] (the UI language): that row, else English, else the first row. */
+    fun title(language: String): String = titles.forLanguage(language)
+
     val fraction: Float get() = if (total <= 0) 0f else (learned.toFloat() / total).coerceIn(0f, 1f)
 }
 
-/** The upcoming exams, locked: dimmed art, a lock badge and "YAKINDA"; never tappable. Ids match `ExamArtKind`. */
-internal val LockedExamIds: ImmutableList<String> = persistentListOf("yds-yokdil", "yks-dil", "toefl", "ielts")
+/**
+ * The upcoming exams, locked: dimmed art, a lock badge and "YAKINDA"; never tappable. Ids match `ExamArtKind`. This is
+ * every upcoming exam; the picker lists those offered in the clue language ([ComingSoonExam.offeredIn]).
+ */
+internal val LockedExamIds: ImmutableList<String> = ComingSoonExam.ALL.map { it.id }.toImmutableList()
 
 /**
  * What "Çarkını seç" shows (`video-flow-notes.md` §2–§3): the [level] and its cards (Karışık first, then **every**

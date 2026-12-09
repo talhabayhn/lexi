@@ -540,7 +540,13 @@ internal class GameViewModel(
                 // After any Daily progress write still running, so the final result is the one that stays.
                 dailyWrites.withLock { record(final, category) }.also { if (it) handle.remove<String>(KEY_GAME) }
             }
-            val result = ResultRoute.of(final, route.categoryId, recorded, route.packId)
+            val result = ResultRoute.of(
+                final,
+                route.categoryId,
+                recorded,
+                route.packId,
+                current.saved.clueLanguageOrLegacy,
+            )
             effectChannel.send(GameEffect.NavigateToResult(result))
         }
     }

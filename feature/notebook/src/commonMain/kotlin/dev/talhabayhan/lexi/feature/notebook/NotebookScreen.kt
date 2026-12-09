@@ -32,7 +32,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.tooling.preview.Preview
 import dev.talhabayhan.lexi.core.designsystem.component.BottomSheet
 import dev.talhabayhan.lexi.core.designsystem.component.CountChip
@@ -49,6 +48,7 @@ import dev.talhabayhan.lexi.core.designsystem.component.WordRow
 import dev.talhabayhan.lexi.core.designsystem.icon.LexiIcons
 import dev.talhabayhan.lexi.core.designsystem.modifier.lexiHeading
 import dev.talhabayhan.lexi.core.designsystem.modifier.lexiSurface
+import dev.talhabayhan.lexi.core.designsystem.text.currentUiLanguage
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.designsystem.theme.lexiContentWidth
 import dev.talhabayhan.lexi.core.domain.model.CardId
@@ -300,8 +300,7 @@ private fun ColumnScope.WordSheetContent(detail: WordDetailUi, onIntent: (Notebo
     val typography = LexiTheme.typography
     val dimens = LexiTheme.dimens
     val word = detail.word
-    // TODO(M7): follow Settings.uiLanguage once the in-app language setting is applied.
-    val category = if (Locale.current.language == TURKISH) detail.categoryNameTr else detail.categoryNameEn
+    val category = detail.categoryName(currentUiLanguage())
     Text(word.clue, style = typography.heading20)
     Text(
         stringResource(Res.string.notebook_sheet_level_category, word.level.name, category),
@@ -309,7 +308,8 @@ private fun ColumnScope.WordSheetContent(detail: WordDetailUi, onIntent: (Notebo
     )
     Column(verticalArrangement = Arrangement.spacedBy(dimens.gap2)) {
         Text(detail.example, style = typography.body15)
-        Text(detail.exampleTranslation, style = typography.caption13)
+        // A card without a translation in the clue language (every English-clue card) shows no line.
+        detail.exampleTranslation?.let { Text(it, style = typography.caption13) }
     }
     Column(verticalArrangement = Arrangement.spacedBy(dimens.gap2)) {
         Text(
@@ -353,8 +353,6 @@ private fun nextText(next: NextReview): String = when (next) {
     NextReview.Mastered -> stringResource(Res.string.notebook_sheet_next_mastered)
 }
 
-private const val TURKISH = "tr"
-
 // design sample (`08-notebook.png`), not user-facing
 private fun sampleWord(id: String, word: String, clue: String, level: Level, strength: Int, next: NextReview) =
     WordUi(CardId(id), word, clue, level, strength, next)
@@ -381,8 +379,7 @@ internal val NotebookSampleDetail = WordDetailUi(
     word = NotebookSampleWords[2],
     example = "Please sit on the chair.",
     exampleTranslation = "Lütfen sandalyeye otur.",
-    categoryNameTr = "Ev ve eşyalar",
-    categoryNameEn = "Home",
+    categoryNames = mapOf("tr" to "Ev ve eşyalar", "en" to "Home"),
     box = 1,
     seen = 4,
     correct = 2,

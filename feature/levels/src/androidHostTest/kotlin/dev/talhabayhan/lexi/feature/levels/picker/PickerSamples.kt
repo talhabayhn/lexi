@@ -10,18 +10,25 @@ import kotlinx.collections.immutable.persistentListOf
 internal val PickerSampleState = CategoryPickerUiState(
     level = Level.B2,
     categories = persistentListOf(
-        PickerCategoryUi(CategoryId.MIXED, "Karışık", "Mixed", 412, 850),
-        PickerCategoryUi(CategoryId("daily-life"), "Günlük hayat", "Daily life", 120, 240),
-        PickerCategoryUi(CategoryId("business"), "İş İngilizcesi", "Business English", 40, 125),
-        PickerCategoryUi(CategoryId("phrasal-verbs"), "Phrasal verbs", "Phrasal verbs", 30, 121),
-        PickerCategoryUi(CategoryId("school-work"), "Okul ve iş", "School and work", 52, 117),
-        PickerCategoryUi(CategoryId("travel"), "Seyahat", "Travel", 20, 53),
-        PickerCategoryUi(CategoryId("body-health"), "Vücut ve sağlık", "Body and health", 18, 47),
-        PickerCategoryUi(CategoryId("idioms"), "Deyimler", "Idioms", 12, 45),
-        PickerCategoryUi(CategoryId("film-tv"), "Film ve dizi", "Film and TV", 4, 22),
-        PickerCategoryUi(CategoryId("food-drink"), "Yiyecek ve içecek", "Food and drink", 6, 20),
+        PickerCategoryUi(CategoryId.MIXED, mapOf("tr" to "Karışık", "en" to "Mixed"), 412, 850),
+        PickerCategoryUi(CategoryId("daily-life"), mapOf("tr" to "Günlük hayat", "en" to "Daily life"), 120, 240),
+        PickerCategoryUi(CategoryId("business"), mapOf("tr" to "İş İngilizcesi", "en" to "Business English"), 40, 125),
+        PickerCategoryUi(CategoryId("phrasal-verbs"), mapOf("tr" to "Phrasal verbs", "en" to "Phrasal verbs"), 30, 121),
+        PickerCategoryUi(CategoryId("school-work"), mapOf("tr" to "Okul ve iş", "en" to "School and work"), 52, 117),
+        PickerCategoryUi(CategoryId("travel"), mapOf("tr" to "Seyahat", "en" to "Travel"), 20, 53),
+        PickerCategoryUi(
+            CategoryId("body-health"),
+            mapOf("tr" to "Vücut ve sağlık", "en" to "Body and health"),
+            18,
+            47,
+        ),
+        PickerCategoryUi(CategoryId("idioms"), mapOf("tr" to "Deyimler", "en" to "Idioms"), 12, 45),
+        PickerCategoryUi(CategoryId("film-tv"), mapOf("tr" to "Film ve dizi", "en" to "Film and TV"), 4, 22),
+        PickerCategoryUi(CategoryId("food-drink"), mapOf("tr" to "Yiyecek ve içecek", "en" to "Food and drink"), 6, 20),
     ),
-    packs = persistentListOf(PickerPackUi(ExamPackId("lgs"), "LGS İngilizce", "LGS English", 120, 600)),
+    packs = persistentListOf(
+        PickerPackUi(ExamPackId("lgs"), mapOf("tr" to "LGS İngilizce", "en" to "LGS English"), 120, 600),
+    ),
     isLoaded = true,
 )
 

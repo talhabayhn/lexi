@@ -8,10 +8,12 @@ import dev.talhabayhan.lexi.core.domain.game.WheelGenerator
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.Category
 import dev.talhabayhan.lexi.core.domain.model.CategoryId
+import dev.talhabayhan.lexi.core.domain.model.ComingSoonExam
 import dev.talhabayhan.lexi.core.domain.model.ExamPack
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.repository.CardRepository
 import dev.talhabayhan.lexi.core.domain.repository.CategoryRepository
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.ExamPackRepository
 import dev.talhabayhan.lexi.core.domain.repository.ProgressRepository
 import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
@@ -44,6 +46,7 @@ internal class CategoryPickerViewModel(
     private val cards: CardRepository,
     private val categories: CategoryRepository,
     private val examPacks: ExamPackRepository,
+    private val clueLanguages: ClueLanguageRepository,
     private val progress: ProgressRepository,
     private val settings: SettingsRepository,
     private val config: GameConfig,
@@ -119,6 +122,7 @@ internal class CategoryPickerViewModel(
                     current.copy(
                         categories = ui.toImmutableList(),
                         packs = content.packs(learned).toImmutableList(),
+                        lockedExams = content.lockedExams.toImmutableList(),
                         selectedCategory = stored ?: current.selectedCategory.takeIf { id -> ui.any { it.id == id } }
                             ?: CategoryId.MIXED,
                         isLoaded = true,
@@ -137,14 +141,14 @@ internal class CategoryPickerViewModel(
         val categoryOf: Map<CardId, CategoryId>,
         val letterOf: Map<CardId, Char>,
         val packs: List<Pair<ExamPack, List<CardId>>>,
+        val lockedExams: List<String>,
         val config: GameConfig,
     ) {
         fun cards(learned: Set<CardId>): List<PickerCategoryUi> {
             val byCategory = categoryOf.entries.groupBy({ it.value }, { it.key })
             val mixedCard = PickerCategoryUi(
                 id = CategoryId.MIXED,
-                nameTr = mixed?.nameTr.orEmpty(),
-                nameEn = mixed?.nameEn.orEmpty(),
+                names = mixed?.names.orEmpty(),
                 learned = categoryOf.keys.count { it in learned },
                 total = categoryOf.size,
                 firstLetter = firstLetter(categoryOf.keys),
@@ -156,8 +160,7 @@ internal class CategoryPickerViewModel(
                 if (ids.isEmpty()) return@mapNotNull null
                 PickerCategoryUi(
                     id = category.id,
-                    nameTr = category.nameTr,
-                    nameEn = category.nameEn,
+                    names = category.names,
                     learned = ids.count { it in learned },
                     total = ids.size,
                     firstLetter = firstLetter(ids),
@@ -178,21 +181,26 @@ internal class CategoryPickerViewModel(
         ) ?: DEFAULT_FIRST_LETTER
 
         fun packs(learned: Set<CardId>): List<PickerPackUi> = packs.map { (pack, ids) ->
-            PickerPackUi(pack.id, pack.titleTr, pack.titleEn, ids.count { it in learned }, ids.size)
+            PickerPackUi(pack.id, pack.titles, ids.count { it in learned }, ids.size)
         }
     }
 
     /** Null when the content cannot be read. */
     private suspend fun loadContent(level: Level): LevelContent? = try {
         val all = categories.categories(level).sortedBy { it.sort }
+        // The stored clue language is not offered (release): a read failure here, the 2C picker sheet handles it later.
+        val clueLanguage = clueLanguages.current().code
         LevelContent(
             mixed = all.firstOrNull { it.id == CategoryId.MIXED },
             // NAT has only the neutral GENERAL bucket: Karışık plays it, no card of its own (CONTENT.md §4).
             categories = all.filter { it.id != CategoryId.MIXED && it.id != CategoryId.GENERAL },
             categoryOf = cards.categoryOfCards(level),
             letterOf = cards.contentIndex().letterOf,
-            // Pro packs are not listed (as on the exam packs page); the upcoming exams are the static locked cards.
-            packs = examPacks.packs().filter { !it.isPro }.sortedBy { it.sort }.map { it to examPacks.cardIds(it.id) },
+            // Pro packs are not listed (as on the exam packs page), nor packs the clue language has no cards for
+            // (LGS is Turkish-only); the upcoming exams are the static locked cards, filtered the same way.
+            packs = examPacks.packs().filter { !it.isPro && it.isOfferedIn(clueLanguage) }.sortedBy { it.sort }
+                .map { it to examPacks.cardIds(it.id) },
+            lockedExams = ComingSoonExam.offeredIn(clueLanguage).map { it.id },
             config = config,
         )
     } catch (e: CancellationException) {

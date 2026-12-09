@@ -252,7 +252,7 @@ internal class ResultViewModel(
         }
 
         val byId = try {
-            cards.cards(allIds).associateBy { it.id }
+            cards.cards(allIds, route.clueLanguageOrNull).associateBy { it.id }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

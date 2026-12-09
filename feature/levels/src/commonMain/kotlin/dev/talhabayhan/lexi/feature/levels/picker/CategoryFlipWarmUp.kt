@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.intl.Locale
 import dev.talhabayhan.lexi.core.designsystem.component.CategoryArt
 import dev.talhabayhan.lexi.core.designsystem.component.CategoryArtKind
 import dev.talhabayhan.lexi.core.designsystem.component.FlowDefaults
@@ -16,6 +15,7 @@ import dev.talhabayhan.lexi.core.designsystem.modifier.fadeWithShadowRoom
 import dev.talhabayhan.lexi.core.designsystem.motion.DialogFlipChoreography
 import dev.talhabayhan.lexi.core.designsystem.motion.DialogFlipMachine
 import dev.talhabayhan.lexi.core.designsystem.motion.MotionTier
+import dev.talhabayhan.lexi.core.designsystem.text.currentUiLanguage
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.domain.model.CategoryId
 import dev.talhabayhan.lexi.feature.levels.generated.resources.Res
@@ -36,9 +36,10 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 public fun CategoryFlipWarmUp(modifier: Modifier = Modifier) {
     val motion = LexiTheme.motion
+    val language = currentUiLanguage()
     val name = stringResource(Res.string.picker_mixed_fallback)
-    val card = remember(name) {
-        PickerCategoryUi(id = CategoryId.MIXED, nameTr = name, nameEn = name, learned = 1, total = 2)
+    val card = remember(name, language) {
+        PickerCategoryUi(id = CategoryId.MIXED, names = mapOf(language to name), learned = 1, total = 2)
     }
     val state = remember(card) { CategoryPickerUiState(categories = persistentListOf(card), isLoaded = true) }
     val flip = remember(motion) {
@@ -74,7 +75,7 @@ public fun CategoryFlipWarmUp(modifier: Modifier = Modifier) {
             selected = true,
             Modifier.flipCard(flip, motion.flow, LexiTheme.shadows.s4.color),
         )
-        PickerDialogWarmUp(card, state, turkish = Locale.current.language == "tr")
+        PickerDialogWarmUp(card, state, language)
     }
 }
 

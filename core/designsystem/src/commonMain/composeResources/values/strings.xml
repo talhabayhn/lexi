@@ -24,4 +24,25 @@
     <!-- Letter keys of the on-screen keyboard -->
     <string name="letter_key_description">Letter %1$s</string>
     <string name="letter_key_description_used">Letter %1$s, used</string>
+
+    <!-- Language names in the UI language (clue-language picker); a code without one shows its endonym -->
+    <string name="language_name_ar">Arabic</string>
+    <string name="language_name_de">German</string>
+    <string name="language_name_en">English</string>
+    <string name="language_name_es">Spanish</string>
+    <string name="language_name_fa">Persian</string>
+    <string name="language_name_fr">French</string>
+    <string name="language_name_hi">Hindi</string>
+    <string name="language_name_id">Indonesian</string>
+    <string name="language_name_it">Italian</string>
+    <string name="language_name_ja">Japanese</string>
+    <string name="language_name_ko">Korean</string>
+    <string name="language_name_nl">Dutch</string>
+    <string name="language_name_pl">Polish</string>
+    <string name="language_name_pt">Portuguese</string>
+    <string name="language_name_ru">Russian</string>
+    <string name="language_name_tr">Turkish</string>
+    <string name="language_name_uk">Ukrainian</string>
+    <string name="language_name_vi">Vietnamese</string>
+    <string name="language_name_zh">Chinese</string>
 </resources>
