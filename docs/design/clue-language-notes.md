@@ -74,6 +74,11 @@ Colors in these HTML files are the `LexiTheme` token hex values (`tokens.md`), n
   `cream` subtitle, yellow check (the reminder-sheet time list look). Rows sorted: device language, target language,
   then alphabetical by endonym. The list scrolls inside the sheet when long.
 - Selecting a row stores the setting immediately, updates the preview, keeps the sheet open.
+- The list shows available languages only: no "coming soon" languages anywhere (onboarding, settings, sheet).
+- Stored language not available (a release build without it): the same sheet opens over Home with one extra note line
+  (copy: NEEDS DESIGN, Phase 2C), not the whole onboarding. Closed without a choice, the app stores the
+  relevant-language pick (device language if available, else the target language, else the first available;
+  `resolveClueLanguage`).
 - Note `caption13` `inkMuted`: "Bir sonraki çarktan itibaren geçerli." / "Applies from your next wheel." plus, only when
   the content has a pack restricted to one clue language (today LGS → Turkish) **and** the UI language is that
   language, the pack line ("LGS paketi Türkçe ipuçlarıyla oynanır."). Players outside Turkey never see it.
@@ -97,8 +102,9 @@ Exam packs and other content tied to a country are filtered by their own `clue_l
 | `settings_clue_sheet_note` | Bir sonraki çarktan itibaren geçerli. | Applies from your next wheel. |
 | `settings_accent` | Aksan | Accent |
 
-Language endonyms and names come from one table in code (`LanguageNames`), not from scattered strings. Turkish
-grammar note: `%1$s ipucundan` needs the name in the right form ("Türkçe ipucundan", "Fransızca ipucundan" works for
+Language endonyms come from one table in code (`LanguageNames`, `core:domain`: codes and endonyms only, proper names,
+not translations). The name in the UI language ("İngilizce", "Turkish") is a string resource `language_name_<code>`
+(TR + EN) in the UI layer; a code without one shows the endonym only. Turkish grammar note: `%1$s ipucundan` needs the name in the right form ("Türkçe ipucundan", "Fransızca ipucundan" works for
 every "-ca/-ce" name; check each new language).
 
 ## 6. Release gating

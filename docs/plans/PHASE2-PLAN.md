@@ -39,6 +39,18 @@ columns of `categories.csv`. Pack texts: the `title_<lang>`/`description_<lang>`
 `clue_languages` column (`|`-separated, empty = all). `packs.csv` drops `name`/`description`, which are exact copies of
 `title_tr`/`description_tr`.
 
+**2B owner decisions (2026-12-09).**
+1. Stored clue language not available (release): the repository throws the typed `ClueLanguageUnavailableException`,
+   never a TR fallback. 2C shows the existing clue-language sheet (screen 26) over Home with one extra note line, not
+   the whole onboarding; closed without a choice, the relevant-language rule picks and stores the language (device
+   language if available, else the target language, else the first available). 2B ships the error and the pure
+   `resolveClueLanguage(stored, available, deviceLanguageTag, target)` in `core:domain`, no UI.
+2. `LanguageNames` (`core:domain`) holds only codes and endonyms (proper names, not translations). Names in the UI
+   language ("İngilizce", "Turkish") are Compose string resources `language_name_<code>` (TR + EN) in the UI layer,
+   wired in 2C; a code without one shows the endonym only (CLAUDE.md rule 5).
+3. No "coming soon" languages anywhere: every list shows available languages only.
+4. Analytics `clue_lang` is the enum code only (`tr`, `en`), as `ANALYTICS.md` says.
+
 ## Batch 2A: content pipeline (2.1, 2.2, 2.13, 2.14, 2.16 compiler + schema, 2.18)
 
 | Task | Files / modules | Approach | Tests | Risks |
@@ -56,10 +68,10 @@ columns of `categories.csv`. Pack texts: the `title_<lang>`/`description_<lang>`
 |---|---|---|---|---|
 | 2.3 | `core:domain` `ClueLanguage` → value class `(code)`, `core:data` repositories, DI | Repositories read the language from `SettingsRepository` per query (a change applies from the next wheel; a saved game keeps its language via the session). Release + unavailable language ⇒ typed error, no TR fallback. | repository tests: EN card has an EN clue; missing language errors | settings flow vs cached level cards (cache key gets the language) |
 | 2.4 model | `Card.exampleTranslation: String?` | Empty or NULL ⇒ null | mapper tests | callers that assume non-null |
-| 2.10 | `core:analytics`, call sites | `clue_lang` param + user property (`ANALYTICS.md`) | event tests | none (no new data type) |
-| 2.12 | `core:domain` `LanguageNames`, `ClueLanguageRepository` | Endonym + name per UI language in a code table; the available list comes from `clue_language` + `FeatureFlags.devClueLanguages` + an `a1-kitchen` clue present | a language present in content appears with no code change; unknown code falls back to the code | missing endonym for a new code (falls back, flagged in review) |
+| 2.10 | `core:domain` telemetry, `core:platform` consent gate, call sites | `clue_lang` param (code only) + user property (`ANALYTICS.md`) | event tests | none (no new data type) |
+| 2.12 | `core:domain` `LanguageNames`, `ClueLanguageRepository` | Codes + endonyms only in a code table (decision 2; UI-language names are string resources in 2C); the available list comes from `clue_language` + `FeatureFlags.devClueLanguages` + an `a1-kitchen` clue present (dev languages) | a language present in content appears with no code change; unknown code falls back to the code | missing endonym for a new code (falls back, flagged in review) |
 | 2.15 | `core:domain` tests | No engine change; golden snapshots and `jvmTest` | existing goldens | none |
-| 2.17 | `SettingsRepositoryImpl` | No stored `clueLanguage` + onboarding done ⇒ `tr`, onboarding not shown; new install ⇒ relevant-language rule (2C picks the default) | old settings file → TR; new install → device rule | must not re-run onboarding |
+| 2.17 | `SettingsRepositoryImpl` | No stored `clueLanguage` + onboarding done ⇒ `tr`, onboarding not shown; new install ⇒ no stored value until 2C's onboarding stores it (reads apply the relevant-language rule meanwhile) | old settings file → TR; new install → nothing stored, device rule on read | must not re-run onboarding |
 
 ## Batch 2C: UI (2.4 UI, 2.5, 2.6, 2.7, 2.8, 2.9, 2.16 screens)
 
@@ -82,3 +94,5 @@ columns of `categories.csv`. Pack texts: the `title_<lang>`/`description_<lang>`
 - 2.4 · 5c01102d · Card.exampleTranslation nullable (empty/NULL ⇒ null); notebook unchanged until 2C. Left: 2.10, 2.12, 2.15, 2.17, docs.
 - 2.10 · a999998d · clue_lang on game_start/game_finish/onboarding_complete + consent-gated user property. Left: 2.12, 2.15, 2.17, docs.
 - 2.12 · 5dda8e14 · LanguageNames (codes + endonyms); a language with content files is listed with no code change. Left: 2.15, 2.17, docs.
+- 2.17 · 2d5102e3 · old settings file + onboarding done ⇒ tr; legacy "TR" ⇒ tr; new install stores nothing. Left: 2.15, docs, review.
+- 2.15 · (no code) · engine golden snapshots and `GameEngine` untouched since before 2B; `jvmTest` green. Left: docs, review, push.

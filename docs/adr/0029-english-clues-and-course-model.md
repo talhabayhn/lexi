@@ -63,3 +63,14 @@ series production before the pilot passes. A fixed 50-card golden set is re-run 
 - No new SDK: Play Data safety and App Privacy stay unchanged; `clue_lang` analytics is an enum, no new data type.
 - AI review does not fully replace native speakers; per-card wrong/pass rates after launch drive rewrites.
 - Store listing (EN) must be rewritten and its screenshots retaken in EN mode when EN→EN ships.
+
+## Addendum (2026-12-09, Phase 2B owner decisions)
+- A stored clue language this build does not offer is a typed error (`ClueLanguageUnavailableException`), never a TR
+  fallback. The app shows the clue-language sheet (screen 26) over Home with one extra note line, not the onboarding;
+  closed without a choice, it stores the relevant-language pick (`resolveClueLanguage`: device language if available,
+  else the target language, else the first available).
+- `LanguageNames` holds codes and endonyms only; names in the UI language are string resources
+  (`language_name_<code>`), and a code without one shows its endonym.
+- No "coming soon" languages anywhere; lists show available languages only.
+- `clue_lang` analytics values are language codes only.
+- A saved game stores the clue language it started with; snapshots from before 1.2 restore with Turkish clues.

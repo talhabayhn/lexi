@@ -166,7 +166,10 @@ defaults (`ReplaceFileCorruptionHandler`); an unreadable store emits the default
 `CardRepository`, `CategoryRepository`, `ExamPackRepository`, `ProgressRepository` (SRS),
 `SessionRepository`, `DailyRepository`, `StreakRepository`, `JokerRepository`, `SettingsRepository`,
 `EntitlementRepository` (Pro: `isPro: Flow<Boolean>`; until RevenueCat `StaticEntitlementRepository`, never Pro in
-release, unlocked in debug builds, bound in `shared`'s platform modules), `ContentVersionRepository`.
+release, unlocked in debug builds, bound in `shared`'s platform modules), `ContentVersionRepository`,
+`ClueLanguageRepository` (ADR 0029: offered clue languages from content.db, the current one from settings per read;
+card and pack reads take an optional explicit language, e.g. a restored game's, and throw
+`ClueLanguageUnavailableException` for a stored language the build doesn't offer).
 
 Interfaces: `core/domain/.../repository`; implementations (internal) and `dataModule` (Koin): `core:data`.
 Content reads are one-shot `suspend` functions (content never changes while the app runs); user data is observed as
