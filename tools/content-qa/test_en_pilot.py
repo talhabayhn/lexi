@@ -360,7 +360,7 @@ class IrregularForms(unittest.TestCase):
 
     def test_irregular_form_is_in_the_vocabulary(self):
         c = card("b1-journey", "JOURNEY")
-        for clue in ("a trip that people made", "where children went"):
+        for clue in ("a trip that people made", "where children went", "where people are going"):
             found = {k for k, _, _ in p.check_card(c, clue, vocab={"trip", "where", "person", "make", "child", "go"},
                                                     function_words=FUNCTION_WORDS, exempt=set(), duplicates={})}
             self.assertNotIn("vocabulary", found, clue)
