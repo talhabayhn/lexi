@@ -1,6 +1,9 @@
 # Store metadata 1.1.6 — ASO draft (TR + EN)
 
-> DRAFT for ROADMAP "1.1.6". Counts are verified by `check-limits.py` (it reads this file too). Facts checked against
+> Owner decision 2026-12-09: no store build before 1.2. Use now: Google Play (all fields) and the App Store
+> promotional text. App Store name, subtitle and keywords need a version: at 1.2 use the "1.2 preview" texts for EN
+> and the TR texts below.
+> DRAFT for ROADMAP "Store metadata before 1.2". Counts are verified by `check-limits.py` (it reads this file too). Facts checked against
 > main on 2026-12-09: 4,975 unique answers in `content/cards` (6 levels), modes Classic/Practice/Hardcore (3, 5, 7 min),
 > Daily Wheel, Review Wheel, same-device duel, placement test, LGS pack free; no ads, no Pro in release
 > (`FeatureFlags`); clue language in release = Turkish only (`content/meta.json`).

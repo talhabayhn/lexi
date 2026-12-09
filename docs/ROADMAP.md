@@ -156,10 +156,14 @@ Postponed by owner until the payment/tax situation is clear (Nov 2026): RevenueC
 - [x] A1 gap: 787 of the 850 target — owner decision: accepted, A1 stays at the current count
 - [x] **Release checklist:** no level ships with only a smoke set — satisfied, all levels have full sets
 
-## 1.1.6
-- [ ] ASO texts TR/EN: title, subtitle, keywords, description (EN page states "Turkish clues" honestly until 1.2;
-  `docs/research/ASO.md`). Draft ready: `docs/store/aso-1.1.6.md`; owner pastes into both consoles
-- [ ] Apple age-rating questionnaire update (due 2027-01-15)
+## Store metadata before 1.2 (no new build)
+Owner decision 2026-12-09: no store build until 1.2 is complete; 1.1.5 stays live, the next build is checked on
+TestFlight and goes live as 1.2. Changes that need no build are done in the consoles now:
+- [ ] Google Play: TR + EN title, short and full description from `docs/store/aso-1.1.6.md` (Play listings change
+  without a release)
+- [ ] App Store: promotional text TR + EN from `docs/store/aso-1.1.6.md` (editable without a version)
+- [ ] Apple age-rating questionnaire in App Store Connect (due 2027-01-15; blocks every later submission if missed)
+- App Store name, subtitle and keywords change only with a version: they go with 1.2, using the 1.2 texts
 
 ## 1.2 Global: English clues (ADR 0029)
 Plan: `docs/plans/GLOBAL-PLAN-tr.md` (rev 3). Notation "A→B" = clue language → answer language. Target: EN→EN in
@@ -221,6 +225,11 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
 - [ ] Firebase (`clue_lang = en`): wheel completion, accuracy vs TR, D1/D7 retention, level-test placement vs TR
   (ADR 0029, level-test calibration)
 - [ ] Evaluate an in-app "report this clue" (needs design + ADR)
+- [ ] Release readiness (one big update from 1.1.5): upgrade test from the store 1.1.5 build on a real iPhone and
+  Android (progress, notebook, saved game, clue language = tr, no onboarding); TestFlight internal + Play internal
+  build every 2–3 weeks during Phases 3–5; Play staged rollout and App Store phased release; a critical 1.1.5 bug is
+  hot-fixed from tag `v1.1.5` (never from main)
+- [ ] Ship before April 2027 or move to Xcode 27 first (App Store SDK requirement)
 **Done when:** EN→EN passes coverage in all six levels, the beta gates hold and 1.2 ships with the flag on.
 
 ## New clue languages (X→EN, after 1.2, ADR 0029)
