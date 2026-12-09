@@ -1,0 +1,133 @@
+# Core defining words for English clues (docs/CONTENT.md §2 "Clue standard (EN)", rule a).
+# Everyday words a learner meets in the first two years that are NOT answers at A1 or A2, so the answer lists alone
+# do not let them into a clue. Defining vocabulary = answers of lower levels + this list + defining-exempt.txt:
+#   A1 words: every card;  A2 words: B1 cards and above (A1-A2 clues use A1 words only).
+# Written by us from our own judgement; not copied or derived from any published word list.
+# Rules for adding a word: A1-A2 only; not a function word (tools/content-qa/data/function_words_en.txt); not an A1/A2
+# answer and not derivable from one by -s/-es/-ed/-ing/-er/-ly/-ness/-tion/-ment; not itself a B1+ answer (that card
+# fixes its level) unless the owner lists it; US spelling. Read and checked by tools/content-qa/en_pilot.py.
+# Format: lowercase lemma, TAB, A1 or A2, optional "  # note"; sorted; one word per line.
+advertisement	A2
+airplane	A1  # US; PLANE is the A1 answer
+anymore	A2
+app	A2
+area	A2
+assistant	A2
+avenue	A2
+bar	A2
+bathtub	A2
+become	A2
+best	A1  # not derived from GOOD
+better	A1  # not derived from GOOD
+bit	A2
+bookstore	A2  # US; BOOKSHOP is the A2 answer
+boot	A1  # singular of the A1 answer BOOTS
+cage	A2
+camp	A2
+case	A2
+cellphone	A2  # US
+cent	A2
+centimeter	A2
+channel	A2
+choice	A2
+clap	A2
+closet	A2  # US
+colorful	A2
+couch	A2
+crime	A2  # also a B1 answer; owner-listed core word (2026-12-10)
+cute	A2
+delete	A2
+die	A2
+difference	A2
+dislike	A2
+eleventh	A2
+else	A2
+everywhere	A2
+fact	A2
+fan	A2
+file	A2
+forever	A2
+forward	A2
+golden	A2
+gram	A2
+grandchild	A2
+granddaughter	A2
+grandpa	A2
+grandparent	A1  # singular of the A1 answer GRANDPARENTS
+grandson	A2
+hallway	A2
+ham	A2
+however	A2
+inch	A2
+land	A2
+law	A2  # also a B1 answer; owner-listed core word (2026-12-10)
+least	A2
+lie	A2  # both senses: lie down, not tell the truth
+liter	A2
+lost	A2
+lot	A1
+low	A2
+luck	A2
+mail	A2
+mall	A2
+meter	A2
+mile	A2
+mom	A1  # US; MUM is the A1 answer
+motorcycle	A2  # US; MOTORBIKE is the A1 answer
+pan	A2
+pants	A1  # US; TROUSERS is the A1 answer
+parent	A1  # singular of the A1 answer PARENTS
+part	A1
+password	A2
+pea	A2
+percent	A2
+perhaps	A2
+pill	A2
+pond	A2
+pork	A2
+president	A2
+real	A2
+receive	A2
+refrigerator	A2
+rest	A2
+restroom	A2  # US
+row	A2
+salty	A2
+scared	A2
+secretary	A2
+see	A1  # irregular forms (saw, seen) are not derived
+seem	A2
+set	A2
+shut	A2
+sidewalk	A2  # US
+sir	A2
+soft	A2
+sort	A2
+sour	A2
+stair	A1  # singular of the A1 answer STAIRS
+state	A2
+still	A2
+store	A1  # US word for a shop
+strange	A2
+stuff	A2
+suddenly	A2
+sure	A2
+swimsuit	A2
+team	A1
+teen	A2
+test	A1
+thank	A1  # THANKS is the A1 answer
+there	A1
+too	A1
+tour	A2
+trash	A2  # US
+trip	A2
+tv	A1
+twelfth	A2
+twentieth	A2
+war	A2
+way	A1
+web	A2
+wine	A2
+wing	A2
+wooden	A2

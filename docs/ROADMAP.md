@@ -210,7 +210,8 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
 - [x] Pilot: first 100 B1 cards pass the gates (blind solver ≥ 90 %, editor rejects ≤ 10 %, leaks 0, ≤ 2 odd in the
   owner's 20-card sample); 50-card golden set fixed. Steps, prompts, models: `docs/plans/PHASE3-PILOT-KIT.md`.
   All gates PASS (G1 100/100, G2 0/100, G4 1/20); report `docs/content-review/EN-B1-pilot.md`
-- [ ] Core defining-word list `content/defining-core-en.txt` (~500 words, own list, reviewed) before the B1 batches
+- [x] Core defining-word list `content/defining-core-en.txt` (own list, curator-reviewed; read by `en_pilot.py check`)
+  before the B1 batches. Smaller than the ~500 planned: the A1/A2 answer lists already hold most core words
 - [ ] One cross-family check (agy/Gemini) of the 50-card golden set before mass production
 - [ ] Follow-up: US usage in `example_en` (list in `docs/content-review/EN-B1-pilot.md` "Follow-ups")
 - [ ] B1 · [ ] A2 · [ ] B2 · [ ] A1 · [ ] C1 · [ ] NAT (this order; batches of ~100, full QA pipeline)
