@@ -29,6 +29,8 @@ M1 should be fixed (with a regression test) before the 2C-2 batch is called a re
 - **Fix:** Add `NavigationBackHandler(isBackEnabled = clueStep is Picker && clueStep.sheetVisible) { onIntent(CloseClueSheet) }` in `OnboardingRoute`, and the same on Home for `unavailableClueLanguage != null`. Settings is optional. Add a behaviour test.
 
 ### L1 · Low: Home clue sheet has no enter/exit motion
+
+**Fixed:** the Home sheet stays composed with the last offer and is shown one frame later, so it slides in and out (commit "2C-2 L1"; motion test in `HomeScreenBehaviourTest`).
 `feature/home/src/commonMain/kotlin/dev/talhabayhan/lexi/feature/home/HomeScreen.kt:222-231`
 
 - **Problem:** The sheet is composed with a constant `visible = true` and removed from composition when the offer is cleared. `AnimatedVisibility` skips the enter slide (visible on first composition) and there is no exit slide or fade. This breaks the bottom-sheet motion in `docs/design/motion.md`.

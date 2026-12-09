@@ -28,12 +28,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -219,17 +221,7 @@ internal fun HomeScreen(
                     ),
             )
         }
-        if (clueOffer != null) {
-            // Closing it without a choice stores the language the rules pick, so it cannot come back.
-            ClueLanguageSheet(
-                visible = true,
-                choices = clueOffer.choices,
-                selected = clueOffer.fallback,
-                onSelect = { onIntent(HomeIntent.ChooseClueLanguage(it)) },
-                onDismiss = { onIntent(HomeIntent.CloseClueSheet) },
-                unavailableNote = true,
-            )
-        }
+        UnavailableClueSheet(offer = clueOffer, onIntent = onIntent)
         val notice = state.dailyGiftNotice
         if (notice != null && noticeVisible) {
             GiftToast(
@@ -585,4 +577,34 @@ internal val HomeSampleState: HomeUiState = HomeUiState(
 @Composable
 private fun HomeScreenPreview() {
     LexiTheme(reducedMotion = false) { HomeScreen(HomeSampleState, onIntent = {}) }
+}
+
+/**
+ * The clue language sheet over Home. It stays composed with the last [offer] so it slides out when the offer is taken
+ * (motion.md #10), and is shown one frame after it is composed so the slide-in plays. Closing it without a choice stores
+ * the language the rules pick, so it cannot come back.
+ */
+@Composable
+private fun UnavailableClueSheet(offer: UnavailableClueLanguage?, onIntent: (HomeIntent) -> Unit) {
+    var lastOffer by remember { mutableStateOf<UnavailableClueLanguage?>(null) }
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(offer) {
+        if (offer == null) {
+            visible = false
+        } else {
+            lastOffer = offer
+            withFrameNanos { }
+            visible = true
+        }
+    }
+    lastOffer?.let { shown ->
+        ClueLanguageSheet(
+            visible = visible,
+            choices = shown.choices,
+            selected = shown.fallback,
+            onSelect = { onIntent(HomeIntent.ChooseClueLanguage(it)) },
+            onDismiss = { onIntent(HomeIntent.CloseClueSheet) },
+            unavailableNote = true,
+        )
+    }
 }

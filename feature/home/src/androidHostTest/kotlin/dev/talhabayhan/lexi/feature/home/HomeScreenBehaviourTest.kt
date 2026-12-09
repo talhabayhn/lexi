@@ -3,6 +3,7 @@ package dev.talhabayhan.lexi.feature.home
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -340,4 +341,39 @@ class HomeScreenBehaviourTest {
             assertEquals(listOf<HomeIntent>(HomeIntent.CloseClueSheet), intents)
             assertFalse(dispatcher.hasEnabledCallbacks())
         }
+
+    @Test
+    fun `the unavailable language sheet slides in and keeps its content while it slides out`() = runComposeUiTest {
+        var state by mutableStateOf(HomeSampleState)
+        setContent { LexiTheme(reducedMotion = false) { HomeScreen(state, onIntent = {}) } }
+        val note = "İpucu dilin bu sürümde yok"
+        onNodeWithText(note, substring = true).assertDoesNotExist()
+        mainClock.autoAdvance = false
+
+        runOnUiThread {
+            state = clueOffer
+            Snapshot.sendApplyNotifications()
+        }
+        repeat(4) { mainClock.advanceTimeByFrame() }
+        mainClock.advanceTimeBy(100)
+        // Part-way through the 220 ms slide-in: on its way up, not yet in place.
+        onNodeWithText(note, substring = true).assertExists()
+        val enteringTop = onNodeWithText(note, substring = true).getBoundsInRoot().top
+
+        mainClock.advanceTimeBy(500)
+        val restingTop = onNodeWithText(note, substring = true).getBoundsInRoot().top
+        assertTrue(enteringTop > restingTop, "the sheet slid in from below ($enteringTop > $restingTop)")
+
+        runOnUiThread {
+            state = HomeSampleState
+            Snapshot.sendApplyNotifications()
+        }
+        mainClock.advanceTimeByFrame()
+        mainClock.advanceTimeBy(100)
+        // The offer is gone from the state but the sheet is still on its way out.
+        onNodeWithText(note, substring = true).assertExists()
+
+        mainClock.advanceTimeBy(500)
+        onNodeWithText(note, substring = true).assertDoesNotExist()
+    }
 }
