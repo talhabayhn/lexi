@@ -337,3 +337,26 @@ kendi beta verimizle kalibre edilmeli.
   kartın (KITCHEN) iki dildeki ipucu önizlemesi var, fark tek bakışta anlaşılır. Ayarlar'da satır tıklanabilir olur ve
   aynı kartlarla bir alt sayfa açar.
 - **Marka araması:** Sonuç aşağıda (MARKA bölümü).
+
+### MARKA: ön arama sonucu (9 Aralık 2026, hukuki görüş değildir)
+ABD kayıtları USPTO'nun resmi TSDR sayfalarından doğrulandı. AB, WIPO ve İngiltere resmi aramaları bu ortamdan
+açılamadı, oradaki bilgiler arama motoru sonuçlarına dayanıyor.
+
+| Marka | Sahibi | Durum | Sınıf / kapsam | Önemi |
+|---|---|---|---|---|
+| LEXI LOOT (SN 99606385, Reg 8378945) | Bright & Epic USA | Canlı, 2026-08 tescil | 9, 41: kelime, bulmaca ve kategori oyunu uygulaması | **En yakın çakışma**, aynı ürün türü |
+| LEXIA (SN 97166927, Reg 6948389) | Lexia Learning Systems | Canlı | 9, 41, 42: okuma, kelime ve yabancı dil eğitim yazılımı | **Yüksek**, tek harf fark, güçlü eğitim markası |
+| LEXI (Reg 7781416) | Access Innovation (Avustralya) | Canlı | 9, 42: konuşmadan yazıya | Düşük, farklı ürün |
+| LEXI (SN 79402841) | aynı sahip | Nihai ret (2026-08) | 9, 38, 41, 42 | Düşük |
+| LEXI (Lexi Devices) | | İptal edildi. Yeni başvuru IoT alanında | 9, 11, 42 | Yok |
+
+- Oyun ve eğitim alanında (sınıf 41 ve 28) canlı, tek başına "LEXI" kelime markası bulunamadı. Arama tam değil.
+- App Store'da en az 4–5 başka "Lexi" kelime uygulaması var. Bunların sahiplerine ait bir LEXI tescili bulunamadı.
+  Kalabalık ve zayıf bir isim: Birinin dava açma ihtimali düşük, ama bizim tek başına "LEXI"yi tescil ettirmemiz zor.
+- **Risk:** ABD'de kullanım için orta, "LEXI"yi tek başına tescil ettirmek için orta-yüksek. AB doğrulanamadı, orta
+  sayılmalı. "Lexi: English Alphabet Quiz" adı riski pek değiştirmiyor, çünkü "English Alphabet Quiz" tanımlayıcı.
+- **Seçenekler:** (1) Global reklam ve sosyal medya hesaplarından **önce** ayırt edici bir isim seçmek. Marka kodda tek
+  noktada (`AppInfo.NAME`) olduğu için kod tarafı ucuz. Asıl maliyet mağaza sıralaması, kullanıcı alışkanlığı ve
+  açılmış hesaplar. (2) Lexi'de kalıp avukatla tam tescil araması yaptırmak ve dar kapsamlı ("vocabulary quiz game
+  app") kendi başvurumuzu yapmak. (3) Lexi'de kalıp tescile girmemek (kalabalık isim, düşük takip riski, ama koruma yok).
+- Ek kontrol: LEXILE (MetaMetrics, bilinen okuma seviyesi markası) bakılmadı. TÜRKPATENT kontrolü hâlâ açık.
