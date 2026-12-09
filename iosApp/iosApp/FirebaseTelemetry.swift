@@ -36,6 +36,10 @@ final class FirebaseTelemetry: NSObject, IosTelemetry {
         Analytics.logEvent(name, parameters: params)
     }
 
+    func setUserProperty(name: String, value: String) {
+        Analytics.setUserProperty(value, forName: name)
+    }
+
     func log(message: String) {
         Crashlytics.crashlytics().log(message)
     }

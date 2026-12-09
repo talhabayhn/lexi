@@ -3,8 +3,10 @@ package dev.talhabayhan.lexi.feature.onboarding.result
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.testing.FakeAnalyticsTracker
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
 import dev.talhabayhan.lexi.core.testing.FakeOnboardingRepository
 import kotlinx.coroutines.Dispatchers
@@ -27,6 +29,7 @@ class LevelTestResultViewModelTest {
     private val analytics = FakeAnalyticsTracker()
     private val onboarding = FakeOnboardingRepository()
     private val crashReporter = FakeCrashReporter()
+    private val clueLanguages = FakeClueLanguageRepository()
 
     @BeforeTest
     fun setUp() {
@@ -39,7 +42,14 @@ class LevelTestResultViewModelTest {
     }
 
     private fun viewModel(level: String = "B1", handle: SavedStateHandle = SavedStateHandle()) =
-        LevelTestResultViewModel(LevelTestResultRoute(level), onboarding, analytics, crashReporter, handle)
+        LevelTestResultViewModel(
+            LevelTestResultRoute(level),
+            onboarding,
+            analytics,
+            crashReporter,
+            clueLanguages,
+            handle,
+        )
 
     @Test
     fun `shows the placement of the route on the result page`() {
@@ -89,7 +99,7 @@ class LevelTestResultViewModelTest {
             assertEquals(LevelTestResultEffect.NavigateToHome, awaitItem())
             assertEquals(Level.B1, onboarding.selectedLevel.first())
             assertTrue(onboarding.onboardingCompleted.first())
-            assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.OnboardingComplete), analytics.events)
+            assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.OnboardingComplete(ClueLanguage.TR)), analytics.events)
         }
     }
 

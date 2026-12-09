@@ -14,10 +14,10 @@ The event list is closed: a new event or parameter is added here first, then to 
 | Event | Parameters | Fired when (source) |
 |---|---|---|
 | `app_open` | – | Cold start, when the splash finishes (`shared` `SplashRoute`) |
-| `onboarding_complete` | – | Onboarding ends: level picked, skipped, or the level-test result accepted (`OnboardingViewModel`, `LevelTestResultViewModel`) |
+| `onboarding_complete` | `clue_lang` | Onboarding ends: level picked, skipped, or the level-test result accepted (`OnboardingViewModel`, `LevelTestResultViewModel`) |
 | `level_test_complete` | `level` | The placement test ends with a placement (`LevelTestViewModel`) |
-| `game_start` | `mode`, `level` | A new wheel starts (not a restored one) (`GameViewModel`) |
-| `game_finish` | `mode`, `level`, `correct`, `duration_s` | A wheel ends for any reason (all answered, time up, Hardcore wrong, forfeit) (`GameViewModel`) |
+| `game_start` | `mode`, `level`, `clue_lang` | A new wheel starts (not a restored one) (`GameViewModel`) |
+| `game_finish` | `mode`, `level`, `correct`, `duration_s`, `clue_lang` | A wheel ends for any reason (all answered, time up, Hardcore wrong, forfeit) (`GameViewModel`) |
 | `share` | `type` | The share sheet was shown: the result card (`ResultViewModel`, `type=result`) or Home's "Davet et" invite (`HomeViewModel`, `type=invite`) |
 | `reminder_enabled` | – | The daily reminder was turned on: Settings switch with permission, or pre-prompt accepted and granted |
 | `rating_prompt_requested` | – | The store rating API was invoked (`RequestInAppReview`, `GAME_RULES.md` §14); the OS decides whether the player sees it, so it says nothing about a rating |
@@ -42,10 +42,11 @@ The event list is closed: a new event or parameter is added here first, then to 
 | `worst_frame` | string | longest frame of the transition: `le_16` (≤ 16.7 ms, one 60 Hz vsync), `le_24`, `le_33` (≤ 33.4 ms), `le_50`, `le_100`, `gt_100` |
 | `motion_tier` | string | `full`, `lite`, `minimal` (the video flow's tier when the transition ended) |
 | `first_launch_of_version` | int | `1` on the first launch of the running app version (the launch with the hidden warm-up), else `0` |
-| `clue_lang` | string | **Planned (ADR 0029), not sent yet.** Clue language code of the wheel / chosen in onboarding: `tr`, `en` (later more ISO 639-1 codes). Added to `game_start`, `game_finish`, `onboarding_complete` |
+| `clue_lang` | string | Clue language code (ADR 0029): `tr`, `en` (later more ISO 639-1 codes). `game_start` / `game_finish`: the language of the wheel's clues (a restored game keeps its own; games saved before 1.2 count as `tr`). `onboarding_complete`: the language the player starts with (omitted if it can't be read) |
 
-**Planned (ADR 0029): user property `clue_lang`** (same values) set whenever the clue language is stored, so every
-event can be split by clue language. An enum code like `level`: no new data type, no Data safety / App Privacy change.
+**User property `clue_lang`** (ADR 0029, same values): set by `ConsentGatedAnalyticsTracker` whenever a clue language
+is stored (and again when consent is given), only with consent; nothing before a language is stored. Installs from
+before 1.2 read as `tr`. An enum code like `level`: no new data type, no Data safety / App Privacy change.
 
 ## Crash reporting
 - Uncaught crashes are reported by Crashlytics itself. On iOS an uncaught Kotlin exception is also recorded with its

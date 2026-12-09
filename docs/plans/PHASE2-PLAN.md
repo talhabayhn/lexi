@@ -79,3 +79,4 @@ columns of `categories.csv`. Pack texts: the `title_<lang>`/`description_<lang>`
 
 ## Progress (2B)
 - 2.3 · c8185143 · clue language read per query, typed unavailable error, saved game keeps its language. Left: 2.4, 2.10, 2.12, 2.15, 2.17, docs.
+- 2.4 · 5c01102d · Card.exampleTranslation nullable (empty/NULL ⇒ null); notebook unchanged until 2C. Left: 2.10, 2.12, 2.15, 2.17, docs.

@@ -5,6 +5,7 @@ import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
+import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsUserProperty
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
 
 /**
@@ -22,6 +23,10 @@ public class FirebaseAnalyticsTracker(private val context: Context, private val 
 
     override fun track(event: AnalyticsEvent) {
         runCatching { analytics.logEvent(event.name, event.toBundle()) }
+    }
+
+    override fun setUserProperty(property: AnalyticsUserProperty) {
+        runCatching { analytics.setUserProperty(property.name, property.value) }
     }
 }
 

@@ -3,6 +3,7 @@ package dev.talhabayhan.lexi.core.domain.telemetry
 import dev.talhabayhan.lexi.core.domain.game.GameMode
 import dev.talhabayhan.lexi.core.domain.game.JokerType
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 
 /** Product analytics (Firebase Analytics on both platforms, ADR 0023). Fire and forget: never throws. */
 public interface AnalyticsTracker {
@@ -18,24 +19,40 @@ public sealed class AnalyticsEvent(public val name: String) {
 
     public data object AppOpen : AnalyticsEvent("app_open")
 
-    public data object OnboardingComplete : AnalyticsEvent("onboarding_complete")
+    /**
+     * The onboarding ended; [clueLanguage] is the clue language the player starts with (null, and no parameter, when it
+     * could not be read).
+     */
+    public data class OnboardingComplete(val clueLanguage: ClueLanguage?) : AnalyticsEvent("onboarding_complete") {
+        override val params: Map<String, Any>
+            get() = clueLanguage?.let { mapOf(PARAM_CLUE_LANG to it.code) }.orEmpty()
+    }
 
     public data class LevelTestComplete(val level: Level) : AnalyticsEvent("level_test_complete") {
         override val params: Map<String, Any> get() = mapOf(PARAM_LEVEL to level.name)
     }
 
-    public data class GameStart(val mode: GameMode, val level: Level) : AnalyticsEvent("game_start") {
-        override val params: Map<String, Any> get() = mapOf(PARAM_MODE to mode.code, PARAM_LEVEL to level.name)
+    /** A new wheel started; [clueLanguage] is the language of its clues. */
+    public data class GameStart(val mode: GameMode, val level: Level, val clueLanguage: ClueLanguage) :
+        AnalyticsEvent("game_start") {
+        override val params: Map<String, Any>
+            get() = mapOf(PARAM_MODE to mode.code, PARAM_LEVEL to level.name, PARAM_CLUE_LANG to clueLanguage.code)
     }
 
-    public data class GameFinish(val mode: GameMode, val level: Level, val correct: Int, val durationSeconds: Long) :
-        AnalyticsEvent("game_finish") {
+    public data class GameFinish(
+        val mode: GameMode,
+        val level: Level,
+        val correct: Int,
+        val durationSeconds: Long,
+        val clueLanguage: ClueLanguage,
+    ) : AnalyticsEvent("game_finish") {
         override val params: Map<String, Any>
             get() = mapOf(
                 PARAM_MODE to mode.code,
                 PARAM_LEVEL to level.name,
                 "correct" to correct.toLong(),
                 "duration_s" to durationSeconds.coerceAtLeast(0),
+                PARAM_CLUE_LANG to clueLanguage.code,
             )
     }
 
@@ -154,7 +171,21 @@ public sealed class AnalyticsEvent(public val name: String) {
     private companion object {
         const val PARAM_MODE = "mode"
         const val PARAM_LEVEL = "level"
+        const val PARAM_CLUE_LANG = "clue_lang"
 
         val GameMode.code: String get() = name.lowercase()
+    }
+}
+
+/**
+ * The closed user-property list of `docs/ANALYTICS.md`: enum codes only, like event parameters. Set by
+ * `ConsentGatedAnalyticsTracker` from the stored settings, only with the player's consent.
+ */
+public sealed class AnalyticsUserProperty(public val name: String) {
+    public abstract val value: String
+
+    /** `clue_lang`: the stored clue language, so every event can be split by it (ADR 0029). */
+    public data class ClueLang(val language: ClueLanguage) : AnalyticsUserProperty("clue_lang") {
+        override val value: String get() = language.code
     }
 }

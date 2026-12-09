@@ -2,6 +2,7 @@ package dev.talhabayhan.lexi.core.platform.telemetry
 
 import dev.talhabayhan.lexi.core.domain.game.GameMode
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -18,9 +19,11 @@ class FirebaseTelemetryTest {
             Level.B2,
             correct = 21,
             durationSeconds = 140,
+            clueLanguage = ClueLanguage.EN,
         ).toBundle()
 
-        assertEquals(setOf("mode", "level", "correct", "duration_s"), bundle.keySet())
+        assertEquals(setOf("mode", "level", "correct", "duration_s", "clue_lang"), bundle.keySet())
+        assertEquals("en", bundle.getString("clue_lang"))
         assertEquals("classic", bundle.getString("mode"))
         assertEquals("B2", bundle.getString("level"))
         assertEquals(21L, bundle.getLong("correct"))

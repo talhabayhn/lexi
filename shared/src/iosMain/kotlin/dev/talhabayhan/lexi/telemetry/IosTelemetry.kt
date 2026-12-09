@@ -3,6 +3,7 @@
 package dev.talhabayhan.lexi.telemetry
 
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
+import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsUserProperty
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
 import dev.talhabayhan.lexi.core.platform.telemetry.AnalyticsSink
 import kotlin.experimental.ExperimentalNativeApi
@@ -16,6 +17,9 @@ import kotlin.native.terminateWithUnhandledException
 interface IosTelemetry {
     /** `Analytics.logEvent`; [params] values are `String` or `Long` (`AnalyticsEvent`). */
     fun logEvent(name: String, params: Map<String, Any>)
+
+    /** `Analytics.setUserProperty(value, forName: name)`; [value] is an enum code (`AnalyticsUserProperty`). */
+    fun setUserProperty(name: String, value: String)
 
     /** `Analytics.setAnalyticsCollectionEnabled`; Swift keeps it off whenever the build disallows telemetry. */
     fun setAnalyticsCollectionEnabled(enabled: Boolean)
@@ -34,6 +38,10 @@ internal class IosAnalyticsTracker(private val telemetry: IosTelemetry) : Analyt
 
     override fun setCollectionEnabled(enabled: Boolean) {
         telemetry.setAnalyticsCollectionEnabled(enabled)
+    }
+
+    override fun setUserProperty(property: AnalyticsUserProperty) {
+        telemetry.setUserProperty(property.name, property.value)
     }
 }
 

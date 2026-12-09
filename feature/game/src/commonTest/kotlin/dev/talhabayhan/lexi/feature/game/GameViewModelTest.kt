@@ -204,7 +204,10 @@ class GameViewModelTest {
         assertTrue(analytics.events.isEmpty())
 
         vm.onIntent(GameIntent.Foreground)
-        assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.GameStart(GameMode.CLASSIC, Level.A1)), analytics.events)
+        assertEquals(
+            listOf<AnalyticsEvent>(AnalyticsEvent.GameStart(GameMode.CLASSIC, Level.A1, ClueLanguage.TR)),
+            analytics.events,
+        )
 
         assertFalse(vm.state.value.isLoading)
         assertFalse(vm.state.value.isStarting)
@@ -229,7 +232,10 @@ class GameViewModelTest {
         vm.onIntent(GameIntent.ReleaseStart)
         assertFalse(vm.state.value.isStarting)
         assertTrue(vm.state.value.inputEnabled)
-        assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.GameStart(GameMode.CLASSIC, Level.A1)), analytics.events)
+        assertEquals(
+            listOf<AnalyticsEvent>(AnalyticsEvent.GameStart(GameMode.CLASSIC, Level.A1, ClueLanguage.TR)),
+            analytics.events,
+        )
     }
 
     @Test
@@ -705,8 +711,14 @@ class GameViewModelTest {
         }
         assertEquals(
             listOf(
-                AnalyticsEvent.GameStart(GameMode.CLASSIC, Level.A1),
-                AnalyticsEvent.GameFinish(GameMode.CLASSIC, Level.A1, correct = 3, durationSeconds = 42),
+                AnalyticsEvent.GameStart(GameMode.CLASSIC, Level.A1, ClueLanguage.TR),
+                AnalyticsEvent.GameFinish(
+                    GameMode.CLASSIC,
+                    Level.A1,
+                    correct = 3,
+                    durationSeconds = 42,
+                    clueLanguage = ClueLanguage.TR,
+                ),
             ),
             analytics.events,
         )
@@ -832,6 +844,10 @@ class GameViewModelTest {
         val saved = assertNotNull(handle.get<String>(GameViewModel.KEY_GAME))
         assertEquals(ClueLanguage.EN, SavedGameCodec.decodeOrNull(saved)?.clueLanguage)
         assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN), cards.languagesRead)
+        assertEquals(
+            ClueLanguage.EN,
+            analytics.events.filterIsInstance<AnalyticsEvent.GameStart>().single().clueLanguage,
+        )
 
         // The player switches to Turkish; the saved English game still loads its English clues (ADR 0029).
         clueLanguages.current = ClueLanguage.TR
@@ -1089,7 +1105,13 @@ class GameViewModelTest {
             assertEquals("FORFEIT", result.reason)
             assertEquals(1, result.correct)
             assertEquals(
-                AnalyticsEvent.GameFinish(GameMode.CLASSIC, Level.A1, correct = 1, durationSeconds = 0),
+                AnalyticsEvent.GameFinish(
+                    GameMode.CLASSIC,
+                    Level.A1,
+                    correct = 1,
+                    durationSeconds = 0,
+                    clueLanguage = ClueLanguage.TR,
+                ),
                 analytics.events.last(),
             )
             assertEquals(2, result.wrong)

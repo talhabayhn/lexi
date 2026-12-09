@@ -5,9 +5,11 @@ import app.cash.turbine.test
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.platform.AppLinks
 import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.testing.FakeAnalyticsTracker
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
 import dev.talhabayhan.lexi.core.testing.FakeOnboardingRepository
 import dev.talhabayhan.lexi.core.testing.FakeSettingsRepository
@@ -32,6 +34,7 @@ class OnboardingViewModelTest {
     private val cards = FakeCardRepository()
     private val settings = FakeSettingsRepository()
     private val crashReporter = FakeCrashReporter()
+    private val clueLanguages = FakeClueLanguageRepository()
 
     @BeforeTest
     fun setUp() {
@@ -44,7 +47,7 @@ class OnboardingViewModelTest {
     }
 
     private fun viewModel(handle: SavedStateHandle = SavedStateHandle()) =
-        OnboardingViewModel(onboarding, cards, settings, analytics, crashReporter, handle)
+        OnboardingViewModel(onboarding, cards, settings, analytics, crashReporter, clueLanguages, handle)
 
     private fun levelChoice(handle: SavedStateHandle = SavedStateHandle()) = viewModel(handle).apply {
         repeat(3) { onIntent(OnboardingIntent.Next) }
@@ -144,7 +147,7 @@ class OnboardingViewModelTest {
             assertEquals(OnboardingEffect.NavigateToHome, awaitItem())
             assertTrue(onboarding.onboardingCompleted.first())
             assertEquals(Level.A1, onboarding.selectedLevel.first())
-            assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.OnboardingComplete), analytics.events)
+            assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.OnboardingComplete(ClueLanguage.TR)), analytics.events)
         }
     }
 
@@ -221,7 +224,7 @@ class OnboardingViewModelTest {
             assertTrue(onboarding.onboardingCompleted.first())
             assertEquals(Level.B2, onboarding.selectedLevel.first())
             assertEquals(Level.B2, vm.state.value.selectedLevel)
-            assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.OnboardingComplete), analytics.events)
+            assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.OnboardingComplete(ClueLanguage.TR)), analytics.events)
         }
     }
 
@@ -416,7 +419,7 @@ class OnboardingViewModelTest {
     @Test
     fun `first-run routing navigates to home when already completed`() = runTest {
         val completedRepo = FakeOnboardingRepository(initialCompleted = true)
-        val vm = OnboardingViewModel(completedRepo, cards, settings, analytics, crashReporter)
+        val vm = OnboardingViewModel(completedRepo, cards, settings, analytics, crashReporter, clueLanguages)
 
         vm.effects.test {
             assertEquals(OnboardingEffect.NavigateToHome, awaitItem())
@@ -426,7 +429,7 @@ class OnboardingViewModelTest {
     @Test
     fun `first-run routing does not navigate away when not completed`() = runTest {
         val freshRepo = FakeOnboardingRepository(initialCompleted = false)
-        val vm = OnboardingViewModel(freshRepo, cards, settings, analytics, crashReporter)
+        val vm = OnboardingViewModel(freshRepo, cards, settings, analytics, crashReporter, clueLanguages)
 
         assertFalse(freshRepo.onboardingCompleted.first())
         assertEquals(OnboardingStep.Step1, vm.state.value.currentStep)

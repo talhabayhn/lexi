@@ -1,7 +1,9 @@
 package dev.talhabayhan.lexi.telemetry
 
 import dev.talhabayhan.lexi.core.domain.game.JokerType
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
+import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsUserProperty
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -14,6 +16,12 @@ class IosTelemetryTest {
 
         override fun logEvent(name: String, params: Map<String, Any>) {
             events += name to params
+        }
+
+        val userProperties = mutableListOf<Pair<String, String>>()
+
+        override fun setUserProperty(name: String, value: String) {
+            userProperties += name to value
         }
 
         override fun setAnalyticsCollectionEnabled(enabled: Boolean) = Unit
@@ -34,6 +42,15 @@ class IosTelemetryTest {
         IosAnalyticsTracker(telemetry).track(AnalyticsEvent.JokerUsed(JokerType.LISTEN))
 
         assertEquals(listOf("joker_used" to mapOf<String, Any>("type" to "listen")), telemetry.events)
+    }
+
+    @Test
+    fun `user properties reach Swift with their name and value`() {
+        val telemetry = RecordingTelemetry()
+
+        IosAnalyticsTracker(telemetry).setUserProperty(AnalyticsUserProperty.ClueLang(ClueLanguage.EN))
+
+        assertEquals(listOf("clue_lang" to "en"), telemetry.userProperties)
     }
 
     @Test

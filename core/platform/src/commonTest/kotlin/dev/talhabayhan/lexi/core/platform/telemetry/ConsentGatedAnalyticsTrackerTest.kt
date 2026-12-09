@@ -1,8 +1,10 @@
 package dev.talhabayhan.lexi.core.platform.telemetry
 
 import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
+import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsUserProperty
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -18,9 +20,14 @@ class ConsentGatedAnalyticsTrackerTest {
     private class RecordingSink : AnalyticsSink {
         val events = mutableListOf<AnalyticsEvent>()
         val collection = mutableListOf<Boolean>()
+        val userProperties = mutableListOf<AnalyticsUserProperty>()
 
         override fun track(event: AnalyticsEvent) {
             events += event
+        }
+
+        override fun setUserProperty(property: AnalyticsUserProperty) {
+            userProperties += property
         }
 
         override fun setCollectionEnabled(enabled: Boolean) {
@@ -37,6 +44,11 @@ class ConsentGatedAnalyticsTrackerTest {
 
         fun set(consent: Boolean) {
             state.update { it.copy(analyticsConsent = consent) }
+            loadedState.value = state.value
+        }
+
+        fun change(transform: (Settings) -> Settings) {
+            state.update(transform)
             loadedState.value = state.value
         }
 
@@ -85,5 +97,35 @@ class ConsentGatedAnalyticsTrackerTest {
 
         assertTrue(sink.events.isEmpty())
         assertEquals(listOf(false), sink.collection)
+    }
+
+    @Test
+    fun `clue_lang is set with consent whenever a clue language is stored and never without consent`() {
+        val store = Store(consent = false)
+        tracker(store)
+
+        store.change { it.copy(clueLanguage = ClueLanguage.TR) }
+        assertTrue(sink.userProperties.isEmpty())
+
+        store.set(true)
+        store.change { it.copy(clueLanguage = ClueLanguage.EN) }
+
+        assertEquals(
+            listOf<AnalyticsUserProperty>(
+                AnalyticsUserProperty.ClueLang(ClueLanguage.TR),
+                AnalyticsUserProperty.ClueLang(ClueLanguage.EN),
+            ),
+            sink.userProperties,
+        )
+    }
+
+    @Test
+    fun `no clue_lang before a clue language is stored`() {
+        val store = Store(consent = true)
+        tracker(store)
+
+        store.change { it.copy(dailyGoalWheels = 2) }
+
+        assertTrue(sink.userProperties.isEmpty())
     }
 }

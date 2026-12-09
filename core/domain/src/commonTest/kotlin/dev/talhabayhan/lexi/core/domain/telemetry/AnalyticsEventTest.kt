@@ -3,6 +3,7 @@ package dev.talhabayhan.lexi.core.domain.telemetry
 import dev.talhabayhan.lexi.core.domain.game.GameMode
 import dev.talhabayhan.lexi.core.domain.game.JokerType
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -11,7 +12,12 @@ class AnalyticsEventTest {
     @Test
     fun `names and parameters match docs ANALYTICS`() {
         assertEquals("app_open", AnalyticsEvent.AppOpen.name)
-        assertEquals("onboarding_complete", AnalyticsEvent.OnboardingComplete.name)
+        assertEquals("onboarding_complete", AnalyticsEvent.OnboardingComplete(ClueLanguage.TR).name)
+        assertEquals(
+            mapOf<String, Any>("clue_lang" to "en"),
+            AnalyticsEvent.OnboardingComplete(ClueLanguage.EN).params,
+        )
+        assertEquals(emptyMap<String, Any>(), AnalyticsEvent.OnboardingComplete(null).params)
         assertEquals("share", AnalyticsEvent.Share(AnalyticsEvent.ShareType.RESULT).name)
         assertEquals(
             mapOf<String, Any>("type" to "invite"),
@@ -27,12 +33,18 @@ class AnalyticsEventTest {
             AnalyticsEvent.LevelTestComplete(Level.NAT).params,
         )
         assertEquals(
-            mapOf<String, Any>("mode" to "hardcore", "level" to "B1"),
-            AnalyticsEvent.GameStart(GameMode.HARDCORE, Level.B1).params,
+            mapOf<String, Any>("mode" to "hardcore", "level" to "B1", "clue_lang" to "en"),
+            AnalyticsEvent.GameStart(GameMode.HARDCORE, Level.B1, ClueLanguage.EN).params,
         )
         assertEquals(
-            mapOf<String, Any>("mode" to "daily", "level" to "A2", "correct" to 17L, "duration_s" to 95L),
-            AnalyticsEvent.GameFinish(GameMode.DAILY, Level.A2, correct = 17, durationSeconds = 95).params,
+            mapOf<String, Any>(
+                "mode" to "daily",
+                "level" to "A2",
+                "correct" to 17L,
+                "duration_s" to 95L,
+                "clue_lang" to "tr",
+            ),
+            AnalyticsEvent.GameFinish(GameMode.DAILY, Level.A2, 17, durationSeconds = 95, ClueLanguage.TR).params,
         )
         assertEquals(
             mapOf<String, Any>("type" to "remove_distractors"),
@@ -52,7 +64,7 @@ class AnalyticsEventTest {
 
     @Test
     fun `a negative duration is sent as zero`() {
-        val event = AnalyticsEvent.GameFinish(GameMode.CLASSIC, Level.A1, correct = 0, durationSeconds = -3)
+        val event = AnalyticsEvent.GameFinish(GameMode.CLASSIC, Level.A1, 0, durationSeconds = -3, ClueLanguage.TR)
         assertEquals(0L, event.params["duration_s"])
     }
 
@@ -60,10 +72,10 @@ class AnalyticsEventTest {
     fun `names and parameter keys fit Firebase limits`() {
         val events = listOf(
             AnalyticsEvent.AppOpen,
-            AnalyticsEvent.OnboardingComplete,
+            AnalyticsEvent.OnboardingComplete(ClueLanguage.TR),
             AnalyticsEvent.LevelTestComplete(Level.A1),
-            AnalyticsEvent.GameStart(GameMode.REVIEW, Level.C1),
-            AnalyticsEvent.GameFinish(GameMode.PRACTICE, Level.B2, correct = 1, durationSeconds = 1),
+            AnalyticsEvent.GameStart(GameMode.REVIEW, Level.C1, ClueLanguage.EN),
+            AnalyticsEvent.GameFinish(GameMode.PRACTICE, Level.B2, 1, durationSeconds = 1, ClueLanguage.EN),
             AnalyticsEvent.Share(AnalyticsEvent.ShareType.RESULT),
             AnalyticsEvent.Share(AnalyticsEvent.ShareType.INVITE),
             AnalyticsEvent.ReminderEnabled,
@@ -77,5 +89,13 @@ class AnalyticsEventTest {
                 assertTrue((value is String && value.length <= 100) || value is Long, "$key=$value")
             }
         }
+    }
+
+    @Test
+    fun `the clue_lang user property is the language code`() {
+        val property = AnalyticsUserProperty.ClueLang(ClueLanguage.EN)
+
+        assertEquals("clue_lang", property.name)
+        assertEquals("en", property.value)
     }
 }

@@ -22,6 +22,7 @@ import dev.talhabayhan.lexi.core.domain.model.CategoryId
 import dev.talhabayhan.lexi.core.domain.repository.JokerRepository
 import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
 import dev.talhabayhan.lexi.core.domain.session.FinishGame
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
@@ -353,7 +354,9 @@ internal class GameViewModel(
             dispatch(GameEvent.Start(timestampMs = appClock.nowMs()))
             val started = current.state
             if (started.status == GameStatus.PLAYING) {
-                analytics.track(AnalyticsEvent.GameStart(started.mode, started.level))
+                analytics.track(
+                    AnalyticsEvent.GameStart(started.mode, started.level, current.saved.clueLanguageOrLegacy),
+                )
                 // The Daily attempt counts from here (GAME_RULES.md §5).
                 if (started.mode == GameMode.DAILY) writeDaily("daily start not saved") { started(it) }
             }
@@ -526,9 +529,10 @@ internal class GameViewModel(
         quitConfirmation = false
         restartConfirmation = false
         syncTicker()
-        val final = checkNotNull(session).state
+        val current = checkNotNull(session)
+        val final = current.state
         publish(final)
-        if (track) trackFinish(final)
+        if (track) trackFinish(final, current.saved.clueLanguageOrLegacy)
         val category = sessionCategory()
         viewModelScope.launch {
             // The snapshot goes in the same non-cancellable step, also when the screen is closed meanwhile.
@@ -558,7 +562,7 @@ internal class GameViewModel(
     }
 
     /** Wall-clock duration like the recorded session's (`FinishGame`): start to now. */
-    private fun trackFinish(final: GameState) {
+    private fun trackFinish(final: GameState, clueLanguage: ClueLanguage) {
         val durationMs = final.startedAtMs?.let { appClock.nowMs() - it } ?: 0L
         analytics.track(
             AnalyticsEvent.GameFinish(
@@ -566,6 +570,7 @@ internal class GameViewModel(
                 level = final.level,
                 correct = final.summary?.correct ?: 0,
                 durationSeconds = durationMs / MS_PER_SECOND,
+                clueLanguage = clueLanguage,
             ),
         )
     }
