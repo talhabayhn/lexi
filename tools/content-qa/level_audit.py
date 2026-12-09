@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Level-consistency audit of content/cards (read-only; writes only the two report files).
 
-Usage (repo root): python3 tools/content-qa/level_audit.py
-Writes docs/content-review/LEVEL-AUDIT.md and docs/content-review/LEVEL-AUDIT.csv. Suggests only, applies nothing.
+Usage (repo root): python3 tools/content-qa/level_audit.py [--lang tr]
+Writes docs/content-review/LEVEL-AUDIT.md, LEVEL-AUDIT.csv and LEVEL-REVIEW-<A2|B1>.md. Suggests only, applies nothing.
+--lang picks the clue language shown in the review sheets (qa_clues.py); another language than tr writes
+LEVEL-AUDIT-<lang>.* and LEVEL-REVIEW-<level>-<lang>.md. The audit itself looks at answers only.
 
 The word lists below are reviewer judgement (no Oxford/Cambridge data was used or copied).
 """
+import argparse
 import csv
 from collections import Counter, defaultdict
 from pathlib import Path
+
+import qa_clues
 
 ROOT = Path(__file__).resolve().parents[2]
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "NAT"]
@@ -184,7 +189,7 @@ def esc(text):
     return text.replace("|", "/")
 
 
-def write_review_sheet(lvl, items):
+def write_review_sheet(lvl, items, lang):
     """Numbered, mobile-readable review sheet of the flagged cards of one level, grouped by reason."""
     groups = defaultdict(list)
     for c, reasons, action, exc in items:
@@ -208,14 +213,22 @@ def write_review_sheet(lvl, items):
             tags = f" ({c['rule']})" if c["rule"] == "CONTAINS" else ""
             why = "; ".join(r for r in reasons if not r.startswith("reviewer judgement"))
             table.append([n, f"**{c['answer'].lower()}** {c['letter']}{tags}<br>d{c['difficulty']} `{c['id']}`",
-                          f"{esc(c['clue_tr'])}<br>_{esc(c['example_en'])}_",
+                          f"{esc(c['clue'])}<br>_{esc(c['example_en'])}_",
                           f"**{action}**" + (f"<br>{esc(why)}" if why else "")])
         out += [md_table(["#", "Card", "Clue / example", "Suggest"], table), ""]
-    (ROOT / f"docs/content-review/LEVEL-REVIEW-{lvl}.md").write_text("\n".join(out), encoding="utf-8")
+    path = qa_clues.report_path(ROOT / f"docs/content-review/LEVEL-REVIEW-{lvl}.md", lang)
+    path.write_text("\n".join(out), encoding="utf-8")
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lang", default="tr", help="clue language shown in the review sheets (default tr)")
+    lang = ap.parse_args().lang
     cards = {lvl: load(lvl) for lvl in LEVELS}
+    for lvl in LEVELS:
+        clues = qa_clues.load(ROOT / "content/cards", lang, lvl)
+        for c in cards[lvl]:
+            c["clue"] = clues.get(c["id"], ("", ""))[0]
     md = ["# Level audit", "",
           "Read-only audit of `content/cards` (exam-pack-only cards excluded). Signals are simple and mechanical; "
           "lists marked *reviewer judgement* are my own knowledge, not Oxford/Cambridge data. Nothing was changed.", ""]
@@ -322,9 +335,9 @@ def main():
            "- So an easy-first selection needs a new difficulty rule in `pickFresh`/`preferStarts`; today d1..d3 cards "
            "of a letter are equally likely.", ""]
 
-    OUT_MD.write_text("\n".join(md), encoding="utf-8")
+    qa_clues.report_path(OUT_MD, lang).write_text("\n".join(md), encoding="utf-8")
 
-    with OUT_CSV.open("w", encoding="utf-8", newline="") as f:
+    with qa_clues.report_path(OUT_CSV, lang).open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["id", "level", "answer", "letter", "rule", "difficulty", "reason", "suggested_action"])
         for lvl in ("A1", "A2", "B1"):
@@ -332,7 +345,7 @@ def main():
                 w.writerow([c["id"], lvl, c["answer"], c["letter"], c["rule"], c["difficulty"],
                             "; ".join(reasons), action])
     for lvl in ("A2", "B1"):
-        write_review_sheet(lvl, flagged[lvl])
+        write_review_sheet(lvl, flagged[lvl], lang)
     n = {lvl: len(flagged[lvl]) for lvl in flagged}
     print("flagged", n, "| A1 d1 out:", out_d1, "| d1 STARTS out:", out_d1s, "| d<=2 out:", out_d2)
 
