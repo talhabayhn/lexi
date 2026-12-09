@@ -143,7 +143,7 @@ class HomeViewModelTest {
     private val de = ClueLanguage("de")
 
     @Test
-    fun `a stored clue language this build lacks opens the sheet, a choice stores it and closes the sheet`() =
+    fun `a stored clue language this build lacks opens the sheet and a choice stores it and closes the sheet`() =
         runHomeTest {
             settings.update { it.copy(clueLanguage = de) }
             val viewModel = unavailableViewModel(listOf(ClueLanguage.TR, ClueLanguage.EN))
@@ -192,7 +192,7 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun `with a single language there is no picker, the one left is stored at once`() = runHomeTest {
+    fun `with a single language there is no picker and the one left is stored at once`() = runHomeTest {
         settings.update { it.copy(clueLanguage = de) }
         val viewModel = unavailableViewModel(listOf(ClueLanguage.TR))
 

@@ -487,7 +487,7 @@ class OnboardingViewModelTest {
     }
 
     @Test
-    fun `a Turkish device sees Turkish selected and English, an English device only English`() = runTest {
+    fun `a Turkish device sees Turkish selected and English while an English device only English`() = runTest {
         twoLanguages()
 
         val turkish = viewModel().picker()
