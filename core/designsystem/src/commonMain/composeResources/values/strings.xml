@@ -45,4 +45,15 @@
     <string name="language_name_uk">Ukrainian</string>
     <string name="language_name_vi">Vietnamese</string>
     <string name="language_name_zh">Chinese</string>
+
+    <!-- Clue language picker (onboarding step 1, settings sheet, sheet over Home); %1$s = language name in the UI language -->
+    <string name="clue_lang_desc_same">Find each word from a short English definition.</string>
+    <string name="clue_lang_desc_other">Find each word from a %1$s clue.</string>
+    <string name="clue_preview_label">CLUE · NOUN</string>
+    <string name="clue_sheet_title">Clue language</string>
+    <string name="clue_sheet_close">Close</string>
+    <string name="clue_sheet_available">AVAILABLE LANGUAGES</string>
+    <string name="clue_sheet_note">Applies from your next wheel.</string>
+    <string name="clue_sheet_pack_note">The %1$s pack is played with %2$s clues.</string>
+    <string name="clue_lang_unavailable_note">Your clue language isn't in this version. Pick one to keep playing.</string>
 </resources>

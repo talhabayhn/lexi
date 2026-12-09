@@ -69,6 +69,17 @@ class ClueLanguageChoicesTest {
     }
 
     @Test
+    fun effective_isTheStoredLanguageWhenOffered_elseTheRelevantOne() {
+        val all = choices(listOf(tr, en, fr), relevant = listOf(tr, en))
+        assertEquals(fr, all.effective(fr))
+        assertEquals(tr, all.effective(null))
+        assertEquals(tr, all.effective(de))
+        // Nothing relevant on this device: the first one offered.
+        assertEquals(fr, choices(listOf(fr, tr), relevant = emptyList()).effective(null))
+        assertNull(choices(emptyList()).effective(null))
+    }
+
+    @Test
     fun packNote_onlyForAPackTiedToTheUiLanguage() {
         val lgs = ClueLanguagePack(mapOf("tr" to "LGS", "en" to "LGS English"), tr)
         val withPack = choices(listOf(tr, en)).copy(packs = listOf(lgs))

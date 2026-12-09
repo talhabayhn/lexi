@@ -23,18 +23,24 @@ public data class ClueLanguagePack(val titles: Map<String, String>, val language
 /**
  * Everything the clue language picker shows (onboarding step 1, the settings sheet, the sheet over Home).
  * [all] is in the sheet's order, [relevant] the onboarding cards' languages (device language, then the target), and
- * [packs] the offered packs tied to a single clue language.
+ * [packs] the offered packs tied to a single clue language. [target] is the answer language ("Learning"); [fallback]
+ * is what [resolveClueLanguage] picks when nothing is stored (device language, else target, else the first offered).
  */
 public data class ClueLanguageChoices(
     val all: List<ClueLanguageChoice>,
     val relevant: List<ClueLanguage>,
     val packs: List<ClueLanguagePack> = emptyList(),
+    val target: ClueLanguage = ClueLanguage.EN,
+    val fallback: ClueLanguage? = relevant.firstOrNull() ?: all.firstOrNull()?.language,
 ) {
     /**
      * The new picker UI needs a real choice: with fewer than two languages the screens keep the single-language
      * settings row and onboarding step 1 (release gating, no flag).
      */
     public val offersChoice: Boolean get() = all.size >= 2
+
+    /** The language in use: [stored] when it is offered, else [fallback] (the stored one may be missing from a build). */
+    public fun effective(stored: ClueLanguage?): ClueLanguage? = stored?.takeIf { choice(it) != null } ?: fallback
 
     /** The language's entry, or null when it is not offered. */
     public fun choice(language: ClueLanguage): ClueLanguageChoice? = all.firstOrNull { it.language == language }
@@ -96,6 +102,8 @@ public class LoadClueLanguageChoices(
             all = choices,
             relevant = relevantClueLanguages(available, device, target),
             packs = packs,
+            target = target,
+            fallback = resolveClueLanguage(stored = null, available, device, target),
         )
     }
 }

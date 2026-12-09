@@ -165,6 +165,14 @@ public class LexiTypography internal constructor(
     public val statValue28: TextStyle,
     /** 16 / 700, underlined: "Ana menüye dön" on the duel result (`20-duel-result`). */
     public val link16: TextStyle,
+    /** 20 / 800, line-height 1.2: the language name of a clue language card (`25-onboarding-clue-language`). */
+    public val optionName20: TextStyle,
+    /** 11 / 700, +0.14em: the label of a clue preview, "İPUCU · İSİM" (`25-onboarding-clue-language`). */
+    public val label11: TextStyle,
+    /** 17 / 800, line-height 1.15: the sample clue of a clue preview (`25-onboarding-clue-language`). */
+    public val clueSample17: TextStyle,
+    /** 13 / 500, line-height 1.45: the note under the clue language list (`26-settings-clue-language-sheet`). */
+    public val note13: TextStyle,
 )
 
 /** Static Jost instances shipped in `composeResources/font` (OFL, `files/licenses/jost-ofl.txt`). */
@@ -315,6 +323,10 @@ internal fun lexiTypography(jost: FontFamily): LexiTypography {
         statHero56 = style(56, extraBold, lineHeight = 0.9),
         statValue28 = style(28, extraBold, lineHeight = 1.0),
         link16 = style(16, FontWeight.Bold).copy(textDecoration = TextDecoration.Underline),
+        optionName20 = style(20, extraBold, lineHeight = 1.2),
+        label11 = style(11, FontWeight.Bold, letterSpacing = 0.14.em),
+        clueSample17 = style(17, extraBold, lineHeight = 1.15),
+        note13 = style(13, FontWeight.Medium, lineHeight = 1.45),
     )
 }
 

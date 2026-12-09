@@ -45,4 +45,15 @@
     <string name="language_name_uk">Ukraynaca</string>
     <string name="language_name_vi">Vietnamca</string>
     <string name="language_name_zh">Çince</string>
+
+    <!-- İpucu dili seçici (onboarding adım 1, ayarlar sayfası, Ana sayfa üstündeki sayfa); %1$s = arayüz dilinde dil adı -->
+    <string name="clue_lang_desc_same">Kelimeyi İngilizce tanımından bul.</string>
+    <string name="clue_lang_desc_other">Kelimeyi %1$s ipucundan bul.</string>
+    <string name="clue_preview_label">İPUCU · İSİM</string>
+    <string name="clue_sheet_title">İpucu dili</string>
+    <string name="clue_sheet_close">Kapat</string>
+    <string name="clue_sheet_available">MEVCUT DİLLER</string>
+    <string name="clue_sheet_note">Bir sonraki çarktan itibaren geçerli.</string>
+    <string name="clue_sheet_pack_note">%1$s paketi %2$s ipuçlarıyla oynanır.</string>
+    <string name="clue_lang_unavailable_note">İpucu dilin bu sürümde yok. Oynamaya devam etmek için bir dil seç.</string>
 </resources>
