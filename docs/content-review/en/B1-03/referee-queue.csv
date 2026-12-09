@@ -1,0 +1,8 @@
+id,reasons
+b1-bother,editor:fix
+b1-comment,editor:fix
+b1-communicate,editor:fix
+b1-hometown,solver:also_fits
+b1-innocent,editor:fix
+b1-motorway,editor:reject
+b1-wallpaper,editor:fix

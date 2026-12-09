@@ -1,3 +1,5 @@
 # One-off words the referee allows outside the defining vocabulary (docs/plans/PHASE3-PILOT-KIT.md §4). "word  # reason".
 # Core A1-A2 words belong in content/defining-core-en.txt, not here; this file keeps only single judgements
 # (a word above the card's level that no simpler wording can replace), each reviewed by the referee.
+string  # b1-guitarist: "six-string" is the only plain way to name the guitar without the leak; not an answer at any level
+cloth  # b1-velvet: everyday word for woven material; FABRIC/MATERIAL are B1 answers, so no simpler option
