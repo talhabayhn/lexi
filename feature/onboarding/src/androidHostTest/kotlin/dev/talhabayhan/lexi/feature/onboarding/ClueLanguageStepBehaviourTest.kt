@@ -1,5 +1,9 @@
 package dev.talhabayhan.lexi.feature.onboarding
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.AndroidComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
@@ -22,6 +26,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 /** Step 1's clue language cards: radio semantics, the labels screen readers get, and the intents. */
 @OptIn(ExperimentalTestApi::class)
@@ -146,5 +152,34 @@ class ClueLanguageStepBehaviourTest {
             listOf(OnboardingIntent.SelectClueLanguage(ClueLanguage("fr")), OnboardingIntent.CloseClueSheet),
             intents,
         )
+    }
+
+    @Test
+    fun `system back closes the open sheet first and then is left to the system`() = runComposeUiTest {
+        var state by mutableStateOf(
+            OnboardingUiState(clueStep = ClueStepState.Picker(choices, tr, sheetVisible = true)),
+        )
+        val intents = mutableListOf<OnboardingIntent>()
+        setContent {
+            LexiTheme(reducedMotion = true) {
+                val onIntent: (OnboardingIntent) -> Unit = {
+                    intents += it
+                    if (it == OnboardingIntent.CloseClueSheet) {
+                        state =
+                            state.copy(clueStep = (state.clueStep as ClueStepState.Picker).copy(sheetVisible = false))
+                    }
+                }
+                OnboardingBackHandling(state, onIntent)
+                OnboardingScreen(state, onIntent)
+            }
+        }
+        val dispatcher = (this as AndroidComposeUiTest<*>).activity!!.onBackPressedDispatcher
+
+        assertTrue(dispatcher.hasEnabledCallbacks())
+        runOnUiThread { dispatcher.onBackPressed() }
+        waitForIdle()
+
+        assertEquals(listOf<OnboardingIntent>(OnboardingIntent.CloseClueSheet), intents)
+        assertFalse(dispatcher.hasEnabledCallbacks())
     }
 }

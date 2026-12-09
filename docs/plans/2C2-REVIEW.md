@@ -20,6 +20,8 @@ M1 should be fixed (with a regression test) before the 2C-2 batch is called a re
 - **Fix:** Before `setOnboardingCompleted(true)` in `LevelTestResultViewModel.finish`, call a small shared domain step (e.g. `EnsureClueLanguageStored`): store `clueLanguages.current()` if `settings.clueLanguage == null`, and abort the finish on failure like `OnboardingViewModel` does. Alternative: make Step 1's Continue await the write and stay on the step if it fails. Add a regression test for the level-test path using the existing "fails on reversed order" delegating repository, and correct the comment.
 
 ### M2 · Medium: system back does not close the new clue sheets
+
+**Fixed:** system back closes the clue sheet first on onboarding, Home and Settings (`*BackHandling` composables, behaviour tests press back; commit "2C-2 M2").
 `feature/onboarding/src/commonMain/kotlin/dev/talhabayhan/lexi/feature/onboarding/OnboardingRoute.kt:73-77` (also `feature/home/.../HomeRoute`)
 
 - **Problem:** Nothing handles system back for the new clue sheets. The onboarding `NavigationBackHandler` is enabled only on `LevelTestIntro`. The project pattern is that back closes an open sheet first (`NotebookRoute.kt:53-58`, `CategoryPickerRoute.kt:87-91`).

@@ -11,6 +11,9 @@ import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import dev.talhabayhan.lexi.core.domain.model.Level
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.serialization.Serializable
@@ -114,9 +117,20 @@ internal fun HomeRoute(
             }
         }
     }
+    HomeBackHandling(state = state, onIntent = viewModel::onIntent)
     HomeScreen(
         state = state,
         onIntent = viewModel::onIntent,
         noticeVisible = lifecycleState.isAtLeast(Lifecycle.State.RESUMED),
+    )
+}
+
+/** System back closes the clue language sheet first (like its scrim); without a sheet it leaves the app as usual. */
+@Composable
+internal fun HomeBackHandling(state: HomeUiState, onIntent: (HomeIntent) -> Unit) {
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = state.unavailableClueLanguage != null,
+        onBackCompleted = { onIntent(HomeIntent.CloseClueSheet) },
     )
 }

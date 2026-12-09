@@ -11,6 +11,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import kotlinx.serialization.Serializable
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -63,5 +66,16 @@ internal fun SettingsRoute(
     }
     // Back from the system settings (or the OS dialog): the notification permission may have changed.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onIntent(SettingsIntent.RefreshNotificationPermission) }
+    SettingsBackHandling(state = state, onIntent = viewModel::onIntent)
     SettingsScreen(state = state, onIntent = viewModel::onIntent)
+}
+
+/** System back closes the clue language sheet first (like its scrim); without a sheet it leaves the screen as usual. */
+@Composable
+internal fun SettingsBackHandling(state: SettingsUiState, onIntent: (SettingsIntent) -> Unit) {
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = state.clueSheetVisible,
+        onBackCompleted = { onIntent(SettingsIntent.CloseClueSheet) },
+    )
 }

@@ -69,15 +69,24 @@ internal fun OnboardingRoute(
     // After the level test has fully covered the screen, so the step change is never seen on the way out.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onIntent(OnboardingIntent.ScreenStopped) }
 
-    // System back on the intro returns to the level choice, like its back button.
-    NavigationBackHandler(
-        state = rememberNavigationEventState(NavigationEventInfo.None),
-        isBackEnabled = state.currentStep == OnboardingStep.LevelTestIntro,
-        onBackCompleted = { viewModel.onIntent(OnboardingIntent.Back) },
-    )
+    OnboardingBackHandling(state = state, onIntent = viewModel::onIntent)
 
     OnboardingScreen(
         state = state,
         onIntent = viewModel::onIntent,
+    )
+}
+
+/**
+ * System back: on the level test intro it returns to the level choice, like its back button; with the clue language
+ * sheet open it closes the sheet first (the root destination would otherwise close the app).
+ */
+@Composable
+internal fun OnboardingBackHandling(state: OnboardingUiState, onIntent: (OnboardingIntent) -> Unit) {
+    val sheetOpen = (state.clueStep as? ClueStepState.Picker)?.sheetVisible == true
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = sheetOpen || state.currentStep == OnboardingStep.LevelTestIntro,
+        onBackCompleted = { onIntent(if (sheetOpen) OnboardingIntent.CloseClueSheet else OnboardingIntent.Back) },
     )
 }

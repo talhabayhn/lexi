@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.AndroidComposeUiTest
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
@@ -39,6 +40,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -433,5 +436,31 @@ class SettingsScreenBehaviourTest {
 
         onNodeWithText("Ses efektleri").assertDoesNotExist()
         headings().assertAny(hasText("Günlük hatırlatma"))
+    }
+
+    @Test
+    fun `system back closes the clue language sheet and without one it is left to the system`() = runComposeUiTest {
+        var state by mutableStateOf(
+            SettingsUiState(clueChoices = twoLanguages, storedClueLanguage = en, clueSheetVisible = true),
+        )
+        val intents = mutableListOf<SettingsIntent>()
+        setContent {
+            LexiTheme(reducedMotion = true) {
+                val onIntent: (SettingsIntent) -> Unit = {
+                    intents += it
+                    if (it == SettingsIntent.CloseClueSheet) state = state.copy(clueSheetVisible = false)
+                }
+                SettingsBackHandling(state, onIntent)
+                SettingsScreen(state, onIntent)
+            }
+        }
+        val dispatcher = (this as AndroidComposeUiTest<*>).activity!!.onBackPressedDispatcher
+
+        assertTrue(dispatcher.hasEnabledCallbacks())
+        runOnUiThread { dispatcher.onBackPressed() }
+        waitForIdle()
+
+        assertEquals(listOf<SettingsIntent>(SettingsIntent.CloseClueSheet), intents)
+        assertFalse(dispatcher.hasEnabledCallbacks())
     }
 }

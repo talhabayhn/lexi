@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.AndroidComposeUiTest
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
@@ -34,6 +35,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /** Every button of the video-flow Home sends its intent (the view model turns each into its effect). */
@@ -313,4 +315,29 @@ class HomeScreenBehaviourTest {
     fun `without an offer there is no sheet`() {
         clicking { onNodeWithText("İpucu dilin bu sürümde yok", substring = true).assertDoesNotExist() }
     }
+
+    @Test
+    fun `system back closes the unavailable language sheet and without one it is left to the system`() =
+        runComposeUiTest {
+            var state by mutableStateOf(clueOffer)
+            val intents = mutableListOf<HomeIntent>()
+            setContent {
+                LexiTheme(reducedMotion = true) {
+                    val onIntent: (HomeIntent) -> Unit = {
+                        intents += it
+                        if (it == HomeIntent.CloseClueSheet) state = state.copy(unavailableClueLanguage = null)
+                    }
+                    HomeBackHandling(state, onIntent)
+                    HomeScreen(state, onIntent)
+                }
+            }
+            val dispatcher = (this as AndroidComposeUiTest<*>).activity!!.onBackPressedDispatcher
+
+            assertTrue(dispatcher.hasEnabledCallbacks())
+            runOnUiThread { dispatcher.onBackPressed() }
+            waitForIdle()
+
+            assertEquals(listOf<HomeIntent>(HomeIntent.CloseClueSheet), intents)
+            assertFalse(dispatcher.hasEnabledCallbacks())
+        }
 }
