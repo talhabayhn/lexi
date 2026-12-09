@@ -46,6 +46,8 @@ M1 should be fixed (with a regression test) before the 2C-2 batch is called a re
 - **Fix:** Update titles before offering, or have the catch return early and let the reload own the titles, so `offerClueLanguage` does not race the outer update. Record both failures.
 
 ### L3 · Low: test coverage gaps
+
+**Fixed:** the level test path test came with M1; `skip while the content is still being read…` covers `clueRead.join()` (commit "2C-2 L3").
 `feature/onboarding/src/commonTest/.../OnboardingViewModelTest.kt`
 
 - No test for the level-test completion path (see M1).

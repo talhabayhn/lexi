@@ -6,6 +6,7 @@ import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.platform.AppLinks
 import dev.talhabayhan.lexi.core.domain.platform.DeviceLanguage
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.OnboardingRepository
 import dev.talhabayhan.lexi.core.domain.settings.AppLanguage
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
@@ -20,6 +21,7 @@ import dev.talhabayhan.lexi.core.testing.FakeExamPackRepository
 import dev.talhabayhan.lexi.core.testing.FakeOnboardingRepository
 import dev.talhabayhan.lexi.core.testing.FakeSettingsRepository
 import dev.talhabayhan.lexi.core.testing.testCard
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -65,6 +67,7 @@ class OnboardingViewModelTest {
     private fun viewModel(
         handle: SavedStateHandle = SavedStateHandle(),
         repository: OnboardingRepository = onboarding,
+        loadChoices: LoadClueLanguageChoices = choices(),
     ) = OnboardingViewModel(
         repository,
         cards,
@@ -72,7 +75,7 @@ class OnboardingViewModelTest {
         analytics,
         crashReporter,
         clueLanguages,
-        choices(),
+        loadChoices,
         EnsureClueLanguageStored(settings, clueLanguages),
         handle,
     )
@@ -511,6 +514,33 @@ class OnboardingViewModelTest {
             assertEquals(ClueLanguage.EN, settings.settings.value.clueLanguage)
             assertTrue(onboarding.onboardingCompleted.first())
         }
+
+    @Test
+    fun `skip while the content is still being read waits for it and stores the shown language first`() = runTest {
+        twoLanguages()
+        val gate = CompletableDeferred<Unit>()
+        val slow = object : ClueLanguageRepository by clueLanguages {
+            override suspend fun available(): List<ClueLanguage> {
+                gate.await()
+                return clueLanguages.available()
+            }
+        }
+        val vm = viewModel(
+            loadChoices = LoadClueLanguageChoices(slow, cards, FakeExamPackRepository(), DeviceLanguage { deviceTag }),
+        )
+        assertEquals(ClueStepState.Loading, vm.state.value.clueStep)
+
+        vm.onIntent(OnboardingIntent.Skip)
+
+        // Nothing is decided while the read is open: no language stored, onboarding not completed.
+        assertEquals(null, settings.settings.value.clueLanguage)
+        assertFalse(onboarding.onboardingCompleted.first())
+
+        gate.complete(Unit)
+
+        assertEquals(ClueLanguage.TR, settings.settings.value.clueLanguage)
+        assertTrue(onboarding.onboardingCompleted.first())
+    }
 
     @Test
     fun `finishing after a failed content read stops when the rule's language cannot be resolved`() = runTest {
