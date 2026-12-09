@@ -15,6 +15,7 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertSame
 
 class ContentRepositoriesTest {
@@ -62,7 +63,7 @@ class ContentRepositoriesTest {
 
         assertEquals(listOf("a1-apple", "a1-box", "a1-bread", "a1-six"), pool.map { it.id.value })
         assertEquals(setOf("fruit", "red"), pool.first().tags)
-        assertEquals("", pool.single { it.id.value == "a1-bread" }.exampleTranslation)
+        assertNull(pool.single { it.id.value == "a1-bread" }.exampleTranslation)
     }
 
     @Test

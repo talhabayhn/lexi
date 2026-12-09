@@ -12,8 +12,8 @@ public value class CardId(public val value: String)
 public enum class PartOfSpeech { NOUN, VERB, ADJ, ADV, PHRASE, IDIOM, PHRASAL }
 
 /**
- * One vocabulary card (`CONTENT.md` §2). [clue] and [exampleTranslation] are in the player's clue language
- * (Turkish in v1). Invariants that the engine relies on are checked here; full content validation is done by
+ * One vocabulary card (`CONTENT.md` §2). [clue] and [exampleTranslation] are in the clue language the card was read
+ * in (ADR 0029). Invariants that the engine relies on are checked here; full content validation is done by
  * `tools:content-compiler`.
  */
 @Serializable
@@ -30,7 +30,11 @@ public data class Card(
     val clue: String,
     /** English example sentence containing the answer (blanked by the Example joker). */
     val example: String,
-    val exampleTranslation: String,
+    /**
+     * [example] in the clue language; null when the content has none (never empty), e.g. English clues, where a
+     * translation of the English example makes no sense.
+     */
+    val exampleTranslation: String?,
     /** 1–5 within the level. */
     val difficulty: Int,
     val tags: Set<String> = emptySet(),

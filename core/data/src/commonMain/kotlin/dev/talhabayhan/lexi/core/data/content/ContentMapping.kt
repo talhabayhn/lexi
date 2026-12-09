@@ -39,7 +39,7 @@ internal fun cardOf(
         partOfSpeech = PartOfSpeech.valueOf(pos.uppercase()),
         clue = clue,
         example = exampleEn,
-        exampleTranslation = exampleTranslation.orEmpty(),
+        exampleTranslation = exampleTranslation?.takeIf { it.isNotBlank() },
         difficulty = difficulty.toInt(),
         tags = tags.split('|').filter { it.isNotEmpty() }.toSet(),
     )

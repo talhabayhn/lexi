@@ -76,3 +76,6 @@ columns of `categories.csv`. Pack texts: the `title_<lang>`/`description_<lang>`
 ## Order and gates
 2A → 2B → 2C, each: tests first, `./gradlew build` + `:androidApp:assembleDebug`, `verifyRoborazziAndroidHostTest`,
 `code-reviewer` APPROVE, push, CI green. Phase 3 content can start after 2A (the compiler accepts `clues/en/`).
+
+## Progress (2B)
+- 2.3 · c8185143 · clue language read per query, typed unavailable error, saved game keeps its language. Left: 2.4, 2.10, 2.12, 2.15, 2.17, docs.

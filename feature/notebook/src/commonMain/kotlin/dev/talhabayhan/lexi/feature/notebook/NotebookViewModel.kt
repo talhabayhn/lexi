@@ -183,7 +183,8 @@ internal class NotebookViewModel(
         return WordDetailUi(
             word = wordOf(entry, today),
             example = entry.card.example,
-            exampleTranslation = entry.card.exampleTranslation,
+            // The screen's conditional translation line comes in Phase 2C (task 2.4 UI); until then it is unchanged.
+            exampleTranslation = entry.card.exampleTranslation.orEmpty(),
             categoryNameTr = names?.first ?: entry.card.category.value,
             categoryNameEn = names?.second ?: entry.card.category.value,
             box = checkNotNull(entry.progress.box),
