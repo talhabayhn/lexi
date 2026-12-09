@@ -10,9 +10,16 @@ import dev.talhabayhan.lexi.core.domain.repository.ExamPackRepository
 /**
  * One language of the clue language picker (`docs/design/clue-language-notes.md`): its [sample] is the clue of
  * [ClueLanguageRepository.SAMPLE_CARD] in it, read from the content (null when the card has none), and [isTarget] says
- * the clue language is also the answer language ("find the word from an English definition").
+ * the clue language is also the answer language ("find the word from an English definition"). [sampleLetter] is the
+ * letter of that card, shown on the preview's chip (read from the card; [ClueLanguageRepository.SAMPLE_LETTER] when none
+ * was read).
  */
-public data class ClueLanguageChoice(val language: ClueLanguage, val sample: String?, val isTarget: Boolean)
+public data class ClueLanguageChoice(
+    val language: ClueLanguage,
+    val sample: String?,
+    val isTarget: Boolean,
+    val sampleLetter: Char = ClueLanguageRepository.SAMPLE_LETTER,
+)
 
 /** An exam pack that is played in exactly one clue language (e.g. LGS), for the sheet's pack note. */
 public data class ClueLanguagePack(val titles: Map<String, String>, val language: ClueLanguage) {
@@ -82,14 +89,12 @@ public class LoadClueLanguageChoices(
         // With one language there is nothing to choose and no preview: no content read at all.
         val offersChoice = available.size >= 2
         val choices = order.map { language ->
+            val sample = if (offersChoice) cards.cards(listOf(sampleId), language).firstOrNull() else null
             ClueLanguageChoice(
                 language = language,
-                sample = if (offersChoice) {
-                    cards.cards(listOf(sampleId), language).firstOrNull()?.clue?.takeIf { it.isNotBlank() }
-                } else {
-                    null
-                },
+                sample = sample?.clue?.takeIf { it.isNotBlank() },
                 isTarget = language == target,
+                sampleLetter = sample?.letter ?: ClueLanguageRepository.SAMPLE_LETTER,
             )
         }
         val packs = if (!offersChoice) {

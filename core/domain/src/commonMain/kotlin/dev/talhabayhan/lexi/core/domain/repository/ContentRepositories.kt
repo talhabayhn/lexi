@@ -93,6 +93,9 @@ public interface ClueLanguageRepository {
     public companion object {
         /** The card whose clue previews a language in the picker; every shipping language has it (compiler, 2.14). */
         public val SAMPLE_CARD: CardId = CardId("a1-kitchen")
+
+        /** The letter chip of the preview before a card is read: the first letter of the sample card's answer. */
+        public const val SAMPLE_LETTER: Char = 'K'
     }
 }
 

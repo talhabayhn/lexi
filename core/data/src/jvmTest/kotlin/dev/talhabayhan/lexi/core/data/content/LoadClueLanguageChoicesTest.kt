@@ -66,6 +66,36 @@ class LoadClueLanguageChoicesTest {
     }
 
     @Test
+    fun `the preview chip's letter is the wheel letter of the sample card`() = runTest(io) {
+        val other = TestDatabases(
+            io = io,
+            cards = listOf(
+                FixtureCard(
+                    "a1-kitchen",
+                    "KITCHEN",
+                    letter = 'I',
+                    rule = "CONTAINS",
+                    otherClues = mapOf("en" to ("the room where you cook food" to null)),
+                ),
+            ),
+            clueLanguages = mapOf("tr" to true, "en" to false),
+        )
+        val flags = FeatureFlags(devClueLanguages = true)
+        val deviceLanguage = DeviceLanguage { "tr-TR" }
+        val languages = ClueLanguageRepositoryImpl(other.databases, io, FakeSettingsRepository(), flags, deviceLanguage)
+        val loader = LoadClueLanguageChoices(
+            clueLanguages = languages,
+            cards = CardRepositoryImpl(other.databases, io, languages),
+            examPacks = ExamPackRepositoryImpl(other.databases, io, languages),
+            deviceLanguage = deviceLanguage,
+            flags = flags,
+        )
+
+        assertEquals(listOf('I', 'I'), loader().all.map { it.sampleLetter })
+        other.close()
+    }
+
+    @Test
     fun `a Turkish device sees Turkish then English cards, an English device the English one`() = runTest(io) {
         assertEquals(listOf(tr, en), load(device = "tr-TR")().relevant)
         assertEquals(listOf(en), load(device = "en-US")().relevant)

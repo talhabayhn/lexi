@@ -89,12 +89,12 @@ public object ClueLanguageDefaults {
 }
 
 /**
- * The sample card in a clue language (`CluePreview`): the letter chip "K", the label and the [clue] read from the
+ * The sample card in a clue language (`CluePreview`): the [letter] chip, the label and the [clue] read from the
  * content. [elevated] is the sheet's white variant (3dp border, 3dp shadow); the onboarding card holds the flat cream
  * one. Hidden from screen readers: the surrounding control already names the language.
  */
 @Composable
-public fun CluePreview(clue: String, modifier: Modifier = Modifier, elevated: Boolean = false) {
+public fun CluePreview(clue: String, letter: Char, modifier: Modifier = Modifier, elevated: Boolean = false) {
     val colors = LexiTheme.colors
     val dimens = LexiTheme.dimens
     Row(
@@ -117,7 +117,7 @@ public fun CluePreview(clue: String, modifier: Modifier = Modifier, elevated: Bo
             modifier = Modifier.size(ClueLanguageDefaults.PreviewChipSize).background(colors.ink),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text = "K", style = LexiTheme.typography.heading18, color = colors.cream)
+            Text(text = letter.toString(), style = LexiTheme.typography.heading18, color = colors.cream)
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(dimens.gap2)) {
             Text(text = stringResource(Res.string.clue_preview_label), style = LexiTheme.typography.label11)
@@ -168,7 +168,7 @@ public fun ClueLanguageOption(
                     Text(text = description, style = LexiTheme.typography.body14, color = colors.inkMuted)
                 }
             }
-            choice.sample?.let { CluePreview(clue = it) }
+            choice.sample?.let { CluePreview(clue = it, letter = choice.sampleLetter) }
         }
     }
     val border = BorderStroke(LexiTheme.borders.regular, colors.ink)
@@ -276,7 +276,9 @@ public fun ClueLanguageSheet(
         contentGap = ClueLanguageDefaults.SheetGap,
     ) {
         if (unavailableNote) UnavailableNote()
-        selected?.let(choices::choice)?.sample?.let { CluePreview(clue = it, elevated = true) }
+        selected?.let(choices::choice)?.let { choice ->
+            choice.sample?.let { CluePreview(clue = it, letter = choice.sampleLetter, elevated = true) }
+        }
         Column(verticalArrangement = Arrangement.spacedBy(LexiTheme.dimens.gap6)) {
             Text(
                 text = stringResource(Res.string.clue_sheet_available),

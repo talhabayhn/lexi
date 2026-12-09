@@ -60,11 +60,15 @@ M1 should be fixed (with a regression test) before the 2C-2 batch is called a re
 - **Fix:** Record the thresholds in `docs/design/clue-language-notes.md`, or move the geometry into designsystem tokens.
 
 ### N2 · Nit: two translated sentences concatenated in code
+
+**Fixed:** one resource `clue_sheet_note_pack` (TR + EN) replaces the concatenation; behaviour test in `SettingsScreenBehaviourTest` (commit "2C-2 N2").
 `core/designsystem/src/commonMain/kotlin/dev/talhabayhan/lexi/core/designsystem/component/ClueLanguagePicker.kt:316`
 
 - The sheet note is built as `"$note ${packNote}"`. **Fix:** one resource with placeholders.
 
 ### N3 · Nit: literal "K" chip tied to the sample card
+
+**Fixed:** the chip letter comes from the sample card (`ClueLanguageChoice.sampleLetter`, read by the loader); `SAMPLE_LETTER` documents the default (commit "2C-2 N3").
 `ClueLanguagePicker.kt:120`
 
 - **Fix:** Derive the letter from the sample card's answer, or document it next to `SAMPLE_CARD`.
