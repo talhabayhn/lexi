@@ -16,6 +16,7 @@ import dev.talhabayhan.lexi.core.domain.reminder.ReminderTextProvider
 import dev.talhabayhan.lexi.core.domain.reminder.RescheduleReminders
 import dev.talhabayhan.lexi.core.domain.reminder.ShouldShowReminderPrePrompt
 import dev.talhabayhan.lexi.core.domain.session.FinishGame
+import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.streak.GetStreakStatus
 import dev.talhabayhan.lexi.core.domain.time.AppClock
 import dev.talhabayhan.lexi.core.platform.feedback.LiveSettings
@@ -47,6 +48,15 @@ internal val appCoreModule: Module = module {
     factory { FinishGame(sessions = get(), progress = get(), clock = get(), config = get(), daily = get()) }
     factory { GrantDailyJokers(jokers = get(), streaks = get(), clock = get(), config = get()) }
     factory { GetDailyWheel(cards = get(), contentVersion = get(), daily = get(), clock = get()) }
+    factory {
+        LoadClueLanguageChoices(
+            clueLanguages = get(),
+            cards = get(),
+            examPacks = get(),
+            deviceLanguage = get(),
+            flags = get(),
+        )
+    }
     factory { DailyAttempt(daily = get(), clock = get()) }
     factory { GetStreakStatus(streaks = get(), clock = get()) }
     factory { GetDailyGoalProgress(sessions = get(), settings = get(), clock = get()) }

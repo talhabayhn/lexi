@@ -14,11 +14,15 @@ import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageUnavailableExceptio
 /**
  * In-memory [CardRepository] over level [cards] (no exam-pack-only cards); results are sorted by id. While [failing]
  * is true every read throws [IllegalStateException] (an unreadable content database). Clues don't depend on the
- * language; [languagesRead] records the language of each clue read (null = the current one).
+ * language unless [cluesByLanguage] has one for a card; [languagesRead] records the language of each clue read (null =
+ * the current one).
  */
 public class FakeCardRepository(cards: Collection<Card> = emptyList()) : CardRepository {
     /** Failure injection: every read throws while true. */
     public var failing: Boolean = false
+
+    /** Clues that differ per language: a read in the given language returns the text for that card id. */
+    public val cluesByLanguage: MutableMap<Pair<ClueLanguage, CardId>, String> = mutableMapOf()
 
     /** The `language` argument of every clue read ([wheelPool], [levelCards], [cards]), in order. */
     public val languagesRead: MutableList<ClueLanguage?> = mutableListOf()
@@ -46,7 +50,9 @@ public class FakeCardRepository(cards: Collection<Card> = emptyList()) : CardRep
         read().also { languagesRead += language }.let { cards }
 
     override suspend fun cards(ids: Collection<CardId>, language: ClueLanguage?): List<Card> =
-        read().also { languagesRead += language }.let { cards }.filter { it.id in ids }
+        read().also { languagesRead += language }.let { cards }.filter { it.id in ids }.map { card ->
+            cluesByLanguage[language to card.id]?.let { card.copy(clue = it) } ?: card
+        }
 
     override suspend fun contentIndex(): ContentIndex = read().let { cards }.let { all ->
         ContentIndex(

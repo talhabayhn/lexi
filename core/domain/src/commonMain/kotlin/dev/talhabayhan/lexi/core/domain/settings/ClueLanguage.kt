@@ -68,3 +68,30 @@ public fun resolveClueLanguage(
     val device = ClueLanguage.ofLocaleTagOrNull(deviceLanguageTag)
     return listOfNotNull(device, target).firstOrNull { it in available } ?: available.firstOrNull()
 }
+
+/**
+ * The clue languages onboarding offers as cards (`docs/design/clue-language-notes.md` §0): the device language
+ * ([deviceLanguageTag]) if it is in [available], then the [target] (answer) language if it is; duplicates collapse.
+ * Empty when neither is available (the picker then lists everything behind "choose another").
+ */
+public fun relevantClueLanguages(
+    available: List<ClueLanguage>,
+    deviceLanguageTag: String,
+    target: ClueLanguage,
+): List<ClueLanguage> = listOfNotNull(ClueLanguage.ofLocaleTagOrNull(deviceLanguageTag), target)
+    .filter { it in available }
+    .distinct()
+
+/**
+ * The order of the clue language sheet: the device language, the [target] language, then the rest alphabetically by
+ * endonym ([LanguageNames.endonymOrCode]); only languages in [available], each once.
+ */
+public fun clueLanguageSheetOrder(
+    available: List<ClueLanguage>,
+    deviceLanguageTag: String,
+    target: ClueLanguage,
+): List<ClueLanguage> {
+    val first = relevantClueLanguages(available, deviceLanguageTag, target)
+    val rest = available.distinct().filter { it !in first }.sortedBy { LanguageNames.endonymOrCode(it).lowercase() }
+    return first + rest
+}
