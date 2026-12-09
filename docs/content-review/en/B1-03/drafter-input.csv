@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b1-ability,B1,ABILITY,noun,A,STARTS,She has the ability to learn languages fast.,"bir şeyi yapabilme gücü, yetenek"
+b1-achievement,B1,ACHIEVEMENT,noun,A,STARTS,Finishing the marathon was a great achievement.,çabayla elde edilen büyük başarı
+b1-aggressive,B1,AGGRESSIVE,adj,A,STARTS,The dog became aggressive when it was afraid.,"saldırgan, kavgacı"
+b1-arrest,B1,ARREST,verb,A,STARTS,The police will arrest the thief.,"(polis) birini tutuklamak, gözaltına almak"
+b1-attention,B1,ATTENTION,noun,A,STARTS,Please pay attention to the teacher.,bir şeye verilen dikkat
+b1-benefit,B1,BENEFIT,noun,B,STARTS,Exercise has a clear benefit for your health.,bir şeyden sağlanan yarar
+b1-billion,B1,BILLION,noun,B,STARTS,The country has over a billion people.,"bin milyon sayısı, milyar"
+b1-blind,B1,BLIND,adj,B,STARTS,The blind man crossed the road with a stick.,gözleri görmeyen
+b1-bother,B1,BOTHER,verb,B,STARTS,Sorry to bother you so late.,rahatsız etmek veya zahmete girmek
+b1-obvious,B1,OBVIOUS,adj,B,CONTAINS,The answer is obvious.,"herkesin kolayca anlayabileceği, açık"
+b1-ceiling,B1,CEILING,noun,C,STARTS,There is a spider on the ceiling.,"bir odanın üst yüzeyi, tavan"
+b1-character,B1,CHARACTER,noun,C,STARTS,My favorite character in the film is the old man.,bir kitaptaki ya da filmdeki kişi; kişinin huyu
+b1-classic,B1,CLASSIC,adj,C,STARTS,This is a classic film from the 1950s.,"uzun yıllar sevilen, klasik"
+b1-comment,B1,COMMENT,noun,C,STARTS,Do you have any comment on this idea?,bir konuda söylenen kısa görüş
+b1-communicate,B1,COMMUNICATE,verb,C,STARTS,Babies communicate by crying.,bilgi ve düşünceleri başkalarıyla paylaşmak
+b1-courage,B1,COURAGE,noun,C,STARTS,It takes courage to speak in public.,korkuya rağmen harekete geçebilme gücü
+b1-damage,B1,DAMAGE,noun,D,STARTS,The storm caused a lot of damage.,bir şeye verilen zarar
+b1-deliver,B1,DELIVER,verb,D,STARTS,They deliver pizza to your door.,bir şeyi istenen yere ulaştırmak
+b1-determined,B1,DETERMINED,adj,D,STARTS,She is determined to win the race.,"kararlı, vazgeçmeyen"
+b1-dialogue,B1,DIALOGUE,noun,D,STARTS,Read the dialogue and answer the questions.,iki kişi arasındaki konuşma
+b1-disagree,B1,DISAGREE,verb,D,STARTS,I disagree with you on this point.,aynı fikirde olmamak
+b1-economy,B1,ECONOMY,noun,E,STARTS,The economy is growing slowly.,bir ülkenin üretim ve ticaret düzeni
+b1-endless,B1,ENDLESS,adj,E,STARTS,The desert seemed endless.,"hiç bitmeyen, sonsuz"
+b1-escape,B1,ESCAPE,verb,E,STARTS,Two prisoners tried to escape last night.,tutulduğu yerden kaçmak
+b1-evidence,B1,EVIDENCE,noun,E,STARTS,The police have no evidence yet.,bir şeyin doğruluğunu gösteren kanıt
+b1-facility,B1,FACILITY,noun,F,STARTS,The hotel has a sports facility.,bir hizmet için ayrılmış yer veya olanak
+b1-fascinating,B1,FASCINATING,adj,F,STARTS,The story of the old city is fascinating.,"çok ilgi çekici, büyüleyici"
+b1-frequent,B1,FREQUENT,adj,F,STARTS,Frequent rain spoiled our holiday.,sık sık olan
+b1-gather,B1,GATHER,verb,G,STARTS,People gather in the square every morning.,bir yerde toplanmak veya toplamak
+b1-geography,B1,GEOGRAPHY,noun,G,STARTS,Geography is my favourite subject.,"dağları, nehirleri ve ülkeleri öğreten ders"
+b1-grocery,B1,GROCERY,noun,G,STARTS,There is a small grocery on the corner.,"gıda ve ev ürünleri satan küçük dükkân, bakkal"
+b1-guitarist,B1,GUITARIST,noun,G,STARTS,The guitarist played a slow song.,gitar çalan müzisyen
+b1-hardly,B1,HARDLY,adv,H,STARTS,I could hardly hear him.,"neredeyse hiç, güçlükle"
+b1-hidden,B1,HIDDEN,adj,H,STARTS,The treasure was hidden in a cave.,"gizlenmiş, gözden saklı"
+b1-hike,B1,HIKE,noun,H,STARTS,We went on a long hike in the mountains.,doğada yapılan uzun yürüyüş
+b1-hometown,B1,HOMETOWN,noun,H,STARTS,I miss my hometown a lot.,insanın doğup büyüdüğü şehir
+b1-ideal,B1,IDEAL,adj,I,STARTS,This is an ideal place for a picnic.,"her yönden en uygun, mükemmel"
+b1-imagination,B1,IMAGINATION,noun,I,STARTS,Children have a great imagination.,olmayan şeyleri zihinde canlandırma gücü
+b1-innocent,B1,INNOCENT,adj,I,STARTS,The court said he was innocent.,suçsuz; saf
+b1-injection,B1,INJECTION,noun,J,CONTAINS,The nurse gave him an injection.,"iğneyle vücuda ilaç verme, iğne"
+b1-jealousy,B1,JEALOUSY,noun,J,STARTS,Jealousy can make you very unhappy.,başkasında olanı istemekten doğan kıskançlık
+b1-joyful,B1,JOYFUL,adj,J,STARTS,It was a joyful day for the whole family.,çok mutlu ve sevinçli
+b1-kayak,B1,KAYAK,noun,K,STARTS,He crossed the river in a kayak.,tek kişilik küçük kano teknesi
+b1-tackle,B1,TACKLE,verb,K,CONTAINS,We must tackle the problem today.,bir sorunla uğraşıp çözmeye çalışmak
+b1-tricky,B1,TRICKY,adj,K,CONTAINS,The last question was tricky.,"dikkat ve beceri isteyen, zor"
+b1-landlord,B1,LANDLORD,noun,L,STARTS,The landlord wants more rent.,"evini kiraya veren kişi, ev sahibi"
+b1-lecture,B1,LECTURE,noun,L,STARTS,The lecture lasted two hours.,üniversitede hocanın salonda anlattığı konferans dersi
+b1-lifestyle,B1,LIFESTYLE,noun,L,STARTS,A healthy lifestyle includes sport.,bir kişinin günlük yaşam tarzı
+b1-limit,B1,LIMIT,noun,L,STARTS,The speed limit here is fifty.,aşılmaması gereken sınır
+b1-missing,B1,MISSING,adj,M,STARTS,A page is missing from the book.,"olması gereken yerde bulunmayan, kayıp"
+b1-motorway,B1,MOTORWAY,noun,M,STARTS,The motorway was closed last night.,şehirler arası hızlı araç yolu
+b1-mystery,B1,MYSTERY,noun,M,STARTS,The disappearance remains a mystery.,açıklanamayan gizemli olay
+b1-needle,B1,NEEDLE,noun,N,STARTS,I need a needle and some thread.,dikiş dikmek için kullanılan ince metal uç
+b1-nostril,B1,NOSTRIL,noun,N,STARTS,Water went up my nostril.,burnun içindeki iki delikten biri
+b1-punish,B1,PUNISH,verb,N,CONTAINS,Parents should not punish children too hard.,yanlış yapan birine ceza vermek
+b1-translate,B1,TRANSLATE,verb,N,CONTAINS,Can you translate this letter for me?,bir metni başka dile çevirmek
+b1-oatmeal,B1,OATMEAL,noun,O,STARTS,He eats oatmeal for breakfast.,yulaf ezmesinden yapılan sıcak kahvaltı
+b1-opportunity,B1,OPPORTUNITY,noun,O,STARTS,This job is a great opportunity.,bir şeyi yapmak için uygun zaman
+b1-overtime,B1,OVERTIME,noun,O,STARTS,He works overtime every Friday.,normal mesai dışındaki fazla çalışma
+b1-period,B1,PERIOD,noun,P,STARTS,He lived abroad for a long period.,belirli bir zaman dilimi
+b1-permission,B1,PERMISSION,noun,P,STARTS,You need permission to park here.,bir şeyi yapmak için alınan izin
+b1-pollution,B1,POLLUTION,noun,P,STARTS,Air pollution is a problem in big cities.,"hava, su ve toprağın kirlenmesi"
+b1-pride,B1,PRIDE,noun,P,STARTS,He looked at his son with pride.,başarıdan duyulan gurur
+b1-properly,B1,PROPERLY,adv,P,STARTS,The machine is not working properly.,doğru ve uygun biçimde
+a2-cheque,B1,QUILT,noun,Q,STARTS,Grandma made this quilt by hand.,"battaniye gibi, dikişli yatak örtüsü"
+b1-conquer,B1,CONQUER,verb,Q,CONTAINS,The army wanted to conquer the city.,"bir ülkeyi savaşla ele geçirmek, fethetmek"
+b1-receipt,B1,RECEIPT,noun,R,STARTS,Keep the receipt in case you need to return it.,"alışverişte verilen ödeme belgesi, fiş"
+b1-recommend,B1,RECOMMEND,verb,R,STARTS,Can you recommend a good restaurant?,bir şeyin iyi olduğunu söyleyerek önermek
+b1-relief,B1,RELIEF,noun,R,STARTS,It was a relief to hear that she was safe.,kaygı geçince duyulan rahatlama
+b1-response,B1,RESPONSE,noun,R,STARTS,I am waiting for his response.,"bir talebe, habere ya da duruma gösterilen tepki"
+b1-scream,B1,SCREAM,verb,S,STARTS,The children scream on the roller coaster.,korku ya da acıyla çığlık atmak
+b1-shock,B1,SHOCK,noun,S,STARTS,The news came as a shock.,kötü bir haberin yarattığı ani sarsıntı
+b1-signature,B1,SIGNATURE,noun,S,STARTS,Please put your signature here.,bir kişinin kendi eliyle attığı imza
+b1-spread,B1,SPREAD,verb,S,STARTS,News can spread quickly online.,yayılmak veya bir şeyi yaymak
+b1-symbol,B1,SYMBOL,noun,S,STARTS,The dove is a symbol of peace.,bir fikri veya anlamı temsil eden simge
+b1-system,B1,SYSTEM,noun,S,STARTS,The school has a new computer system.,birbirine bağlı parçalardan oluşan düzen
+b1-target,B1,TARGET,noun,T,STARTS,Our target is fifty new customers.,ulaşılmak veya vurulmak istenen hedef
+b1-totally,B1,TOTALLY,adv,T,STARTS,I totally forgot about the meeting.,"tamamıyla, kesinlikle"
+b1-treat,B1,TREAT,verb,T,STARTS,Doctors treat patients every day.,bir hastayı tedavi etmek veya birine davranmak
+b1-tutor,B1,TUTOR,noun,T,STARTS,She has a tutor for math.,özel ders veren öğretmen
+b1-custard,B1,CUSTARD,noun,U,CONTAINS,The apple pie was served with warm custard.,"sütlü, yumurtalı sarı tatlı sos"
+b1-unclear,B1,UNCLEAR,adj,U,STARTS,The instructions are unclear.,"anlaşılmayan, açık olmayan"
+b1-unknown,B1,UNKNOWN,adj,U,STARTS,The reason is still unknown.,kimsenin tanımadığı ya da bilmediği
+b1-upper,B1,UPPER,adj,U,STARTS,The bedrooms are on the upper floor.,"iki şeyden üstte olanı, üst"
+b1-various,B1,VARIOUS,adj,V,STARTS,He worked in various countries.,farklı çeşitlerde olan
+b1-vary,B1,VARY,verb,V,STARTS,Prices vary from shop to shop.,zamanla veya yerden yere değişmek
+b1-velvet,B1,VELVET,noun,V,STARTS,She wore a red velvet dress.,"yumuşak, tüylü ve parlak lüks kumaş"
+b1-wallpaper,B1,WALLPAPER,noun,W,STARTS,Mom peeled the old wallpaper off the hallway wall.,odanın duvarına yapıştırılan desenli kâğıt
+b1-western,B1,WESTERN,adj,W,STARTS,They live in the western part of the city.,"batıda olan, batıya ait"
+b1-wildlife,B1,WILDLIFE,noun,W,STARTS,The park is full of wildlife.,doğadaki vahşi hayvanlar ve bitkiler
+b1-wrinkle,B1,WRINKLE,noun,W,STARTS,She has a small wrinkle near her eye.,yaşlanınca deride oluşan çizgi
+a2-tax,B1,TAX,noun,X,CONTAINS,We pay tax every year.,devlete ödenen vergi
+b1-exact,B1,EXACT,adj,X,CONTAINS,What is the exact time?,"tam doğru, ayrıntısına kadar doğru"
+b1-explosion,B1,EXPLOSION,noun,X,CONTAINS,There was a loud explosion near the building.,şiddetli bir patlama
+b1-export,B1,EXPORT,verb,X,CONTAINS,Turkey will export more fruit this year.,"malı yurt dışına satmak, ihraç etmek"
+b1-cemetery,B1,CEMETERY,noun,Y,CONTAINS,The old cemetery is next to the church.,ölülerin gömüldüğü yer
+b1-cowboy,B1,COWBOY,noun,Y,CONTAINS,The cowboy rode his horse across the field.,Amerikan Batı'sında at üstünde sığır güden kişi
+b1-youngster,B1,YOUNGSTER,noun,Y,STARTS,The youngster was happy to help.,"ufaklık, küçük çocuk"
+b1-amaze,B1,AMAZE,verb,Z,CONTAINS,Her skill will amaze you.,çok şaşırtmak
+b1-zodiac,B1,ZODIAC,noun,Z,STARTS,My sister reads about her zodiac sign every morning.,burçların oluşturduğu on iki işaretli sistem
