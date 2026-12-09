@@ -1,0 +1,13 @@
+id,flag,note
+b1-charge,SPELLING,"example_en uses 'euros'; a US-context example would use 'dollars'"
+b1-wage,SPELLING,"example_en uses UK 'shop' for a workplace; US usage is 'store'"
+b1-keeper,SPELLING,"example_en 'keeper' for a soccer goalie is UK usage; US says 'goalie' or 'goalkeeper'"
+b1-biography,SENSE,"example_en names a real person (Atatürk); content rules prefer no people"
+b1-distant,SENSE,"example_en ('distant relative') uses the family sense while clue_tr says 'far away'; clue covers both"
+b1-shame,SENSE,"example_en uses the 'pity' sense ('It is a shame that...'), not 'feeling bad about yourself'; clue follows the example"
+b1-massive,SENSE,"MAMMOTH (M, 7) also fits 'very large and heavy'; rare word, no simple clue word rules it out"
+b1-shortage,SENSE,"SCARCITY (S, 8) also fits; it is C1-level, no simple clue word rules it out"
+b1-expand,SENSE,"EXTEND (X at 2, 6) is the near rival; 'grow bigger' and 'opens new stores' favour EXPAND"
+b1-grab,SENSE,"GRIP (G, 4) is the near rival; 'suddenly and quickly' favours GRAB"
+b1-annoy,SENSE,"ANGER (A, 5) is the near rival; 'a little angry, often again and again' favours ANNOY"
+b1-handshake,HARD,"needs 'palm': 'hand' and 'shake' leak the answer, and 'fingers' or 'arm' would describe the greeting wrongly"

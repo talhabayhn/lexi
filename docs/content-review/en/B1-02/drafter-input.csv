@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b1-agreement,B1,AGREEMENT,noun,A,STARTS,They signed an agreement last week.,iki tarafın üzerinde anlaştığı karar
+b1-annoy,B1,ANNOY,verb,A,STARTS,His loud music began to annoy me.,birini sinirlendirmek veya rahatsız etmek
+b1-assignment,B1,ASSIGNMENT,noun,A,STARTS,The assignment is due on Monday.,öğrencilere verilen ödev veya görev
+b1-attend,B1,ATTEND,verb,A,STARTS,Over fifty people will attend the meeting.,bir toplantıya veya derse katılmak
+b1-audience,B1,AUDIENCE,noun,A,STARTS,The audience clapped for ten minutes.,konser veya oyunu izleyen seyirci topluluğu
+b1-absent,B1,ABSENT,adj,B,CONTAINS,Three students were absent today.,bulunması gereken yerde olmayan
+b1-bargain,B1,BARGAIN,noun,B,STARTS,This coat was a real bargain.,normal fiyatının çok altında alınan ürün
+b1-biography,B1,BIOGRAPHY,noun,B,STARTS,I am reading a biography of Atatürk.,bir kişinin hayatını anlatan kitap
+b1-blame,B1,BLAME,verb,B,STARTS,Don't blame me for the mistake.,kötü bir şeyin suçunu birine yüklemek
+b1-cabin,B1,CABIN,noun,B,CONTAINS,Our cabin on the ship was tiny.,gemi veya uçaktaki küçük oda; ormandaki küçük ev
+b1-candidate,B1,CANDIDATE,noun,C,STARTS,Each candidate must send a short letter.,bir iş veya seçim için aday olan kişi
+b1-charge,B1,CHARGE,verb,C,STARTS,The hotel will charge you fifty euros a night.,bir hizmet için belli bir ücret istemek
+b1-chest,B1,CHEST,noun,C,STARTS,He had a pain in his chest.,karın ile boyun arasındaki gövde bölümü
+b1-confidence,B1,CONFIDENCE,noun,C,STARTS,She speaks English with confidence.,kendine duyulan güven
+b1-contract,B1,CONTRACT,noun,C,STARTS,He signed a contract with the club.,iki tarafın imzaladığı yasal anlaşma
+b1-crime,B1,CRIME,noun,C,STARTS,Crime is a problem in big cities.,yasaya aykırı suç
+b1-decision,B1,DECISION,noun,D,STARTS,It was a difficult decision.,düşündükten sonra verilen karar
+b1-destroy,B1,DESTROY,verb,D,STARTS,A fire can destroy a whole forest.,tamamen yıkıp yok etmek
+b1-development,B1,DEVELOPMENT,noun,D,STARTS,The development of the town was very fast.,bir şeyin gelişme süreci
+b1-distant,B1,DISTANT,adj,D,STARTS,A distant relative came to the wedding.,uzakta bulunan
+b1-echo,B1,ECHO,noun,E,STARTS,We heard our echo in the cave.,dağda bağırınca duyulan geri dönen ses
+b1-entertainment,B1,ENTERTAINMENT,noun,E,STARTS,There is live entertainment every night.,insanları eğlendiren gösteri ve etkinlikler
+b1-entry,B1,ENTRY,noun,E,STARTS,Entry to the museum is free on Sundays.,bir yere girme hakkı veya izni
+b1-fear,B1,FEAR,noun,F,STARTS,She has a fear of heights.,tehlikeden doğan korku
+b1-fitness,B1,FITNESS,noun,F,STARTS,Swimming is good for your fitness.,vücudun sağlıklı ve güçlü olması
+b1-fuel,B1,FUEL,noun,F,STARTS,The car is out of fuel.,araçlara güç veren yakıt
+b1-gap,B1,GAP,noun,G,STARTS,There is a gap between the two buildings.,iki şey arasındaki boşluk
+b1-gardening,B1,GARDENING,noun,G,STARTS,Gardening is my father's hobby.,bahçede bitki yetiştirme işi
+b1-general,B1,GENERAL,adj,G,STARTS,We had a general talk about the project.,"belirli bir şeye değil çoğuna ait, genel"
+b1-grab,B1,GRAB,verb,G,STARTS,He will grab his coat and run out.,bir şeyi aniden tutup almak
+b1-handshake,B1,HANDSHAKE,noun,H,STARTS,His handshake was firm.,tanışırken iki kişinin birbirinin elini sıkması
+b1-happily,B1,HAPPILY,adv,H,STARTS,They lived happily in a small house.,mutlu bir şekilde
+b1-honeymoon,B1,HONEYMOON,noun,H,STARTS,They went to Italy on their honeymoon.,evlenen çiftin düğünden sonra çıktığı ilk tatil
+b1-hunt,B1,HUNT,verb,H,STARTS,Lions hunt at night.,hayvanları yemek için avlamak
+a2-ignore,B1,IGNORE,verb,I,STARTS,Do not ignore the red light.,bir şeye bilerek dikkat etmemek
+b1-impression,B1,IMPRESSION,noun,I,STARTS,He made a good impression at the interview.,"ilk görüşte oluşan fikir, izlenim"
+b1-inform,B1,INFORM,verb,I,STARTS,Please inform us of any changes.,birine bir konuda bilgi vermek
+b1-issue,B1,ISSUE,noun,I,STARTS,Traffic is an important issue.,tartışılan konu veya sorun
+b1-janitor,B1,JANITOR,noun,J,STARTS,The janitor opens the school at seven.,okulda ya da binada temizlik yapan görevli
+b1-juicy,B1,JUICY,adj,J,STARTS,This orange is very juicy.,"içinde bol su bulunan, sulu"
+b1-major,B1,MAJOR,adj,J,CONTAINS,Traffic is a major problem here.,"çok önemli, büyük"
+b1-keeper,B1,KEEPER,noun,K,STARTS,The keeper saved the last shot.,golde kaleyi koruyan oyuncu
+b1-kindness,B1,KINDNESS,noun,K,STARTS,Thank you for your kindness.,başkalarına nazik ve iyi davranma
+b1-risk,B1,RISK,noun,K,CONTAINS,Driving fast is a big risk.,"zarar görme ihtimali, tehlike"
+b1-laboratory,B1,LABORATORY,noun,L,STARTS,The laboratory is on the second floor.,bilimsel deney yapılan özel oda
+b1-legal,B1,LEGAL,adj,L,STARTS,It is legal to drive at eighteen.,yasalara uygun
+b1-leggings,B1,LEGGINGS,noun,L,STARTS,She wears leggings to the gym.,bacağa tam oturan esnek spor tayt
+b1-luxury,B1,LUXURY,noun,L,STARTS,They stayed in a hotel full of luxury.,"pahalı ve rahat yaşam, lüks"
+b1-massive,B1,MASSIVE,adj,M,STARTS,They built a massive bridge.,"büyük ve ağır, heybetli"
+b1-memory,B1,MEMORY,noun,M,STARTS,I have a good memory for faces.,hatırlama yetisi veya hatıra
+b1-mental,B1,MENTAL,adj,M,STARTS,Sleep is good for mental health.,akıl ve zihinle ilgili
+b1-military,B1,MILITARY,adj,M,STARTS,He did his military service last year.,orduyla ilgili
+b1-monitor,B1,MONITOR,noun,N,CONTAINS,My monitor is too small.,bilgisayar görüntüsünü gösteren ekran
+b1-nonsense,B1,NONSENSE,noun,N,STARTS,Don't talk nonsense.,"anlamsız, saçma söz"
+b1-notice,B1,NOTICE,verb,N,STARTS,Did you notice the new sign?,bir şeyi fark etmek
+b1-senior,B1,SENIOR,adj,N,CONTAINS,He is a senior manager in the bank.,yaşça ya da konumca üstte olan
+b1-oily,B1,OILY,adj,O,STARTS,I don't like oily food at night.,yağ içeren ya da yağ bulaşmış
+b1-optimist,B1,OPTIMIST,noun,O,STARTS,My brother is an optimist and never worries.,olayların iyi biteceğine inanan kişi (isim)
+b1-ordinary,B1,ORDINARY,adj,O,STARTS,It was an ordinary day at school.,"sıradan, özel olmayan"
+b1-overnight,B1,OVERNIGHT,adv,O,STARTS,We stayed overnight in a small hotel.,"bir geceyi geçirerek, gece boyunca"
+b1-personality,B1,PERSONALITY,noun,P,STARTS,She has a warm personality.,bir kişinin kendine özgü karakteri
+b1-poet,B1,POET,noun,P,STARTS,The poet read her work aloud.,şiir yazan kişi
+b1-profit,B1,PROFIT,noun,P,STARTS,The shop made a small profit.,satıştan elde edilen kazanç
+b1-progress,B1,PROGRESS,noun,P,STARTS,She is making good progress at school.,"sürekli ilerleme, gelişme"
+b1-equality,B1,EQUALITY,noun,Q,CONTAINS,Equality is important in a school.,"herkese aynı haklar verilmesi, eşitlik"
+b1-quotation,B1,QUOTATION,noun,Q,STARTS,The essay begins with a quotation.,bir kitaptan veya konuşmadan alınan söz
+b1-squint,B1,SQUINT,verb,Q,CONTAINS,I had to squint because the sun was so bright.,güneşte gözleri kısmak
+b1-rate,B1,RATE,noun,R,STARTS,The rate of people without jobs is falling.,bir şeyin ölçüsü veya oranı
+b1-recent,B1,RECENT,adj,R,STARTS,Have you seen his recent photos?,"çok önce olmayan, yakın zamandaki"
+b1-recycle,B1,RECYCLE,verb,R,STARTS,We recycle paper and glass at home.,kullanılmış maddeleri yeniden kullanıma kazandırmak
+b1-reward,B1,REWARD,noun,R,STARTS,The police offered a reward.,iyi bir iş için verilen ödül
+b1-shame,B1,SHAME,noun,S,STARTS,It is a shame that you cannot come.,utanç; yazık
+b1-shortage,B1,SHORTAGE,noun,S,STARTS,There is a shortage of water in summer.,"bir şeyin yetersiz kalması, kıtlık"
+b1-silence,B1,SILENCE,noun,S,STARTS,There was silence in the room.,"hiç ses olmaması, sessizlik"
+b1-solution,B1,SOLUTION,noun,S,STARTS,We need a solution to this problem.,bir sorunun çözümü
+b1-suitable,B1,SUITABLE,adj,S,STARTS,This film is not suitable for young children.,bir amaca veya kişiye uygun
+b1-survive,B1,SURVIVE,verb,S,STARTS,Few animals can survive in the desert.,tehlikeli durumdan sağ çıkmak
+b1-tailor,B1,TAILOR,noun,T,STARTS,The tailor made my suit.,ölçüyle kıyafet diken kişi
+b1-thrilled,B1,THRILLED,adj,T,STARTS,She was thrilled to get the job.,çok heyecanlı ve sevinçli
+b1-tickle,B1,TICKLE,verb,T,STARTS,Don't tickle me!,hafifçe dokunup güldürmek
+b1-typical,B1,TYPICAL,adj,T,STARTS,This is a typical Turkish breakfast.,"bir şeye özgü, beklenen özellikleri taşıyan"
+b1-bruise,B1,BRUISE,noun,U,CONTAINS,I got a bruise on my knee when I fell.,çarpınca deride oluşan mor leke
+b1-uncomfortable,B1,UNCOMFORTABLE,adj,U,STARTS,This chair is very uncomfortable.,"rahatsız hissettiren, rahat olmayan"
+b1-undo,B1,UNDO,verb,U,STARTS,Click this button to undo the last change.,yapılmış bir işlemi geri almak
+b1-universe,B1,UNIVERSE,noun,U,STARTS,Stars fill the universe.,bütün gök cisimlerini kapsayan evren
+b1-variety,B1,VARIETY,noun,V,STARTS,The market sells a variety of fruit.,"birçok farklı türün bulunması, çeşitlilik"
+b1-visible,B1,VISIBLE,adj,V,STARTS,The mountain is visible from my window.,gözle görülebilir
+b1-volume,B1,VOLUME,noun,V,STARTS,Please turn down the volume.,bir sesin yüksekliği; hacim
+b1-wage,B1,WAGE,noun,W,STARTS,The wage in this shop is low.,saat veya gün başına ödenen ücret
+b1-worksheet,B1,WORKSHEET,noun,W,STARTS,The teacher gave us a worksheet about verbs.,"öğretmenin dağıttığı, soruları yazılı kâğıt"
+b1-workshop,B1,WORKSHOP,noun,W,STARTS,He repairs bikes in his workshop.,bir şeyin yapıldığı atölye
+b1-worldwide,B1,WORLDWIDE,adv,W,STARTS,The song is popular worldwide.,dünyanın her yerinde
+b1-complex,B1,COMPLEX,adj,X,CONTAINS,The story has a complex plot.,"birçok parçası olan, karmaşık"
+b1-expand,B1,EXPAND,verb,X,CONTAINS,The company wants to expand abroad.,"büyüyüp yayılmak, genişlemek"
+b1-extreme,B1,EXTREME,adj,X,CONTAINS,They live in extreme heat.,"aşırı, son derece büyük ya da şiddetli"
+b1-daydream,B1,DAYDREAM,verb,Y,CONTAINS,I often daydream during long lessons.,dalıp gidip hoş hayaller kurmak
+b1-deny,B1,DENY,verb,Y,CONTAINS,He will deny everything.,doğru olduğunu kabul etmeyip yadsımak
+b1-yarn,B1,YARN,noun,Y,STARTS,She bought blue yarn to knit a scarf.,örgü örmek için kullanılan renkli yün ip
+b1-freezing,B1,FREEZING,adj,Z,CONTAINS,It is freezing outside today.,"çok soğuk, dondurucu"
+b1-zipper,B1,ZIPPER,noun,Z,STARTS,The zipper on my bag is broken.,giysilerde kullanılan fermuar
