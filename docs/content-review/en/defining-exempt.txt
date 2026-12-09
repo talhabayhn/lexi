@@ -1,0 +1,7 @@
+# Words the referee allows outside the defining vocabulary (docs/plans/PHASE3-PILOT-KIT.md §4). "word  # reason".
+# Only core A1-A2 words a beginner knows that our level lists lack; every line is reviewed by the referee.
+see  # core A1 verb; irregular base missing from the lists (b1-sight, a1-sky)
+area  # core A1-A2 noun (b1-suburb, b1-zone)
+part  # core A1 noun (b1-northern)
+way  # core A1 noun, "way of life" (b1-civilization)
+store  # core A1 noun in US English, the US word for "shop" (b1-voucher)
