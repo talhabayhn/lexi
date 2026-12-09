@@ -47,6 +47,7 @@ val gameModule: Module = module {
             getDailyWheel = get(),
             examPacks = get(),
             entitlements = get(),
+            clueLanguages = get(),
         )
     }
     single { GamePreparer(loader = get(), scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)) }

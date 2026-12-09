@@ -9,10 +9,16 @@ import dev.talhabayhan.lexi.core.domain.model.ExamPack
 import dev.talhabayhan.lexi.core.domain.model.ExamPackCard
 import dev.talhabayhan.lexi.core.domain.model.ExamPackId
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 
 /**
  * Cards of the bundled content (`ARCHITECTURE.md` §6). Content never changes while the app runs, so reads are
  * one-shot. Broken rows are skipped, never thrown (`ARCHITECTURE.md` §10).
+ *
+ * Clues come in the `language` given, or with null in [ClueLanguageRepository.current], read per call: a changed
+ * setting applies from the next read (the next wheel), and a saved game passes its own language. With null, a stored
+ * language this build doesn't offer throws `ClueLanguageUnavailableException` (no silent fallback, ADR 0029). A card
+ * without a clue in the language is not returned.
  */
 public interface CardRepository {
     /**
@@ -20,13 +26,17 @@ public interface CardRepository {
      * never included. `WheelGenerator.generate` gets the whole level ([CategoryId.MIXED]) even for a category wheel:
      * it filters by category itself and needs the level's other cards for the category fallback (`GAME_RULES.md` §1).
      */
-    public suspend fun wheelPool(level: Level, category: CategoryId = CategoryId.MIXED): List<Card>
+    public suspend fun wheelPool(
+        level: Level,
+        category: CategoryId = CategoryId.MIXED,
+        language: ClueLanguage? = null,
+    ): List<Card>
 
     /** Every level card (no exam-pack-only cards), e.g. the level-test pool. */
-    public suspend fun levelCards(): List<Card>
+    public suspend fun levelCards(language: ClueLanguage? = null): List<Card>
 
     /** Cards by id of any kind (notebook, review wheel, exam packs), sorted by id; unknown ids are skipped. */
-    public suspend fun cards(ids: Collection<CardId>): List<Card>
+    public suspend fun cards(ids: Collection<CardId>, language: ClueLanguage? = null): List<Card>
 
     /**
      * Level and letter of every level card plus the card count per level, read with one slim query (no clues) and
@@ -53,11 +63,36 @@ public interface ExamPackRepository {
     /** Packs in display order (empty when content.db was compiled without packs). */
     public suspend fun packs(): List<ExamPack>
 
-    /** Cards of [pack] by unit, then id; includes the pack's exam-pack-only cards. */
-    public suspend fun cards(pack: ExamPackId): List<ExamPackCard>
+    /**
+     * Cards of [pack] by unit, then id; includes the pack's exam-pack-only cards. Clues in [language] as in
+     * [CardRepository] (null = [ClueLanguageRepository.current]).
+     */
+    public suspend fun cards(pack: ExamPackId, language: ClueLanguage? = null): List<ExamPackCard>
 
     /** Ids of every card of [pack] (light: no clues), for its card count and the player's progress in it. */
     public suspend fun cardIds(pack: ExamPackId): List<CardId>
+}
+
+/** Clue languages of the bundled content (ADR 0029): which ones this build offers and which one reads use now. */
+public interface ClueLanguageRepository {
+    /**
+     * The clue languages this build offers, from content.db's `clue_language` table (a new language needs content
+     * only): every shipping language, plus in builds with `FeatureFlags.devClueLanguages` the dev languages that have
+     * the sample card's clue (the picker's preview). Shipping languages first, then by code.
+     */
+    public suspend fun available(): List<ClueLanguage>
+
+    /**
+     * The language clue reads use now: the stored one (`Settings.clueLanguage`). None stored ⇒ `resolveClueLanguage`
+     * over [available] (not stored). A stored language not in [available] throws `ClueLanguageUnavailableException`,
+     * never falls back.
+     */
+    public suspend fun current(): ClueLanguage
+
+    public companion object {
+        /** The card whose clue previews a language in the picker; every shipping language has it (compiler, 2.14). */
+        public val SAMPLE_CARD: CardId = CardId("a1-kitchen")
+    }
 }
 
 public interface ContentVersionRepository {

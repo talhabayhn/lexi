@@ -12,6 +12,7 @@ import dev.talhabayhan.lexi.core.domain.game.WheelGenerator
 import dev.talhabayhan.lexi.core.domain.model.CategoryId
 import dev.talhabayhan.lexi.core.domain.random.SeededRandom
 import dev.talhabayhan.lexi.core.domain.repository.CardRepository
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.EntitlementRepository
 import dev.talhabayhan.lexi.core.domain.repository.ExamPackRepository
 import dev.talhabayhan.lexi.core.domain.repository.JokerRepository
@@ -53,7 +54,8 @@ internal sealed interface Opened {
  * Opens a game for a [GameRoute], for the [GameViewModel] and the [GamePreparer]. The repositories do their database
  * work on their IO dispatcher; the CPU work (wheel generation, `GameEngine.newGame`, the restore replay, the first UI
  * mapping and the snapshot encoding) runs on [cpu], never on the main thread. One seed per new game, drawn exactly as
- * before, so the engine stays deterministic.
+ * before, so the engine stays deterministic. A new game reads every card in one clue language ([clueLanguages]'
+ * current one, kept in its snapshot); a restored game reads them in its own (ADR 0029).
  */
 internal class GameLoader(
     private val cards: CardRepository,
@@ -67,6 +69,7 @@ internal class GameLoader(
     private val getDailyWheel: GetDailyWheel? = null,
     private val examPacks: ExamPackRepository? = null,
     private val entitlements: EntitlementRepository? = null,
+    private val clueLanguages: ClueLanguageRepository? = null,
     private val cpu: CoroutineDispatcher = Dispatchers.Default,
 ) {
     /**
@@ -99,7 +102,7 @@ internal class GameLoader(
         if (savedGame == null) {
             newSession(route, engine)
         } else {
-            GameSession.restore(engine, savedGame, cards.cards(savedGame.cardIds))
+            GameSession.restore(engine, savedGame, cards.cards(savedGame.cardIds, savedGame.clueLanguageOrLegacy))
                 ?.let { ready(engine, it, restored = true) }
                 ?: Opened.Abandoned
         }
@@ -124,19 +127,21 @@ internal class GameLoader(
         val random = SeededRandom(seed).derive(WheelGenerator.SEED_PURPOSE)
         var level = route.gameLevel
         var dailyEpochDay: Long? = null
+        // Null only without the repository (tests): the card reads then use their own current language.
+        val language = clueLanguages?.current()
         val wheel = when {
             mode == GameMode.REVIEW -> {
                 // Review (GAME_RULES.md §1, §10): the due notebook cards of any level; the route's level is a placeholder.
                 val today = appClock.epochDay(appClock.nowMs())
                 val due = Srs.dueCards(progress.observeAll().first(), today)
-                val reviewWheel = WheelGenerator.review(cards.cards(due), random, config)
+                val reviewWheel = WheelGenerator.review(cards.cards(due, language), random, config)
                 level = reviewWheel.slots.firstNotNullOfOrNull { it.card?.level } ?: return Opened.Abandoned
                 reviewWheel
             }
 
             mode == GameMode.DAILY -> {
                 val dailyWheelLoader = getDailyWheel ?: return Opened.Failed
-                when (val dailyState = dailyWheelLoader(level)) {
+                when (val dailyState = dailyWheelLoader(level, language = language)) {
                     is DailyPlayState.Ready -> {
                         seed = dailyState.seed
                         dailyEpochDay = dailyState.epochDay
@@ -156,7 +161,7 @@ internal class GameLoader(
                 val hasPro = entitlements?.isPro?.first() ?: false
                 if (pack.isLocked(hasPro)) return Opened.Failed
                 val history = CardHistory(progress.lastSeenMs(), appClock.nowMs())
-                val pool = packs.cards(pack.id).map { it.card }.distinctBy { it.id }
+                val pool = packs.cards(pack.id, language).map { it.card }.distinctBy { it.id }
                 val packWheel = WheelGenerator.pack(pool, random, history, config)
                 level = packWheel.slots.firstNotNullOfOrNull { it.card?.level } ?: return Opened.NoCards
                 packWheel
@@ -172,7 +177,7 @@ internal class GameLoader(
                     // The whole level: a category wheel falls back to the level's other cards on a letter whose
                     // category cards were all seen recently, and a thin category fills its missing letters from them
                     // (GAME_RULES §1); generate() filters by category itself.
-                    pool = cards.wheelPool(level),
+                    pool = cards.wheelPool(level, language = language),
                     level = level,
                     category = category,
                     mode = mode,
@@ -188,7 +193,8 @@ internal class GameLoader(
         jokers.grantStartPack(config.jokerStartPack)
         val inventory = jokers.observeInventory().first()
         val initial = engine.newGame(seed = seed, mode = mode, level = level, wheel = wheel, jokers = inventory)
-        return ready(engine, GameSession.start(engine, initial), restored = false, dailyEpochDay = dailyEpochDay)
+        val session = GameSession.start(engine, initial, language)
+        return ready(engine, session, restored = false, dailyEpochDay = dailyEpochDay)
     }
 
     private fun ready(engine: GameEngine, session: GameSession, restored: Boolean, dailyEpochDay: Long? = null) =

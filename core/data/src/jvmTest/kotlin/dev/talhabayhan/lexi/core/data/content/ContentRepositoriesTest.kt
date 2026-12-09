@@ -9,6 +9,7 @@ import dev.talhabayhan.lexi.core.domain.model.ExamPackId
 import dev.talhabayhan.lexi.core.domain.model.LetterRule
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.model.PartOfSpeech
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlin.test.AfterTest
@@ -36,7 +37,7 @@ class ContentRepositoriesTest {
             FixturePack("yds", "YDS", sort = 1, cards = emptyMap()),
         ),
     )
-    private val cards = CardRepositoryImpl(db.databases, io)
+    private val cards = CardRepositoryImpl(db.databases, io, FakeClueLanguageRepository())
 
     @AfterTest
     fun close() = db.close()
@@ -144,7 +145,7 @@ class ContentRepositoriesTest {
 
     @Test
     fun `exam packs and their cards by unit`() = runTest(io) {
-        val packs = ExamPackRepositoryImpl(db.databases, io)
+        val packs = ExamPackRepositoryImpl(db.databases, io, FakeClueLanguageRepository())
 
         assertEquals(listOf("yds", "lgs"), packs.packs().map { it.id.value })
         val yds = packs.packs().first()
@@ -161,7 +162,7 @@ class ContentRepositoriesTest {
 
     @Test
     fun `exam pack card ids include pack-only cards and an unknown pack has none`() = runTest(io) {
-        val packs = ExamPackRepositoryImpl(db.databases, io)
+        val packs = ExamPackRepositoryImpl(db.databases, io, FakeClueLanguageRepository())
 
         assertEquals(listOf("a1-apple", "b1-exam"), packs.cardIds(ExamPackId("lgs")).map { it.value })
         assertEquals(emptyList(), packs.cardIds(ExamPackId("nope")))

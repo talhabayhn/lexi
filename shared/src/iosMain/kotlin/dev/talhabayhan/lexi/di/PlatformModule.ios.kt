@@ -81,7 +81,9 @@ internal actual fun rememberPlatformModule(): Module = remember {
         }
         single<CrashReporter> { IosCrashReporter(IosPlatformServices.services.telemetry) }
         // Never Pro until RevenueCat replaces this binding; debug binaries unlock Pro content for testing.
-        single { FeatureFlags(proEnabled = Platform.isDebugBinary) }
+        single {
+            FeatureFlags(proEnabled = Platform.isDebugBinary, devClueLanguages = Platform.isDebugBinary)
+        }
         single<EntitlementRepository> { StaticEntitlementRepository(isPro = Platform.isDebugBinary) }
     }
 }

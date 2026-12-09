@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import dev.talhabayhan.lexi.core.data.content.CardRepositoryImpl
 import dev.talhabayhan.lexi.core.data.content.CategoryRepositoryImpl
+import dev.talhabayhan.lexi.core.data.content.ClueLanguageRepositoryImpl
 import dev.talhabayhan.lexi.core.data.content.ContentVersionRepositoryImpl
 import dev.talhabayhan.lexi.core.data.content.ExamPackRepositoryImpl
 import dev.talhabayhan.lexi.core.data.db.DatabaseFiles
@@ -18,6 +19,7 @@ import dev.talhabayhan.lexi.core.data.user.SessionRepositoryImpl
 import dev.talhabayhan.lexi.core.data.user.StreakRepositoryImpl
 import dev.talhabayhan.lexi.core.domain.repository.CardRepository
 import dev.talhabayhan.lexi.core.domain.repository.CategoryRepository
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.ContentVersionRepository
 import dev.talhabayhan.lexi.core.domain.repository.DailyRepository
 import dev.talhabayhan.lexi.core.domain.repository.ExamPackRepository
@@ -42,15 +44,18 @@ public val IoDispatcher: Qualifier = named("io")
 
 /**
  * Repository implementations behind the domain interfaces (`ARCHITECTURE.md` §6). The app provides
- * `DatabaseFiles` (platform), `BundledContentDb` (resources) and `GameConfig`.
+ * `DatabaseFiles` (platform), `BundledContentDb` (resources), `GameConfig`, `FeatureFlags` and `DeviceLanguage`.
  */
 public val dataModule: Module = module {
     single<CoroutineDispatcher>(IoDispatcher) { Dispatchers.IO }
     single { Databases(bundled = get(), files = get(), io = get(IoDispatcher)) }
 
-    single<CardRepository> { CardRepositoryImpl(get(), get(IoDispatcher)) }
+    single<ClueLanguageRepository> {
+        ClueLanguageRepositoryImpl(get(), get(IoDispatcher), settings = get(), flags = get(), deviceLanguage = get())
+    }
+    single<CardRepository> { CardRepositoryImpl(get(), get(IoDispatcher), clueLanguages = get()) }
     single<CategoryRepository> { CategoryRepositoryImpl(get(), get(IoDispatcher)) }
-    single<ExamPackRepository> { ExamPackRepositoryImpl(get(), get(IoDispatcher)) }
+    single<ExamPackRepository> { ExamPackRepositoryImpl(get(), get(IoDispatcher), clueLanguages = get()) }
     single<ContentVersionRepository> { ContentVersionRepositoryImpl(get(), get(IoDispatcher)) }
 
     single<ProgressRepository> { ProgressRepositoryImpl(get(), get(IoDispatcher)) }

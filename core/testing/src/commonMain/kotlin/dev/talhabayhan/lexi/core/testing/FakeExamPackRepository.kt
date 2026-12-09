@@ -6,6 +6,7 @@ import dev.talhabayhan.lexi.core.domain.model.ExamPack
 import dev.talhabayhan.lexi.core.domain.model.ExamPackCard
 import dev.talhabayhan.lexi.core.domain.model.ExamPackId
 import dev.talhabayhan.lexi.core.domain.repository.ExamPackRepository
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 
 /**
  * In-memory [ExamPackRepository]: [packs] in display order and [cards] per pack id (unit order as given). While
@@ -23,7 +24,7 @@ public class FakeExamPackRepository(
         return packs
     }
 
-    override suspend fun cards(pack: ExamPackId): List<ExamPackCard> {
+    override suspend fun cards(pack: ExamPackId, language: ClueLanguage?): List<ExamPackCard> {
         check(!failing) { "injected exam pack read failure" }
         return cards[pack].orEmpty()
     }

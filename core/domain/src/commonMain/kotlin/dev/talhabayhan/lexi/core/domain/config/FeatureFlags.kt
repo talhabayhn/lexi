@@ -12,4 +12,9 @@ public data class FeatureFlags(
      * builds, off in release builds until purchases exist; enabling Pro later is flipping this one binding.
      */
     public val proEnabled: Boolean = false,
+    /**
+     * Clue languages marked `dev` in `content/meta.json` (coverage not complete yet) are offered too, if they have the
+     * sample card's clue (ADR 0029). On in debug builds, off in release builds: release offers shipping languages only.
+     */
+    public val devClueLanguages: Boolean = false,
 )

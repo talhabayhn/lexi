@@ -6,15 +6,21 @@ import dev.talhabayhan.lexi.core.domain.model.CategoryId
 import dev.talhabayhan.lexi.core.domain.model.ContentIndex
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.repository.CardRepository
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.ContentVersionRepository
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 
 /**
  * In-memory [CardRepository] over level [cards] (no exam-pack-only cards); results are sorted by id. While [failing]
- * is true every read throws [IllegalStateException] (an unreadable content database).
+ * is true every read throws [IllegalStateException] (an unreadable content database). Clues don't depend on the
+ * language; [languagesRead] records the language of each clue read (null = the current one).
  */
 public class FakeCardRepository(cards: Collection<Card> = emptyList()) : CardRepository {
     /** Failure injection: every read throws while true. */
     public var failing: Boolean = false
+
+    /** The `language` argument of every clue read ([wheelPool], [levelCards], [cards]), in order. */
+    public val languagesRead: MutableList<ClueLanguage?> = mutableListOf()
 
     /** Number of reads, failed ones included. */
     public var reads: Int = 0
@@ -31,12 +37,15 @@ public class FakeCardRepository(cards: Collection<Card> = emptyList()) : CardRep
         check(!failing) { "injected content read failure" }
     }
 
-    override suspend fun wheelPool(level: Level, category: CategoryId): List<Card> =
-        read().let { cards }.filter { it.level == level && (category == CategoryId.MIXED || it.category == category) }
+    override suspend fun wheelPool(level: Level, category: CategoryId, language: ClueLanguage?): List<Card> =
+        read().also { languagesRead += language }.let { cards }
+            .filter { it.level == level && (category == CategoryId.MIXED || it.category == category) }
 
-    override suspend fun levelCards(): List<Card> = read().let { cards }
+    override suspend fun levelCards(language: ClueLanguage?): List<Card> =
+        read().also { languagesRead += language }.let { cards }
 
-    override suspend fun cards(ids: Collection<CardId>): List<Card> = read().let { cards }.filter { it.id in ids }
+    override suspend fun cards(ids: Collection<CardId>, language: ClueLanguage?): List<Card> =
+        read().also { languagesRead += language }.let { cards }.filter { it.id in ids }
 
     override suspend fun contentIndex(): ContentIndex = read().let { cards }.let { all ->
         ContentIndex(
@@ -50,6 +59,16 @@ public class FakeCardRepository(cards: Collection<Card> = emptyList()) : CardRep
 
     override suspend fun categoryOfCards(level: Level): Map<CardId, CategoryId> =
         read().let { cards }.filter { it.level == level }.associate { it.id to it.category }
+}
+
+/** [ClueLanguageRepository] with fixed [available] languages and a [current] one (TR by default). */
+public class FakeClueLanguageRepository(
+    public var current: ClueLanguage = ClueLanguage.TR,
+    public var available: List<ClueLanguage> = listOf(current),
+) : ClueLanguageRepository {
+    override suspend fun available(): List<ClueLanguage> = available
+
+    override suspend fun current(): ClueLanguage = current
 }
 
 public class FakeContentVersionRepository(public var version: Long = 1L) : ContentVersionRepository {

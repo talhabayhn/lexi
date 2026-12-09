@@ -22,6 +22,7 @@ import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.srs.CardOutcome
 import dev.talhabayhan.lexi.core.domain.srs.Srs
 import dev.talhabayhan.lexi.core.domain.stats.Stats
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -52,7 +53,7 @@ class RepositoryScenariosTest {
     @Test
     fun `a wheel from the content DB has 26 playable slots and never an exam-pack card`() = runTest(io) {
         val db = TestDatabases(io, cards = fullA1)
-        val pool = CardRepositoryImpl(db.databases, io).wheelPool(Level.A1)
+        val pool = CardRepositoryImpl(db.databases, io, FakeClueLanguageRepository()).wheelPool(Level.A1)
 
         val wheel = WheelGenerator.generate(
             pool = pool,
@@ -85,7 +86,7 @@ class RepositoryScenariosTest {
         val lastSeen = progress.lastSeenMs()
         val recentlySeen = WheelGenerator.recentlySeen(lastSeen, now, config)
         val wheel = WheelGenerator.generate(
-            pool = CardRepositoryImpl(db.databases, io).wheelPool(Level.A1),
+            pool = CardRepositoryImpl(db.databases, io, FakeClueLanguageRepository()).wheelPool(Level.A1),
             level = Level.A1,
             category = CategoryId.MIXED,
             mode = GameMode.CLASSIC,
@@ -152,7 +153,7 @@ class RepositoryScenariosTest {
             userDriver = before.userDriver,
         )
         val progress = ProgressRepositoryImpl(after.databases, io).observeAll().first()
-        val cards = CardRepositoryImpl(after.databases, io)
+        val cards = CardRepositoryImpl(after.databases, io, FakeClueLanguageRepository())
         val index = cards.contentIndex()
 
         assertEquals(listOf(moved), progress.map { it.cardId })

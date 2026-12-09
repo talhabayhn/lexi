@@ -24,6 +24,8 @@ object ContentFixture {
         val difficulty: Int = 1,
         val tags: String = "",
         val packOnly: Boolean = false,
+        /** Clues in other languages: language code to (clue, example translation). */
+        val otherClues: Map<String, Pair<String, String?>> = emptyMap(),
     )
 
     data class FixturePack(val id: String, val name: String, val sort: Int, val cards: Map<String, String?>)
@@ -35,12 +37,16 @@ object ContentFixture {
         listOf("travel", "Seyahat", "Travel", "B1", 3, 1),
     )
 
-    /** Writes a complete content.db into [driver]. */
+    /** Only Turkish, shipping: the content of every release so far. */
+    val TR_ONLY: Map<String, Boolean> = mapOf("tr" to true)
+
+    /** Writes a complete content.db into [driver]; [clueLanguages] are the `clue_language` rows (code to shipping). */
     fun write(
         driver: SqlDriver,
         contentVersion: Int,
         cards: List<FixtureCard>,
         packs: List<FixturePack> = emptyList(),
+        clueLanguages: Map<String, Boolean> = TR_ONLY,
     ) {
         ContentDatabase.Schema.create(driver)
         driver.execute(null, "PRAGMA user_version = ${ContentDatabase.Schema.version}", 0)
@@ -51,7 +57,9 @@ object ContentFixture {
             driver.insert("INSERT INTO category_name VALUES (?, ?, ?)", row[0], "tr", row[1])
             driver.insert("INSERT INTO category_name VALUES (?, ?, ?)", row[0], "en", row[2])
         }
-        driver.insert("INSERT INTO clue_language VALUES (?, ?)", "tr", 1)
+        clueLanguages.forEach { (lang, shipping) ->
+            driver.insert("INSERT INTO clue_language VALUES (?, ?)", lang, if (shipping) 1 else 0)
+        }
         cards.forEach {
             driver.insert(
                 "INSERT INTO card VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -59,6 +67,9 @@ object ContentFixture {
                 it.difficulty, it.tags, if (it.packOnly) 1 else 0,
             )
             driver.insert("INSERT INTO clue VALUES (?, ?, ?, ?)", it.id, "tr", it.clue, it.exampleTr)
+            it.otherClues.forEach { (lang, clue) ->
+                driver.insert("INSERT INTO clue VALUES (?, ?, ?, ?)", it.id, lang, clue.first, clue.second)
+            }
         }
         packs.forEach { pack ->
             driver.insert(
@@ -92,8 +103,14 @@ object ContentFixture {
     }
 
     /** In-memory content DB. */
-    fun inMemory(contentVersion: Int, cards: List<FixtureCard>, packs: List<FixturePack> = emptyList()): SqlDriver =
-        JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY).also { write(it, contentVersion, cards, packs) }
+    fun inMemory(
+        contentVersion: Int,
+        cards: List<FixtureCard>,
+        packs: List<FixturePack> = emptyList(),
+        clueLanguages: Map<String, Boolean> = TR_ONLY,
+    ): SqlDriver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY).also {
+        write(it, contentVersion, cards, packs, clueLanguages)
+    }
 
     private fun SqlDriver.insert(sql: String, vararg values: Any?) {
         execute(null, sql, values.size) {

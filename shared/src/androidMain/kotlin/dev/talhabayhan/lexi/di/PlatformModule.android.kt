@@ -96,10 +96,11 @@ internal fun androidPlatformModule(context: Context): Module = module {
         )
     }
     single<CrashReporter> { FirebaseCrashReporter() }
-    // Pro UI (Settings card, Pro exam packs) is shown in debug builds only; independent of debugUnlockPro.
+    // Pro UI (Settings card, Pro exam packs) and dev clue languages (ADR 0029) are on in debug builds only;
+    // independent of debugUnlockPro.
     single {
         val debuggable = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
-        FeatureFlags(proEnabled = debuggable)
+        FeatureFlags(proEnabled = debuggable, devClueLanguages = debuggable)
     }
     // Never Pro until RevenueCat replaces this binding; debug builds unlock Pro content unless built with
     // -Plexi.debugUnlockPro=false (manifest flag, see androidApp/build.gradle.kts).

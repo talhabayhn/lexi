@@ -34,7 +34,12 @@ public data class Settings(
     /** "Hatırlatmada kelime göster": daily/review reminders teach a notebook or answered word ("kitchen — mutfak"). */
     val reminderShowWord: Boolean = true,
     val appLanguage: AppLanguage = AppLanguage.SYSTEM,
-    val clueLanguage: ClueLanguage = ClueLanguage.TR,
+    /**
+     * The chosen clue language; null = none stored yet (a new install before the onboarding stores one). An install
+     * from before 1.2 that finished the onboarding reads as [ClueLanguage.TR] (`SettingsRepository`). Reads use
+     * `ClueLanguageRepository.current`, which applies the relevant-language rule while this is null.
+     */
+    val clueLanguage: ClueLanguage? = null,
     val accent: Accent = Accent.US,
     /** Opt-in to anonymous usage statistics (Firebase Analytics, KVKK); off until the player agrees. */
     val analyticsConsent: Boolean = false,
@@ -105,9 +110,6 @@ public enum class AppLanguage(public val localeTag: String?) {
 }
 
 public typealias UiLanguage = AppLanguage
-
-/** Language of clues and example translations; Turkish only in v1 (`PRODUCT.md`: Spanish later). */
-public enum class ClueLanguage(public val code: String) { TR("tr"), }
 
 /** English pronunciation used by the Listen joker and TTS. */
 public enum class Accent { US, UK }

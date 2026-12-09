@@ -14,6 +14,7 @@ import dev.talhabayhan.lexi.core.domain.model.ExamPackId
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.repository.CardRepository
 import dev.talhabayhan.lexi.core.domain.repository.CategoryRepository
+import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.ContentVersionRepository
 import dev.talhabayhan.lexi.core.domain.repository.ExamPackRepository
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
@@ -29,40 +30,54 @@ internal abstract class ContentReader(private val databases: Databases, private 
 }
 
 /**
- * Level/category queries filter `pack_only = 0` (`CONTENT.md` §1). Clues are read in [clueLanguage] (Turkish in
- * v1). Broken rows are skipped and passed to [onBrokenCard] (crash reporting is wired in M7).
+ * Level/category queries filter `pack_only = 0` (`CONTENT.md` §1). Clues are read in the given language, else in
+ * [ClueLanguageRepository.current] per call (ADR 0029). Broken rows are skipped and passed to [onBrokenCard] (crash
+ * reporting is wired in M7).
  */
 internal class CardRepositoryImpl(
     databases: Databases,
     io: CoroutineDispatcher,
-    private val clueLanguage: ClueLanguage = ClueLanguage.TR,
+    private val clueLanguages: ClueLanguageRepository,
     private val onBrokenCard: (Throwable) -> Unit = {},
 ) : ContentReader(databases, io),
     CardRepository {
-    private val lang get() = clueLanguage.code
     private val indexLock = Mutex()
     private var index: ContentIndex? = null
     private val levelCardsLock = Mutex()
-    private var cachedLevelCards: List<Card>? = null
 
-    override suspend fun wheelPool(level: Level, category: CategoryId): List<Card> = read {
-        if (category == CategoryId.MIXED) {
-            levelCards(lang, level.name, ::cardRow).executeAsList()
-        } else {
-            levelCategoryCards(lang, level.name, category.value, ::cardRow).executeAsList()
-        }.valid()
+    /** The last language's level cards; keyed by language, so a changed setting never serves the old clues. */
+    private var cachedLevelCards: Pair<ClueLanguage, List<Card>>? = null
+
+    private suspend fun ClueLanguage?.orCurrent(): ClueLanguage = this ?: clueLanguages.current()
+
+    override suspend fun wheelPool(level: Level, category: CategoryId, language: ClueLanguage?): List<Card> {
+        val lang = language.orCurrent().code
+        return read {
+            if (category == CategoryId.MIXED) {
+                levelCards(lang, level.name, ::cardRow).executeAsList()
+            } else {
+                levelCategoryCards(lang, level.name, category.value, ::cardRow).executeAsList()
+            }.valid()
+        }
     }
 
     // Read once and kept like the index: the Daily and the level test (warmed up by its intro) share the list.
-    override suspend fun levelCards(): List<Card> = levelCardsLock.withLock {
-        cachedLevelCards
-            ?: read { allLevelCards(lang, ::cardRow).executeAsList().valid() }.also { cachedLevelCards = it }
+    override suspend fun levelCards(language: ClueLanguage?): List<Card> {
+        val lang = language.orCurrent()
+        return levelCardsLock.withLock {
+            cachedLevelCards?.takeIf { it.first == lang }?.second
+                ?: read { allLevelCards(lang.code, ::cardRow).executeAsList().valid() }
+                    .also { cachedLevelCards = lang to it }
+        }
     }
 
-    override suspend fun cards(ids: Collection<CardId>): List<Card> = read {
-        ids.map { it.value }.distinct().chunked(MAX_SQL_VARIABLES).flatMap { chunk ->
-            cardsById(lang, chunk, ::cardRow).executeAsList()
-        }.valid().sortedBy { it.id.value }
+    override suspend fun cards(ids: Collection<CardId>, language: ClueLanguage?): List<Card> {
+        val lang = language.orCurrent().code
+        return read {
+            ids.map { it.value }.distinct().chunked(MAX_SQL_VARIABLES).flatMap { chunk ->
+                cardsById(lang, chunk, ::cardRow).executeAsList()
+            }.valid().sortedBy { it.id.value }
+        }
     }
 
     // The content DB never changes while the app runs, so the index is read once and kept (a failed read is retried).
@@ -125,7 +140,7 @@ internal class CategoryRepositoryImpl(databases: Databases, io: CoroutineDispatc
 internal class ExamPackRepositoryImpl(
     databases: Databases,
     io: CoroutineDispatcher,
-    private val clueLanguage: ClueLanguage = ClueLanguage.TR,
+    private val clueLanguages: ClueLanguageRepository,
     private val onBrokenCard: (Throwable) -> Unit = {},
 ) : ContentReader(databases, io),
     ExamPackRepository {
@@ -154,8 +169,13 @@ internal class ExamPackRepositoryImpl(
         }.executeAsList()
     }
 
-    override suspend fun cards(pack: ExamPackId): List<ExamPackCard> = read {
-        examPackCards(clueLanguage.code, pack.value).executeAsList().mapNotNull { row ->
+    override suspend fun cards(pack: ExamPackId, language: ClueLanguage?): List<ExamPackCard> {
+        val lang = (language ?: clueLanguages.current()).code
+        return read { packCards(lang, pack) }
+    }
+
+    private fun ContentReadsQueries.packCards(lang: String, pack: ExamPackId): List<ExamPackCard> =
+        examPackCards(lang, pack.value).executeAsList().mapNotNull { row ->
             cardOf(
                 id = row.id,
                 level = row.level,
@@ -171,7 +191,6 @@ internal class ExamPackRepositoryImpl(
                 exampleTranslation = row.example_translation,
             ).map { ExamPackCard(it, row.unit) }.onFailure(onBrokenCard).getOrNull()
         }
-    }
 
     override suspend fun cardIds(pack: ExamPackId): List<CardId> = read {
         examPackCardIds(pack.value).executeAsList().map(::CardId)

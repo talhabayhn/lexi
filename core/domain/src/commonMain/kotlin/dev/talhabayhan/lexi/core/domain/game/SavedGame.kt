@@ -4,6 +4,7 @@ import dev.talhabayhan.lexi.core.domain.model.Card
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.LetterRule
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -29,9 +30,17 @@ public data class SavedGame(
     val prefillsFirstLetter: Boolean = false,
     /** [GameState.prefillsContainsLetter]; missing in snapshots saved before that rule, which then replay without it. */
     val prefillsContainsLetter: Boolean = false,
+    /**
+     * The clue language the game started with (ADR 0029: a saved game keeps it when the setting changes); missing in
+     * snapshots saved before 1.2, whose clues were Turkish ([clueLanguageOrLegacy]). Not part of the engine state.
+     */
+    val clueLanguage: ClueLanguage? = null,
 ) {
     /** Card ids to load before [restore]. */
     public val cardIds: List<CardId> get() = slots.mapNotNull { it.cardId }
+
+    /** The language to load the cards in for [restore]: [clueLanguage], or Turkish for a snapshot from before 1.2. */
+    public val clueLanguageOrLegacy: ClueLanguage get() = clueLanguage ?: ClueLanguage.TR
 
     /** Adds an applied [event]; a tick right after a tick is merged into it, ticks without elapsed time are dropped. */
     public fun append(event: GameEvent): SavedGame {
@@ -75,8 +84,11 @@ public data class SavedGame(
     }
 
     public companion object {
-        /** Snapshot of a new game ([GameEngine.newGame], before `Start`) with no events yet. */
-        public fun of(initial: GameState): SavedGame {
+        /**
+         * Snapshot of a new game ([GameEngine.newGame], before `Start`) with no events yet; [clueLanguage] is the
+         * language its cards were read in.
+         */
+        public fun of(initial: GameState, clueLanguage: ClueLanguage? = null): SavedGame {
             require(initial.status == GameStatus.NOT_STARTED) { "save the state from newGame, before Start" }
             return SavedGame(
                 seed = initial.seed,
@@ -86,6 +98,7 @@ public data class SavedGame(
                 jokers = initial.jokers,
                 prefillsFirstLetter = initial.prefillsFirstLetter,
                 prefillsContainsLetter = initial.prefillsContainsLetter,
+                clueLanguage = clueLanguage,
             )
         }
     }

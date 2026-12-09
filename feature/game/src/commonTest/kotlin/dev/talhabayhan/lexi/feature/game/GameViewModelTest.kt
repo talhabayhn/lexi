@@ -27,6 +27,7 @@ import dev.talhabayhan.lexi.core.domain.repository.JokerRepository
 import dev.talhabayhan.lexi.core.domain.repository.SessionRepository
 import dev.talhabayhan.lexi.core.domain.session.FinishGame
 import dev.talhabayhan.lexi.core.domain.session.SessionResult
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.domain.stats.LevelProgress
 import dev.talhabayhan.lexi.core.domain.stats.Stats
@@ -34,6 +35,7 @@ import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.testing.FakeAnalyticsTracker
 import dev.talhabayhan.lexi.core.testing.FakeAppClock
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
+import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeContentVersionRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
 import dev.talhabayhan.lexi.core.testing.FakeDailyRepository
@@ -86,6 +88,7 @@ class GameViewModelTest {
     private val crashReporter = FakeCrashReporter()
     private val examPacks = FakeExamPackRepository()
     private val entitlements = FakeEntitlementRepository()
+    private val clueLanguages = FakeClueLanguageRepository()
 
     @BeforeTest
     fun setUp() {
@@ -147,6 +150,7 @@ class GameViewModelTest {
         getDailyWheel = getDailyWheel,
         examPacks = examPacks,
         entitlements = entitlements,
+        clueLanguages = clueLanguages,
         cpu = StandardTestDispatcher(testScheduler),
     )
 
@@ -818,6 +822,38 @@ class GameViewModelTest {
         assertEquals(0, sessions.recordCalls)
         // Only the first screen started a wheel: the restored game is the same one.
         assertEquals(1, analytics.events.count { it is AnalyticsEvent.GameStart })
+    }
+
+    @Test
+    fun `a new game reads its cards in the current clue language and a restore keeps that language`() = runTest {
+        clueLanguages.current = ClueLanguage.EN
+        val handle = routeHandle()
+        started(handle).onIntent(GameIntent.Background)
+        val saved = assertNotNull(handle.get<String>(GameViewModel.KEY_GAME))
+        assertEquals(ClueLanguage.EN, SavedGameCodec.decodeOrNull(saved)?.clueLanguage)
+        assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN), cards.languagesRead)
+
+        // The player switches to Turkish; the saved English game still loads its English clues (ADR 0029).
+        clueLanguages.current = ClueLanguage.TR
+        viewModel(routeHandle(mapOf(GameViewModel.KEY_GAME to saved)))
+        runCurrent()
+
+        assertEquals(listOf<ClueLanguage?>(ClueLanguage.EN, ClueLanguage.EN), cards.languagesRead)
+    }
+
+    @Test
+    fun `a game saved before 1_2 restores with Turkish clues`() = runTest {
+        val handle = routeHandle()
+        started(handle).onIntent(GameIntent.Background)
+        val saved =
+            assertNotNull(SavedGameCodec.decodeOrNull(assertNotNull(handle.get<String>(GameViewModel.KEY_GAME))))
+        val old = SavedGameCodec.encode(saved.copy(clueLanguage = null))
+        clueLanguages.current = ClueLanguage.EN
+
+        viewModel(routeHandle(mapOf(GameViewModel.KEY_GAME to old)))
+        runCurrent()
+
+        assertEquals(ClueLanguage.TR, cards.languagesRead.last())
     }
 
     @Test

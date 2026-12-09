@@ -9,6 +9,7 @@ import dev.talhabayhan.lexi.core.domain.daily.GetDailyWheel
 import dev.talhabayhan.lexi.core.domain.game.GameConfig
 import dev.talhabayhan.lexi.core.domain.goal.GetDailyGoalProgress
 import dev.talhabayhan.lexi.core.domain.joker.GrantDailyJokers
+import dev.talhabayhan.lexi.core.domain.platform.DeviceLanguage
 import dev.talhabayhan.lexi.core.domain.rating.RequestInAppReview
 import dev.talhabayhan.lexi.core.domain.reminder.AnswerReminderPrePrompt
 import dev.talhabayhan.lexi.core.domain.reminder.ReminderTextProvider
@@ -18,6 +19,7 @@ import dev.talhabayhan.lexi.core.domain.session.FinishGame
 import dev.talhabayhan.lexi.core.domain.streak.GetStreakStatus
 import dev.talhabayhan.lexi.core.domain.time.AppClock
 import dev.talhabayhan.lexi.core.platform.feedback.LiveSettings
+import dev.talhabayhan.lexi.core.platform.language.deviceLanguageTag
 import dev.talhabayhan.lexi.core.platform.time.SystemAppClock
 import dev.talhabayhan.lexi.data.ResourcesBundledContentDb
 import dev.talhabayhan.lexi.feature.exams.di.examsModule
@@ -41,6 +43,7 @@ internal val appCoreModule: Module = module {
     single { GameConfig() }
     single<BundledContentDb> { ResourcesBundledContentDb() }
     single<AppClock> { SystemAppClock() }
+    single<DeviceLanguage> { DeviceLanguage(::deviceLanguageTag) }
     factory { FinishGame(sessions = get(), progress = get(), clock = get(), config = get(), daily = get()) }
     factory { GrantDailyJokers(jokers = get(), streaks = get(), clock = get(), config = get()) }
     factory { GetDailyWheel(cards = get(), contentVersion = get(), daily = get(), clock = get()) }

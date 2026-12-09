@@ -9,6 +9,7 @@ import dev.talhabayhan.lexi.core.domain.model.ContentIndex
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.repository.CardRepository
 import dev.talhabayhan.lexi.core.domain.session.SessionResult
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.testing.FakeAppClock
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
@@ -186,11 +187,12 @@ class StatsViewModelTest {
     @Test
     fun `unreadable content shows the error state`() {
         val broken = object : CardRepository {
-            override suspend fun wheelPool(level: Level, category: CategoryId): List<Card> = error("broken")
+            override suspend fun wheelPool(level: Level, category: CategoryId, language: ClueLanguage?): List<Card> =
+                error("broken")
 
-            override suspend fun levelCards(): List<Card> = error("broken")
+            override suspend fun levelCards(language: ClueLanguage?): List<Card> = error("broken")
 
-            override suspend fun cards(ids: Collection<CardId>): List<Card> = error("broken")
+            override suspend fun cards(ids: Collection<CardId>, language: ClueLanguage?): List<Card> = error("broken")
 
             override suspend fun contentIndex(): ContentIndex = error("broken")
 

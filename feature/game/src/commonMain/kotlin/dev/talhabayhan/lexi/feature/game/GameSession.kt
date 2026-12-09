@@ -6,6 +6,7 @@ import dev.talhabayhan.lexi.core.domain.game.GameState
 import dev.talhabayhan.lexi.core.domain.game.SavedGame
 import dev.talhabayhan.lexi.core.domain.game.Transition
 import dev.talhabayhan.lexi.core.domain.model.Card
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 
 /**
  * One running game (ADR 0019 §2): the [GameEngine], the current [state] and the append-only log of *applied* events
@@ -36,9 +37,9 @@ internal class GameSession private constructor(private val engine: GameEngine, i
          */
         fun Transition<GameState>.isIgnored(before: GameState): Boolean = state === before && effects.isEmpty()
 
-        /** A new game from `GameEngine.newGame` (before `Start`). */
-        fun start(engine: GameEngine, initial: GameState): GameSession =
-            GameSession(engine, initial, SavedGame.of(initial))
+        /** A new game from `GameEngine.newGame` (before `Start`) whose cards were read in [clueLanguage]. */
+        fun start(engine: GameEngine, initial: GameState, clueLanguage: ClueLanguage? = null): GameSession =
+            GameSession(engine, initial, SavedGame.of(initial, clueLanguage))
 
         /** Replays [saved] over [cards]; null when the content changed and the game can't be rebuilt. */
         fun restore(engine: GameEngine, saved: SavedGame, cards: Collection<Card>): GameSession? =

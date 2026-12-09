@@ -92,7 +92,7 @@ internal class SettingsRepositoryImpl(
             reviewReminders = this[REVIEW_REMINDERS] ?: defaults.reviewReminders,
             reminderShowWord = this[REMINDER_SHOW_WORD] ?: defaults.reminderShowWord,
             appLanguage = enumOrNull<UiLanguage>(this[UI_LANGUAGE]) ?: defaults.appLanguage,
-            clueLanguage = enumOrNull<ClueLanguage>(this[CLUE_LANGUAGE]) ?: defaults.clueLanguage,
+            clueLanguage = clueLanguageOf(this[CLUE_LANGUAGE]),
             accent = enumOrNull<Accent>(this[ACCENT]) ?: defaults.accent,
             analyticsConsent = this[ANALYTICS_CONSENT] ?: defaults.analyticsConsent,
             duelPlayerNames = DUEL_NAMES.map { key ->
@@ -125,7 +125,7 @@ internal class SettingsRepositoryImpl(
         this[REVIEW_REMINDERS] = settings.reviewReminders
         this[REMINDER_SHOW_WORD] = settings.reminderShowWord
         this[UI_LANGUAGE] = settings.uiLanguage.name
-        this[CLUE_LANGUAGE] = settings.clueLanguage.name
+        settings.clueLanguage?.let { this[CLUE_LANGUAGE] = it.code } ?: remove(CLUE_LANGUAGE)
         this[ACCENT] = settings.accent.name
         this[ANALYTICS_CONSENT] = settings.analyticsConsent
         DUEL_NAMES.forEachIndexed { index, key -> this[key] = settings.duelPlayerNames[index] }
@@ -138,6 +138,13 @@ internal class SettingsRepositoryImpl(
         this[PLAY_MODE] = settings.playMode.name
         this[PLAY_CATEGORY] = settings.playCategory?.value.orEmpty()
     }
+
+    /**
+     * The stored clue language code; up to 1.1 the key held the enum name `TR` (written with every settings update).
+     * Absent or invalid = none stored.
+     */
+    private fun clueLanguageOf(stored: String?): ClueLanguage? =
+        if (stored == LEGACY_CLUE_LANGUAGE_TR) ClueLanguage.TR else ClueLanguage.ofCodeOrNull(stored)
 
     private inline fun <reified E : Enum<E>> enumOrNull(name: String?): E? =
         enumValues<E>().firstOrNull { it.name == name }
@@ -157,6 +164,9 @@ internal class SettingsRepositoryImpl(
         val REMINDER_SHOW_WORD = booleanPreferencesKey("reminder_show_word")
         val UI_LANGUAGE = stringPreferencesKey("ui_language")
         val CLUE_LANGUAGE = stringPreferencesKey("clue_language")
+
+        /** The value of [CLUE_LANGUAGE] before 1.2 (the old enum's name). */
+        const val LEGACY_CLUE_LANGUAGE_TR = "TR"
         val ACCENT = stringPreferencesKey("accent")
         val ANALYTICS_CONSENT = booleanPreferencesKey("analytics_consent")
         val DUEL_NAMES = listOf(stringPreferencesKey("duel_player_1_name"), stringPreferencesKey("duel_player_2_name"))

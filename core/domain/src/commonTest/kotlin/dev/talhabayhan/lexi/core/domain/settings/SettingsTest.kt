@@ -6,6 +6,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class SettingsTest {
@@ -17,7 +18,8 @@ class SettingsTest {
         assertEquals(GameConfig().classicTimeLimitSeconds, settings.classicTimeLimitSeconds)
         assertEquals(20 * 60, settings.reminderMinuteOfDay)
         assertEquals(1, settings.dailyGoalWheels)
-        assertEquals(ClueLanguage.TR, settings.clueLanguage)
+        // No clue language until one is stored (onboarding, ADR 0029); old installs read as TR (SettingsRepository).
+        assertNull(settings.clueLanguage)
         assertEquals(Accent.US, settings.accent)
     }
 
