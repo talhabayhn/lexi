@@ -150,6 +150,8 @@ class SolverPack(unittest.TestCase):
         self.assertEqual(by_id["b1-arrange"]["position"], 2)
         self.assertEqual(by_id["b1-occupation"]["position"], "")
         self.assertEqual(by_id["nat-give-up"]["length"], 6)
+        self.assertEqual(by_id["nat-give-up"]["words"], "4+2")
+        self.assertEqual(by_id["b1-occupation"]["words"], "10")
         self.assertEqual(inputs, p.solver_pack(cards, clues, seed=1)[0])
 
     def test_score_normalises_like_answer_rules(self):

@@ -19,3 +19,6 @@ DerivedData/
 content.db
 content/exam_packs/
 iosApp/Configuration/Local.xcconfig
+
+# Python bytecode (tools/content-qa tests)
+__pycache__/

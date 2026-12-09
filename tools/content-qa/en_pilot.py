@@ -25,7 +25,8 @@ Design choices not fixed by the spec (kept here so the next session does not re-
   phrase's function words do not ("piece of cake": "of" is free).
 - Compound leak: a stem of ≥ 4 letters that starts or ends the other word with ≥ 3 letters left ("young" in YOUNGSTER).
 - Solver: `length` and `position` count letters only (AnswerRules.letterCount, spaces are fixed gaps); `position` is
-  the first occurrence after the first letter. G1/G6 use guess1 (top-1).
+  the first occurrence after the first letter; `words` is the letters per word ("3+2+2+3+3"), because the game shows
+  the gaps. G1/G6 use guess1 (top-1).
 """
 import argparse
 import csv
@@ -60,7 +61,7 @@ FUNCTION_WORDS_FILE = HERE / "data" / "function_words_en.txt"
 SELECTION_COLUMNS = ["id", "level", "answer", "letter", "rule", "pos", "category", "why"]
 DRAFTER_COLUMNS = ["id", "level", "answer", "pos", "letter", "rule", "example_en", "clue_tr"]
 CHECK_COLUMNS = ["id", "check", "severity", "detail"]
-SOLVER_COLUMNS = ["n", "clue", "letter", "rule", "position", "length"]
+SOLVER_COLUMNS = ["n", "clue", "letter", "rule", "position", "length", "words"]
 KEY_COLUMNS = ["n", "id", "answer"]
 
 
@@ -471,6 +472,11 @@ def letter_count(answer):
     return sum(ch != " " for ch in answer)
 
 
+def word_lengths(answer):
+    """Letters per word joined by "+": "GIVE UP" -> "4+2", "JOB" -> "3"."""
+    return "+".join(str(len(w)) for w in answer.split())
+
+
 def contains_position(answer, letter):
     letters = answer.replace(" ", "")
     return next(i + 1 for i in range(1, len(letters)) if letters[i] == letter)
@@ -484,7 +490,7 @@ def solver_pack(cards, clues, seed):
     for n, c in enumerate(items, start=1):
         position = contains_position(c["answer"], c["letter"]) if c["rule"] == "CONTAINS" else ""
         inputs.append(dict(n=n, clue=clues[c["id"]], letter=c["letter"], rule=c["rule"], position=position,
-                           length=letter_count(c["answer"])))
+                           length=letter_count(c["answer"]), words=word_lengths(c["answer"])))
         keys.append(dict(n=n, id=c["id"], answer=c["answer"]))
     return inputs, keys
 
