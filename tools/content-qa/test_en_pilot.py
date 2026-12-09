@@ -1,0 +1,162 @@
+import csv
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import en_pilot as p  # noqa: E402
+
+FUNCTION_WORDS = p.read_word_list(p.FUNCTION_WORDS_FILE)
+LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+def card(cid, answer, level="B1", pos="noun", rule="STARTS", letter=None, category="daily-life", clue_tr="bir şey"):
+    return dict(id=cid, answer=answer, level=level, pos=pos, rule=rule, letter=letter or answer[0],
+                category=category, clue_tr=clue_tr, example_en=f"An example with {answer.lower()}.")
+
+
+def fixture_cards():
+    """A synthetic content set: 6 B1 cards per letter in 4 categories, one CONTAINS each, one synonym pair."""
+    levels = {lvl: [] for lvl in p.LEVELS}
+    for i, letter in enumerate(LETTERS):
+        for j in range(6):
+            rule = "CONTAINS" if j == 5 else "STARTS"
+            ans = ("Q" if rule == "CONTAINS" else "") + letter + "WORD" + "X" * j
+            levels["B1"].append(card(f"b1-{ans.lower()}", ans, rule=rule, letter=letter,
+                                     pos=["noun", "verb", "adj", "noun"][j % 4],
+                                     category=["home", "food-drink", "daily-life", "school-work"][(i + j) % 4],
+                                     clue_tr=f"tanım {letter} {j}, kelime{i}{j}"))
+    for c in levels["B1"]:
+        if c["id"] in ("b1-aword", "b1-dword"):
+            c["clue_tr"] = c["id"] + " şey, yetenek"
+    for lvl in ("A1", "C1", "NAT"):
+        for i, letter in enumerate(LETTERS[:10]):
+            levels[lvl].append(card(f"{lvl.lower()}-{letter.lower()}word", letter + "WORD", level=lvl,
+                                    pos="phrasal" if lvl == "NAT" and i % 3 == 0 else "noun"))
+    levels["A1"].append(card("a1-kitchen", "KITCHEN", level="A1"))
+    for lvl in levels:
+        levels[lvl].sort(key=lambda c: c["id"])
+    return levels
+
+
+class Leaks(unittest.TestCase):
+    def leaks(self, answer, clue, pos="noun"):
+        return p.leaks(answer, pos, clue, FUNCTION_WORDS)
+
+    def test_family_teach_in_teacher(self):
+        self.assertTrue(self.leaks("TEACHER", "a person who helps students teach themselves"))
+
+    def test_compound_young_in_youngster(self):
+        self.assertTrue(self.leaks("YOUNGSTER", "a young person"))
+
+    def test_phrasal_parts_give_and_up(self):
+        self.assertTrue(self.leaks("GIVE UP", "to give something away", pos="phrasal"))
+        self.assertTrue(self.leaks("GIVE UP", "to stop; to put up with nothing", pos="phrasal"))
+
+    def test_clean_clues_pass(self):
+        self.assertEqual(self.leaks("YOUNGSTER", "a child or teenager"), [])
+        self.assertEqual(self.leaks("GIVE UP", "to stop trying", pos="phrasal"), [])
+        self.assertEqual(self.leaks("UNDERSTANDING", "kind and ready to listen when others have a problem"), [])
+
+    def test_family_suffixes(self):
+        self.assertTrue(self.leaks("UNDERSTANDING", "able to understand others"))
+        self.assertTrue(self.leaks("FRIGHTENED", "frightened and scared"))
+        self.assertTrue(self.leaks("HAPPY", "full of happiness"))
+        self.assertTrue(self.leaks("CREATE", "the creation of something"))
+
+    def test_idiom_function_words_are_free(self):
+        self.assertEqual(self.leaks("PIECE OF CAKE", "something that is very easy to do", pos="idiom"), [])
+        self.assertTrue(self.leaks("PIECE OF CAKE", "a sweet cake", pos="idiom"))
+
+
+class Checks(unittest.TestCase):
+    def check(self, c, clue, vocab=("person", "work", "kind", "make", "plan"), dup=None):
+        return {(k, s) for k, s, _ in p.check_card(c, clue, vocab=set(vocab), function_words=FUNCTION_WORDS,
+                                                    exempt=set(), duplicates=dup or {})}
+
+    def test_errors(self):
+        c = card("b1-occupation", "OCCUPATION")
+        self.assertIn(("missing", "error"), self.check(c, ""))
+        self.assertIn(("length", "error"), self.check(c, "the kind of work " * 5))
+        self.assertIn(("duplicate", "error"),
+                      self.check(c, "the kind of work", dup={"the kind of work": {"b1-occupation", "b1-job"}}))
+
+    def test_flags(self):
+        self.assertEqual(self.check(card("b1-occupation", "OCCUPATION"), "the kind of work a person does"), set())
+        self.assertIn(("vocabulary", "flag"), self.check(card("b1-smooth", "SMOOTH", pos="adj"), "having an even surface"))
+        self.assertIn(("pos", "flag"), self.check(card("b1-arrange", "ARRANGE", pos="verb"), "plan something"))
+        self.assertIn(("pos", "flag"), self.check(card("b1-job", "JOB"), "to work"))
+        self.assertIn(("spelling", "flag"), self.check(card("b1-arrange", "ARRANGE", pos="verb"), "to organise"))
+
+    def test_uk_spelling(self):
+        for w in ("colour", "favourite", "organised", "analyse", "centre", "catalogue", "realisation"):
+            self.assertTrue(p.uk_spelling(w), w)
+        for w in ("your", "hours", "exercise", "surprised", "otherwise", "rogue", "analyses", "street"):
+            self.assertFalse(p.uk_spelling(w), w)
+
+
+class Selection(unittest.TestCase):
+    def pick(self, seed=1):
+        return p.select(fixture_cards(), "B1", 60, seed, ["a1-kitchen"], [("A1", 5), ("C1", 5), ("NAT", 5)])
+
+    def test_same_seed_same_selection(self):
+        a = [(c["id"], w) for c, w in self.pick()]
+        b = [(c["id"], w) for c, w in self.pick()]
+        self.assertEqual(a, b)
+        self.assertNotEqual(a, [(c["id"], w) for c, w in self.pick(seed=2)])
+
+    def test_quotas(self):
+        picked = self.pick()
+        b1 = [c for c, _ in picked if c["level"] == "B1"]
+        self.assertEqual(len(b1), 60)
+        letters = {letter: sum(c["letter"] == letter for c in b1) for letter in LETTERS}
+        self.assertGreaterEqual(min(letters.values()), 2)  # 60 cards over 26 letters
+        self.assertIn("a1-kitchen", [c["id"] for c, _ in picked])
+        for lvl in ("A1", "C1", "NAT"):
+            self.assertEqual(sum(c["level"] == lvl and w.startswith("stress") for c, w in picked), 5, lvl)
+        self.assertEqual(sum(c["level"] == "NAT" and c["pos"] == "phrasal" for c, _ in picked), 4)  # all of them
+        self.assertEqual(len({c["id"] for c, _ in picked}), len(picked))
+
+    def test_hard_reasons(self):
+        cards = fixture_cards()
+        hard = p.hard_reasons(cards["B1"], {"BWORD": {"A1", "B1"}})
+        self.assertEqual(hard["b1-aword"], "synonym(yetenek)")
+        self.assertEqual(hard["b1-dword"], "synonym(yetenek)")
+        self.assertEqual(hard["b1-bword"], "multi-level(A1)")
+        self.assertNotIn("b1-cword", hard)
+
+
+class SolverPack(unittest.TestCase):
+    def test_input_never_contains_id_or_answer(self):
+        cards = [card("b1-occupation", "OCCUPATION", letter="O"),
+                 card("b1-arrange", "ARRANGE", pos="verb", rule="CONTAINS", letter="R"),
+                 card("nat-give-up", "GIVE UP", level="NAT", pos="phrasal")]
+        clues = {"b1-occupation": "the kind of work a person does",
+                 "b1-arrange": "to plan and prepare something, like a meeting",
+                 "nat-give-up": "to stop trying"}
+        inputs, keys = p.solver_pack(cards, clues, seed=1)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "solver-input.csv"
+            p.write_csv(out, p.SOLVER_COLUMNS, inputs)
+            text = out.read_text(encoding="utf-8")
+            with open(out, encoding="utf-8", newline="") as fh:
+                self.assertEqual(next(csv.reader(fh)), p.SOLVER_COLUMNS)
+        for c in cards:
+            self.assertNotIn(c["id"], text)
+            self.assertNotIn(c["answer"].lower(), text.lower())
+            self.assertNotIn(c["answer"].replace(" ", "").lower(), text.lower())
+        by_id = {k["id"]: next(i for i in inputs if i["n"] == k["n"]) for k in keys}
+        self.assertEqual(by_id["b1-arrange"]["position"], 2)
+        self.assertEqual(by_id["b1-occupation"]["position"], "")
+        self.assertEqual(by_id["nat-give-up"]["length"], 6)
+        self.assertEqual(inputs, p.solver_pack(cards, clues, seed=1)[0])
+
+    def test_score_normalises_like_answer_rules(self):
+        keys = [dict(n="1", id="nat-give-up", answer="GIVE UP"), dict(n="2", id="b1-job", answer="JOB")]
+        out = [dict(n="1", guess1="give-up", also_fits=""), dict(n="2", guess1="work", also_fits="occupation")]
+        self.assertEqual(p.solved(keys, out), {"nat-give-up": (True, False), "b1-job": (False, True)})
+
+
+if __name__ == "__main__":
+    unittest.main()

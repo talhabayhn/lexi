@@ -1,0 +1,117 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a1-grey,A1,GRAY,adj,G,STARTS,The wolf has thick gray fur.,bulut rengi
+a1-kitchen,A1,KITCHEN,noun,K,STARTS,Mom is cooking in the kitchen.,yemek pişirilen ev bölümü
+a1-music,A1,MUSIC,noun,M,STARTS,Ali loves music.,şarkı ve melodi sanatı
+a1-puppy,A1,PUPPY,noun,P,STARTS,Selin plays with her puppy.,yavru köpek
+a1-sky,A1,SKY,noun,S,STARTS,Ali looks at the sky.,bulutların ve yıldızların göründüğü yukarısı
+a1-watch,A1,WATCH,verb,W,STARTS,They watch cartoons.,ilgiyle izlemek
+b1-addicted,B1,ADDICTED,adj,A,STARTS,He is addicted to his phone.,"bir şeyden vazgeçemeyen, bağımlı olan"
+b1-airline,B1,AIRLINE,noun,A,STARTS,This airline has cheap tickets.,uçak seferleri yapan şirket
+b1-ambition,B1,AMBITION,noun,A,STARTS,Her ambition is to become a doctor.,başarılı olmak için duyulan güçlü istek
+b1-aware,B1,AWARE,adj,A,STARTS,Are you aware of the problem?,bir durumun farkında olan
+b1-belong,B1,BELONG,verb,B,STARTS,Does this bag belong to your sister?,bir kişiye ait olmak
+b1-brilliant,B1,BRILLIANT,adj,B,STARTS,She is a brilliant scientist.,çok zeki veya harika
+b1-budget,B1,BUDGET,noun,B,STARTS,We have a small budget for the party.,harcamalar için ayrılan para
+b1-burglar,B1,BURGLAR,noun,B,STARTS,A burglar broke into the shop.,eve girip eşya çalan hırsız
+b1-suburb,B1,SUBURB,noun,B,CONTAINS,They live in a quiet suburb of London.,bir şehrin merkez dışındaki yerleşim bölgesi
+b1-cardboard,B1,CARDBOARD,noun,C,STARTS,The box is made of cardboard.,kutu yapımında kullanılan kalın karton
+b1-casual,B1,CASUAL,adj,C,STARTS,I wear casual clothes at weekends.,"resmî olmayan, rahat"
+b1-certificate,B1,CERTIFICATE,noun,C,STARTS,She received a certificate after the course.,bir başarıyı belgeleyen resmî kâğıt
+b1-criminal,B1,CRIMINAL,noun,C,STARTS,The criminal was caught at the airport.,suç işleyen kişi
+b1-decorate,B1,DECORATE,verb,D,STARTS,We decorate the tree at Christmas.,bir yeri süsleyip güzelleştirmek
+b1-depressed,B1,DEPRESSED,adj,D,STARTS,He felt depressed after losing his job.,çok üzgün ve umutsuz
+b1-director,B1,DIRECTOR,noun,D,STARTS,The director of the film is Spanish.,film çeken veya bir şirketi yöneten kişi
+b1-documentary,B1,DOCUMENTARY,noun,D,STARTS,I watched a documentary about whales.,gerçek olayları anlatan film
+b1-elsewhere,B1,ELSEWHERE,adv,E,STARTS,"If it is full, let's eat elsewhere.",başka bir yerde
+b1-emergency,B1,EMERGENCY,noun,E,STARTS,Call 112 in an emergency.,hemen yardım gerektiren ani tehlike
+b1-emotion,B1,EMOTION,noun,E,STARTS,She could not hide her emotion.,"sevinç, korku gibi duygu"
+b1-enormous,B1,ENORMOUS,adj,E,STARTS,They live in an enormous house.,"olağanüstü büyük, devasa"
+b1-feeling,B1,FEELING,noun,F,STARTS,I have a good feeling about this plan.,içinde duyulan his
+b1-female,B1,FEMALE,adj,F,STARTS,Female lions work together.,"dişi, kadın cinsiyetinde"
+b1-fiction,B1,FICTION,noun,F,STARTS,He prefers fiction to history books.,hayal gücüyle yazılmış roman ve hikâyeler
+b1-frightened,B1,FRIGHTENED,adj,F,STARTS,The frightened child hid under the bed.,"korkmuş, ürkmüş"
+b1-generation,B1,GENERATION,noun,G,STARTS,My generation grew up with computers.,aynı yaş grubundaki insanlar
+b1-grain,B1,GRAIN,noun,G,STARTS,A grain of rice fell on the floor.,"buğday, pirinç gibi bitkilerin küçük tanesi"
+b1-grasshopper,B1,GRASSHOPPER,noun,G,STARTS,A grasshopper jumped onto my shoe.,uzun bacaklarıyla zıplayan yeşil böcek
+b1-happiness,B1,HAPPINESS,noun,H,STARTS,Money cannot buy happiness.,mutlu olmanın verdiği güzel his
+b1-harbour,B1,HARBOR,noun,H,STARTS,The boats are in the harbor.,gemilerin demirlediği liman
+b1-highway,B1,HIGHWAY,noun,H,STARTS,The highway was full of traffic.,şehirleri bağlayan geniş otoyol
+b1-honest,B1,HONEST,adj,H,STARTS,Please be honest with me.,"doğru sözlü, yalan söylemeyen"
+a2-invent,B1,INVENT,verb,I,STARTS,Many people want to invent something new.,daha önce olmayan bir şey bulmak
+b1-infection,B1,INFECTION,noun,I,STARTS,The wound got an infection.,mikropların neden olduğu hastalık
+b1-interrupt,B1,INTERRUPT,verb,I,STARTS,Don't interrupt me while I'm speaking.,konuşan birinin sözünü kesmek
+b1-banjo,B1,BANJO,noun,J,CONTAINS,He plays the banjo in a country band.,dört ya da beş telli yuvarlak gövdeli çalgı
+b1-jewel,B1,JEWEL,noun,J,STARTS,The queen wore a red jewel.,"değerli, parlak taş"
+b1-jogger,B1,JOGGER,noun,J,STARTS,A jogger passed us in the park.,sağlık için yavaş tempoyla koşan kişi
+b1-joint,B1,JOINT,adj,J,STARTS,It was a joint plan.,birkaç kişinin birlikte yaptığı
+b1-buckle,B1,BUCKLE,noun,K,CONTAINS,The buckle of my belt broke.,kemerin ucundaki metal tokası
+b1-kennel,B1,KENNEL,noun,K,STARTS,We built a wooden kennel for our new puppy.,köpeğin içinde yattığı küçük ev
+b1-khaki,B1,KHAKI,adj,K,STARTS,He wore khaki trousers to the picnic.,toprak rengini andıran yeşilimsi kahverengi
+b1-kingdom,B1,KINGDOM,noun,K,STARTS,Spain is a kingdom in Europe.,kral veya kraliçenin yönettiği ülke
+b1-lasagna,B1,LASAGNA,noun,L,STARTS,My dad makes great lasagna.,katmanlı makarnayla yapılan İtalyan yemeği
+b1-lightbulb,B1,LIGHTBULB,noun,L,STARTS,We need a new lightbulb in the hall.,lambaya takılan ışık veren cam balon
+b1-link,B1,LINK,noun,L,STARTS,Click the link to open the page.,iki şey arasındaki bağlantı; internet bağlantısı
+b1-marriage,B1,MARRIAGE,noun,M,STARTS,Their marriage lasted fifty years.,iki kişinin resmî birlikteliği
+b1-measure,B1,MEASURE,verb,M,STARTS,Measure the table before you buy a cloth.,bir şeyin boyutunu ölçmek
+b1-murder,B1,MURDER,noun,M,STARTS,The film is about a murder in a small town.,bir insanı kasten öldürme
+b1-launch,B1,LAUNCH,verb,N,CONTAINS,The company will launch a new phone in May.,yeni bir ürünü piyasaya sürmek
+b1-nightlife,B1,NIGHTLIFE,noun,N,STARTS,The city has great nightlife.,gece açık olan eğlence mekânları
+b1-northern,B1,NORTHERN,adj,N,STARTS,They live in northern Italy.,kuzeyde bulunan
+b1-nutrition,B1,NUTRITION,noun,N,STARTS,Good nutrition keeps children healthy.,"vücudun ihtiyacı olan besinleri alma, beslenme"
+b1-ostrich,B1,OSTRICH,noun,O,STARTS,The ostrich is the biggest bird in the world.,uçamayan çok uzun boylu büyük kuş
+b1-outing,B1,OUTING,noun,O,STARTS,The class had an outing to the zoo.,eğlenmek için yapılan kısa gezi
+b1-owe,B1,OWE,verb,O,STARTS,I owe you ten pounds.,birine borçlu olmak
+b1-politics,B1,POLITICS,noun,P,STARTS,He is not interested in politics.,"ülke yönetimiyle ilgili işler, siyaset"
+b1-praise,B1,PRAISE,verb,P,STARTS,Teachers should praise good work.,birini överek takdir etmek
+b1-produce,B1,PRODUCE,verb,P,STARTS,The farm will produce more milk this year.,bir şeyi üretmek
+b1-product,B1,PRODUCT,noun,P,STARTS,This product is made in Turkey.,satılmak üzere üretilen mal
+b1-qualify,B1,QUALIFY,verb,Q,STARTS,Our team hopes to qualify for the final.,şartları karşılayıp hak kazanmak
+b1-quarrel,B1,QUARREL,noun,Q,STARTS,They had a quarrel about money.,"iki kişi arasındaki sert tartışma, kavga"
+b1-quiche,B1,QUICHE,noun,Q,STARTS,She baked a quiche with spinach for lunch.,yumurtalı ve peynirli tuzlu Fransız turtası
+b1-squeak,B1,SQUEAK,noun,Q,CONTAINS,The door made a loud squeak when I opened it.,farenin çıkardığı ince ses
+b1-rare,B1,RARE,adj,R,STARTS,This bird is very rare.,"çok az bulunan, nadir"
+b1-rarely,B1,RARELY,adv,R,STARTS,He rarely eats meat.,"çok seyrek, nadiren"
+b1-research,B1,RESEARCH,noun,R,STARTS,She is doing research on bees.,bir konuda yapılan bilimsel araştırma
+b1-resident,B1,RESIDENT,noun,R,STARTS,Every resident received a letter.,bir yerde sürekli yaşayan kişi
+b1-sight,B1,SIGHT,noun,S,STARTS,He lost his sight in the accident.,gözlerin görme yeteneği
+b1-steady,B1,STEADY,adj,S,STARTS,He walks at a steady pace.,düzenli ve sabit
+b1-surgery,B1,SURGERY,noun,S,STARTS,He needs surgery on his knee.,vücutta yapılan cerrahi ameliyat
+b1-threaten,B1,THREATEN,verb,T,STARTS,He tried to threaten the shopkeeper.,birine zarar vereceğini söyleyerek korkutmak
+b1-tough,B1,TOUGH,adj,T,STARTS,The meat was tough.,"zor, sert veya dayanıklı"
+b1-turnip,B1,TURNIP,noun,T,STARTS,We ate turnip soup.,beyaz yuvarlak kök sebze
+b1-unemployed,B1,UNEMPLOYED,adj,U,STARTS,He has been unemployed for a year.,"işi olmayan, iş arayan"
+b1-unemployment,B1,UNEMPLOYMENT,noun,U,STARTS,Unemployment is high in the north.,çalışmak isteyenin iş bulamaması
+b1-union,B1,UNION,noun,U,STARTS,The union asked for higher pay.,işçilerin haklarını savunan örgüt
+b1-urban,B1,URBAN,adj,U,STARTS,Urban life can be noisy.,"şehirle ilgili, kentsel"
+b1-overseas,B1,OVERSEAS,adv,V,CONTAINS,His brother works overseas.,denizaşırı bir ülkede veya oraya
+b1-veteran,B1,VETERAN,noun,V,STARTS,My grandfather is a war veteran.,savaşa katılmış ya da yılların deneyimi olan kişi
+b1-violent,B1,VIOLENT,adj,V,STARTS,The game is too violent for children.,"şiddet içeren, sert"
+b1-voucher,B1,VOUCHER,noun,V,STARTS,I got a voucher for a free coffee.,mağazada nakit yerine geçen kupon
+b1-weapon,B1,WEAPON,noun,W,STARTS,The police found a weapon in the car.,saldırı veya savunmada kullanılan silah
+b1-wire,B1,WIRE,noun,W,STARTS,A wire came off the wall.,elektrik ileten ince tel
+b1-witness,B1,WITNESS,noun,W,STARTS,The witness saw the accident.,bir olayı gözüyle görmüş kişi
+b1-wrap,B1,WRAP,verb,W,STARTS,Can you wrap this present for me?,bir şeyi kâğıda sarmak
+a2-except,B1,EXCEPT,phrase,X,CONTAINS,Everyone came except Ali.,"dışında, hariç"
+a2-explore,B1,EXPLORE,verb,X,CONTAINS,We want to explore the old town.,bilinmeyen bir yeri gezip keşfetmek
+b1-exhausted,B1,EXHAUSTED,adj,X,CONTAINS,I was exhausted after the long walk.,"çok yorgun, bitkin"
+b1-textbook,B1,TEXTBOOK,noun,X,CONTAINS,Open your textbook on page ten.,derslerde kullanılan ders kitabı
+b1-tuxedo,B1,TUXEDO,noun,X,CONTAINS,He rented a tuxedo for the party.,düğünde erkeğin giydiği siyah resmi takım
+b1-satisfy,B1,SATISFY,verb,Y,CONTAINS,One sandwich will not satisfy him.,bir isteği veya ihtiyacı karşılamak
+b1-yearly,B1,YEARLY,adj,Y,STARTS,We have a yearly meeting in June.,yılda bir yapılan
+b1-yell,B1,YELL,verb,Y,STARTS,Don't yell at your brother.,öfkeyle veya yüksek sesle bağırmak
+b1-youth,B1,YOUTH,noun,Y,STARTS,He spent his youth in Izmir.,gençlik çağı
+b1-bazaar,B1,BAZAAR,noun,Z,CONTAINS,We bought a lamp at the bazaar.,dükkânların sıralandığı çarşı
+b1-civilization,B1,CIVILIZATION,noun,Z,CONTAINS,Ancient Egypt had a great civilization.,"gelişmiş bir toplumun kültürü, uygarlık"
+b1-memorize,B1,MEMORIZE,verb,Z,CONTAINS,I have to memorize ten new words.,bir şeyi ezberlemek
+b1-snooze,B1,SNOOZE,verb,Z,CONTAINS,I like to snooze on the sofa.,kısa ve hafif uyumak
+b1-zone,B1,ZONE,noun,Z,STARTS,This is a parking zone.,belirli bir amaçla ayrılmış bölge
+c1-breed,C1,BREED,verb,B,STARTS,Farmers here breed horses for racing.,hayvan yetiştirmek veya üretmek
+c1-deceptive,C1,DECEPTIVE,adj,D,STARTS,Appearances can be deceptive.,"insanı yanıltan, görünüşte farklı"
+c1-foster,C1,FOSTER,verb,F,STARTS,Good teachers foster a love of reading.,gelişimini destekleyip teşvik etmek
+c1-perpetrator,C1,PERPETRATOR,noun,P,STARTS,The police are still hunting for the perpetrator.,kötü bir eylemi yapan fail
+c1-token,C1,TOKEN,noun,T,STARTS,He gave her a small gift as a token of thanks.,sembolik hediye veya jeton
+nat-act-up,NAT,ACT UP,phrasal,A,STARTS,The kids tend to act up when they are tired.,"yaramazlık yapmak, başına buyruk davranmak"
+nat-jump-the-gun,NAT,JUMP THE GUN,idiom,J,STARTS,"Don't jump the gun, wait for the results.",işe acele edip erken başlamak
+nat-nip-it-in-the-bud,NAT,NIP IT IN THE BUD,idiom,N,STARTS,"If you see bullying, you must nip it in the bud.",bir sorunu büyümeden kökünden çözmek
+nat-opaque,NAT,OPAQUE,adj,O,STARTS,The glass in the bathroom is opaque.,"(cam) ışık geçirmeyen, içi görünmeyen"
+nat-next-to-nothing,NAT,NEXT TO NOTHING,idiom,X,CONTAINS,I paid next to nothing for this chair.,"neredeyse hiç, çok ucuza"

@@ -1,0 +1,672 @@
+#!/usr/bin/env python3
+"""English clue pilot tooling (docs/plans/PHASE3-PILOT-KIT.md §4–§5, docs/CONTENT.md §2 "Clue standard (EN)").
+Stdlib only; same style as qa.py / qa_clues.py. Paths are relative to the repo root.
+
+Subcommands (all take --content content and --pilot docs/content-review/en/B1-pilot):
+  select --level B1 --n 100 --seed 1 [--extra a1-kitchen] [--stress A1:5,C1:5,NAT:5]
+      Deterministic card selection → selection.csv + drafter-input.csv. Never exam-pack-only cards (they live under
+      content/exam-packs/, which is not read).
+  check --lang en --ids selection.csv
+      Automated clue checks → auto-checks.csv. Severity `error`: missing, length, leak, duplicate; `flag`:
+      vocabulary, pos, spelling. Exit 1 on any error.
+  apply-editor [--lang en]
+      Copies suggested_clue of every `fix` row of editor.csv into content/clues/<lang>/<LEVEL>/*.csv; lists `reject`.
+  solver-pack [--only ids.csv] --out <dir> [--seed 1] [--round 1]
+      <dir>/solver-input.csv (shuffled, opaque n) + <pilot>/solver-key.csv (round 2: solver-key-r2.csv).
+  score --solver <file> [--round 2]
+      G1, G2, G6 → appended to gates.md; referee-queue.csv (round 2: referee-queue-r2.csv).
+  sample --n 20 --seed <yyyymmdd>
+      Random final B1 cards → owner table appended to gates.md.
+
+Design choices not fixed by the spec (kept here so the next session does not re-derive them):
+- "hard" card: its answer is also an answer at another level, or one of its clue_tr head words (last word of each
+  comma/semicolon part) is shared with 1–3 other cards of the level (bigger groups are generic words like "kişi").
+- Leak parts: a phrasal verb's particle counts ("give up": neither "give" nor "up", CONTENT.md), an idiom's or
+  phrase's function words do not ("piece of cake": "of" is free).
+- Compound leak: a stem of ≥ 4 letters that starts or ends the other word with ≥ 3 letters left ("young" in YOUNGSTER).
+- Solver: `length` and `position` count letters only (AnswerRules.letterCount, spaces are fixed gaps); `position` is
+  the first occurrence after the first letter. G1/G6 use guess1 (top-1).
+"""
+import argparse
+import csv
+import random
+import re
+import sys
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import qa_clues  # noqa: E402
+
+LEVELS = ["A1", "A2", "B1", "B2", "C1", "NAT"]
+MAX_CLUE_LENGTH = 60
+MAX_SYNONYM_GROUP = 4
+MIN_HARD = 10
+MIN_PER_LETTER = 3
+PHRASAL = "phrasal"
+MULTI_POS = {"phrasal", "idiom", "phrase"}
+VERB_POS = {"verb", "phrasal"}
+# Defining vocabulary: the levels whose answers a clue of the card's level may use (CONTENT.md §2).
+DEFINING_LEVELS = {
+    "A1": ["A1"], "A2": ["A1"], "B1": ["A1", "A2"], "B2": ["A1", "A2", "B1"],
+    "C1": ["A1", "A2", "B1", "B2"], "NAT": ["A1", "A2", "B1", "B2"],
+}
+SUFFIXES = ("ness", "tion", "ment", "ing", "ed", "es", "er", "ly", "s")
+WORD = re.compile(r"[a-z]+(?:-[a-z]+)*")
+HERE = Path(__file__).resolve().parent
+FUNCTION_WORDS_FILE = HERE / "data" / "function_words_en.txt"
+
+SELECTION_COLUMNS = ["id", "level", "answer", "letter", "rule", "pos", "category", "why"]
+DRAFTER_COLUMNS = ["id", "level", "answer", "pos", "letter", "rule", "example_en", "clue_tr"]
+CHECK_COLUMNS = ["id", "check", "severity", "detail"]
+SOLVER_COLUMNS = ["n", "clue", "letter", "rule", "position", "length"]
+KEY_COLUMNS = ["n", "id", "answer"]
+
+
+# ---------------------------------------------------------------------------------------------------------- io
+
+def read_csv(path):
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def write_csv(path, columns, rows):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=columns, lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def read_word_list(path):
+    """One word per line, '#' comments; a missing file is an empty list. `word  # reason` keeps only the word."""
+    if not Path(path).is_file():
+        return set()
+    out = set()
+    for line in Path(path).read_text(encoding="utf-8-sig").splitlines():
+        word = line.split("#")[0].strip().lower()
+        if word:
+            out.add(word)
+    return out
+
+
+def load_cards(content):
+    """{level: [card dict with "level"]} from content/cards/<LEVEL>/*.csv (level cards only, never pack-only)."""
+    out = {}
+    for level in LEVELS:
+        rows = []
+        for f in sorted((Path(content) / "cards" / level).glob("*.csv")):
+            for r in read_csv(f):
+                r["level"] = level
+                rows.append(r)
+        out[level] = sorted(rows, key=lambda r: r["id"])
+    return out
+
+
+def card_index(cards_by_level):
+    return {c["id"]: c for cards in cards_by_level.values() for c in cards}
+
+
+def read_ids(path):
+    return [r["id"] for r in read_csv(path)]
+
+
+# ---------------------------------------------------------------------------------------------------- select
+
+def head_words(clue_tr):
+    """Last word of each comma/semicolon part of a Turkish clue, lowercase, brackets dropped."""
+    clue = re.sub(r"\([^)]*\)", " ", clue_tr.lower())
+    heads = set()
+    for part in re.split(r"[,;]", clue):
+        words = re.findall(r"[^\W\d_]+", part)
+        if words:
+            heads.add(words[-1])
+    return heads
+
+
+def hard_reasons(cards, other_answers):
+    """{card id: reason} of cards with a near-synonym in the level or an answer used at another level."""
+    by_head = defaultdict(set)
+    for c in cards:
+        for h in head_words(c["clue_tr"]):
+            by_head[h].add(c["id"])
+    out = {}
+    for c in cards:
+        levels = sorted(other_answers.get(c["answer"], set()) - {c["level"]}, key=LEVELS.index)
+        if levels:
+            out[c["id"]] = "multi-level(" + "|".join(levels) + ")"
+            continue
+        shared = sorted(h for h in head_words(c["clue_tr"]) if 2 <= len(by_head[h]) <= MAX_SYNONYM_GROUP)
+        if shared:
+            out[c["id"]] = "synonym(" + shared[0] + ")"
+    return out
+
+
+def select_level(cards, n, seed, other_answers):
+    """Deterministic pick of [n] cards of one level → [(card, why)]. Quotas in order: hard (≥ MIN_HARD), letters
+    (≥ MIN_PER_LETTER where the level has them, round by round), fill. Every pick prefers a CONTAINS/POS deficit, then
+    the least-used category (round-robin), then the least-used letter; ties fall to the seeded shuffle."""
+    rng = random.Random(seed)
+    pool = sorted(cards, key=lambda c: c["id"])
+    rng.shuffle(pool)
+    rank = {c["id"]: i for i, c in enumerate(pool)}
+    total = len(pool)
+    rule_target = {k: round(n * v / total) for k, v in Counter(c["rule"] for c in pool).items()}
+    pos_target = {k: round(n * v / total) for k, v in Counter(c["pos"] for c in pool).items()}
+    hard = hard_reasons(pool, other_answers)
+    rule_cnt, pos_cnt, cat_cnt, letter_cnt = Counter(), Counter(), Counter(), Counter()
+    chosen, taken = [], set()
+
+    def score(c):
+        rule_def = rule_target[c["rule"]] - rule_cnt[c["rule"]]
+        pos_def = pos_target[c["pos"]] - pos_cnt[c["pos"]]
+        return (rule_def > 0, pos_def > 0, -cat_cnt[c["category"]], -letter_cnt[c["letter"]],
+                rule_def + pos_def, -rank[c["id"]])
+
+    def take(cands, why):
+        c = max(cands, key=score)
+        taken.add(c["id"])
+        rule_cnt[c["rule"]] += 1
+        pos_cnt[c["pos"]] += 1
+        cat_cnt[c["category"]] += 1
+        letter_cnt[c["letter"]] += 1
+        chosen.append((c, why if why != "hard" else "hard:" + hard[c["id"]]))
+
+    def free(pred=lambda c: True):
+        return [c for c in pool if c["id"] not in taken and pred(c)]
+
+    for _ in range(min(MIN_HARD, len(hard), n)):
+        take(free(lambda c: c["id"] in hard), "hard")
+    for rnd in range(1, MIN_PER_LETTER + 1):
+        for letter in sorted({c["letter"] for c in pool}):
+            if len(chosen) >= n or letter_cnt[letter] >= rnd:
+                continue
+            cands = free(lambda c, l=letter: c["letter"] == l)
+            if cands:
+                take(cands, "letter")
+    while len(chosen) < n and free():
+        take(free(), "fill")
+    return chosen
+
+
+def select_stress(cards, level, k, seed, used_answers):
+    """[k] cards of a stress level: NAT puts phrasal verbs/idioms first; distinct letters preferred."""
+    rng = random.Random(seed)
+    pool = sorted(cards, key=lambda c: c["id"])
+    rng.shuffle(pool)
+    pool = [c for c in pool if c["answer"] not in used_answers]
+    nat = level == "NAT"
+    groups = [[c for c in pool if c["pos"] in ("phrasal", "idiom")], [c for c in pool if c["pos"] not in ("phrasal", "idiom")]] if nat else [pool]
+    out, letters = [], set()
+    for group, distinct in ((g, d) for g in groups for d in (True, False)):
+        for c in group:
+            if len(out) >= k:
+                break
+            if c in (x for x, _ in out) or (distinct and c["letter"] in letters):
+                continue
+            letters.add(c["letter"])
+            why = "stress:" + c["pos"] if nat and c["pos"] in ("phrasal", "idiom") else "stress"
+            out.append((c, why))
+    return out
+
+
+def parse_stress(spec):
+    out = []
+    for part in filter(None, (spec or "").split(",")):
+        level, k = part.split(":")
+        if level not in LEVELS:
+            raise SystemExit(f"unknown stress level {level}")
+        out.append((level, int(k)))
+    return out
+
+
+def select(cards_by_level, level, n, seed, extra=(), stress=()):
+    """The whole pilot selection → [(card, why)], sorted by level, letter, id."""
+    other_answers = defaultdict(set)
+    for lvl, cards in cards_by_level.items():
+        for c in cards:
+            other_answers[c["answer"]].add(lvl)
+    picked = select_level(cards_by_level[level], n, seed, other_answers)
+    index = card_index(cards_by_level)
+    for cid in extra:
+        if cid not in index:
+            raise SystemExit(f"extra card {cid} not found")
+        if cid not in {c["id"] for c, _ in picked}:
+            picked.append((index[cid], "extra"))
+    for lvl, k in stress:
+        used = {c["answer"] for c, _ in picked if c["level"] == lvl}
+        taken = {c["id"] for c, _ in picked}
+        picked += select_stress([c for c in cards_by_level[lvl] if c["id"] not in taken], lvl, k, seed, used)
+    return sorted(picked, key=lambda p: (LEVELS.index(p[0]["level"]), p[0]["letter"], p[0]["id"]))
+
+
+def summary(picked, level):
+    own = [c for c, _ in picked if c["level"] == level]
+    letters = Counter(c["letter"] for c in own)
+    contains = sum(c["rule"] == "CONTAINS" for c in own)
+    pos = Counter(c["pos"] for c in own)
+    hard = sum(w.startswith("hard") for c, w in picked if c["level"] == level)
+    lines = [
+        f"{level}: {len(own)} cards, {len(letters)} letters (min {min(letters.values(), default=0)} per letter), "
+        f"CONTAINS {contains} ({100 * contains / max(len(own), 1):.0f} %), hard quota {hard}",
+        "POS: " + ", ".join(f"{k} {v}" for k, v in pos.most_common()),
+        "other: " + ", ".join(f"{c['id']} ({w})" for c, w in picked if c["level"] != level),
+    ]
+    return "\n".join(lines)
+
+
+def cmd_select(a):
+    cards = load_cards(a.content)
+    picked = select(cards, a.level, a.n, a.seed, [x for x in (a.extra or "").split(",") if x], parse_stress(a.stress))
+    pilot = Path(a.pilot)
+    write_csv(pilot / "selection.csv", SELECTION_COLUMNS, [dict(c, why=w) for c, w in picked])
+    write_csv(pilot / "drafter-input.csv", DRAFTER_COLUMNS, [c for c, _ in picked])
+    print(summary(picked, a.level))
+    print(f"wrote {pilot / 'selection.csv'} and {pilot / 'drafter-input.csv'} ({len(picked)} cards)")
+    return 0
+
+
+# ----------------------------------------------------------------------------------------------------- check
+
+def words(text):
+    """Lowercase word tokens; possessive 's dropped, hyphenated words also split into their parts."""
+    out = []
+    for w in WORD.findall(re.sub(r"'[a-z]*", "", text.lower().replace("’", "'"))):
+        out.append(w)
+        if "-" in w:
+            out += w.split("-")
+    return out
+
+
+def stems(word):
+    """The word and its simple inflection/derivation bases (-s/-es/-ed/-ing/-er/-ly/-ness/-tion/-ment)."""
+    out = {word}
+    for suf in SUFFIXES:
+        if not word.endswith(suf):
+            continue
+        base = word[:-len(suf)]
+        if suf == "tion":
+            out |= {base + "t", base + "te"}  # action → act, creation → create
+        if len(base) < 3:
+            continue
+        out |= {base, base + "e"}
+        if base[-1] == base[-2] and base[-1] not in "aeiou":
+            out.add(base[:-1])  # running → run
+        if base.endswith("i"):
+            out.add(base[:-1] + "y")  # happiness → happy, studied → study
+        if suf == "ly" and word.endswith(("bly", "ply", "tly")):
+            out.add(word[:-1] + "e")  # simply → simple, gently → gentle
+    return out
+
+
+def _compound(a, b):
+    """True when the ≥ 4-letter [a] starts or ends [b] with ≥ 3 letters left over."""
+    return len(a) >= 4 and len(b) - len(a) >= 3 and (b.startswith(a) or b.endswith(a))
+
+
+def leaks(answer, pos, clue, function_words):
+    """Leak details of [clue] for [answer]: the answer, its family or compound parts; for multi-word answers every
+    part (a phrasal verb's particle too, an idiom's function words not)."""
+    parts = answer.lower().split()
+    if len(parts) > 1:
+        parts = [p for p in parts if pos == PHRASAL or p not in function_words]
+    found = []
+    clue_words = words(clue)
+    for part in parts:
+        part_stems = stems(part)
+        for w in clue_words:
+            w_stems = stems(w)
+            if part in function_words or len(part) < 3:
+                hit = w == part
+            else:
+                hit = bool(part_stems & w_stems) or any(
+                    _compound(s, t) or _compound(t, s) for s in part_stems for t in w_stems)
+            if hit:
+                found.append(f"'{w}' ~ {part.upper()}")
+    return sorted(set(found))
+
+
+UK_EXCEPT = {
+    "our": {"our", "your", "four", "hour", "pour", "tour", "flour", "sour", "detour", "devour", "scour", "contour",
+            "dour", "amour", "velour"},
+    "ise": {"rise", "wise", "otherwise", "likewise", "clockwise", "advise", "advertise", "exercise", "surprise",
+            "promise", "compromise", "premise", "enterprise", "revise", "supervise", "televise", "devise", "despise",
+            "disguise", "expertise", "franchise", "merchandise", "noise", "poise", "praise", "raise", "arise",
+            "cruise", "bruise", "concise", "precise", "paradise", "chastise", "excise", "demise", "anise", "porpoise",
+            "tortoise", "turquoise", "guise", "comprise", "improvise", "sunrise", "moonrise", "incise", "treatise"},
+    "ogue": {"vogue", "rogue", "brogue", "synagogue", "demagogue"},
+}
+
+
+def uk_spelling(word):
+    """True for the small UK pattern list: -our, -ise/-isation, -yse, -tre, -ogue (with common US exceptions)."""
+    base = re.sub(r"(s|ed|ing|ite|able|er)$", "", word) if len(word) > 5 else word
+    for cand in {word, base, base + "e"}:
+        if cand.endswith("our") and cand not in UK_EXCEPT["our"] and len(cand) > 4:
+            return True
+        if cand.endswith("ise") and cand not in UK_EXCEPT["ise"] and len(cand) > 5:
+            return True
+    if re.search(r"isation", word) or re.search(r"yse[sd]?$|ysing$", word) and word not in {"analyses", "paralyses"}:
+        return True
+    if re.search(r"tres?$", word):
+        return True
+    return word.rstrip("s").endswith("ogue") and word.rstrip("s") not in UK_EXCEPT["ogue"]
+
+
+def norm_clue(clue):
+    return re.sub(r"\s+", " ", clue.lower()).strip().rstrip(".")
+
+
+def check_card(card, clue, *, vocab, function_words, exempt, duplicates):
+    """[(check, severity, detail)] for one card's clue."""
+    if clue is None or not clue.strip():
+        return [("missing", "error", "no clue")]
+    out = []
+    if len(clue) > MAX_CLUE_LENGTH:
+        out.append(("length", "error", f"{len(clue)} > {MAX_CLUE_LENGTH}"))
+    for d in leaks(card["answer"], card["pos"], clue, function_words):
+        out.append(("leak", "error", d))
+    others = sorted(duplicates.get(norm_clue(clue), set()) - {card["id"]})
+    if others:
+        out.append(("duplicate", "error", "same clue as " + "|".join(others)))
+    unknown = []
+    for w in words(clue):
+        if "-" in w or w in function_words or w in exempt or w in unknown:
+            continue
+        if not stems(w) & vocab:
+            unknown.append(w)
+    if unknown:
+        allowed = "|".join(DEFINING_LEVELS[card["level"]])
+        out.append(("vocabulary", "flag", f"not in {allowed}: " + " ".join(unknown)))
+    starts_to = clue.lower().startswith("to ")
+    if card["pos"] in VERB_POS and not starts_to:
+        out.append(("pos", "flag", "verb clue must start with 'to '"))
+    if card["pos"] == "noun" and starts_to:
+        out.append(("pos", "flag", "noun clue must not start with 'to '"))
+    uk = sorted({w for w in words(clue) if uk_spelling(w)})
+    if uk:
+        out.append(("spelling", "flag", "UK spelling: " + " ".join(uk)))
+    return out
+
+
+def vocabulary(cards_by_level, level):
+    out = set()
+    for lvl in DEFINING_LEVELS[level]:
+        for c in cards_by_level[lvl]:
+            out |= set(c["answer"].lower().split())
+    return out
+
+
+def cmd_check(a):
+    cards = load_cards(a.content)
+    index = card_index(cards)
+    function_words = read_word_list(FUNCTION_WORDS_FILE)
+    exempt = read_word_list(a.exempt)
+    clues = {lvl: qa_clues.load(Path(a.content) / "cards", a.lang, lvl) for lvl in LEVELS}
+    dup = {}
+    for lvl in LEVELS:
+        groups = defaultdict(set)
+        for cid, (clue, _) in clues[lvl].items():
+            groups[norm_clue(clue)].add(cid)
+        dup[lvl] = groups
+    vocab = {lvl: vocabulary(cards, lvl) for lvl in LEVELS}
+    rows, errors = [], 0
+    for cid in read_ids(a.ids):
+        card = index.get(cid)
+        if card is None:
+            rows.append(dict(id=cid, check="missing", severity="error", detail="no such card"))
+            errors += 1
+            continue
+        clue = clues[card["level"]].get(cid, (None, None))[0]
+        for check, sev, detail in check_card(card, clue, vocab=vocab[card["level"]], function_words=function_words,
+                                             exempt=exempt, duplicates=dup[card["level"]]):
+            rows.append(dict(id=cid, check=check, severity=sev, detail=detail))
+            errors += sev == "error"
+    out = Path(a.pilot) / "auto-checks.csv"
+    write_csv(out, CHECK_COLUMNS, rows)
+    counts = Counter((r["severity"], r["check"]) for r in rows)
+    print(", ".join(f"{s} {c}: {n}" for (s, c), n in sorted(counts.items())) or "no findings")
+    print(f"wrote {out}")
+    return 1 if errors else 0
+
+
+# ---------------------------------------------------------------------------------------------- apply-editor
+
+def cmd_apply_editor(a):
+    rows = read_csv(Path(a.pilot) / "editor.csv")
+    fixes = {r["id"]: r["suggested_clue"].strip() for r in rows if r["verdict"].strip() == "fix"}
+    rejects = [r for r in rows if r["verdict"].strip() == "reject"]
+    bad = [cid for cid, clue in fixes.items() if not clue]
+    applied = set()
+    for f in sorted((Path(a.content) / "clues" / a.lang).glob("*/*.csv")):
+        with open(f, encoding="utf-8-sig", newline="") as fh:
+            reader = csv.DictReader(fh)
+            columns, clue_rows = reader.fieldnames, list(reader)
+        changed = False
+        for r in clue_rows:
+            if fixes.get(r["id"]) and r["clue"] != fixes[r["id"]]:
+                r["clue"] = fixes[r["id"]]
+                changed = True
+            if r["id"] in fixes:
+                applied.add(r["id"])
+        if changed:
+            write_csv(f, columns, clue_rows)
+    missing = sorted(set(fixes) - applied)
+    print(f"applied {len(applied - set(bad))} fix(es)")
+    for cid in bad:
+        print(f"error: {cid}: fix without suggested_clue")
+    for cid in missing:
+        print(f"error: {cid}: no clue row in content/clues/{a.lang}")
+    print(f"reject ({len(rejects)}) → redraft:")
+    for r in rejects:
+        print(f"  {r['id']}: {r['reason']} {r['note']}".rstrip())
+    return 1 if bad or missing else 0
+
+
+# ----------------------------------------------------------------------------------------------- solver-pack
+
+def letter_count(answer):
+    return sum(ch != " " for ch in answer)
+
+
+def contains_position(answer, letter):
+    letters = answer.replace(" ", "")
+    return next(i + 1 for i in range(1, len(letters)) if letters[i] == letter)
+
+
+def solver_pack(cards, clues, seed):
+    """(solver-input rows, solver-key rows): shuffled with [seed], `n` is the opaque 1-based shuffled index."""
+    items = sorted(cards, key=lambda c: c["id"])
+    random.Random(seed).shuffle(items)
+    inputs, keys = [], []
+    for n, c in enumerate(items, start=1):
+        position = contains_position(c["answer"], c["letter"]) if c["rule"] == "CONTAINS" else ""
+        inputs.append(dict(n=n, clue=clues[c["id"]], letter=c["letter"], rule=c["rule"], position=position,
+                           length=letter_count(c["answer"])))
+        keys.append(dict(n=n, id=c["id"], answer=c["answer"]))
+    return inputs, keys
+
+
+def key_path(pilot, rnd):
+    return Path(pilot) / ("solver-key.csv" if rnd == 1 else f"solver-key-r{rnd}.csv")
+
+
+def load_clues(content, lang, cards):
+    out = {}
+    for lvl in {c["level"] for c in cards}:
+        for cid, (clue, _) in qa_clues.load(Path(content) / "cards", lang, lvl).items():
+            out[cid] = clue
+    return out
+
+
+def cmd_solver_pack(a):
+    index = card_index(load_cards(a.content))
+    ids = read_ids(a.only or Path(a.pilot) / "selection.csv")
+    cards = [index[cid] for cid in ids]
+    clues = load_clues(a.content, a.lang, cards)
+    missing = [c["id"] for c in cards if not clues.get(c["id"], "").strip()]
+    if missing:
+        print("error: no clue for " + " ".join(missing))
+        return 1
+    inputs, keys = solver_pack(cards, clues, a.seed)
+    out = Path(a.out) / "solver-input.csv"
+    if out.resolve().parent == Path(a.pilot).resolve():
+        print("error: --out must not be the pilot folder (the solver must not see the key)")
+        return 1
+    write_csv(out, SOLVER_COLUMNS, inputs)
+    write_csv(key_path(a.pilot, a.round), KEY_COLUMNS, keys)
+    print(f"wrote {out} ({len(inputs)} clues) and {key_path(a.pilot, a.round)}")
+    return 0
+
+
+# ----------------------------------------------------------------------------------------------------- score
+
+def norm_answer(text):
+    """Like AnswerRules on input: case, spaces and hyphens do not matter."""
+    return re.sub(r"[\s\-]+", "", (text or "").upper())
+
+
+def solved(key_rows, output_rows):
+    """{card id: (guess1 correct, also_fits non-empty)} for the cards the output answers."""
+    by_n = {r["n"].strip(): r for r in output_rows}
+    out = {}
+    for k in key_rows:
+        r = by_n.get(k["n"])
+        if r is not None:
+            out[k["id"]] = (norm_answer(r["guess1"]) == norm_answer(k["answer"]), bool(r["also_fits"].strip()))
+    return out
+
+
+def cmd_score(a):
+    pilot = Path(a.pilot)
+    index = card_index(load_cards(a.content))
+    keys = read_csv(key_path(pilot, a.round))
+    this = solved(keys, read_csv(a.solver))
+    rounds = {a.round: this}
+    if a.round != 1 and (pilot / "solver-output.csv").is_file() and key_path(pilot, 1).is_file():
+        rounds[1] = solved(read_csv(key_path(pilot, 1)), read_csv(pilot / "solver-output.csv"))
+    editor = {r["id"]: r for r in read_csv(pilot / "editor.csv")} if (pilot / "editor.csv").is_file() else {}
+    flags = defaultdict(set)
+    if (pilot / "auto-checks.csv").is_file():
+        for r in read_csv(pilot / "auto-checks.csv"):
+            if r["severity"] == "flag":
+                flags[r["id"]].add(r["check"])
+    selection = read_ids(pilot / "selection.csv")
+    b1 = [cid for cid in selection if index[cid]["level"] == a.level]
+
+    g1_cards = [cid for cid in b1 if cid in this]
+    g1 = sum(this[cid][0] for cid in g1_cards)
+    g2 = sum(editor.get(cid, {}).get("verdict", "").strip() == "reject" for cid in b1)
+    ever = {cid for res in rounds.values() for cid, (ok, _) in res.items() if ok}
+    answered = {cid for res in rounds.values() for cid in res}
+    g6 = sorted(answered - ever)
+
+    queue = []
+    for k in keys:
+        cid = k["id"]
+        reasons = []
+        verdict = editor.get(cid, {}).get("verdict", "").strip()
+        if verdict and verdict != "approve":
+            reasons.append("editor:" + verdict)
+        if cid in this and not this[cid][0]:
+            reasons.append("solver:wrong")
+        if cid in this and this[cid][1]:
+            reasons.append("solver:also_fits")
+        reasons += ["flag:" + f for f in sorted(flags[cid])]
+        if reasons:
+            queue.append(dict(id=cid, reasons="|".join(reasons)))
+    queue_file = pilot / ("referee-queue.csv" if a.round == 1 else f"referee-queue-r{a.round}.csv")
+    write_csv(queue_file, ["id", "reasons"], sorted(queue, key=lambda r: r["id"]))
+
+    lines = [f"\n## Score round {a.round} ({date.today().isoformat()})\n",
+             f"- G1 blind solver top-1 correct ({a.level}, round {a.round}): {g1}/{len(g1_cards)}"
+             + ("" if a.round == 1 else " (G1 is measured on round 1)"),
+             f"- G2 editor rejects ({a.level}): {g2}/{len(b1)}",
+             f"- G6 not solved in any round so far (referee exceptions needed): {len(g6)}"
+             + (": " + " ".join(g6) if g6 else ""),
+             f"- referee queue: {len(queue)} card(s) → {queue_file.name}"]
+    with open(pilot / "gates.md", "a", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print("\n".join(lines).strip())
+    return 0
+
+
+# ---------------------------------------------------------------------------------------------------- sample
+
+def cmd_sample(a):
+    pilot = Path(a.pilot)
+    index = card_index(load_cards(a.content))
+    clues = qa_clues.load(Path(a.content) / "cards", a.lang, a.level)
+    ids = sorted(cid for cid in read_ids(pilot / "selection.csv") if index[cid]["level"] == a.level and cid in clues)
+    picked = random.Random(a.seed).sample(ids, min(a.n, len(ids)))
+    lines = [f"\n## Owner sample ({a.n} random final {a.level} cards, seed {a.seed})\n",
+             "| # | clue | letter | answer | odd? |", "|---|---|---|---|---|"]
+    for i, cid in enumerate(picked, start=1):
+        c = index[cid]
+        letter = c["letter"] if c["rule"] == "STARTS" else f"contains {c['letter']}"
+        clue = clues[cid][0].replace("|", "\\|")
+        lines.append(f"| {i} | {clue} | {letter} | {c['answer']} |  |")
+    with open(pilot / "gates.md", "a", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print(f"appended {len(picked)} rows to {pilot / 'gates.md'}")
+    return 0
+
+
+# ------------------------------------------------------------------------------------------------------ main
+
+def parser():
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("--content", default="content")
+    p.add_argument("--pilot", default="docs/content-review/en/B1-pilot")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("select")
+    s.add_argument("--level", default="B1", choices=LEVELS)
+    s.add_argument("--n", type=int, default=100)
+    s.add_argument("--seed", type=int, default=1)
+    s.add_argument("--extra", default="")
+    s.add_argument("--stress", default="")
+    s.set_defaults(fn=cmd_select)
+
+    s = sub.add_parser("check")
+    s.add_argument("--lang", default="en")
+    s.add_argument("--ids", default="docs/content-review/en/B1-pilot/selection.csv")
+    s.add_argument("--exempt", default="docs/content-review/en/defining-exempt.txt")
+    s.set_defaults(fn=cmd_check)
+
+    s = sub.add_parser("apply-editor")
+    s.add_argument("--lang", default="en")
+    s.set_defaults(fn=cmd_apply_editor)
+
+    s = sub.add_parser("solver-pack")
+    s.add_argument("--lang", default="en")
+    s.add_argument("--only")
+    s.add_argument("--out", required=True)
+    s.add_argument("--seed", type=int, default=1)
+    s.add_argument("--round", type=int, default=1)
+    s.set_defaults(fn=cmd_solver_pack)
+
+    s = sub.add_parser("score")
+    s.add_argument("--solver", required=True)
+    s.add_argument("--round", type=int, default=1)
+    s.add_argument("--level", default="B1", choices=LEVELS)
+    s.set_defaults(fn=cmd_score)
+
+    s = sub.add_parser("sample")
+    s.add_argument("--lang", default="en")
+    s.add_argument("--level", default="B1", choices=LEVELS)
+    s.add_argument("--n", type=int, default=20)
+    s.add_argument("--seed", type=int, required=True)
+    s.set_defaults(fn=cmd_sample)
+    return p
+
+
+def main(argv=None):
+    a = parser().parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
