@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-10-21
+- Amended by ADR 0029 (order and course model)
 
 ## Context
 v1.0 launches in Turkey: Turkish clues, Turkish/English UI, English answers on an A–Z wheel. The owner wants a
