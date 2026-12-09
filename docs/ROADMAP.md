@@ -158,7 +158,7 @@ Postponed by owner until the payment/tax situation is clear (Nov 2026): RevenueC
 
 ## 1.1.6
 - [ ] ASO texts TR/EN: title, subtitle, keywords, description (EN page states "Turkish clues" honestly until 1.2;
-  `docs/research/ASO.md`)
+  `docs/research/ASO.md`). Draft ready: `docs/store/aso-1.1.6.md`; owner pastes into both consoles
 - [ ] Apple age-rating questionnaire update (due 2027-01-15)
 
 ## 1.2 Global: English clues (ADR 0029)
@@ -204,7 +204,7 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
 
 ### Phase 3 — English content (~4,990 cards, parallel to Phase 2; `CONTENT.md` §2 "Clue standard (EN)")
 - [ ] Pilot: first 100 B1 cards pass the gates (blind solver ≥ 90 %, editor rejects ≤ 10 %, leaks 0, ≤ 2 odd in the
-  owner's 20-card sample); 50-card golden set fixed
+  owner's 20-card sample); 50-card golden set fixed. Steps, prompts, models: `docs/plans/PHASE3-PILOT-KIT.md`
 - [ ] B1 · [ ] A2 · [ ] B2 · [ ] A1 · [ ] C1 · [ ] NAT (this order; batches of ~100, full QA pipeline)
 - [ ] Playtest every level in EN mode on a debug build: long-clue wrapping, 320×568 and 200 % font (Roborazzi)
 
