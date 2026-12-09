@@ -3,5 +3,5 @@
   "shippedLevels": ["A1", "A2", "B1", "B2", "C1", "NAT"],
   "shippedPacks": ["lgs", "yds-yokdil"],
   "smokeLevels": [],
-  "clueLanguages": { "tr": "shipping" }
+  "clueLanguages": { "tr": "shipping", "en": "dev" }
 }
