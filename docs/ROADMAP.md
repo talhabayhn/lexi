@@ -178,14 +178,14 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
   fixtures: "teach" in the clue of "teacher" fails
 - [x] 2.3 `ClueLanguage.EN`, language read from settings; no silent TR fallback in release — repository tests: EN
   card comes with EN clue; missing language errors in release
-- [ ] 2.4 `exampleTranslation` nullable/empty; translation line conditional in game and notebook — Roborazzi: no
+- [x] 2.4 `exampleTranslation` nullable/empty; translation line conditional in game and notebook — Roborazzi: no
   translation line in EN mode (model done in 2B; UI in 2C)
-- [ ] 2.5 Category names and notebook pick by language instead of `Locale == "tr"`; per-language search folding —
+- [x] 2.5 Category names and notebook pick by language instead of `Locale == "tr"`; per-language search folding —
   TR search (i/ı) unchanged, EN search correct
-- [ ] 2.6 Reminder notification text in the clue language — unit test
-- [ ] 2.7 Exam packs and "coming soon" rows filtered by clue language — LGS visible in TR, hidden in EN
-- [ ] 2.8 Level test runs in the clue language — tests
-- [ ] 2.9 Settings picker + onboarding default (relevant languages) — 1:1 with screens 25–26b
+- [x] 2.6 Reminder notification text in the clue language — unit test
+- [x] 2.7 Exam packs and "coming soon" rows filtered by clue language — LGS visible in TR, hidden in EN
+- [x] 2.8 Level test runs in the clue language — tests
+- [x] 2.9 Settings picker + onboarding default (relevant languages) — 1:1 with screens 25–26b
 - [x] 2.10 Analytics `clue_lang` (`ANALYTICS.md`) — event tests
 - [x] 2.12 `LanguageNames` table (codes + endonyms; names in the UI language are string resources, 2C); available clue
   languages read from content — a new language's content files list it with no code change (test)
