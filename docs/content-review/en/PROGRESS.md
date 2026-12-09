@@ -3,3 +3,4 @@
 `date · batch · cards · G1 · rejects · changed · drafter model` (docs/plans/PHASE3-BATCH.md §5; changed = editor fixes + referee rewrites)
 
 - 2026-12-10 · B1-01 · 100 · 100 % · 1 · 11 · Sonnet 5.5 high
+- 2026-12-10 · B1-02 · 100 · 98 % · 0 · 6 · Sonnet 5.5 high
