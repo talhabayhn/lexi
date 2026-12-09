@@ -68,17 +68,27 @@ o dilde ayrı bir çift kontrol hattı gerekir. Hangi dilin önce geleceğine la
   kalite incelemesi + kör çözücü testinden geçer. Anlaşmazlık olan kartlar üçüncü bir hakem geçişine gider.
 - Sahip haftalık küçük bir örneklemi oyun içinde oynayarak kontrol eder (zorunlu değil, önerilir).
 
-### K4. İki ayrı dil ayarı: arayüz dili ve ipucu dili
-- **İlk açılış:** Cihaz dili `tr` ise arayüz TR, ipucu TR. Değilse arayüz EN, ipucu EN.
-- İki ayar birbirinden bağımsız. Türk kullanıcı arayüz TR + ipucu EN seçebilir (ileri seviye modu).
-- İpucu dilini değiştirmek **bir sonraki çarktan** itibaren geçerli olur. Yarım kalan oyun kendi diliyle devam eder.
-  Bunu kodda doğrulamak gerekiyor (bkz. R6).
+### K4. Kurs modeli: hiçbir dil özel değil (sahibin 9 Aralık uyarısıyla revize)
+- **Kurs = (öğrenilen dil, ipucu dili).** Bugün öğrenilen dil yalnızca İngilizce. İngilizce→İngilizce, Fransızca→İngilizce,
+  ileride Fransızca→Fransızca hepsi aynı modelin örnekleri. Türkçe sadece listedeki dillerden biri.
+- **Türkçe bilmeyen bir kullanıcı Türkçeyi hiçbir yerde görmez:** Onboarding'de sadece "ilgili" diller kart olarak
+  çıkar: cihaz dili (o dilde ipucu varsa) + öğrenilen dilin kendisi. İngiliz kullanıcı tek kart görür (English).
+  Fransız kullanıcı bugün tek kart (English), Fransızca ipuçları çıkınca iki kart (Français + English) görür.
+  Diğer bütün diller "Başka bir dil seç" listesinde, alfabetik ve eşit.
+- Seçilebilir diller listesi içerikten okunur: Bir dil, her seviyede kapsama testini geçince listeye kendiliğinden girer.
+  Önizleme metni de içerikten (aynı örnek kartın o dildeki ipucu) gelir. Yeni dil = yeni içerik, tasarım veya kod değişmez.
+- Arayüz dili ve ipucu dili birbirinden bağımsız. İpucu dilini değiştirmek bir sonraki çarktan itibaren geçerli.
+- **Kodda kural:** "Türkçe mi?" kontrolü yasak. Ülkeye/dile bağlı içerik (LGS gibi) kendi meta verisindeki
+  `clue_languages` listesiyle süzülür. Faz 2'deki işler bu kurala göre yazılır.
+- Öğrenilen dil satırı Ayarlar'da şimdiden görünür ama pasif. İkinci bir hedef dil gelince seçiciye dönüşür ve
+  onboarding'e "ne öğrenmek istiyorsun?" adımı eklenir (o zaman tasarlanır).
+- Tasarım: `docs/design/clue-language-notes.md` (rev 2) ve ekranlar 25, 25b, 26, 26b.
 
-### K5. Türkiye'ye özel özellikler dile göre gizlenir
-- İpucu dili TR değilse **LGS paketi ve YDS, YÖKDİL, YKS-DİL "Yakında" satırları** görünmez.
-  TOEFL ve IELTS satırları görünür.
-- İngilizce modda `example_translation` boştur: Örnek cümlenin çeviri satırı gösterilmez.
-  Defterde Türkçe anlamın yerine İngilizce tanım görünür.
+### K5. Ülkeye özel özellikler meta veriyle süzülür
+- LGS paketi meta verisinde `clue_languages = [tr]` taşır. İpucu dili Türkçe değilse görünmez. YDS, YÖKDİL, YKS-DİL
+  "Yakında" satırları da aynı kuralla süzülür. TOEFL ve IELTS her dilde görünür.
+- İpucu dili öğrenilen dille aynıysa (İngilizce→İngilizce) örnek cümle çevirisi satırı gösterilmez. Defterde anlam
+  yerine o dildeki ipucu/tanım görünür.
 
 ### K6. Gelir modeli sonra gelir, ama bugünden ona hazır tasarlanır (sahibin kararı)
 Önce büyüme, sonra bir güncellemeyle gelir. Bu kararın iki riski var ve ikisi de bugünden yönetilebilir:
@@ -98,6 +108,9 @@ o dilde ayrı bir çift kontrol hattı gerekir. Hangi dilin önce geleceğine la
 - Gizlilik politikası İngilizce sürümüyle global için yeterli. GDPR (AB) için Firebase izin akışı zaten var.
 - Kod tarafı yeni bir SDK eklemiyor. Bu yüzden Play Data safety ve App Privacy beyanları değişmiyor.
   Ama ileride reklam SDK'sı eklenirse (K6) beyanlar güncellenmeli (CLAUDE.md kural 11).
+
+- **Sahibin kararı (9 Aralık):** "Lexi" adıyla devam. Başlık, alt başlık, açıklama ve anahtar kelimeler (ASO)
+  iyileştirilecek (Faz 4, istenirse daha önce 1.1.6 ile).
 
 ### K8. Yazım farkı (ABD/İngiltere)
 Cevaplar ABD yazımında kalır. Hücre sayısı ve klavye zaten doğru yazımı dayatıyor (COLOR 5 hücre).
@@ -138,6 +151,9 @@ Birden fazla modüle dokunduğu için Risky kademe: önce plan, `code-reviewer` 
 | 2.8 | Seviye testi ipucu dilinde çalışır | feature:onboarding | Testler |
 | 2.9 | Ayarlar seçici + onboarding varsayılanı (cihaz diline göre). Tasarım: `clue-language-notes.md`, ekranlar 25–26b | feature:settings, onboarding | Tasarımla birebir |
 | 2.10 | Analytics `clue_lang` | core:data analytics | Olay testleri |
+| 2.12 | Dil adları tek tabloda (`LanguageNames`: endonim + arayüz dilindeki adı). Seçilebilir ipucu dilleri listesi içerikten okunur | core:domain, core:data | Yeni bir dilin içerik dosyası eklenince kod değişmeden listede çıkar (test) |
+| 2.13 | Sınav paketlerine `clue_languages` meta verisi; süzme bununla. Kodda "Türkçe mi?" kontrolü kalmaz | compiler, feature:exams | grep testi + paket görünürlük testleri |
+| 2.14 | Örnek kart (`a1-kitchen`) her ipucu dilinin kapsama testine dahil (önizleme bunu okur) | compiler | Eksikse build kırılır |
 | 2.11 | **Determinizm kanıtı**: Motor golden snapshot'ları değişmez | core:domain | `jvmTest` yeşil, snapshot farkı yok |
 
 Not: İçerik henüz hazır değilken geliştirme ve test için `en` dili **debug build'de** açılır. Release'de içerik tamamlanana
@@ -331,11 +347,11 @@ kendi beta verimizle kalibre edilmeli.
 - **Gelir:** Önce büyüme (güncelleme + reklam), gelir modeli sonra bir güncellemeyle. Vergi/ödeme park halinde. → K6.
 - **İçerik kalitesi:** Ekstra dikkat, gerekirse çift kontrol. → Faz 3 çift kontrol hattı + hakem geçişi.
 - **Test:** Bütçe yok, Claude yüksek eforla test eder. → Faz 3 adım 4, Faz 5.
-- **Tasarım (yapıldı):** `docs/design/clue-language-notes.md` + `screens/25-onboarding-clue-language`, `25b-…-en`,
-  `26-settings-clue-language-sheet`, `26b-…-en`. Onboarding'in 1. adımı ipucu dili seçimine dönüşür (adım sayısı 3
-  kalır, ek sürtünme yok). Cihaz dili Türkçe ise Türkçe, değilse English önce gelir ve seçili olur. Her seçenekte aynı
-  kartın (KITCHEN) iki dildeki ipucu önizlemesi var, fark tek bakışta anlaşılır. Ayarlar'da satır tıklanabilir olur ve
-  aynı kartlarla bir alt sayfa açar.
+- **Tasarım (yapıldı, rev 2):** `docs/design/clue-language-notes.md` + `screens/25`, `25b`, `26`, `26b`. Sahibin uyarısıyla
+  dilden bağımsız: Onboarding sadece ilgili dilleri (cihaz dili + öğrenilen dil) kart olarak gösterir. İngiliz kullanıcı
+  tek kart (English) görür, Türkçe ile hiç karşılaşmaz. Diğer diller "Başka bir dil seç" listesinde. Ayarlar'da
+  "Öğrendiğin dil" (şimdilik pasif) + "İpucu dili" satırı, tam liste ve önizleme içeren bir alt sayfa açar.
+- **Marka:** Lexi ile devam, ASO iyileştirmesi yapılacak (K7).
 - **Marka araması:** Sonuç aşağıda (MARKA bölümü).
 
 ### MARKA: ön arama sonucu (9 Aralık 2026, hukuki görüş değildir)
