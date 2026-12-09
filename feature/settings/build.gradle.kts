@@ -5,6 +5,10 @@ plugins {
 
 kotlin {
     sourceSets {
+        commonMain.dependencies {
+            // System back closes the clue language sheet (NavigationBackHandler); already in the catalog.
+            implementation(libs.androidx.navigationevent.compose)
+        }
         getByName("androidHostTest").dependencies {
             implementation(libs.junit)
             implementation(libs.robolectric)
