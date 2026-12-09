@@ -644,7 +644,7 @@ def cmd_score(a):
              f"- G2 editor rejects ({a.level}): {g2}/{len(b1)}",
              f"- G6 not solved in any round so far (referee exceptions needed): {len(g6)}"
              + (": " + " ".join(g6) if g6 else ""),
-             f"- referee queue: {len(queue)} card(s) → {queue_file.name}"]
+             f"- referee queue: {len(queue)} card(s) -> {queue_file.name}"]  # ASCII: cp125x consoles
     with open(pilot / "gates.md", "a", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines) + "\n")
     print("\n".join(lines).strip())

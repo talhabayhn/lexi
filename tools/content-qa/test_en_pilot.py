@@ -187,6 +187,30 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class Score(unittest.TestCase):
+    def test_runs_on_a_non_utf8_console(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pilot, content = Path(tmp) / "pilot", Path(tmp) / "content"
+            pilot.mkdir()
+            cards = content / "cards" / "B1"
+            cards.mkdir(parents=True)
+            cols = ["id", "answer", "level", "pos", "rule", "letter", "category", "clue_tr", "example_en"]
+            p.write_csv(cards / "x.csv", cols, [card("b1-grey", "GREY"), card("b1-job", "JOB")])
+            p.write_csv(pilot / "selection.csv", ["id"], [dict(id="b1-grey"), dict(id="b1-job")])
+            p.write_csv(pilot / "solver-key.csv", ["n", "id", "answer"],
+                        [dict(n="1", id="b1-grey", answer="GREY"), dict(n="2", id="b1-job", answer="JOB")])
+            p.write_csv(pilot / "out.csv", ["n", "guess1", "guess2", "guess3", "confidence", "also_fits"],
+                        [dict(n="1", guess1="GRAY", guess2="", guess3="", confidence="high", also_fits=""),
+                         dict(n="2", guess1="WORK", guess2="", guess3="", confidence="low", also_fits="")])
+            out = io.TextIOWrapper(io.BytesIO(), encoding="cp1254")
+            with contextlib.redirect_stdout(out):
+                code = p.cmd_score(types.SimpleNamespace(pilot=pilot, content=content, solver=pilot / "out.csv",
+                                                         round=1, level="B1"))
+            self.assertEqual(code, 0)
+            self.assertIn("G1 blind solver top-1 correct (B1, round 1): 1/2", (pilot / "gates.md").read_text("utf-8"))
+            self.assertEqual(p.read_csv(pilot / "referee-queue.csv"), [dict(id="b1-job", reasons="solver:wrong")])
+
+
 class ApplyEditor(unittest.TestCase):
     def test_runs_on_a_non_utf8_console(self):
         with tempfile.TemporaryDirectory() as tmp:
