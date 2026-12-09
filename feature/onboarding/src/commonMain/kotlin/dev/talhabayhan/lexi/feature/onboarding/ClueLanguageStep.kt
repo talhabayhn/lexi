@@ -54,7 +54,8 @@ private object ClueStepDefaults {
 
     /**
      * The illustration needs room: below this page height (320 × 568, 360 × 640 phones) it is hidden and the cards,
-     * link and pinned button get the space; a larger system font hides it too.
+     * link and pinned button get the space; a larger system font hides it too. Both limits are implementation
+     * choices, not design values: see "Implementation thresholds" in `docs/design/clue-language-notes.md`.
      */
     val IllustrationMinPageHeight: Dp = 680.dp
     const val ILLUSTRATION_MAX_FONT_SCALE: Float = 1.3f

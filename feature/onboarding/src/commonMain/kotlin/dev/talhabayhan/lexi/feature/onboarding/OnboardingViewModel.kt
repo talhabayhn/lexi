@@ -41,6 +41,9 @@ import kotlinx.coroutines.launch
  * Step 1 is the clue language picker once [loadClueChoices] finds two or more languages (`25-onboarding-clue-language`);
  * the chosen one is stored when the step is left and, whatever way the onboarding ends, **before**
  * `setOnboardingCompleted(true)`: with onboarding done and no language stored, the app reads Turkish (2.17).
+ * A build whose only language is not Turkish (single-language, no picker) stores nothing here: the data layer reads
+ * Turkish for a completed onboarding with no stored language, and Home's single-language repair (`HomeViewModel`)
+ * stores the one offered language on the first start. Onboarding relies on that repair; it does not duplicate it.
  */
 internal class OnboardingViewModel(
     private val onboarding: OnboardingRepository,

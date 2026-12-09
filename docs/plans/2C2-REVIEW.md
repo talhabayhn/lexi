@@ -54,6 +54,8 @@ M1 should be fixed (with a regression test) before the 2C-2 batch is called a re
 - No test for Skip while `clueStep == Loading`, which relies on `clueRead.join()`. It should assert that the language read afterwards is still stored before completion.
 
 ### N1 · Nit: invented layout thresholds in feature module
+
+**Fixed:** thresholds recorded in `docs/design/clue-language-notes.md` and referenced from `ClueStepDefaults` (commit "2C-2 N1/N4").
 `feature/onboarding/src/commonMain/kotlin/dev/talhabayhan/lexi/feature/onboarding/ClueLanguageStep.kt:44-59`
 
 - `ClueStepDefaults` holds named raw `Dp` literals in a feature module. `IllustrationMinPageHeight = 680.dp` and `ILLUSTRATION_MAX_FONT_SCALE = 1.3f` are invented thresholds: the plan only says 320×568 hides the illustration, while 680dp also hides it on 360×640.
@@ -74,6 +76,8 @@ M1 should be fixed (with a regression test) before the 2C-2 batch is called a re
 - **Fix:** Derive the letter from the sample card's answer, or document it next to `SAMPLE_CARD`.
 
 ### N4 · Nit: undocumented reliance on Home's repair
+
+**Fixed:** the KDoc of `OnboardingViewModel` states the reliance on Home's repair (commit "2C-2 N1/N4").
 `OnboardingViewModel` KDoc
 
 - A single-language build whose only language is not TR leaves nothing stored during onboarding. The data layer then defaults to TR and Home's single-language path repairs it immediately. Acceptable, but the KDoc should say it relies on that repair.

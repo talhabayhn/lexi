@@ -61,6 +61,9 @@ Colors in these HTML files are the `LexiTheme` token hex values (`tokens.md`), n
 - Primary button pinned at the bottom (Devam / Continue). Atla/Skip and back keep the shown selection; the selection is
   stored as `Settings.clueLanguage` when the step is left.
 - Small screens / large fonts: content scrolls between header and pinned button; at 320×568 the illustration is hidden.
+- Implementation thresholds (not in the design, chosen so the cards, link and pinned button always fit; `ClueStepDefaults`):
+  the illustration is hidden below a page height of **680dp** (this also hides it on 360×640, not only 320×568) and
+  above a font scale of **1.3**. Move them into designsystem tokens if a second screen needs them.
 - The old step-1 copy "Türkçe ipucu, İngilizce kelime" is retired (it names a language).
 
 ## 3. Settings: DİL section + sheet (`26`, `26b`)
