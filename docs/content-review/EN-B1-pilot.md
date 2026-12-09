@@ -62,12 +62,26 @@ None of the five words is an answer at any level, so only this file lets them in
 | b1-owe | I owe you ten pounds. | UK currency | ten dollars |
 | b1-kennel | We built a wooden kennel for our new puppy. | UK sense: a wooden kennel built in the yard; US says doghouse | We bought a kennel for our new puppy. (or keep and accept both senses) |
 | b1-suburb | (names London) | place name in the example; culture-neutral rule | a city without a name |
+| b1-director | The director of the film is Spanish. | clue now says "movie"; "film" is fine in US English too | The director of the movie is Spanish. (optional) |
 
 These cards are fine for the pilot. The examples were written before EN clues were planned, so expect more of this
 in later batches; a scan for UK forms in `example_en` (trousers, pounds, at weekends, flat, holiday, queue, pavement, lorry) is
 worth running before each EN batch.
 
-## Rule changes (proposals for `CONTENT.md` §2 EN; not applied)
+## Owner sample (G4, 2026-12-10)
+
+The owner marked 1 of 20 cards odd (`en/B1-pilot/gates.md`): G4 = 1/20, PASS. Fixed after the sample, not re-run
+through the solver (neither card is in the golden set); `check` exit 0, no findings.
+
+| id | old clue | new clue | why |
+|---|---|---|---|
+| b1-kingdom | a country with a queen or a royal family at its head | a country ruled by a royal family | Owner: odd. "king" is a family leak, and naming only the queen read forced; "ruled by" is the natural wording. |
+| b1-director | the person who tells the actors what to do in a film | the person who tells the actors what to do in a movie | US usage ("movie"); owner request. |
+
+## Rule changes (accepted 2026-12-10, a–f = 1–6; now in `CONTENT.md` §2 "Clue standard (EN)")
+
+Rule 1 (a) changed on acceptance: the core-word list is `content/defining-core-en.txt`, written by us, no third-party
+list (ROADMAP Phase 3). Rule 4's tooling part (`score` ignoring spelling-variant `also_fits`) is not done yet.
 
 1. **Core-word base list for the defining vocabulary.** Today the vocabulary is "answers of lower levels" only, and
    basic words no card teaches are missing: see, area, part, way, store (exempted), and law, crime, culture,

@@ -17,26 +17,26 @@
 
 | # | clue | letter | answer | odd? |
 |---|---|---|---|---|
-| 1 | not often; almost never | R | RARELY |  |
-| 2 | always saying what is true, even when it is hard | H | HONEST |  |
-| 3 | to need to pay back money to someone | O | OWE |  |
-| 4 | in or to another country, far from home | contains V | OVERSEAS |  |
-| 5 | feeling afraid | F | FRIGHTENED |  |
-| 6 | a group of workers that fights for more pay | U | UNION |  |
-| 7 | someone who steals, hurts people or does other bad things | C | CRIMINAL |  |
-| 8 | to learn something by heart | contains Z | MEMORIZE |  |
-| 9 | an illness you get when tiny living things enter your body | I | INFECTION |  |
-| 10 | a safe place on the coast where boats stay | H | HARBOR |  |
-| 11 | someone who breaks into a building to steal things | B | BURGLAR |  |
-| 12 | a country with a queen or a royal family at its head | K | KINGDOM |  |
-| 13 | not common; hard to find | R | RARE |  |
-| 14 | a paper you can use instead of money in a store | V | VOUCHER |  |
-| 15 | a paper that shows you finished a course or passed an exam | C | CERTIFICATE |  |
-| 16 | to say that you will hurt someone | T | THREATEN |  |
-| 17 | a black suit a man wears to weddings and big parties | contains X | TUXEDO |  |
-| 18 | someone who was a soldier in the past | V | VETERAN |  |
-| 19 | the person who tells the actors what to do in a film | D | DIRECTOR |  |
-| 20 | eating the right food to grow and stay healthy | N | NUTRITION |  |
+| 1 | not often; almost never | R | RARELY | no |
+| 2 | always saying what is true, even when it is hard | H | HONEST | no |
+| 3 | to need to pay back money to someone | O | OWE | no |
+| 4 | in or to another country, far from home | contains V | OVERSEAS | no |
+| 5 | feeling afraid | F | FRIGHTENED | no |
+| 6 | a group of workers that fights for more pay | U | UNION | no |
+| 7 | someone who steals, hurts people or does other bad things | C | CRIMINAL | no |
+| 8 | to learn something by heart | contains Z | MEMORIZE | no |
+| 9 | an illness you get when tiny living things enter your body | I | INFECTION | no |
+| 10 | a safe place on the coast where boats stay | H | HARBOR | no |
+| 11 | someone who breaks into a building to steal things | B | BURGLAR | no |
+| 12 | a country with a queen or a royal family at its head | K | KINGDOM | yes |
+| 13 | not common; hard to find | R | RARE | no |
+| 14 | a paper you can use instead of money in a store | V | VOUCHER | no |
+| 15 | a paper that shows you finished a course or passed an exam | C | CERTIFICATE | no |
+| 16 | to say that you will hurt someone | T | THREATEN | no |
+| 17 | a black suit a man wears to weddings and big parties | contains X | TUXEDO | no |
+| 18 | someone who was a soldier in the past | V | VETERAN | no |
+| 19 | the person who tells the actors what to do in a film | D | DIRECTOR | no |
+| 20 | eating the right food to grow and stay healthy | N | NUTRITION | no |
 
 ## Gate report (step 8, 2026-12-10)
 
@@ -48,12 +48,13 @@ still wrong and no G6 exception is needed.
 | G1 | Blind solver top-1 correct, round 1, 100 B1 | 100/100 | ≥ 90 | PASS |
 | G2 | Editor rejects, first pass, 100 B1 | 0/100 | ≤ 10 | PASS |
 | G3 | Leaks, final clues (116) | 0 (`en_pilot.py check`: exit 0, no findings) | 0 | PASS |
-| G4 | Owner sample: cards marked "odd" (table above) | waiting for owner | ≤ 2 | waiting for owner |
+| G4 | Owner sample: cards marked "odd" (table above) | 1/20 (card 12, KINGDOM) | ≤ 2 | PASS |
 | G5 | Compiler + `qa.py` | `:tools:content-compiler:run` green (only the expected partial-EN warnings: A1 6/865, B1 100/1050, C1 5/692, NAT 5/611); `qa.py` 0 errors | green, 0 errors | PASS |
 | G6 | Final solvability: referee exceptions | 0 (115 right in round 1, `c1-deceptive` right in round 2) | ≤ 3 | PASS |
 | G7 | Duplicate clue in a level / unresolved vocabulary flags | 0 / 0 | 0 / 0 | PASS |
 
-All gates but G4 pass; the pilot box in ROADMAP stays open until the owner marks the sample.
+All gates pass (G4 marked by the owner 2026-12-10: only KINGDOM odd; its clue is fixed, see
+`EN-B1-pilot.md` "Owner sample"). The pilot is closed.
 
 ### Golden set
 
