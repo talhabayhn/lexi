@@ -1,0 +1,78 @@
+# Phase 2 plan: remove Turkish hardcodes (1.2 Global, ADR 0029)
+
+Scope: `docs/ROADMAP.md` "1.2 Global" Phase 2 (tasks 2.1–2.18; there is no 2.11). Tier: Risky (plan, `code-reviewer`
+until APPROVE). Engine unchanged throughout. Three batches; each ships on its own with `main` green and **no change
+for users** (English stays hidden in release builds).
+
+## Decisions
+
+**Shipping vs dev-only clue language.** `content/meta.json` gets `"clueLanguages": { "<code>": "shipping" | "dev" }`.
+- `shipping`: hard coverage. Every base card of every shipped level, and every pack-only card of a pack whose
+  `clue_languages` includes the language (empty = every language), needs a clue in it, `a1-kitchen` included; a gap
+  fails the build.
+- `dev`, or not listed: the same per-clue checks (length, leak, blocklist), but coverage gaps are one summary warning
+  per language and level.
+- A content set with shipped levels must list at least one shipping language. Today: `{ "tr": "shipping" }`. `en` is
+  added as `dev` when the first EN content lands (Phase 3 pilot) and flipped to `shipping` once all six levels pass.
+- `content.db` gets `clue_language(lang PK, shipping 0/1)` with every language that has clues. The app reads the list
+  from there (2.12), so a new language needs content only, no code change.
+
+**Build-time flag.** `FeatureFlags.devClueLanguages: Boolean`, bound like `proEnabled`: `debuggable` on Android,
+`Platform.isDebugBinary` on iOS. Debug builds list shipping + dev languages (only languages that have an `a1-kitchen`
+clue, so the preview works); release builds list shipping languages only. No Remote Config. A release build never falls
+back silently to TR: if the stored language is not available, the repository reports an error and the app shows the
+clue-language picker again (2B/2C).
+
+**"TR output unchanged"** now that 2.16 changes the schema:
+- Every card row (all columns), every `tr` clue and example translation, and every category name: identical.
+- The same for every exam-pack title and description (old `name`/`description`/`title_*`/`description_tr` columns vs
+  the new per-language rows), every pack membership row and every unit.
+- The schema may change; `contentVersion` goes up, and so does `OLDEST_SCHEMA_COMPATIBLE_CONTENT_VERSION`.
+- App screenshots (`verifyRoborazziAndroidHostTest`) and engine golden snapshots are unchanged.
+- Proof: `tools/content-qa/content_db_dump.py` writes a canonical text dump of either schema; old and new dumps must
+  be identical.
+
+**Source formats (no TR content migration).** TR clues stay in the card CSVs (`clue_tr`, `example_tr`); the language
+comes from the column suffix. Other languages: `content/clues/<lang>/<level>/*.csv` with `id,clue,example_translation`,
+keyed by card id; a `clues/tr/` folder would be a second TR source and is an error. Category names: the `name_<lang>`
+columns of `categories.csv`. Pack texts: the `title_<lang>`/`description_<lang>` columns of `packs-meta.csv`, plus a new
+`clue_languages` column (`|`-separated, empty = all). `packs.csv` drops `name`/`description`, which are exact copies of
+`title_tr`/`description_tr`.
+
+## Batch 2A: content pipeline (2.1, 2.2, 2.13, 2.14, 2.16 compiler + schema, 2.18)
+
+| Task | Files / modules | Approach | Tests | Risks |
+|---|---|---|---|---|
+| 2.1 | `tools:content-compiler` (`ContentCompiler`, `CardRules`, `Model`, new `ClueRules`, `ContentDbWriter`), `content/meta.json` | `ClueEntry(cardId, lang, clue, exampleTranslation, source)`; TR from card rows, others from `clues/<lang>/<LEVEL>/`. Per clue: not empty, ≤ 60, leak, blocklist `[<lang>]`. Unknown card id, wrong level folder or duplicate id is an error. Coverage per `clueLanguages`. | unit tests per rule; EN dev fixture under `src/test/resources/fixtures/clues-en/` | TR diagnostics or output drift; mitigated by the dump diff |
+| 2.2 | `ClueLeak` (new), `TextMatch` | Language strategy: default = today's word-start/whole-word check; `en` adds family/stem matching (`-s -es -ed -ing -er -est -ly -ness -tion -ment`, e-drop, double consonant, y→i), checks each content word of a multi-word answer (particles skipped), and catches the answer inside a clue compound. A clue word that is part of a compound answer is a warning. | `teach` in TEACHER fails; `give` in GIVE UP fails; `up` alone passes; `bookshelf` in BOOK fails | false positives (CARE/career); irregular forms (taught) not caught, so the QA pipeline's solver covers them |
+| 2.13 | compiler, `packs-meta.csv` | `clue_languages` column → `exam_pack.clue_languages`; LGS and YDS/YÖKDİL = `tr` (K5); unknown codes are errors. The app filters in 2C. | parse/validation tests | none for users (the app ignores it until 2C) |
+| 2.14 | compiler | `a1-kitchen` must exist and have a clue in every shipping language (error), a warning for dev languages | missing sample in a shipping language fails | fixtures need the card |
+| 2.16 | `ContentSchema.sq`, `ContentReads.sq`, `ContentWrites.sq`, `core:data` mappers, `ContentDatabaseInstaller` | `category_name(category_id, lang, name)`, `exam_pack_text(pack_id, lang, title, description)`, `clue_language(lang, shipping)`; drop `name_tr`/`name_en`, `name`, `description`, `title_*`, `description_tr`. The mappers fill the unchanged domain fields from the `tr`/`en` rows (a temporary bridge, replaced in 2C). Bump `contentVersion`. | `ContentDbWriterTest`, `ContentRepositoriesTest`; dump diff; Roborazzi unchanged | an old installed DB with the new code: the version bump replaces it, and the fallback version is raised |
+| 2.18 | `tools/content-qa/clue_scan.py`, `level_audit.py`, `fill_blank_scan.py` | `--lang` (default `tr`). Clue source per language as in the compiler. TR-only rules (C3/C4 morphology, R6, the 1:1 translation list) run only for `tr`; EN reports go to `*-en.*` files. `qa.py` (pack QA, TR packs) and `scan_existing.py` (one-off) stay TR. | TR reports byte-identical before/after; `--lang en` on the fixture | Python is not in CI; run by hand |
+
+## Batch 2B: data/domain (2.3, 2.4 model, 2.10, 2.12, 2.15, 2.17)
+
+| Task | Files / modules | Approach | Tests | Risks |
+|---|---|---|---|---|
+| 2.3 | `core:domain` `ClueLanguage` → value class `(code)`, `core:data` repositories, DI | Repositories read the language from `SettingsRepository` per query (a change applies from the next wheel; a saved game keeps its language via the session). Release + unavailable language ⇒ typed error, no TR fallback. | repository tests: EN card has an EN clue; missing language errors | settings flow vs cached level cards (cache key gets the language) |
+| 2.4 model | `Card.exampleTranslation: String?` | Empty or NULL ⇒ null | mapper tests | callers that assume non-null |
+| 2.10 | `core:analytics`, call sites | `clue_lang` param + user property (`ANALYTICS.md`) | event tests | none (no new data type) |
+| 2.12 | `core:domain` `LanguageNames`, `ClueLanguageRepository` | Endonym + name per UI language in a code table; the available list comes from `clue_language` + `FeatureFlags.devClueLanguages` + an `a1-kitchen` clue present | a language present in content appears with no code change; unknown code falls back to the code | missing endonym for a new code (falls back, flagged in review) |
+| 2.15 | `core:domain` tests | No engine change; golden snapshots and `jvmTest` | existing goldens | none |
+| 2.17 | `SettingsRepositoryImpl` | No stored `clueLanguage` + onboarding done ⇒ `tr`, onboarding not shown; new install ⇒ relevant-language rule (2C picks the default) | old settings file → TR; new install → device rule | must not re-run onboarding |
+
+## Batch 2C: UI (2.4 UI, 2.5, 2.6, 2.7, 2.8, 2.9, 2.16 screens)
+
+| Task | Files / modules | Approach | Tests | Risks |
+|---|---|---|---|---|
+| 2.4 UI | `feature:game`, `feature:notebook` | Translation line only when non-null | Roborazzi EN mode: no line | layout shift; screenshot review |
+| 2.5 | `feature:levels`, `feature:notebook` | Names by UI language from `Category.names`; search folding per clue language (TR i/ı unchanged) | folding unit tests | TR search regressions |
+| 2.6 | reminder worker / iOS | Notification text in the clue language | unit test | platform strings |
+| 2.7 | `feature:exams`, `feature:levels`, `feature:home` | Filter packs and "coming soon" rows by `clue_languages`; no "is Turkish" check (grep test) | LGS visible in TR, hidden in EN | coming-soon rows need metadata too (`ComingSoonExams.kt`) |
+| 2.8 | `feature:onboarding` level test | Runs in the clue language | tests | calibration (B5, beta) |
+| 2.9 | `feature:settings`, `feature:onboarding` | Picker sheet + onboarding step 1, 1:1 with 25/25b/26/26b; relevant-language default | Roborazzi vs design PNGs | design fidelity; small screens |
+| 2.16 screens | `Category`/`ExamPack` domain → per-language maps; screens pick by UI language | Drop the 2A bridge | TR/EN screenshots unchanged | wide refactor across features |
+
+## Order and gates
+2A → 2B → 2C, each: tests first, `./gradlew build` + `:androidApp:assembleDebug`, `verifyRoborazziAndroidHostTest`,
+`code-reviewer` APPROVE, push, CI green. Phase 3 content can start after 2A (the compiler accepts `clues/en/`).
