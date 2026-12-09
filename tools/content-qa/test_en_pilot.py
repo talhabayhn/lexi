@@ -1,4 +1,7 @@
+import contextlib
 import csv
+import io
+import types
 import sys
 import tempfile
 import unittest
@@ -162,3 +165,22 @@ class SolverPack(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ApplyEditor(unittest.TestCase):
+    def test_runs_on_a_non_utf8_console(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pilot, clues = Path(tmp) / "pilot", Path(tmp) / "content" / "clues" / "en" / "B1"
+            pilot.mkdir()
+            clues.mkdir(parents=True)
+            p.write_csv(clues / "pilot.csv", ["id", "clue", "example_translation"],
+                        [dict(id="b1-job", clue="old", example_translation=""),
+                         dict(id="b1-arrange", clue="bad", example_translation="")])
+            p.write_csv(pilot / "editor.csv", ["id", "verdict", "suggested_clue", "reason", "note"],
+                        [dict(id="b1-job", verdict="fix", suggested_clue="new", reason="AMBIG", note=""),
+                         dict(id="b1-arrange", verdict="reject", suggested_clue="", reason="SENSE", note="x")])
+            out = io.TextIOWrapper(io.BytesIO(), encoding="cp1254")
+            with contextlib.redirect_stdout(out):
+                code = p.cmd_apply_editor(types.SimpleNamespace(pilot=pilot, content=Path(tmp) / "content", lang="en"))
+            self.assertEqual(code, 0)
+            self.assertEqual(p.read_csv(clues / "pilot.csv")[0]["clue"], "new")

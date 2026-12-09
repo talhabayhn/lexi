@@ -460,7 +460,7 @@ def cmd_apply_editor(a):
         print(f"error: {cid}: fix without suggested_clue")
     for cid in missing:
         print(f"error: {cid}: no clue row in content/clues/{a.lang}")
-    print(f"reject ({len(rejects)}) → redraft:")
+    print(f"reject ({len(rejects)}) -> redraft:")  # ASCII: Windows consoles are cp125x
     for r in rejects:
         print(f"  {r['id']}: {r['reason']} {r['note']}".rstrip())
     return 1 if bad or missing else 0
