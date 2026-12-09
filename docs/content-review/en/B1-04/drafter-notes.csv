@@ -1,0 +1,11 @@
+id,flag,note
+b1-further,HARD,"FARTHER (F, 7) fits any distance clue equally well in US usage; no defining word separates them for this example"
+b1-loose,SPELLING,"example_en uses UK 'trousers'; US is 'pants'"
+b1-item,SPELLING,"example_en uses 'one pound' (UK money); US example would say 'one dollar'"
+b1-booking,SPELLING,"BOOKING is mainly UK; US usage is 'reservation'; clue describes the sense neutrally"
+b1-genius,SENSE,"example_en names a real person (Einstein); content rules prefer no people"
+b1-minister,SENSE,"political role; clue kept neutral (runs one area of a country)"
+b1-earphones,SENSE,"EARPIECES (E, 9) is a rare near rival; 'pair' and 'listen to music' favor EARPHONES"
+b1-cheer,SENSE,"CHANT (C, 5) is a near rival; 'with joy' favors CHEER"
+b1-syrup,SENSE,"HONEY (5, contains Y) was a rival; 'made by cooking sugar and water' rules it out"
+b1-handmade,SENSE,"'made' would leak the compound; clue uses 'done by a person'"
