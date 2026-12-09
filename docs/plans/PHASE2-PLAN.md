@@ -103,3 +103,15 @@ columns of `categories.csv`. Pack texts: the `title_<lang>`/`description_<lang>`
 - 2.17 · 2d5102e3 · old settings file + onboarding done ⇒ tr; legacy "TR" ⇒ tr; new install stores nothing. Left: 2.15, docs, review.
 - 2.15 · (no code) · engine golden snapshots and `GameEngine` untouched since before 2B; `jvmTest` green. Left: docs, review, push.
 - review · code-reviewer APPROVE; minor findings fixed in the next commit, 2 logged as 2C follow-ups above. Left: push, CI.
+
+## Progress (2C-1)
+- 2.16 screens · category and pack names are per-language maps (`Category.names`, `ExamPack.titles/descriptions`); the 2A tr/en bridge, `nameTr/nameEn/titleTr/titleEn/descriptionTr/name` fields and `AppLanguage.isTurkish` are gone; screens pick by `currentUiLanguage()` (fallback EN, then the first row). TR screenshots unchanged.
+- 2.5 · notebook names by UI language; search folding per clue language (`SearchFolding`: tr/az fold İ I ı to i, others only lowercase); the notebook reads its cards in the clue language.
+- 2.4 UI · the word-detail sheet shows the translation line only when `exampleTranslation != null`. Game and result review never showed a translation (only the English example), so nothing changes there.
+- 2.7 · packs and the coming-soon rows are filtered by `clue_languages` in the picker, exam packs and Home tile; the coming-soon table moved to `ComingSoonExam` (domain data: YDS/YÖKDİL and YKS-DİL = tr, TOEFL/IELTS = all).
+- 2.8 · the level test reads its cards once in the clue language and keeps it in its saved run (a restored test never switches language when the settings were opened over the pause dialog).
+- 2.6 · reminder copy is in the clue language: per-language files `files/reminders/<code>.txt` (Compose string resources only read the device language); missing language/key falls back to `en.txt`; the stored clue language is part of the reschedule inputs. Behaviour note: an English-UI player with Turkish clues now gets Turkish reminders (was: English).
+- 2B follow-ups · `ResultRoute`, `DuelResultRoute` and `DuelReviewRoute` carry the session's clue language; result and duel review read their cards in it.
+- Links · `AppLinks` takes a language code (localized site for the codes in its table, EN default); no `== "tr"` left in production Kotlin (grep test `NoTurkishChecksTest`, task 2.13).
+- Language names · `language_name_<code>` (TR + EN) and `languageName()` in `:core:designsystem`; unknown code shows the endonym. No UI uses them yet (2.9).
+- Left for 2C-2 · 2.9 picker sheet + onboarding step 1 (the onboarding must store the clue language before `setOnboardingCompleted(true)`, with a test), the `ClueLanguageUnavailableException` sheet over Home (screens treat it as a failed read until then).

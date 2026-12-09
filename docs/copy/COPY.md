@@ -21,6 +21,11 @@ row (`reminder_quiet_hours_*`) deferred until it has a design. Planner: play = c
 without play only comeback 3/7/14, then stop; daily priority streak > review > daily (`epochDay % 3`); no same key on
 consecutive days; never-played user treated as played yesterday; `notif_goal` not used yet.
 
+**Language (ADR 0029, 2C):** the copy is in the player's clue language, not the UI language. It lives in
+`shared/src/commonMain/composeResources/files/reminders/<code>.txt` (`key=value` lines, the keys below); a new clue
+language adds its file, a language or key without one uses `en.txt`. Only the channel name (`notif_channel_name`) stays a
+string resource (UI language).
+
 | Key | Trigger | TR title | TR body | EN title | EN body | Budget (title/body) |
 |---|---|---|---|---|---|---|
 | `notif_daily_1_title/_body` | Daily wheel not played, usual hour | Günün Çarkı hazır | Bugünün 26 harfi seni bekliyor. 3 dakikan var mı? | Today's wheel is ready | 26 letters for today. Got 3 minutes? | 30 / 70 |
