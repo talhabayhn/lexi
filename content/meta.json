@@ -1,6 +1,7 @@
 {
-  "contentVersion": 41,
+  "contentVersion": 42,
   "shippedLevels": ["A1", "A2", "B1", "B2", "C1", "NAT"],
   "shippedPacks": ["lgs", "yds-yokdil"],
-  "smokeLevels": []
+  "smokeLevels": [],
+  "clueLanguages": { "tr": "shipping" }
 }

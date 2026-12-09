@@ -171,10 +171,10 @@ the stores by end of March 2027.
 
 ### Phase 2 — remove Turkish hardcodes from code (Risky: plan + `code-reviewer`; engine unchanged)
 Rule: no "is Turkish" checks; `en` is on in debug builds, hidden in release behind a build-time flag until content
-passes coverage.
-- [ ] 2.1 Compiler reads `content/clues/<lang>/<level>/*.csv`; per-language coverage, length, leak, blocklist —
+passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): `docs/plans/PHASE2-PLAN.md`.
+- [x] 2.1 Compiler reads `content/clues/<lang>/<level>/*.csv`; per-language coverage, length, leak, blocklist —
   build fails if a shipping language misses a card; TR output stays bit-identical
-- [ ] 2.2 English family/stem leak check (-s, -es, -ed, -ing, -er, -ly, -ness, -tion, compounds, phrasal parts) —
+- [x] 2.2 English family/stem leak check (-s, -es, -ed, -ing, -er, -ly, -ness, -tion, compounds, phrasal parts) —
   fixtures: "teach" in the clue of "teacher" fails
 - [ ] 2.3 `ClueLanguage.EN`, language read from settings; no silent TR fallback in release — repository tests: EN
   card comes with EN clue; missing language errors in release
@@ -190,15 +190,16 @@ passes coverage.
 - [ ] 2.12 `LanguageNames` table (endonym + name in UI language); available clue languages read from content — a new
   language's content files list it with no code change (test)
 - [ ] 2.13 `clue_languages` metadata on exam packs drives filtering; no "is Turkish" check left — grep test + pack
-  visibility tests
-- [ ] 2.14 Sample card `a1-kitchen` part of every clue language's coverage check (preview reads it) — build fails if
+  visibility tests (compiler + `content.db` done in 2A, app filtering in 2C)
+- [x] 2.14 Sample card `a1-kitchen` part of every clue language's coverage check (preview reads it) — build fails if
   missing
 - [ ] 2.15 Determinism proof — engine golden snapshots unchanged, `jvmTest` green
 - [ ] 2.16 Category and exam-pack names/descriptions move to a per-language table (`category_name(category_id, lang,
   name)`), `name_tr`/`name_en` columns removed — no code change for a new language; TR/EN screenshots unchanged
+  (schema, compiler and `core:data` bridge done in 2A; domain and screens in 2C)
 - [ ] 2.17 Existing users: no stored `clueLanguage` after the update ⇒ TR, onboarding not shown again — migration
   test: old settings file → TR, new install → device-language rule
-- [ ] 2.18 `tools/content-qa` scripts (clue_scan, level_audit) take a language parameter; Turkish-only checks run only
+- [x] 2.18 `tools/content-qa` scripts (clue_scan, level_audit) take a language parameter; Turkish-only checks run only
   for `tr` — current TR reports identical
 
 ### Phase 3 — English content (~4,990 cards, parallel to Phase 2; `CONTENT.md` §2 "Clue standard (EN)")

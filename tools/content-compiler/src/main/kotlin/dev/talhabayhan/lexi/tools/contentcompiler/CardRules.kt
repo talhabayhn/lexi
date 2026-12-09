@@ -19,7 +19,14 @@ object CardRules {
     private val TAG = Regex("[a-z0-9]+([-:][a-z0-9]+)*")
     private val POS = PartOfSpeech.entries.map { it.name.lowercase(Locale.ROOT) }.toSet()
 
-    /** Validates one row and returns the card, or null when it has errors. */
+    /** Columns of the clue language kept in the card CSVs ([ClueRules.EMBEDDED_LANGUAGE]). */
+    const val EMBEDDED_CLUE = "clue_tr"
+    const val EMBEDDED_EXAMPLE = "example_tr"
+
+    /** A valid card row with its embedded clue. */
+    data class ParsedCard(val card: CardEntry, val clue: ClueEntry)
+
+    /** Validates one row and returns the card with its embedded clue, or null when it has errors. */
     fun parse(
         row: CsvRow,
         level: Level,
@@ -28,7 +35,7 @@ object CardRules {
         blocklist: Blocklist,
         diagnostics: Diagnostics,
         legacyIds: Set<String> = emptySet(),
-    ): CardEntry? {
+    ): ParsedCard? {
         var ok = true
         fun error(message: String) {
             ok = false
@@ -84,31 +91,27 @@ object CardRules {
         val pos = row["pos"]
         if (pos !in POS) error("pos '$pos' must be one of ${POS.joinToString("/")}")
 
-        val clue = row["clue_tr"]
-        when {
-            clue.isEmpty() -> error("clue_tr must not be empty")
-
-            clue.length > MAX_CLUE_LENGTH -> error(
-                "clue_tr is longer than $MAX_CLUE_LENGTH characters (${clue.length})",
-            )
-        }
-        if (answerValid && clue.isNotEmpty()) {
-            val leaks = if (AnswerRules.letterCount(answer) >= CLUE_WORD_START_MIN_LETTERS) {
-                TextMatch.containsWordStart(clue, answer)
-            } else {
-                TextMatch.containsWords(clue, answer)
-            }
-            if (leaks) error("clue_tr contains the answer '$answer'")
-        }
-
         val exampleEn = row["example_en"]
         if (exampleEn.isEmpty()) {
             error("example_en must not be empty")
         } else if (answerValid && !TextMatch.containsWords(exampleEn, answer)) {
             error("example_en must contain the answer '$answer' as written (the Example joker blanks it)")
         }
-        val exampleTr = row["example_tr"]
-        if (exampleTr.isEmpty()) error("example_tr must not be empty")
+        val clue = row[EMBEDDED_CLUE]
+        val exampleTranslation = row[EMBEDDED_EXAMPLE]
+        val clueOk = ClueRules.check(
+            lang = ClueRules.EMBEDDED_LANGUAGE,
+            clue = clue,
+            exampleTranslation = exampleTranslation,
+            answer = answer.takeIf { answerValid },
+            clueField = EMBEDDED_CLUE,
+            exampleField = EMBEDDED_EXAMPLE,
+            file = row.file,
+            line = row.line,
+            blocklist = blocklist,
+            diagnostics = diagnostics,
+        )
+        if (!clueOk) ok = false
 
         val difficulty = row["difficulty"].toIntOrNull()?.takeIf { it in 1..5 }
         if (difficulty == null) error("difficulty '${row["difficulty"]}' must be an integer 1-5")
@@ -133,10 +136,10 @@ object CardRules {
             )
         }
 
-        blocklist.check(row, diagnostics).also { if (!it) ok = false }
+        blocklist.checkCard(row, diagnostics).also { if (!it) ok = false }
 
         if (!ok || letter == null || rule == null || difficulty == null) return null
-        return CardEntry(
+        val card = CardEntry(
             id = id,
             level = level,
             categoryId = categoryId,
@@ -144,13 +147,12 @@ object CardRules {
             letter = letter,
             rule = rule.name,
             pos = pos,
-            clueTr = clue,
             exampleEn = exampleEn,
-            exampleTr = exampleTr,
             difficulty = difficulty,
             tags = tags,
             fromPack = fromPack,
             source = Source(row.file, row.line),
         )
+        return ParsedCard(card, ClueEntry(id, ClueRules.EMBEDDED_LANGUAGE, clue, exampleTranslation, card.source))
     }
 }

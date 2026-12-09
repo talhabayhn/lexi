@@ -2,7 +2,10 @@ package dev.talhabayhan.lexi.tools.contentcompiler
 
 import dev.talhabayhan.lexi.core.domain.model.Level
 
-/** Human-readable summary: cards per level × letter, per category × level, exam packs (`CONTENT.md` §3). */
+/**
+ * Human-readable summary: cards per level × letter, per category × level, clue languages, exam packs
+ * (`CONTENT.md` §3).
+ */
 object Report {
     fun render(result: ValidationResult, packsDir: String?): String = buildString {
         val content = result.content
@@ -44,6 +47,14 @@ object Report {
             }
             if (counts.all { it == 0 }) continue
             appendLine(category.id.padEnd(18) + counts.joinToString("") { it.toString().padStart(6) })
+        }
+        appendLine()
+
+        appendLine("Clue languages (base cards with a clue):")
+        val baseIds = baseCards.map { it.id }.toSet()
+        for ((lang, shipping) in content.clueLanguages) {
+            val covered = content.clues.count { it.lang == lang && it.cardId in baseIds }
+            appendLine("  ${lang.padEnd(6)} $covered/${baseCards.size}  ${if (shipping) "shipping" else "dev"}")
         }
         appendLine()
 

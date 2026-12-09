@@ -38,10 +38,10 @@ class Diagnostics {
 
 data class Source(val file: Path, val line: Int)
 
+/** [names]: language code → name, from the `name_<lang>` columns of `categories.csv` (header order). */
 data class CategoryEntry(
     val id: String,
-    val nameTr: String,
-    val nameEn: String,
+    val names: Map<String, String>,
     val levels: List<Level>,
     val sort: Int,
     val isPro: Boolean,
@@ -55,9 +55,7 @@ data class CardEntry(
     val letter: Char,
     val rule: String,
     val pos: String,
-    val clueTr: String,
     val exampleEn: String,
-    val exampleTr: String,
     val difficulty: Int,
     val tags: List<String>,
     /** Extra card from an external exam pack directory; excluded from level coverage. */
@@ -65,18 +63,32 @@ data class CardEntry(
     val source: Source,
 )
 
+/**
+ * One clue of a card in one clue language (`CONTENT.md` §1, ADR 0029). [exampleTranslation] is null when the clue
+ * language is the answers' language (no translation line).
+ */
+data class ClueEntry(
+    val cardId: String,
+    val lang: String,
+    val clue: String,
+    val exampleTranslation: String?,
+    val source: Source,
+)
+
+/** Title and description of an exam pack in one language (`title_<lang>`, `description_<lang>`). */
+data class PackText(val title: String, val description: String)
+
 data class PackEntry(
     val id: String,
-    val name: String,
-    val description: String,
     val isPro: Boolean,
     val sort: Int,
-    val titleTr: String,
-    val titleEn: String,
-    val descriptionTr: String,
+    /** Language code → texts, from `packs-meta.csv`. */
+    val texts: Map<String, PackText>,
     val targetLevelRange: String,
     val cardTarget: Int,
     val freePreviewLetters: String,
+    /** Clue languages the pack is offered in (K5: LGS = `tr`); empty = every clue language. */
+    val clueLanguages: List<String>,
     val source: Source,
 )
 
@@ -90,6 +102,10 @@ data class CompiledContent(
     val cards: List<CardEntry>,
     val packs: List<PackEntry>,
     val packCards: List<PackCardEntry>,
+    /** Every clue in every language, in card order then language. */
+    val clues: List<ClueEntry> = emptyList(),
+    /** Every language that has clues → shipping (`meta.json` `clueLanguages`), sorted by code. */
+    val clueLanguages: Map<String, Boolean> = emptyMap(),
 )
 
 data class ValidationResult(val content: CompiledContent, val diagnostics: List<Diagnostic>) {

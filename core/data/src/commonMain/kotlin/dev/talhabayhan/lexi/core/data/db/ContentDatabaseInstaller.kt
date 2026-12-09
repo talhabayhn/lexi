@@ -54,11 +54,11 @@ internal class ContentDatabaseInstaller(private val bundled: BundledContentDb, p
         const val CONTENT_VERSION_KEY = "contentVersion"
 
         /**
-         * The oldest `meta.contentVersion` built with the current `ContentSchema.sq` (unchanged since content 19,
-         * before v1.0.2): only such an installed copy may stand in for a failed install. Raise it to the new
-         * content version whenever the content schema changes.
+         * The oldest `meta.contentVersion` built with the current `ContentSchema.sq` (content 42: per-language
+         * category and pack tables, `clue_language`; ADR 0029): only such an installed copy may stand in for a failed
+         * install. Raise it to the new content version whenever the content schema changes.
          */
-        const val OLDEST_SCHEMA_COMPATIBLE_CONTENT_VERSION = 19L
+        const val OLDEST_SCHEMA_COMPATIBLE_CONTENT_VERSION = 42L
 
         /** `meta.contentVersion` of an open content DB, or null when missing or not a number. */
         fun contentVersion(driver: SqlDriver): Long? =

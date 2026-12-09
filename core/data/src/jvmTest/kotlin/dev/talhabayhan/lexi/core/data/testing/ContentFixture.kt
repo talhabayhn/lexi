@@ -45,7 +45,13 @@ object ContentFixture {
         ContentDatabase.Schema.create(driver)
         driver.execute(null, "PRAGMA user_version = ${ContentDatabase.Schema.version}", 0)
         driver.insert("INSERT INTO meta(key, value) VALUES (?, ?)", "contentVersion", contentVersion.toString())
-        CATEGORIES.forEach { driver.insert("INSERT INTO category VALUES (?, ?, ?, ?, ?, ?)", *it.toTypedArray()) }
+        // CATEGORIES rows: id, name_tr, name_en, levels, sort, is_pro (names go to category_name).
+        CATEGORIES.forEach { row ->
+            driver.insert("INSERT INTO category VALUES (?, ?, ?, ?)", row[0], row[3], row[4], row[5])
+            driver.insert("INSERT INTO category_name VALUES (?, ?, ?)", row[0], "tr", row[1])
+            driver.insert("INSERT INTO category_name VALUES (?, ?, ?)", row[0], "en", row[2])
+        }
+        driver.insert("INSERT INTO clue_language VALUES (?, ?)", "tr", 1)
         cards.forEach {
             driver.insert(
                 "INSERT INTO card VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -56,9 +62,17 @@ object ContentFixture {
         }
         packs.forEach { pack ->
             driver.insert(
-                "INSERT INTO exam_pack VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                pack.id, pack.name, "", 1, pack.sort, pack.name, pack.name, "", "A1-B1", 100, "",
+                "INSERT INTO exam_pack VALUES (?, ?, ?, ?, ?, ?, ?)",
+                pack.id,
+                1,
+                pack.sort,
+                "A1-B1",
+                100,
+                "",
+                "",
             )
+            driver.insert("INSERT INTO exam_pack_text VALUES (?, ?, ?, ?)", pack.id, "tr", pack.name, "")
+            driver.insert("INSERT INTO exam_pack_text VALUES (?, ?, ?, ?)", pack.id, "en", pack.name, "")
             pack.cards.forEach { (cardId, unit) ->
                 driver.insert("INSERT INTO exam_pack_card VALUES (?, ?, ?)", pack.id, cardId, unit)
             }

@@ -15,13 +15,19 @@ content/blocklist.txt                   │                                  (bu
   the build. The app copies the DB to app storage when the bundled `contentVersion` differs from the installed one
   (`ARCHITECTURE.md` §6).
 - `content/meta.json`: `contentVersion` (integer, bump on every content change, or installed apps keep their old
-  copy) and `shippedLevels` (levels whose content is release-ready; only these get the hard coverage check of §3 —
-  all six before v1.0 release).
+  copy), `shippedLevels` (levels whose content is release-ready; only these get the hard coverage check of §3 —
+  all six before v1.0 release) and `clueLanguages` (`{ "tr": "shipping", "en": "dev" }`, ADR 0029). A `shipping`
+  language needs a clue for every card of every shipped level, for every pack-only card of a pack offered in it and
+  for `a1-kitchen` (the picker preview), or the build fails; a `dev` (or unlisted) language only warns per level.
+  Shipped levels need at least one shipping language. `content.db` `clue_language` lists every language with clues
+  and its shipping flag; release builds offer shipping languages only (`docs/plans/PHASE2-PLAN.md`).
 - Production flow: open word lists → AI drafts Turkish clues/examples → **human review** (product owner) →
   CSV → compiler validation → playtest.
-- **Other clue languages (ADR 0022, ADR 0029):** `content/clues/<lang>/<level>/*.csv` keyed by card `id` → draft from
+- **Other clue languages (ADR 0022, ADR 0029):** `content/clues/<lang>/<LEVEL>/*.csv` (`id,clue,example_translation`)
+  keyed by card `id`, in the card's level folder (an external pack directory may have its own `clues/`) → draft from
   the English answer + example → QA pipeline (§2 "Clue standard (EN)") → compiler validates per language (coverage,
-  length, answer leak, blocklist). A language ships only when its coverage check passes for every shipped level.
+  length, answer leak, blocklist). Turkish stays in the card CSVs (`clue_tr`, `example_tr`); a `clues/tr/` folder is
+  an error. A language ships only when its coverage check passes for every shipped level (`clueLanguages` above).
   Exception for English (ADR 0029): the drafter also sees `clue_tr`, only to pin the sense, never to translate it.
 - **Exam packs live in `content/exam-packs/`** (owner decision 2026-10, replaces the earlier private-repo plan; the
   repo goes private before release). The compiler and the app build (`generateContentDb`) read them by default;
@@ -49,7 +55,8 @@ then warnings (stdout) and errors (stderr) as clickable `file:line: error: messa
 
 ### Exam pack directory layout (`content/exam-packs/`)
 ```
-packs.csv               id,name,description,is_pro,sort        (id = slug, is_pro 0/1)
+packs.csv               id,is_pro,sort                         (id = slug, is_pro 0/1)
+packs-meta.csv          id,title_<lang>…,description_<lang>…,target_level_range,card_target,free_preview_letters,clue_languages
 units/<pack-id>.csv     card_id,unit                           (references any card id; unit may be empty)
 cards/<LEVEL>/*.csv     optional pack-only cards, same schema and rules as §2
 ```
@@ -65,8 +72,10 @@ level-wheel/category query must filter `pack_only = 0`, and they are reachable o
 
 - A word that exists anywhere (base or another pack) is referenced by id in `units/<pack>.csv`, never re-created.
   Every pack has ≥ 5 cards per letter.
-- `packs-meta.csv` holds title_tr/title_en, level range, card target and free preview letters (compiled and
-  validated into `content.db` `exam_pack` / `exam_pack_card` tables). Rules and owner decisions:
+- `packs-meta.csv` holds a title (and optional description) per language (`title_<lang>`, `description_<lang>`, into
+  `exam_pack_text`), level range, card target, free preview letters and `clue_languages` (`tr|de`, empty = every
+  clue language; K5: `lgs` and `yds-yokdil` are `tr`), compiled and validated into `content.db` `exam_pack` /
+  `exam_pack_text` / `exam_pack_card`. Rules and owner decisions:
   `docs/content/EXAM_PACKS.md`; review notes: `docs/content-review/EXAM-*-summary.md`; compiler numbers per pack:
   `docs/content-review/EXAM-PACKS-qa.md`.
 - QA without Gradle: `python3 tools/content-qa/qa.py` (charset, letter rule, leaks, duplicates, per-pack letters).
@@ -116,7 +125,7 @@ A clue is judged on the card's answer, `pos` and the sense used in `example_en`.
 - **e) Level wording:** A1–A2 clues use only A1–A2 Turkish vocabulary and short sentences; B2+ may use a definition.
 - **f) Leak rules** (§3 "Clue leak", blocklist) stay unchanged.
 
-### Clue standard (EN) (ADR 0029; planned, compiler support is ROADMAP 1.2 Phase 2)
+### Clue standard (EN) (ADR 0029; compiler support since Phase 2A, content is Phase 3)
 File format: `content/clues/<lang>/<level>/*.csv`, columns `id,clue,example_translation`, keyed by card `id`. For `en`
 (clue language = target language) `example_translation` is empty and the app hides the translation line.
 **Card `a1-kitchen` must exist in every clue language** (the picker preview reads it; part of coverage).
@@ -170,15 +179,24 @@ How the compiler applies them (`tools/content-compiler`, every error is `file:li
   leaked answer and its card id. Answers of other levels are not checked.
   Answers listed in `content/leak-exempt.txt` (very basic glue words, see `docs/content/LEAK-EXEMPT-PROPOSAL.md`) are
   never reported; `qa.py`, the compiler and `fill_blank_scan.py` (rule R9) read the same file.
-- Columns: `clue_tr` 1–60 chars, `example_en`/`example_tr` non-empty, `pos` from §2 (lowercase), `difficulty` 1–5,
+- Clue languages: every clue (`clue_tr` or `clues/<lang>/`) 1–60 chars, no answer leak, no blocklisted term of its
+  language; an example translation is required unless the clue language is the answers' language (`en`). Clue files:
+  the card must exist and sit in the same level folder, one clue per card and language. English clues get the
+  family/stem leak check (`ClueLeak`): forms with `-s/-es/-ies/-ed/-ing/-er/-est/-ly/-ness/-ment/-ion`, every
+  content word of a multi-word answer (particles such as `up` skipped), the answer inside a clue compound
+  (`bookshelf` for BOOK); a clue word that is part of a compound answer is a warning. Irregular forms (`taught`) are
+  left to the QA pipeline. Word starts alone are not an English leak (PLAN/plane).
+- Columns: `example_en`/`example_tr` non-empty, `pos` from §2 (lowercase), `difficulty` 1–5,
   tags `a|b` (lowercase slug, `:` allowed), `category` exists and is not `mixed`; a category not listed for the
   card's level is a warning.
 - Coverage (base content only): shipped level (meta `shippedLevels`) letter < 3 cards → error, < 5 → warning;
   unshipped levels with cards only warn. 3 cards per letter also guarantees the mixed wheel fills 26.
-- Blocklist: `content/blocklist.txt`, `[en]` terms checked in `answer`/`example_en` (whole word, case/diacritic-
-  insensitive), `[tr]` in `clue_tr`/`example_tr` (whole word, Turkish case folding `İ`→`i`/`I`→`ı`, diacritics
-  kept: `sik` does not flag `sık` or `şık`).
-- `categories.csv`: unique slug ids, names non-empty, known levels, integer `sort`, `is_pro` 0/1, `mixed` present.
+- Blocklist: `content/blocklist.txt`, one `[<lang>]` section per language. `[en]` terms are checked in
+  `answer`/`example_en` and English clues (whole word, case/diacritic-insensitive); any other language's terms in its
+  clues and example translations (whole word, that language's case folding, e.g. Turkish `İ`→`i`/`I`→`ı`,
+  diacritics kept: `sik` does not flag `sık` or `şık`).
+- `categories.csv`: unique slug ids, one or more `name_<lang>` columns (names non-empty, into `category_name`),
+  known levels, integer `sort`, `is_pro` 0/1, `mixed` present.
 
 ## 4. Categories (secondary axis)
 | id | TR name | Levels |
@@ -245,9 +263,12 @@ Source of truth: `core/data/src/commonMain/sqldelight-content/dev/talhabayhan/le
 (shared with the compiler, see `ARCHITECTURE.md` §6). Summary:
 ```sql
 CREATE TABLE meta(key TEXT NOT NULL PRIMARY KEY, value TEXT NOT NULL);  -- contentVersion, builtAt (optional)
-CREATE TABLE category(id TEXT NOT NULL PRIMARY KEY, name_tr TEXT NOT NULL, name_en TEXT NOT NULL,
+CREATE TABLE category(id TEXT NOT NULL PRIMARY KEY,
   levels TEXT NOT NULL,                     -- 'A1|A2' as in categories.csv
   sort INTEGER NOT NULL, is_pro INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE category_name(category_id TEXT NOT NULL REFERENCES category(id), lang TEXT NOT NULL,
+  name TEXT NOT NULL, PRIMARY KEY(category_id, lang));     -- name_<lang> columns of categories.csv
+CREATE TABLE clue_language(lang TEXT NOT NULL PRIMARY KEY, shipping INTEGER NOT NULL DEFAULT 0);  -- meta clueLanguages
 CREATE TABLE card(
   id TEXT NOT NULL PRIMARY KEY, level TEXT NOT NULL, category_id TEXT NOT NULL REFERENCES category(id),
   answer TEXT NOT NULL, letter TEXT NOT NULL, rule TEXT NOT NULL, pos TEXT NOT NULL,
@@ -256,8 +277,11 @@ CREATE TABLE card(
 );
 CREATE TABLE clue(card_id TEXT NOT NULL REFERENCES card(id), lang TEXT NOT NULL, clue TEXT NOT NULL,
   example_translation TEXT, PRIMARY KEY(card_id, lang));
-CREATE TABLE exam_pack(id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL DEFAULT '',
-  is_pro INTEGER NOT NULL DEFAULT 1, sort INTEGER NOT NULL);
+CREATE TABLE exam_pack(id TEXT NOT NULL PRIMARY KEY, is_pro INTEGER NOT NULL DEFAULT 1, sort INTEGER NOT NULL,
+  level_range TEXT NOT NULL, card_target INTEGER NOT NULL, free_preview_letters TEXT NOT NULL DEFAULT '',
+  clue_languages TEXT NOT NULL DEFAULT '');  -- 'tr|de', '' = every clue language
+CREATE TABLE exam_pack_text(pack_id TEXT NOT NULL REFERENCES exam_pack(id), lang TEXT NOT NULL,
+  title TEXT NOT NULL, description TEXT NOT NULL DEFAULT '', PRIMARY KEY(pack_id, lang));
 CREATE TABLE exam_pack_card(pack_id TEXT NOT NULL REFERENCES exam_pack(id), card_id TEXT NOT NULL REFERENCES card(id),
   unit TEXT, PRIMARY KEY(pack_id, card_id));
 CREATE INDEX card_level_letter ON card(level, letter);

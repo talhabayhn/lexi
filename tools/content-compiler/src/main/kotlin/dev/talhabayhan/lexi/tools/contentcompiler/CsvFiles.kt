@@ -9,6 +9,9 @@ import java.nio.file.Path
 /** One CSV row addressed by column name. */
 class CsvRow(val file: Path, val line: Int, private val values: Map<String, String>) {
     operator fun get(column: String): String = values.getValue(column)
+
+    /** Column names in header order. */
+    val columns: List<String> get() = values.keys.toList()
 }
 
 /** Strict UTF-8 file reading and header-checked CSV tables, reporting into [Diagnostics]. */
@@ -51,11 +54,17 @@ object CsvFiles {
     }
 
     /**
-     * Reads a CSV table whose header must contain exactly [columns] (any order). Returns null when the file or
+     * Reads a CSV table whose header must contain exactly [columns] (any order), plus any number of columns that
+     * match [extraColumns] (per-language columns such as `name_<lang>`). Returns null when the file or
      * header is unusable; malformed rows are reported and skipped. Every value is checked for stray whitespace,
      * control characters and double-encoded UTF-8.
      */
-    fun readTable(file: Path, columns: List<String>, diagnostics: Diagnostics): List<CsvRow>? {
+    fun readTable(
+        file: Path,
+        columns: List<String>,
+        diagnostics: Diagnostics,
+        extraColumns: Regex? = null,
+    ): List<CsvRow>? {
         val text = readUtf8(file, diagnostics) ?: return null
         val parsed = CsvParser.parse(text)
         parsed.errors.forEach { diagnostics.error(file, it.line, it.message) }
@@ -65,7 +74,7 @@ object CsvFiles {
             return null
         }
         val missing = columns - header.fields.toSet()
-        val unknown = header.fields - columns.toSet()
+        val unknown = header.fields.filterNot { it in columns || extraColumns?.matches(it) == true }
         val duplicated = header.fields.groupBy { it }.filterValues { it.size > 1 }.keys
         if (missing.isNotEmpty()) diagnostics.error(file, header.line, "missing column(s): ${missing.joinToString()}")
         if (unknown.isNotEmpty()) diagnostics.error(file, header.line, "unknown column(s): ${unknown.joinToString()}")

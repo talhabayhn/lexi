@@ -7,9 +7,9 @@ private before release). The compiler reads it by default (`CONTENT.md` §1) and
 ## Layout
 ```
 content/exam-packs/
-  packs.csv            id,name,description,is_pro,sort          read by the compiler today
-  packs-meta.csv       id,title_tr,title_en,description_tr,target_level_range,card_target,free_preview_letters
-                       joined to packs.csv by id (both files required, same ids)
+  packs.csv            id,is_pro,sort
+  packs-meta.csv       id,title_<lang>…,description_<lang>…,target_level_range,card_target,free_preview_letters,
+                       clue_languages; joined to packs.csv by id (both files required, same ids)
   units/<pack-id>.csv  card_id,unit                              pack membership; unit = curriculum/topic slug
   cards/<LEVEL>/<pack-id>.csv                                    pack-only cards, same 11 columns as content/cards
 ```
@@ -42,8 +42,11 @@ truth; run it after the script.
 Errors fail the compiler and therefore the app build (`generateContentDb`, nothing written); warnings are printed.
 1. **Default packs**: `content/exam-packs` unless `--packs <dir>` / `LEXI_PACKS_DIR` (`--packs none` = no packs);
    `.gitignore` keeps ignoring only the old `content/exam_packs/`.
-2. **Metadata**: `packs-meta.csv` joined by id into `exam_pack` (`title_tr`, `title_en`, `description_tr`,
-   `level_range`, `card_target`, `free_preview_letters`). Errors: ids differ from `packs.csv`; `target_level_range`
+2. **Metadata**: `packs-meta.csv` joined by id into `exam_pack` (`level_range`, `card_target`,
+   `free_preview_letters`, `clue_languages`) and `exam_pack_text` (one row per `title_<lang>`, with its optional
+   `description_<lang>`). `clue_languages` (`tr|de`, empty = every clue language) must be listed in `meta.json`
+   `clueLanguages`; `lgs` and `yds-yokdil` are `tr` (ADR 0029, K5). Errors: an empty title; a description without
+   its title column; ids differ from `packs.csv`; `target_level_range`
    not `<LEVEL>-<LEVEL>` (ascending); `card_target` not a positive int; `free_preview_letters` not distinct A–Z.
 3. **Per-pack coverage** (packs in `meta.json` `shippedPacks`): error < 3 cards for a letter, warning < 5.
    Unshipped packs only warn about letters below 3.

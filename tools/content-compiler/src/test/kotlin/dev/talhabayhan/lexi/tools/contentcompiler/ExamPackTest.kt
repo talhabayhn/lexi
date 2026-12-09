@@ -32,10 +32,11 @@ class ExamPackTest {
         result.assertNoErrors()
         assertEquals(listOf("test-pack-one", "test-pack-two"), result.content.packs.map { it.id })
         val packOne = result.content.packs.single { it.id == "test-pack-one" }
-        assertEquals("Test Pack One", packOne.name)
-        assertEquals("Test Pack One", packOne.titleTr)
-        assertEquals("Test Pack One", packOne.titleEn)
-        assertEquals("Synthetic fixture pack", packOne.descriptionTr)
+        assertEquals(
+            mapOf("tr" to PackText("Test Pack One", "Synthetic fixture pack"), "en" to PackText("Test Pack One", "")),
+            packOne.texts,
+        )
+        assertEquals(emptyList(), packOne.clueLanguages)
         assertEquals("A1-B1", packOne.targetLevelRange)
         assertEquals(10, packOne.cardTarget)
         assertEquals("ABC", packOne.freePreviewLetters)
@@ -70,11 +71,11 @@ class ExamPackTest {
     @Test
     fun `packs csv is validated`() {
         packs.resolve("packs.csv").writeText(
-            "id,name,description,is_pro,sort\ntest-pack-one,,x,1,0\ntest-pack-two,Two,,yes,z\ntest-pack-two,Two,,1,1\n",
+            "id,is_pro,sort\ntest-pack-one,2,0\ntest-pack-two,yes,z\ntest-pack-two,1,1\n",
         )
         val result = validate()
 
-        result.assertError("packs.csv", 2, "name must not be empty")
+        result.assertError("packs.csv", 2, "is_pro '2'")
         result.assertError("packs.csv", 3, "is_pro 'yes'")
         result.assertError("packs.csv", 3, "sort 'z'")
         result.assertError("packs.csv", 4, "duplicate pack id 'test-pack-two'")
@@ -91,9 +92,9 @@ class ExamPackTest {
     @Test
     fun `packs-meta csv ids must match packs csv exactly`() {
         packs.resolve("packs-meta.csv").writeText(
-            "id,title_tr,title_en,description_tr,target_level_range,card_target,free_preview_letters\n" +
-                "test-pack-one,One,One,Desc,A1-B1,10,ABC\n" +
-                "test-pack-three,Three,Three,Desc,A1-B1,10,\n",
+            "id,title_tr,title_en,description_tr,target_level_range,card_target,free_preview_letters,clue_languages\n" +
+                "test-pack-one,One,One,Desc,A1-B1,10,ABC,\n" +
+                "test-pack-three,Three,Three,Desc,A1-B1,10,,\n",
         )
         val result = validate()
 
@@ -104,9 +105,9 @@ class ExamPackTest {
     @Test
     fun `packs-meta csv fields are validated`() {
         packs.resolve("packs-meta.csv").writeText(
-            "id,title_tr,title_en,description_tr,target_level_range,card_target,free_preview_letters\n" +
-                "test-pack-one,,English,,A1-B1,10,ABC\n" +
-                "test-pack-two,Türkçe,,,B1-A1,0,abc\n",
+            "id,title_tr,title_en,description_tr,target_level_range,card_target,free_preview_letters,clue_languages\n" +
+                "test-pack-one,,English,,A1-B1,10,ABC,\n" +
+                "test-pack-two,Türkçe,,,B1-A1,0,abc,\n",
         )
         val result = validate()
 
@@ -120,9 +121,9 @@ class ExamPackTest {
     @Test
     fun `free_preview_letters cannot contain duplicate letters`() {
         packs.resolve("packs-meta.csv").writeText(
-            "id,title_tr,title_en,description_tr,target_level_range,card_target,free_preview_letters\n" +
-                "test-pack-one,One,One,,A1-B1,10,ABA\n" +
-                "test-pack-two,Two,Two,,A1-B1,10,\n",
+            "id,title_tr,title_en,description_tr,target_level_range,card_target,free_preview_letters,clue_languages\n" +
+                "test-pack-one,One,One,,A1-B1,10,ABA,\n" +
+                "test-pack-two,Two,Two,,A1-B1,10,,\n",
         )
         val result = validate()
 
@@ -192,24 +193,24 @@ class ExamPackTest {
             result.content.packs.forEach {
                 queries.insertExamPack(
                     id = it.id,
-                    name = it.name,
-                    description = it.description,
                     is_pro = if (it.isPro) 1L else 0L,
                     sort = it.sort.toLong(),
-                    title_tr = it.titleTr,
-                    title_en = it.titleEn,
-                    description_tr = it.descriptionTr,
                     level_range = it.targetLevelRange,
                     card_target = it.cardTarget.toLong(),
                     free_preview_letters = it.freePreviewLetters,
+                    clue_languages = it.clueLanguages.joinToString("|"),
                 )
+                it.texts.forEach { (lang, text) ->
+                    queries.insertExamPackText(it.id, lang, text.title, text.description)
+                }
             }
             result.content.packCards.forEach { queries.insertExamPackCard(it.packId, it.cardId, it.unit) }
 
             val rows = driver.executeQuery(
                 identifier = null,
-                sql = "SELECT id, title_tr, title_en, level_range, card_target, free_preview_letters " +
-                    "FROM exam_pack ORDER BY sort",
+                sql = "SELECT id, tr.title, en.title, level_range, card_target, free_preview_letters FROM exam_pack " +
+                    "JOIN exam_pack_text tr ON tr.pack_id = id AND tr.lang = 'tr' " +
+                    "JOIN exam_pack_text en ON en.pack_id = id AND en.lang = 'en' ORDER BY sort",
                 mapper = { cursor ->
                     val list = mutableListOf<List<String?>>()
                     while (cursor.next().value) {
@@ -331,9 +332,9 @@ class ExamPackTest {
     fun `referenced base cards and cards of another pack skip the level-window check`() {
         // b1-zest lives in extra.csv (no owner pack): it is checked against every pack that uses it.
         packs.resolve("packs-meta.csv").writeText(
-            "id,title_tr,title_en,description_tr,target_level_range,card_target,free_preview_letters\n" +
-                "test-pack-one,Test Pack One,Test Pack One,Synthetic fixture pack,A1-A2,10,ABC\n" +
-                "test-pack-two,Test Pack Two,Test Pack Two,,C1-NAT,10,\n",
+            "id,title_tr,title_en,description_tr,target_level_range,card_target,free_preview_letters,clue_languages\n" +
+                "test-pack-one,Test Pack One,Test Pack One,Synthetic fixture pack,A1-A2,10,ABC,\n" +
+                "test-pack-two,Test Pack Two,Test Pack Two,,C1-NAT,10,,\n",
         )
         packs.writeCards(
             "cards/C1/test-pack-two.csv",

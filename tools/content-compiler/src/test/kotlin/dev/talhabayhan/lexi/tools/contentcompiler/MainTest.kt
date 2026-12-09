@@ -35,7 +35,7 @@ class MainTest {
         assertEquals(0, code, stderr)
         assertTrue(output.exists())
         assertTrue("contentVersion 7" in stdout, stdout)
-        assertTrue(Regex("""A1\s+4\s""").containsMatchIn(stdout), stdout)
+        assertTrue(Regex("""A1\s+5\s""").containsMatchIn(stdout), stdout)
         assertTrue("food" in stdout, stdout)
         assertTrue("Exam packs: none" in stdout, stdout)
     }

@@ -9,11 +9,17 @@ CREATE TABLE meta(
 
 CREATE TABLE category(
     id TEXT NOT NULL PRIMARY KEY,
-    name_tr TEXT NOT NULL,
-    name_en TEXT NOT NULL,
     levels TEXT NOT NULL,
     sort INTEGER NOT NULL,
     is_pro INTEGER NOT NULL DEFAULT 0
+);
+
+-- Category name per language (the name_<lang> columns of categories.csv); a new language needs no schema change.
+CREATE TABLE category_name(
+    category_id TEXT NOT NULL REFERENCES category(id),
+    lang TEXT NOT NULL,
+    name TEXT NOT NULL,
+    PRIMARY KEY(category_id, lang)
 );
 
 CREATE TABLE card(
@@ -39,18 +45,31 @@ CREATE TABLE clue(
     PRIMARY KEY(card_id, lang)
 );
 
+-- Every clue language with clues in this file; shipping = 1 when meta.json marks it "shipping" (ADR 0029). Release
+-- builds offer shipping languages only.
+CREATE TABLE clue_language(
+    lang TEXT NOT NULL PRIMARY KEY,
+    shipping INTEGER NOT NULL DEFAULT 0
+);
+
 CREATE TABLE exam_pack(
     id TEXT NOT NULL PRIMARY KEY,
-    name TEXT NOT NULL,
-    description TEXT NOT NULL DEFAULT '',
     is_pro INTEGER NOT NULL DEFAULT 1,
     sort INTEGER NOT NULL,
-    title_tr TEXT NOT NULL,
-    title_en TEXT NOT NULL,
-    description_tr TEXT NOT NULL,
     level_range TEXT NOT NULL,
     card_target INTEGER NOT NULL,
-    free_preview_letters TEXT NOT NULL DEFAULT ''
+    free_preview_letters TEXT NOT NULL DEFAULT '',
+    -- Clue languages the pack is offered in, 'tr|de'; '' = every clue language (K5: LGS = 'tr').
+    clue_languages TEXT NOT NULL DEFAULT ''
+);
+
+-- Pack title and description per language (the title_<lang>/description_<lang> columns of packs-meta.csv).
+CREATE TABLE exam_pack_text(
+    pack_id TEXT NOT NULL REFERENCES exam_pack(id),
+    lang TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY(pack_id, lang)
 );
 
 CREATE TABLE exam_pack_card(

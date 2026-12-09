@@ -19,8 +19,6 @@ import kotlin.io.path.writeText
  * driver never re-creates it.
  */
 object ContentDbWriter {
-    const val CLUE_LANG_TR = "tr"
-
     fun write(content: CompiledContent, output: Path, builtAt: String?, tempDir: Path) {
         val target = output.absolute()
         target.parent.createDirectories()
@@ -39,13 +37,16 @@ object ContentDbWriter {
                     content.categories.forEach {
                         queries.insertCategory(
                             id = it.id,
-                            name_tr = it.nameTr,
-                            name_en = it.nameEn,
                             levels = it.levels.joinToString("|") { level -> level.name },
                             sort = it.sort.toLong(),
                             is_pro = if (it.isPro) 1 else 0,
                         )
+                        it.names.toSortedMap().forEach { (lang, name) -> queries.insertCategoryName(it.id, lang, name) }
                     }
+                    content.clueLanguages.forEach { (lang, shipping) ->
+                        queries.insertClueLanguage(lang, if (shipping) 1 else 0)
+                    }
+                    val cluesByCard = content.clues.groupBy { it.cardId }
                     content.cards.forEach {
                         queries.insertCard(
                             id = it.id,
@@ -60,22 +61,23 @@ object ContentDbWriter {
                             tags = it.tags.joinToString("|"),
                             pack_only = if (it.fromPack) 1 else 0,
                         )
-                        queries.insertClue(it.id, CLUE_LANG_TR, it.clueTr, it.exampleTr)
+                        cluesByCard[it.id].orEmpty().forEach { clue ->
+                            queries.insertClue(clue.cardId, clue.lang, clue.clue, clue.exampleTranslation)
+                        }
                     }
                     content.packs.forEach {
                         queries.insertExamPack(
                             id = it.id,
-                            name = it.name,
-                            description = it.description,
                             is_pro = if (it.isPro) 1 else 0,
                             sort = it.sort.toLong(),
-                            title_tr = it.titleTr,
-                            title_en = it.titleEn,
-                            description_tr = it.descriptionTr,
                             level_range = it.targetLevelRange,
                             card_target = it.cardTarget.toLong(),
                             free_preview_letters = it.freePreviewLetters,
+                            clue_languages = it.clueLanguages.joinToString("|"),
                         )
+                        it.texts.toSortedMap().forEach { (lang, text) ->
+                            queries.insertExamPackText(it.id, lang, text.title, text.description)
+                        }
                     }
                     content.packCards.forEach { queries.insertExamPackCard(it.packId, it.cardId, it.unit) }
                 }

@@ -5,11 +5,10 @@ import java.util.Locale
 
 /**
  * Word matching for answers, clues and blocklist terms (`CONTENT.md` §3): [normalize] is case- and
- * diacritic-insensitive (answer leaks, English terms); [normalizeTurkish] keeps diacritics because they change
- * the meaning in Turkish (`sık`/`şık`/`sik` are different words).
+ * diacritic-insensitive (answer leaks, English terms); [normalizeLocal] keeps diacritics because they change the
+ * meaning in other languages (Turkish `sık`/`şık`/`sik` are different words).
  */
 object TextMatch {
-    private val TURKISH = Locale.forLanguageTag("tr")
     private val MARKS = Regex("\\p{Mn}+")
     private val SPACES = Regex("\\s+")
 
@@ -19,17 +18,19 @@ object TextMatch {
         .replace('ı', 'i')
         .replace(SPACES, " ")
 
-    /** Turkish case folding (`İ`→`i`, `I`→`ı`), diacritics kept, whitespace collapsed. */
-    fun normalizeTurkish(text: String): String =
-        Normalizer.normalize(text, Normalizer.Form.NFC).lowercase(TURKISH).replace(SPACES, " ")
+    /** Case folding of language [lang] (Turkish: `İ`→`i`, `I`→`ı`), diacritics kept, whitespace collapsed. */
+    fun normalizeLocal(text: String, lang: String): String =
+        Normalizer.normalize(text, Normalizer.Form.NFC).lowercase(Locale.forLanguageTag(lang)).replace(SPACES, " ")
 
     /** [phrase] occurs in [text] as whole word(s). */
     fun containsWords(text: String, phrase: String): Boolean =
         pattern(phrase, wholeWord = true).containsMatchIn(normalize(text))
 
-    /** Like [containsWords], but with [normalizeTurkish] (Turkish blocklist terms). */
-    fun containsTurkishWords(text: String, phrase: String): Boolean =
-        pattern(phrase, wholeWord = true, fold = ::normalizeTurkish).containsMatchIn(normalizeTurkish(text))
+    /** Like [containsWords], but with [normalizeLocal] (blocklist terms of a clue language other than English). */
+    fun containsLocalWords(text: String, phrase: String, lang: String): Boolean {
+        val fold = { value: String -> normalizeLocal(value, lang) }
+        return pattern(phrase, wholeWord = true, fold = fold).containsMatchIn(fold(text))
+    }
 
     /** [phrase] occurs in [text] at the start of a word (`zebra` matches `zebralar`). */
     fun containsWordStart(text: String, phrase: String): Boolean =

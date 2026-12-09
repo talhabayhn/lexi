@@ -15,7 +15,7 @@ from pathlib import Path
 
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "NAT"]
 CARD_COLUMNS = "id,answer,letter,rule,pos,clue_tr,example_en,example_tr,difficulty,tags,category".split(",")
-PACK_COLUMNS = ["id", "name", "description", "is_pro", "sort"]
+PACK_COLUMNS = ["id", "is_pro", "sort"]
 UNIT_COLUMNS = ["card_id", "unit"]
 POS = {"noun", "verb", "adj", "adv", "phrase", "idiom", "phrasal"}
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")

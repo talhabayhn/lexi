@@ -4,7 +4,13 @@ insertMeta:
 INSERT INTO meta(key, value) VALUES (?, ?);
 
 insertCategory:
-INSERT INTO category(id, name_tr, name_en, levels, sort, is_pro) VALUES (?, ?, ?, ?, ?, ?);
+INSERT INTO category(id, levels, sort, is_pro) VALUES (?, ?, ?, ?);
+
+insertCategoryName:
+INSERT INTO category_name(category_id, lang, name) VALUES (?, ?, ?);
+
+insertClueLanguage:
+INSERT INTO clue_language(lang, shipping) VALUES (?, ?);
 
 insertCard:
 INSERT INTO card(id, level, category_id, answer, letter, rule, pos, example_en, difficulty, tags, pack_only)
@@ -14,8 +20,11 @@ insertClue:
 INSERT INTO clue(card_id, lang, clue, example_translation) VALUES (?, ?, ?, ?);
 
 insertExamPack:
-INSERT INTO exam_pack(id, name, description, is_pro, sort, title_tr, title_en, description_tr, level_range, card_target, free_preview_letters)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+INSERT INTO exam_pack(id, is_pro, sort, level_range, card_target, free_preview_letters, clue_languages)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+insertExamPackText:
+INSERT INTO exam_pack_text(pack_id, lang, title, description) VALUES (?, ?, ?, ?);
 
 insertExamPackCard:
 INSERT INTO exam_pack_card(pack_id, card_id, unit) VALUES (?, ?, ?);

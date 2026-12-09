@@ -26,10 +26,12 @@ class ContentValidationTest {
         val result = validate()
 
         result.assertNoErrors()
-        assertEquals(6, result.content.cards.size)
+        assertEquals(7, result.content.cards.size)
         val tea = result.content.cards.single { it.id == "a1-tea" }
-        assertEquals("çay", tea.clueTr)
-        assertEquals("Kahve değil, çay içeriz.", tea.exampleTr)
+        val teaClue = result.content.clues.single { it.cardId == "a1-tea" }
+        assertEquals("tr", teaClue.lang)
+        assertEquals("çay", teaClue.clue)
+        assertEquals("Kahve değil, çay içeriz.", teaClue.exampleTranslation)
         assertEquals(listOf("drink", "warm"), tea.tags)
         assertEquals(7, result.content.contentVersion)
     }
@@ -297,7 +299,9 @@ class ContentValidationTest {
 
     @Test
     fun `a listed category with too few cards or letters fails, a thin one warns`() {
-        content.resolve("meta.json").writeText("""{"contentVersion": 1, "shippedLevels": ["A1"]}""")
+        content.resolve("meta.json").writeText(
+            """{"contentVersion": 1, "shippedLevels": ["A1"], "clueLanguages": {"tr": "shipping"}}""",
+        )
         val letters = ('A'..'Z').toList()
         fun rows(count: Int, letterCount: Int) = (0 until count).map {
             val letter = letters[it % letterCount]
@@ -422,7 +426,9 @@ class ContentValidationTest {
 
     @Test
     fun `shipped levels need at least 3 cards per letter and warn below 5`() {
-        content.resolve("meta.json").writeText("""{ "contentVersion": 7, "shippedLevels": ["B1"] }""")
+        content.resolve("meta.json").writeText(
+            """{ "contentVersion": 7, "shippedLevels": ["B1"], "clueLanguages": { "tr": "shipping" } }""",
+        )
         val rows = ('A'..'Z').flatMap { letter ->
             val count = when (letter) {
                 'Q' -> 2

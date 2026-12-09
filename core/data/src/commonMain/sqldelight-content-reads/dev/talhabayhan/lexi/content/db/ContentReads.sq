@@ -41,8 +41,14 @@ SELECT id, category_id FROM card WHERE level = :level AND pack_only = 0 ORDER BY
 categories:
 SELECT * FROM category ORDER BY sort, id;
 
+categoryNames:
+SELECT category_id, lang, name FROM category_name;
+
 examPacks:
 SELECT * FROM exam_pack ORDER BY sort, id;
+
+examPackTexts:
+SELECT pack_id, lang, title, description FROM exam_pack_text;
 
 examPackCards:
 SELECT card.*, clue.clue, clue.example_translation, exam_pack_card.unit

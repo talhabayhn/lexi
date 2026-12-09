@@ -119,9 +119,10 @@ class ShippedCategoryWheelTest {
         letter = letter,
         rule = LetterRule.valueOf(rule),
         partOfSpeech = PartOfSpeech.valueOf(pos.uppercase()),
-        clue = clueTr,
+        // Wheels never read clues; the card id stands in for the clue text.
+        clue = id,
         example = exampleEn,
-        exampleTranslation = exampleTr,
+        exampleTranslation = "",
         difficulty = difficulty,
         tags = tags.toSet(),
     )

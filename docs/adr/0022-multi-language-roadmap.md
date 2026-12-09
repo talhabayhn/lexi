@@ -20,9 +20,10 @@ Three steps, each its own milestone after the v1.0 TR launch (`ROADMAP.md` "Glob
    per-language word lists and levels. Needs its own ADR before work starts.
 
 Prerequisites before step 1:
-- No hardcoded Turkish clue language in code paths. Known spots (follow-ups, not fixed now):
-  - `tools/content-compiler` `CardRules.COLUMNS` / `clue_tr`, `example_tr`; `ContentDbWriter.CLUE_LANG_TR`; Turkish-only
-    blocklist columns (`Blocklist.TR_COLUMNS`) and `TextMatch` Turkish locale.
+- No hardcoded Turkish clue language in code paths. Known spots (follow-ups, not fixed now; the compiler and
+  `content.db` items were fixed in Phase 2A, `docs/plans/PHASE2-PLAN.md`):
+  - ~~`tools/content-compiler` `CardRules.COLUMNS` / `clue_tr`, `example_tr`; `ContentDbWriter.CLUE_LANG_TR`;
+    Turkish-only blocklist columns (`Blocklist.TR_COLUMNS`) and `TextMatch` Turkish locale~~ (fixed in 2A).
   - `core/data` `ContentRepositories`: `clueLanguage` defaults to `ClueLanguage.TR`; must come from settings.
   - `core/domain` `ClueLanguage` has only `TR`; `Card` docs assume Turkish.
   - `category.name_tr` / `name_en` columns and the `Locale.current.language == "tr"` switch in `CategoriesScreen` and
