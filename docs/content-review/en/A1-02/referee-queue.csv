@@ -1,0 +1,15 @@
+id,reasons
+a1-american,solver:wrong
+a1-begin,solver:also_fits
+a1-cat,editor:fix
+a1-club,editor:fix
+a1-delicious,solver:also_fits
+a1-difficult,solver:also_fits
+a1-feel,editor:fix
+a1-fine,solver:also_fits
+a1-hot,solver:also_fits
+a1-lake,editor:fix
+a1-make,solver:also_fits
+a1-movie,editor:fix
+a1-number,editor:fix
+a1-thin,editor:fix
