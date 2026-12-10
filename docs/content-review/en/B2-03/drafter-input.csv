@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b2-alarming,B2,ALARMING,adj,A,STARTS,The news was alarming.,korku veya endişe yaratan
+b2-asset,B2,ASSET,noun,A,STARTS,Her language skills are a big asset.,bir kişi veya şirketin değerli varlığı
+b2-assure,B2,ASSURE,verb,A,STARTS,I can assure you that he is safe.,birine bir şeyin doğruluğundan emin olduğunu söylemek
+b2-authentic,B2,AUTHENTIC,adj,A,STARTS,We ate authentic Italian pizza.,"gerçek, orijinal"
+b2-awareness,B2,AWARENESS,noun,A,STARTS,The campaign raises awareness about recycling.,"bir konudan haberdar olma, farkındalık"
+b2-boost,B2,BOOST,verb,B,STARTS,Good news can boost your mood.,bir şeyi artırmak veya güçlendirmek
+b2-briefly,B2,BRIEFLY,adv,B,STARTS,Let me briefly explain the plan.,"kısaca, kısa bir süreliğine"
+b2-broaden,B2,BROADEN,verb,B,STARTS,Travel can broaden your mind.,bir şeyi genişletmek
+b2-burglary,B2,BURGLARY,noun,B,STARTS,The burglary happened while the family was on vacation.,eve ya da işyerine girip hırsızlık yapma suçu
+b2-call-it-a-day,B2,CALL IT A DAY,idiom,C,STARTS,"It is late, so let's call it a day.",o günlük işi bırakmak
+b2-ceremony,B2,CEREMONY,noun,C,STARTS,The graduation ceremony starts at ten.,önemli bir olay için yapılan tören
+b2-circumstance,B2,CIRCUMSTANCE,noun,C,STARTS,Under no circumstance should you open the door.,bir olayı çevreleyen koşul
+b2-coincidence,B2,COINCIDENCE,noun,C,STARTS,It was a coincidence that we met there.,tesadüfen aynı anda olan iki olay
+b2-consistent,B2,CONSISTENT,adj,C,STARTS,Her results are consistent.,tutarlı ve değişmeyen
+b2-convention,B2,CONVENTION,noun,C,STARTS,It is a social convention to shake hands.,toplumun kabul ettiği gelenek; büyük toplantı
+b2-curriculum,B2,CURRICULUM,noun,C,STARTS,English is part of the school curriculum.,okullarda okutulan derslerin tamamı
+b2-distinguish,B2,DISTINGUISH,verb,D,STARTS,Can you distinguish the twins?,"iki şeyin farkını görmek, ayırt etmek"
+b2-diverse,B2,DIVERSE,adj,D,STARTS,The city has a diverse population.,birbirinden çok farklı çeşitleri olan
+b2-do-without,B2,DO WITHOUT,phrasal,D,STARTS,We can do without a car.,bir şey olmadan idare etmek
+b2-drop-off,B2,DROP OFF,phrasal,D,STARTS,Can you drop off the kids at school?,bir yerde birini bırakmak
+b2-embarrass,B2,EMBARRASS,verb,E,STARTS,Do not embarrass me in front of my friends.,birini başkalarının yanında mahcup etmek
+b2-establish,B2,ESTABLISH,verb,E,STARTS,They want to establish a new school.,bir kurumu kurmak
+b2-ethical,B2,ETHICAL,adj,E,STARTS,It is not ethical to copy someone's work.,ahlaka uygun
+b2-evaluate,B2,EVALUATE,verb,E,STARTS,The teacher will evaluate your project.,bir şeyin değerini ölçerek değerlendirmek
+b2-flaw,B2,FLAW,noun,F,STARTS,The plan has one big flaw.,bir planda veya üründe zayıf nokta
+b2-flexibility,B2,FLEXIBILITY,noun,F,STARTS,The job offers a lot of flexibility.,değişen şartlara uyum sağlama esnekliği
+b2-fluctuate,B2,FLUCTUATE,verb,F,STARTS,Prices fluctuate during the summer.,"sürekli inip çıkmak, değişkenlik göstermek"
+b2-forbid,B2,FORBID,verb,F,STARTS,The law will forbid smoking in schools.,bir şeyi yasaklamak
+b2-genuine,B2,GENUINE,adj,G,STARTS,This is a genuine leather bag.,"sahte olmayan, gerçek"
+b2-give-in,B2,GIVE IN,phrasal,G,STARTS,Don't give in to pressure.,baskıya dayanamayıp boyun eğmek
+b2-give-off,B2,GIVE OFF,phrasal,G,STARTS,Flowers give off a lovely smell.,"koku, ısı ya da ışık yaymak"
+b2-guideline,B2,GUIDELINE,noun,G,STARTS,Follow this safety guideline.,izlenmesi tavsiye edilen kural
+b2-hand-in,B2,HAND IN,phrasal,H,STARTS,Please hand in your essay on Friday.,ödevi öğretmene teslim etmek
+b2-herbal,B2,HERBAL,adj,H,STARTS,She drinks herbal tea before bed.,"bitkilerden elde edilen (çay, ilaç)"
+b2-hesitate,B2,HESITATE,verb,H,STARTS,Don't hesitate to call me.,karar verirken duraksamak
+b2-hold-your-horses,B2,HOLD YOUR HORSES,idiom,H,STARTS,Hold your horses; we are not ready yet.,"aceleci birine ""yavaş ol"" demek"
+b2-in-hot-water,B2,IN HOT WATER,idiom,I,STARTS,He is in hot water with his boss.,başı belada olmak
+b2-innovation,B2,INNOVATION,noun,I,STARTS,The company is famous for innovation.,yeni bir fikir veya yöntem
+b2-interior,B2,INTERIOR,noun,I,STARTS,The interior of the house is modern.,bir yerin iç kısmı
+b2-iron-out,B2,IRON OUT,phrasal,I,STARTS,We need to iron out a few problems.,küçük sorunları çözüp düzeltmek
+b2-jobless,B2,JOBLESS,adj,J,STARTS,"After the factory closed, hundreds of workers were suddenly jobless.",çalışacak işi olmayan
+b2-joystick,B2,JOYSTICK,noun,J,STARTS,He pushed the joystick to the left.,oyunlarda kullanılan kumanda kolu
+b2-objectively,B2,OBJECTIVELY,adv,J,CONTAINS,Try to look at the problem objectively.,"kişisel görüşten bağımsız olarak, tarafsızca"
+b2-keep-up,B2,KEEP UP,phrasal,K,STARTS,It is hard to keep up with her.,geri kalmadan birine ayak uydurmak
+b2-kick-off,B2,KICK OFF,phrasal,K,STARTS,The match will kick off at eight.,bir maç ya da etkinliğin başlaması
+b2-knit,B2,KNIT,verb,K,STARTS,My grandmother used to knit scarves for the whole family.,yün ipliğini şişle örmek
+b2-shrink,B2,SHRINK,verb,K,CONTAINS,This sweater might shrink in the wash.,yıkandıktan sonra küçülmek
+b2-landmark,B2,LANDMARK,noun,L,STARTS,The tower is a famous landmark.,bir yeri tanıtan tanınmış yapı
+b2-leave-out,B2,LEAVE OUT,phrasal,L,STARTS,Don't leave out any details.,bilerek ya da yanlışlıkla dışarıda bırakmak
+b2-limitation,B2,LIMITATION,noun,L,STARTS,Every system has a limitation.,bir şeyi sınırlayan etken
+b2-maintain,B2,MAINTAIN,verb,M,STARTS,It is hard to maintain a healthy weight.,"bir durumu korumak, bakımını yapmak"
+b2-mix-up,B2,MIX UP,phrasal,M,STARTS,I always mix up their names.,iki şeyi birbirine karıştırmak
+b2-more-or-less,B2,MORE OR LESS,idiom,M,STARTS,The work is more or less finished.,"aşağı yukarı, yaklaşık olarak"
+b2-move-on,B2,MOVE ON,phrasal,M,STARTS,Let's move on to the next question.,bir sonraki aşamaya geçmek
+b2-mysterious,B2,MYSTERIOUS,adj,M,STARTS,A mysterious package arrived at her door this morning.,"gizemli, nedeni ya da kaynağı anlaşılmayan"
+b2-narrative,B2,NARRATIVE,noun,N,STARTS,The book has a simple narrative.,olayları sırayla anlatan hikâye veya anlatı
+b2-networking,B2,NETWORKING,noun,N,STARTS,Networking at conferences can help you find a new job.,iş için insanlarla tanışıp bağlantı kurma
+b2-nominate,B2,NOMINATE,verb,N,STARTS,They will nominate her for the prize.,aday göstermek
+b2-odor,B2,ODOR,noun,O,STARTS,A strange odor was coming from the fridge.,genellikle hoş olmayan koku
+b2-outdated,B2,OUTDATED,adj,O,STARTS,This software is outdated.,"güncelliğini yitirmiş, yeni sürümü çıkmış"
+b2-overcrowded,B2,OVERCROWDED,adj,O,STARTS,The bus was overcrowded.,aşırı kalabalık
+b2-overflow,B2,OVERFLOW,verb,O,STARTS,"After the storm, the river began to overflow.",dolup kenarlarından taşmak
+b2-own-up,B2,OWN UP,phrasal,O,STARTS,Who will own up to breaking the window?,hatayı itiraf edip kabul etmek
+b2-perspective,B2,PERSPECTIVE,noun,P,STARTS,Travel gives you a new perspective.,bir olaya bakışı belirleyen genel çerçeve
+b2-play-down,B2,PLAY DOWN,phrasal,P,STARTS,He tried to play down the problem.,bir şeyin önemini küçük göstermek
+b2-postpone,B2,POSTPONE,verb,P,STARTS,They decided to postpone the match.,bir işi ileri bir tarihe ertelemek
+b2-precise,B2,PRECISE,adj,P,STARTS,Give me precise directions.,tam ve kesin
+b2-quake,B2,QUAKE,noun,Q,STARTS,The quake shook the whole region at dawn.,"isim: yer sarsıntısı, ""earthquake""in kısa hali"
+b2-squad,B2,SQUAD,noun,Q,CONTAINS,The national squad trains twice a day before the final.,sporda bir araya getirilen oyuncu kadrosu
+b2-remarkable,B2,REMARKABLE,adj,R,STARTS,She made remarkable progress.,dikkat çekecek kadar olağanüstü
+b2-renew,B2,RENEW,verb,R,STARTS,I need to renew my passport.,süresi dolan bir şeyi yenilemek
+b2-restore,B2,RESTORE,verb,R,STARTS,They restore old paintings.,eski haline getirmek
+b2-rigid,B2,RIGID,adj,R,STARTS,The rules at this school are rigid.,"esnemeyen, katı"
+b2-scope,B2,SCOPE,noun,S,STARTS,The scope of the project is wide.,bir konunun kapsamı
+b2-sensation,B2,SENSATION,noun,S,STARTS,She felt a strange sensation in her arm.,vücutta hissedilen belirgin his
+b2-shift,B2,SHIFT,noun,S,STARTS,He works the night shift.,vardiya; kayma
+b2-sleep-on-it,B2,SLEEP ON IT,idiom,S,STARTS,Let me sleep on it before I decide.,karar vermeden önce bir gece düşünmek
+b2-sustain,B2,SUSTAIN,verb,S,STARTS,It is hard to sustain this speed.,"bir şeyi sürdürmek, ayakta tutmak"
+b2-tense,B2,TENSE,adj,T,STARTS,The atmosphere in the room was tense.,huzursuzluk ve baskı hissettiren
+b2-therapist,B2,THERAPIST,noun,T,STARTS,Her therapist suggested keeping a daily diary.,ruhsal sorunlarda görüşme yapan uzman
+b2-tremendous,B2,TREMENDOUS,adj,T,STARTS,The team made a tremendous effort.,çok büyük ve etkileyici
+b2-trial,B2,TRIAL,noun,T,STARTS,His trial will begin next month in the capital.,suçlamanın mahkemede incelenip karara bağlanması
+b2-underpaid,B2,UNDERPAID,adj,U,STARTS,Nurses are often underpaid for the long hours they work.,emeğinin karşılığından az maaş alan
+b2-unstable,B2,UNSTABLE,adj,U,STARTS,The ladder is unstable.,"dengesiz, sabit olmayan"
+b2-use-up,B2,USE UP,phrasal,U,STARTS,We might use up all the milk.,bir şeyi tamamen tüketmek
+b2-diversity,B2,DIVERSITY,noun,V,CONTAINS,The city is proud of its cultural diversity.,çok farklı türden öğelerin bir arada olması
+b2-vanish,B2,VANISH,verb,V,STARTS,The magician made the coin vanish.,birden gözden kaybolmak
+b2-vertical,B2,VERTICAL,adj,V,STARTS,Draw a vertical line on the page.,"dikey, yukarı aşağı"
+b2-villain,B2,VILLAIN,noun,V,STARTS,The villain in the film is both clever and cruel.,filmde ya da hikâyede kötü karakter
+b2-weaken,B2,WEAKEN,verb,W,STARTS,The illness began to weaken him.,güçsüz hale getirmek veya gücü azalmak
+b2-welfare,B2,WELFARE,noun,W,STARTS,The government cares about citizens' welfare.,kişilerin sağlık ve mutluluk durumu
+b2-workaholic,B2,WORKAHOLIC,noun,W,STARTS,My brother is such a workaholic that he answers emails on vacation.,sürekli çalışmadan duramayan kişi
+b2-exclusive,B2,EXCLUSIVE,adj,X,CONTAINS,It is an exclusive club for members.,sadece belirli kişilere özel
+b2-extensive,B2,EXTENSIVE,adj,X,CONTAINS,The hotel has extensive gardens.,geniş kapsamlı
+b2-texture,B2,TEXTURE,noun,X,CONTAINS,I like the texture of this cloth.,bir şeyin dokunuşta hissedilen yapısı
+b2-delivery,B2,DELIVERY,noun,Y,CONTAINS,Delivery usually takes two days.,bir şeyin adrese getirilmesi
+b2-sympathy,B2,SYMPATHY,noun,Y,CONTAINS,I have a lot of sympathy for him.,başkasının acısını paylaşma
+b2-characterize,B2,CHARACTERIZE,verb,Z,CONTAINS,How would you characterize his style?,bir kişinin özelliğini tanımlamak
+b2-specialize,B2,SPECIALIZE,verb,Z,CONTAINS,She wants to specialize in children's health.,belirli bir alanda uzmanlaşmak
+b2-visualize,B2,VISUALIZE,verb,Z,CONTAINS,Try to visualize the final result.,zihinde canlandırmak
