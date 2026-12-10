@@ -1,0 +1,9 @@
+id,reasons
+b2-citizenship,editor:fix
+b2-defendant,editor:fix
+b2-expire,editor:fix
+b2-fair-enough,editor:fix
+b2-get-by,solver:also_fits
+b2-head-off,editor:reject|solver:wrong
+b2-hold-on,editor:reject
+b2-resign,solver:wrong
