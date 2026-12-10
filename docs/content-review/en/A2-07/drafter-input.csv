@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a2-afraid,A2,AFRAID,adj,A,STARTS,The little boy is afraid of the dark.,"korku duyan, çekinen"
+a2-allow,A2,ALLOW,verb,A,STARTS,My school does not allow phones in class.,birinin bir şeyi yapmasına izin vermek
+a2-ankle,A2,ANKLE,noun,A,STARTS,I broke my ankle when I ran.,ayakla bacağı birleştiren eklem
+a2-army,A2,ARMY,noun,A,STARTS,My uncle joined the army last year.,"bir ülkenin askerî gücü, ordu"
+a2-bacon,A2,BACON,noun,B,STARTS,She likes bacon and eggs.,"dilimlenmiş tuzlu domuz eti, pastırma"
+a2-bin,A2,BIN,noun,B,STARTS,Put it in the bin.,çöp atılan kutu
+a2-bucket,A2,BUCKET,noun,B,STARTS,Put some water in the bucket.,su taşımak için kullanılan kulplu kova
+a2-burn,A2,BURN,verb,B,STARTS,Watch out. Hot tea can burn you.,ateşte yanmak ya da yakmak
+a2-campsite,A2,CAMPSITE,noun,C,STARTS,The campsite is near a quiet lake.,"çadır kurulan yer, kamp alanı"
+a2-caravan,A2,CARAVAN,noun,C,STARTS,We stayed in a caravan by the sea.,"arkasına bağlanan, içinde yatılan araç"
+a2-careful,A2,CAREFUL,adj,C,STARTS,Be careful with the hot water.,dikkatli davranan
+a2-collar,A2,COLLAR,noun,C,STARTS,The collar of this shirt is dirty.,gömleğin boyun çevresindeki yaka kısmı
+a2-compass,A2,COMPASS,noun,C,STARTS,The hikers used a compass to find north.,"yönü gösteren alet, pusula"
+a2-cotton,A2,COTTON,noun,C,STARTS,This shirt is made of cotton.,bitkiden elde edilen yumuşak kumaş malzemesi
+a2-twice,A2,TWICE,adv,C,CONTAINS,I call my mother twice a week.,iki kez
+a2-deer,A2,DEER,noun,D,STARTS,We saw a deer in the forest.,"dallı boynuzları olan, ormanda yaşayan hayvan"
+a2-dragon,A2,DRAGON,noun,D,STARTS,The dragon lives on a mountain.,"ateş püskürten, masallardaki kanatlı canavar"
+a2-drop,A2,DROP,verb,D,STARTS,Do not drop the eggs on the kitchen floor.,elden istemeden düşürmek
+a2-middle,A2,MIDDLE,noun,D,CONTAINS,Stand in the middle of the room.,bir şeyin tam ortası
+a2-earn,A2,EARN,verb,E,STARTS,He works two jobs to earn more money.,çalışarak para kazanmak
+a2-edge,A2,EDGE,noun,E,STARTS,Do not stand near the edge.,"bir şeyin kenarı, ucu"
+a2-essay,A2,ESSAY,noun,E,STARTS,I wrote an essay about dogs.,belli bir konuda yazılan kısa yazı
+a2-speed,A2,SPEED,noun,E,CONTAINS,The car was moving at high speed.,bir şeyin hareket hızı
+a2-fantastic,A2,FANTASTIC,adj,F,STARTS,We had a fantastic time at the party last night.,"çok güzel, süper"
+a2-fence,A2,FENCE,noun,F,STARTS,The dog jumped over the fence.,bahçeyi çevreleyen ahşap ya da telden sınır
+a2-fight,A2,FIGHT,verb,F,STARTS,The boys fight over the ball.,"biriyle kavga etmek, dövüşmek"
+a2-flight,A2,FLIGHT,noun,F,STARTS,Her flight leaves at midnight.,uçakla yapılan yolculuk
+a2-gardener,A2,GARDENER,noun,G,STARTS,The gardener waters the flowers.,"bahçe işleriyle uğraşan kişi, bahçıvan"
+a2-garlic,A2,GARLIC,noun,G,STARTS,Add some garlic to the soup.,dişlerden oluşan keskin kokulu sebze
+a2-globe,A2,GLOBE,noun,G,STARTS,There is a globe on his desk.,dünyanın küre biçimli modeli
+a2-handsome,A2,HANDSOME,adj,H,STARTS,My uncle is tall and very handsome.,yüzü çekici ve hoş görünen
+a2-hole,A2,HOLE,noun,H,STARTS,There is a hole in my sock.,bir şeyde açılan delik
+a2-human,A2,HUMAN,noun,H,STARTS,A human has two arms and two legs.,insan türünden olan canlı
+a2-phrase,A2,PHRASE,noun,H,CONTAINS,Learn this new phrase.,birkaç sözcükten oluşan kalıp ifade
+a2-bikini,A2,BIKINI,noun,I,CONTAINS,She has a new bikini for the beach.,plajda giyilen iki parçalı kadın mayosu
+a2-imagine,A2,IMAGINE,verb,I,STARTS,Imagine you are on a beach.,olmayan bir şeyi zihinde canlandırmak
+a2-interest,A2,INTEREST,noun,I,STARTS,He has an interest in old coins.,bir şeye duyulan merak ve ilgi
+a2-invite,A2,INVITE,verb,I,STARTS,We invite our friends to dinner.,bir etkinliğe katılması için çağırmak
+a2-jail,A2,JAIL,noun,J,STARTS,He spent a year in jail.,suç işleyenlerin kapatıldığı yer
+a2-journalist,A2,JOURNALIST,noun,J,STARTS,The journalist asked many questions.,gazete veya televizyon için haber yazan kişi
+a2-project,A2,PROJECT,noun,J,CONTAINS,We have a history project this week.,üzerinde bir süre çalışılan ödev ya da plan
+a2-chalk,A2,CHALK,noun,K,CONTAINS,The teacher writes with chalk.,tahtaya yazmak için kullanılan beyaz çubuk
+a2-kindly,A2,KINDLY,adv,K,STARTS,He kindly helps the old man.,nazik bir şekilde
+a2-knock,A2,KNOCK,verb,K,STARTS,Please knock before you come in.,kapıya vurarak geldiğini haber vermek
+a2-pocket,A2,POCKET,noun,K,CONTAINS,He put his keys in his pocket.,giysilerde küçük eşya konan göz
+a2-large,A2,LARGE,adj,L,STARTS,We ordered a large pizza for six people.,"ölçüsü büyük, geniş"
+a2-lip,A2,LIP,noun,L,STARTS,He cut his lip.,ağzın üst ve alt kenarı
+a2-local,A2,LOCAL,adj,L,STARTS,We ate at a local restaurant.,"bulunulan yere ait olan, yerel"
+a2-mark,A2,MARK,noun,M,STARTS,She got a high mark in math.,okulda bir sınava verilen puan
+a2-member,A2,MEMBER,noun,M,STARTS,She became a member of the school club.,bir kulübün ya da grubun üyesi
+a2-mushroom,A2,MUSHROOM,noun,M,STARTS,We had mushroom soup for lunch.,"ormanda biten, saplı şapkalı yenebilen bitki"
+a2-nationality,A2,NATIONALITY,noun,N,STARTS,The man asked about her name and nationality.,bir kişinin hangi ülkeden olduğu bilgisi
+a2-natural,A2,NATURAL,adj,N,STARTS,Honey is a natural food.,"insan yapımı olmayan, doğal"
+a2-nobody,A2,NOBODY,noun,N,STARTS,Nobody was home when the mailman came.,hiç kimse
+a2-officer,A2,OFFICER,noun,O,STARTS,A police officer stopped the car.,polis ya da orduda görevli yetkili kişi
+a2-order,A2,ORDER,verb,O,STARTS,We order pizza on Fridays.,"restoranda yiyecek istemek, sipariş etmek"
+a2-wood,A2,WOOD,noun,O,CONTAINS,The table is made of wood.,ağaçtan elde edilen sert malzeme
+a2-pack,A2,PACK,verb,P,STARTS,I need to pack my bag tonight.,eşyaları valize ya da çantaya yerleştirmek
+a2-pirate,A2,PIRATE,noun,P,STARTS,The pirate has a wooden leg.,"denizde gemileri soyan haydut, korsan"
+a2-platform,A2,PLATFORM,noun,P,STARTS,The train leaves from platform two.,"istasyonda trene binilen yüksek yer, peron"
+a2-point,A2,POINT,noun,P,STARTS,Our team won a point in the last minute.,bir oyunda kazanılan puan
+a2-pop,A2,POP,noun,P,STARTS,She loves pop and dances at home.,"gençlerin sevdiği, radyoda çok çalan müzik türü"
+a2-rope,A2,ROPE,noun,P,CONTAINS,He tied the boat with a rope.,"kalın, güçlü ip"
+a2-quickly,A2,QUICKLY,adv,Q,STARTS,Please eat your lunch quickly.,"çabuk bir biçimde, hızla"
+a2-quiz,A2,QUIZ,noun,Q,STARTS,We had a quiz in class today.,kısa bilgi yarışması veya küçük sınav
+a2-fairy,A2,FAIRY,noun,R,CONTAINS,The fairy waved her wand.,masallarda sihirli güçleri olan küçük kanatlı kız
+a2-race,A2,RACE,noun,R,STARTS,Ali ran fast and won the race.,kimin daha hızlı olduğunu belirleyen yarış
+a2-racket,A2,RACKET,noun,R,STARTS,I need a new tennis racket.,"tenis gibi oyunlarda topa vurulan araç, raket"
+a2-seagull,A2,SEAGULL,noun,S,STARTS,A seagull took my sandwich.,"deniz kıyısında yaşayan beyaz kuş, martı"
+a2-shoot,A2,SHOOT,verb,S,STARTS,He tried to shoot from far away.,silahla ateş etmek ya da topla gol denemek
+a2-shy,A2,SHY,adj,S,STARTS,The new girl is shy.,"insanlarla konuşurken çekinen, utangaç"
+a2-skyscraper,A2,SKYSCRAPER,noun,S,STARTS,I work in a tall skyscraper.,"çok katlı çok yüksek bina, gökdelen"
+a2-snowman,A2,SNOWMAN,noun,S,STARTS,The children made a snowman.,"karla yapılan insan figürü, kardan adam"
+a2-stove,A2,STOVE,noun,S,STARTS,The stove is very hot.,üzerinde yemek pişirilen ocak
+a2-suitcase,A2,SUITCASE,noun,S,STARTS,My suitcase is very heavy.,yolculukta giysilerin konduğu büyük bavul
+a2-tap,A2,TAP,noun,T,STARTS,Turn off the tap.,suyun akmasını sağlayan musluk
+a2-tidy,A2,TIDY,adj,T,STARTS,Her desk is always tidy.,"her şeyi yerli yerinde olan, derli toplu"
+a2-trampoline,A2,TRAMPOLINE,noun,T,STARTS,The children jump on the trampoline.,üstünde zıplanan yaylı eğlence aracı
+a2-trophy,A2,TROPHY,noun,T,STARTS,Our team won the trophy.,yarışmayı kazananlara verilen kupa
+a2-tunnel,A2,TUNNEL,noun,T,STARTS,The train goes into a long tunnel.,dağın ya da yerin altından geçen yol
+a2-gum,A2,GUM,noun,U,CONTAINS,Don't chew gum in class.,"ağızda çiğnenen, yutulmayan şekerleme"
+a2-plum,A2,PLUM,noun,U,CONTAINS,Ali eats a plum.,mor veya kırmızı kabuklu yuvarlak yaz meyvesi
+a2-trunk,A2,TRUNK,noun,U,CONTAINS,The elephant lifts its trunk.,filin uzun burnu
+a2-unfriendly,A2,UNFRIENDLY,adj,U,STARTS,The man at the desk was unfriendly.,insanlara sıcak davranmayan
+a2-until,A2,UNTIL,phrase,U,STARTS,Mert stayed until midnight.,bir zamana kadar
+a2-curve,A2,CURVE,noun,V,CONTAINS,The car slows down at the curve.,dümdüz olmayan yay biçimli yol
+a2-view,A2,VIEW,noun,V,STARTS,The view from the window is great.,pencereden görünen doğa ya da şehir
+a2-vitamin,A2,VITAMIN,noun,V,STARTS,Oranges have a lot of vitamin C.,meyve ve sebzelerdeki sağlıklı besin maddesi
+a2-weak,A2,WEAK,adj,W,STARTS,"After being ill, she felt weak.","gücü az, kuvvetsiz"
+a2-wet,A2,WET,adj,W,STARTS,My hair is wet.,"ıslak, kuru olmayan"
+a2-winner,A2,WINNER,noun,W,STARTS,The winner gets a prize.,yarışta ya da oyunda birinci olan kişi
+a2-fox,A2,FOX,noun,X,CONTAINS,The fox runs very fast.,"kızıl tüylü, kurnaz bilinen orman hayvanı"
+a2-wax,A2,WAX,noun,X,CONTAINS,Wax is soft when it is warm.,mumun yapıldığı yumuşak madde
+a2-anyone,A2,ANYONE,phrase,Y,CONTAINS,Is anyone at home?,herhangi bir kişi
+a2-cherry,A2,CHERRY,noun,Y,CONTAINS,Selin puts a cherry on the cake.,"küçük, kırmızı, çekirdekli yaz meyvesi"
+a2-copy,A2,COPY,verb,Y,CONTAINS,Please copy the words from the board.,bir şeyin aynısını yapmak ya da çoğaltmak
+a2-curry,A2,CURRY,noun,Y,CONTAINS,Mert loves hot curry.,Hint mutfağında baharatlı soslu yemek
+a2-crazy,A2,CRAZY,adj,Z,CONTAINS,That idea sounds crazy.,"aklını kaçırmış gibi davranan, çılgın"
+a2-lizard,A2,LIZARD,noun,Z,CONTAINS,A lizard sat on the warm wall.,"kuru derili, dört bacaklı küçük sürüngen"
+a2-size,A2,SIZE,noun,Z,CONTAINS,Do you have this in a bigger size?,giysinin numarası
