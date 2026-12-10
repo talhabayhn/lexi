@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b1-action,B1,ACTION,noun,A,STARTS,The police took action at once.,bir sorunu çözmek için atılan adım
+b1-afford,B1,AFFORD,verb,A,STARTS,We cannot afford a new car.,bir şeyi almaya yetecek parası olmak
+b1-annoyed,B1,ANNOYED,adj,A,STARTS,She was annoyed because he was late.,"bir şeye canı sıkılmış, kızgın"
+b1-annoying,B1,ANNOYING,adj,A,STARTS,The noise from the street is annoying.,"insanı sinirlendiren, can sıkıcı"
+b1-arrange,B1,ARRANGE,verb,A,STARTS,Can you arrange a meeting for Monday?,bir toplantıyı ya da işi önceden ayarlamak
+b1-automatic,B1,AUTOMATIC,adj,A,STARTS,The door is automatic.,"kendiliğinden çalışan, otomatik"
+b1-background,B1,BACKGROUND,noun,B,STARTS,He has a good educational background.,bir resmin arkası; kişinin geçmişi ve geldiği çevre
+b1-broadcast,B1,BROADCAST,verb,B,STARTS,The match will be broadcast live.,radyo veya televizyonda yayın yapmak
+b1-bulb,B1,BULB,noun,B,STARTS,The bulb in the kitchen is broken.,elektrikle ışık veren cam lamba
+b1-butcher,B1,BUTCHER,noun,B,STARTS,The butcher sells fresh meat.,"et satan dükkânın sahibi, kasap"
+b1-careless,B1,CARELESS,adj,C,STARTS,A careless driver can have an accident.,"dikkatsiz, özensiz"
+b1-community,B1,COMMUNITY,noun,C,STARTS,The whole community helped after the storm.,aynı yerde yaşayan insan topluluğu
+b1-compare,B1,COMPARE,verb,C,STARTS,Let's compare the prices of these two phones.,iki şeyin benzerlik ve farklarına bakmak
+b1-complete,B1,COMPLETE,adj,C,STARTS,I need a complete list of names.,"eksiksiz, tam"
+b1-complicated,B1,COMPLICATED,adj,C,STARTS,The rules of the game are too complicated.,"anlaması veya yapması zor, karışık"
+b1-curious,B1,CURIOUS,adj,C,STARTS,Children are curious about everything.,öğrenmeye meraklı
+b1-custom,B1,CUSTOM,noun,C,STARTS,It is a custom to give flowers on that day.,bir toplumda yerleşmiş gelenek
+b1-debt,B1,DEBT,noun,D,STARTS,He is in debt to the bank.,ödenmesi gereken borç
+b1-deserve,B1,DESERVE,verb,D,STARTS,You deserve a long holiday.,bir şeyi hak etmek
+b1-discount,B1,DISCOUNT,noun,D,STARTS,Students get a ten percent discount.,fiyattan yapılan indirim
+b1-discover,B1,DISCOVER,verb,D,STARTS,Scientists discover new animals every year.,daha önce bilinmeyen bir şeyi bulmak
+b1-election,B1,ELECTION,noun,E,STARTS,The election will be held in May.,oy verilerek yapılan seçim
+b1-embarrassing,B1,EMBARRASSING,adj,E,STARTS,It was an embarrassing mistake.,insanı utandıran
+b1-emotional,B1,EMOTIONAL,adj,E,STARTS,It was an emotional goodbye at the airport.,çabuk duygulanan ya da duygu yüklü (sıfat)
+b1-environment,B1,ENVIRONMENT,noun,E,STARTS,We must save the environment.,doğayı da kapsayan yaşam çevresi
+a2-flood,B1,FLOOD,noun,F,STARTS,The flood covered the road.,"suyun kara üstüne taşması, sel"
+b1-fault,B1,FAULT,noun,F,STARTS,"It was my fault, not yours.","bir hatanın sorumluluğu, kusur"
+b1-flexible,B1,FLEXIBLE,adj,F,STARTS,My boss gives me flexible hours.,"kolay uyum sağlayan, esneyebilen"
+b1-generous,B1,GENEROUS,adj,G,STARTS,He is very generous with his friends.,"paylaşmaktan çekinmeyen, eli açık"
+b1-gesture,B1,GESTURE,noun,G,STARTS,He made a rude gesture.,anlam taşıyan el kol hareketi
+b1-gossip,B1,GOSSIP,noun,G,STARTS,I do not like office gossip.,başkaları hakkında yapılan dedikodu
+b1-gradually,B1,GRADUALLY,adv,G,STARTS,The weather is gradually getting warmer.,"yavaş yavaş, aşama aşama"
+b1-harmful,B1,HARMFUL,adj,H,STARTS,Too much sun is harmful to the skin.,sağlığa veya çevreye zararlı
+b1-heritage,B1,HERITAGE,noun,H,STARTS,The old town is part of our heritage.,bir ülkenin geçmişten kalan kültürel mirası
+b1-hire,B1,HIRE,verb,H,STARTS,They want to hire a new teacher.,birini ücretle çalıştırmak veya kiralamak
+b1-hunter,B1,HUNTER,noun,H,STARTS,The hunter walked quietly through the forest.,hayvan avlamak için ormanda dolaşan kişi
+b1-incorrect,B1,INCORRECT,adj,I,STARTS,Your answer is incorrect.,"doğru olmayan, hatalı"
+b1-increase,B1,INCREASE,verb,I,STARTS,Prices increase every year.,artmak veya artırmak
+b1-install,B1,INSTALL,verb,I,STARTS,I need to install a new program.,bir programı veya cihazı kurmak
+b1-investment,B1,INVESTMENT,noun,I,STARTS,Buying a house can be a good investment.,kazanç için para yatırma
+b1-jigsaw,B1,JIGSAW,noun,J,STARTS,We finished the jigsaw in two hours.,küçük parçaları birleştirerek resim yapılan oyun
+b1-pyjamas,B1,PAJAMAS,noun,J,CONTAINS,She sleeps in blue pajamas.,geceleri giyilen takım
+b1-bookshelf,B1,BOOKSHELF,noun,K,CONTAINS,He put the novel on the bookshelf.,kitapların dizildiği raf
+b1-disk,B1,DISK,noun,K,CONTAINS,Save the file on a disk.,bilgi saklamak için kullanılan yuvarlak ortam
+b1-feedback,B1,FEEDBACK,noun,K,CONTAINS,Thanks for your feedback on my essay.,yapılan işe dair verilen geri bildirim
+b1-label,B1,LABEL,noun,L,STARTS,Read the label before you eat it.,ürünün üzerindeki etiket
+b1-lawn,B1,LAWN,noun,L,STARTS,He cuts the lawn every Sunday.,evin önündeki kısa kesilmiş çimenlik
+b1-limited,B1,LIMITED,adj,L,STARTS,We have limited time.,sınırlı sayıda ya da miktarda
+b1-litter,B1,LITTER,noun,L,STARTS,Please do not drop litter in the park.,yere atılmış küçük çöpler
+b1-luckily,B1,LUCKILY,adv,L,STARTS,"Luckily, nobody was hurt.","şans eseri, neyse ki"
+b1-mailbox,B1,MAILBOX,noun,M,STARTS,There was a letter in the mailbox.,postacının mektup bıraktığı kutu
+b1-membership,B1,MEMBERSHIP,noun,M,STARTS,A gym membership costs a lot.,bir kulübe üye olma
+b1-miserable,B1,MISERABLE,adj,M,STARTS,She felt miserable in the rain.,çok mutsuz
+b1-movement,B1,MOVEMENT,noun,M,STARTS,She felt a movement behind her.,hareket etme veya hareket
+b1-neighbor,B1,NEIGHBOR,noun,N,STARTS,Our neighbor plays the piano.,yan dairede oturan kişi
+b1-normally,B1,NORMALLY,adv,N,STARTS,I normally wake up at seven.,"olağan koşullarda, istisna yoksa (zarf)"
+b1-sensible,B1,SENSIBLE,adj,N,CONTAINS,It is sensible to wear a helmet.,mantıklı ve akıllıca davranan
+b1-stranger,B1,STRANGER,noun,N,CONTAINS,Never talk to a stranger online.,"tanımadığımız kişi, yabancı"
+b1-strength,B1,STRENGTH,noun,N,CONTAINS,He lifted the box with great strength.,fiziksel güç
+a2-organise,B1,ORGANIZE,verb,O,STARTS,We need to organize a party for Mom.,bir işi düzenli biçimde ayarlamak
+b1-occasion,B1,OCCASION,noun,O,STARTS,The wedding was a happy occasion.,belirli bir özel zaman veya olay
+b1-opening,B1,OPENING,noun,O,STARTS,The opening of the new library is on Friday.,bir yerin ilk açılışı; boşluk
+b1-oversleep,B1,OVERSLEEP,verb,O,STARTS,I often oversleep on Sundays.,alarma rağmen planladığından geç uyanmak
+b1-population,B1,POPULATION,noun,P,STARTS,The population of the city is two million.,bir yerde yaşayan insanların sayısı
+b1-positive,B1,POSITIVE,adj,P,STARTS,She feels positive about life.,"olumlu, iyimser"
+b1-powerful,B1,POWERFUL,adj,P,STARTS,This is a powerful engine.,"çok güçlü, etkili"
+b1-prevent,B1,PREVENT,verb,P,STARTS,Washing your hands can prevent illness.,bir şeyin olmasını engellemek
+b1-protect,B1,PROTECT,verb,P,STARTS,Sunscreen will protect your skin.,zarardan korumak
+b1-requirement,B1,REQUIREMENT,noun,Q,CONTAINS,A passport is a requirement for travel.,bir şey için gereken şart
+b1-technique,B1,TECHNIQUE,noun,Q,CONTAINS,She learned a new painting technique.,"bir işi yapma yöntemi, teknik"
+b1-raise,B1,RAISE,verb,R,STARTS,Please raise your hand if you know the answer.,bir şeyi yukarı kaldırmak veya artırmak
+b1-recently,B1,RECENTLY,adv,R,STARTS,I have recently moved to a new flat.,"yakın zamanda, geçenlerde"
+b1-relationship,B1,RELATIONSHIP,noun,R,STARTS,They have a close relationship.,iki kişi veya grup arasındaki ilişki
+b1-reliable,B1,RELIABLE,adj,R,STARTS,He is a reliable driver.,"kendisine güvenilen, sözünde duran"
+b1-retire,B1,RETIRE,verb,R,STARTS,My father will retire next year.,çalışma hayatını bırakıp emekli olmak
+b1-security,B1,SECURITY,noun,S,STARTS,Security checked our bags at the entrance.,güvenlik görevlileri; güvenlik önlemleri
+b1-society,B1,SOCIETY,noun,S,STARTS,Society changes over time.,birlikte yaşayan insanların oluşturduğu toplum
+b1-source,B1,SOURCE,noun,S,STARTS,Milk is a good source of calcium.,"bir şeyin elde edildiği yer, kaynak"
+b1-spoil,B1,SPOIL,verb,S,STARTS,Rain can spoil a picnic.,bir şeyi bozmak veya zevkini kaçırmak
+b1-strict,B1,STRICT,adj,S,STARTS,Our teacher is very strict.,"kurallara sıkı sıkıya uyan, katı"
+b1-supply,B1,SUPPLY,noun,S,STARTS,The shop has a large supply of fruit.,ihtiyaç duyulan malzeme stoku
+b1-tourism,B1,TOURISM,noun,T,STARTS,Tourism is important for Antalya.,turistlerin gezip dolaşmasıyla ilgili sektör
+b1-tournament,B1,TOURNAMENT,noun,T,STARTS,Our team won the tournament.,birçok maçtan oluşan turnuva
+b1-training,B1,TRAINING,noun,T,STARTS,The training starts at nine.,bir iş veya spor için yapılan eğitim
+b1-unfair,B1,UNFAIR,adj,U,STARTS,It is unfair to give him extra time.,"adil olmayan, haksız"
+b1-unwrap,B1,UNWRAP,verb,U,STARTS,The kids unwrap their gifts on New Year's Day.,paketin sarmalını açmak
+b1-upgrade,B1,UPGRADE,verb,U,STARTS,I want to upgrade my phone.,daha iyi bir sürüme geçirmek
+b1-device,B1,DEVICE,noun,V,CONTAINS,This device charges your phone.,belirli bir işlevi gören teknik alet
+b1-viewer,B1,VIEWER,noun,V,STARTS,Every viewer can choose a winner.,televizyon izleyen kişi
+b1-virus,B1,VIRUS,noun,V,STARTS,He caught a virus last week.,hastalık yapan mikroskobik canlı; bilgisayar zararlısı
+b1-wheat,B1,WHEAT,noun,W,STARTS,The farmers grow wheat and corn.,ekmek yapmak için una öğütülen tahıl
+b1-windmill,B1,WINDMILL,noun,W,STARTS,There is an old windmill on the hill.,rüzgârla dönen kanatlı yapı
+b1-worm,B1,WORM,noun,W,STARTS,A bird pulled a worm out of the ground.,"toprakta yaşayan uzun, ayaksız hayvan"
+b1-wrestling,B1,WRESTLING,noun,W,STARTS,Wrestling is popular in Turkey.,iki kişinin birbirini yere yıkmaya çalıştığı spor
+a2-expert,B1,EXPERT,noun,X,CONTAINS,She is an expert on birds.,bir konuyu çok iyi bilen kişi
+b1-explanation,B1,EXPLANATION,noun,X,CONTAINS,I need an explanation for this mistake.,bir şeyi anlaşılır kılan açıklama
+b1-index,B1,INDEX,noun,X,CONTAINS,Look in the index for the page number.,kitabın sonunda yer alan dizin
+b1-eyelash,B1,EYELASH,noun,Y,CONTAINS,A small piece of dust fell on her eyelash.,göz kapağının kenarındaki ince kıllar
+b1-priority,B1,PRIORITY,noun,Y,CONTAINS,Health is our first priority.,diğerlerinden önce gelen öncelik
+b1-razor,B1,RAZOR,noun,Z,CONTAINS,He bought a new razor.,sakal tıraşı için kullanılan jilet

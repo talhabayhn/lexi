@@ -1,0 +1,12 @@
+id,flag,note
+b1-deserve,SPELLING,"example_en 'a long holiday' is UK usage; US would say 'a long vacation'; clue stays neutral"
+b1-recently,SPELLING,"example_en 'a new flat' is UK usage; US would say 'a new apartment'; clue stays neutral"
+b1-tourism,SENSE,"example_en names a place (Antalya); not banned for examples, but a neutral example ('Tourism is important for this town') would match the culturally-neutral rule better"
+b1-harmful,HARD,"HURTFUL (H, 7) is a near rival; 'your body or nature' rules out hurt feelings; 'damage' and 'health' are above level"
+b1-unfair,HARD,"UNJUST (U, 6) fits the same clue; it is rarer and above B1, so the solver should prefer UNFAIR; no below-level wording rules it out fully"
+b1-unwrap,HARD,"UNPACK (U, 6) is a near rival; 'take the paper off a present' favors UNWRAP"
+b1-retire,HARD,"RESIGN (R, 6) is a near rival; 'because of your age' rules it out"
+b1-training,HARD,"TUTORING (T, 8) is a near rival; 'skills for a job or sport' favors TRAINING"
+b1-annoyed,HARD,"ANGERED (A, 7) is a weak rival; 'a little angry' favors ANNOYED"
+b1-eyelash,HARD,"'eye'/'eyelid' would leak the compound; 'lids' carries the sense; EYEBROW (Y at the same position, 7) is ruled out by 'touch when you close your lids'"
+b1-hire,SENSE,"B1-07 b1-employ already uses 'to give someone a job and pay them'; HIRE reworded to the start-of-job sense to avoid a duplicate clue"
