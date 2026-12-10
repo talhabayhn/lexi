@@ -1,0 +1,5 @@
+n,guess1,guess2,guess3,confidence,also_fits
+1,VALUE,,,high,PRICE
+2,DISTURB,,,high,
+3,UPHILL,,,high,
+4,NATIVE,,,high,
