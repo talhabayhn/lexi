@@ -179,7 +179,8 @@ class GameLayoutTest {
 
     /**
      * The long content clues are shown whole (no ellipsis) inside the card: the Turkish [GameLayoutFixtures.SIXTY_CHARS]
-     * and [GameLayoutFixtures.LONG_WORDS] and the widest English ones ([GameLayoutFixtures.ENGLISH_LONGEST]). At 390dp
+     * and [GameLayoutFixtures.LONG_WORDS] and the widest English ones ([GameLayoutFixtures.ENGLISH_LONGEST],
+     * [GameLayoutFixtures.ENGLISH_LEVEL_LONGEST]). At 390dp
      * and wider the layout keeps the design's one-30sp-line area, which holds two 12sp lines; these cases are what
      * backs that assumption, so a longer clue limit than [SIXTY] must fail here first.
      */
@@ -189,7 +190,7 @@ class GameLayoutTest {
         var state by mutableStateOf(GameLayoutFixtures.withClue(GameLayoutFixtures.SIXTY_CHARS))
         setGame { state }
         val clues = listOf(GameLayoutFixtures.SIXTY_CHARS, GameLayoutFixtures.LONG_WORDS) +
-            GameLayoutFixtures.ENGLISH_LONGEST.map { it.second }
+            GameLayoutFixtures.ENGLISH_LONGEST.map { it.second } + GameLayoutFixtures.ENGLISH_LEVEL_LONGEST
         clues.forEach { clue ->
             state = GameLayoutFixtures.withClue(clue)
             waitForIdle()

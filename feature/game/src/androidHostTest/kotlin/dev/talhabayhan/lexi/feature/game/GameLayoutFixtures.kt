@@ -38,6 +38,24 @@ internal object GameLayoutFixtures {
         "CRIMINAL" to "someone who steals, hurts people or does other bad things",
     )
 
+    /**
+     * Each finished level's 10 longest `content/clues/en/` clues (`docs/plans/PHASE3-BATCH.md` §5 "Level done"), so the
+     * long-clue layout test holds the real widest text of every level, not only the pilot's.
+     */
+    val ENGLISH_LEVEL_LONGEST: List<String> = listOf(
+        // B1 (all 60 characters)
+        "an operation in a hospital where a doctor cuts the body open",
+        "to think something is probably true; also said to half agree",
+        "your name in your own special writing at the end of a letter",
+        "a piece of writing that says how good a new movie or book is",
+        "to tell someone they should try something because it is good",
+        "a thin, sharp piece of metal with a hole, for making clothes",
+        "the player who stands in the goal and tries to stop the ball",
+        "a list at the back of a book giving the page of each subject",
+        "to keep people interested and happy, for example with a show",
+        "a small room on a ship, or a small wooden house in the woods",
+    )
+
     fun withClue(clue: String, example: String? = null): GameUiState =
         GameSamples.design.copy(turn = turn.copy(clue = clue, example = example))
 
