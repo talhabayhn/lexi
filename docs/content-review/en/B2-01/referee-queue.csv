@@ -1,0 +1,8 @@
+id,reasons
+b2-commitment,editor:fix|solver:wrong
+b2-hilarious,editor:fix
+b2-infer,editor:fix
+b2-mumble,editor:fix
+b2-scheme,editor:reject
+b2-skeptical,editor:fix
+b2-top-up,editor:reject
