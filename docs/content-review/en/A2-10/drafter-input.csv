@@ -1,0 +1,41 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a2-although,A2,ALTHOUGH,phrase,A,STARTS,"Although it was cold, we went out.","-e rağmen, olmasına karşın"
+a2-among,A2,AMONG,phrase,A,STARTS,He sat among his friends.,birçok kişi ya da şeyin arasında
+a2-boil,A2,BOIL,verb,B,STARTS,Boil the eggs for ten minutes.,"kaynatmak, kaynar suda pişirmek"
+a2-bracelet,A2,BRACELET,noun,B,STARTS,She wears a thin bracelet on her arm.,bileğe takılan süs
+a2-clear,A2,CLEAR,adj,C,STARTS,The sky is clear tonight.,"bulutsuz, açık"
+a2-curly,A2,CURLY,adj,C,STARTS,My sister has long curly hair.,kıvır kıvır olan saç için
+a2-describe,A2,DESCRIBE,verb,D,STARTS,Can you describe the man you saw?,bir şeyin nasıl olduğunu anlatmak
+a2-helmet,A2,HELMET,noun,E,CONTAINS,Wear a helmet when you ride.,başı korumak için takılan sert şapka
+a2-final,A2,FINAL,adj,F,STARTS,This is the final question on the test.,"bir dizide en sonda gelen, son"
+a2-fold,A2,FOLD,verb,F,STARTS,Fold the paper in half.,kâğıdı ya da kumaşı katlamak
+a2-gallery,A2,GALLERY,noun,G,STARTS,The gallery is free on Sundays.,resim ve heykellerin sergilendiği salon
+a2-goose,A2,GOOSE,noun,G,STARTS,A goose swims on the lake.,çiftlikte yaşayan büyük beyaz su kuşu
+a2-gorilla,A2,GORILLA,noun,G,STARTS,The gorilla is eating a banana.,Afrika ormanlarında yaşayan iri maymun
+a2-hope,A2,HOPE,verb,H,STARTS,I hope you feel better soon.,bir şeyin olmasını istemek ve beklemek
+a2-instead,A2,INSTEAD,adv,I,STARTS,Do not walk. Take the bus instead.,bir şeyin yerine
+a2-adjective,A2,ADJECTIVE,noun,J,CONTAINS,"""Big"" is an adjective.","isimleri niteleyen sözcük türü, sıfat"
+a2-jewellery,A2,JEWELRY,noun,J,STARTS,She keeps her jewelry in a box.,yüzük ve kolye gibi süs eşyaları
+a2-parking,A2,PARKING,noun,K,CONTAINS,There is free parking behind the shop.,araçların bırakılması için ayrılmış bölge
+a2-truck,A2,TRUCK,noun,K,CONTAINS,The truck is full of apples.,ağır yük taşıyan büyük araç
+a2-balcony,A2,BALCONY,noun,L,CONTAINS,We drink tea on the balcony.,binanın dışa açılan küçük çıkıntısı
+a2-pillow,A2,PILLOW,noun,L,CONTAINS,I need another pillow.,yatakta başın altına konan yumuşak yastık
+a2-mean,A2,MEAN,verb,M,STARTS,What does this word mean in Turkish?,"bir sözcüğün karşılığı olmak, anlamına gelmek"
+a2-moment,A2,MOMENT,noun,M,STARTS,"Please wait a moment, I will be right back.","çok kısa bir zaman dilimi, an"
+a2-national,A2,NATIONAL,adj,N,STARTS,The national team won the match.,bir ülkenin tamamıyla ilgili
+a2-goal,A2,GOAL,noun,O,CONTAINS,He scored a goal in the last minute.,futbolda topun ağlara girmesi
+a2-pick,A2,PICK,verb,P,STARTS,Let us pick apples from the tree today.,birçok şey arasından seçmek ya da koparmak
+a2-proud,A2,PROUD,adj,P,STARTS,I am proud of my son.,başarılarından dolayı gurur duyan
+a2-quietly,A2,QUIETLY,adv,Q,STARTS,The baby sleeps quietly.,"ses çıkarmadan, gürültüsüzce"
+a2-rocket,A2,ROCKET,noun,R,STARTS,The rocket flew to the moon.,uzaya fırlatılan araç
+a2-serve,A2,SERVE,verb,S,STARTS,They serve breakfast from seven.,yiyecek ya da içecek sunmak
+a2-silly,A2,SILLY,adj,S,STARTS,The kids made silly faces and giggled all day.,"aptalca ve komik, saçma"
+a2-hostel,A2,HOSTEL,noun,T,CONTAINS,We stayed in a cheap hostel.,gençlerin ucuza kaldığı konaklama yeri
+a2-waitress,A2,WAITRESS,noun,T,CONTAINS,The waitress brought our tea.,lokantada yemek getiren kadın
+a2-mug,A2,MUG,noun,U,CONTAINS,Mert drinks tea from a big mug.,kulplu büyük çay veya kahve bardağı
+a2-unwell,A2,UNWELL,adj,U,STARTS,Mum feels unwell today.,"biraz hasta, kendini iyi hissetmeyen"
+a2-adventure,A2,ADVENTURE,noun,V,CONTAINS,Our trip was a big adventure.,"heyecan verici, bazen tehlikeli yolculuk"
+a2-vest,A2,VEST,noun,V,STARTS,Mert wears a vest.,"kolsuz iç ya da dış giysi, yelek"
+a2-without,A2,WITHOUT,phrase,W,STARTS,Do not go out without a coat.,"bir şey olmadan, -sız"
+a2-saxophone,A2,SAXOPHONE,noun,X,CONTAINS,He plays the saxophone in a band.,"kıvrık metal gövdeli üflemeli çalgı, saksafon"
+a2-yourself,A2,YOURSELF,phrase,Y,STARTS,Look at yourself in the mirror.,karşımızdaki kişinin kendisi
