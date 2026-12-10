@@ -1,0 +1,4 @@
+id,reasons
+a2-average,editor:fix
+a2-electricity,editor:fix
+a2-terrible,editor:reject|solver:also_fits

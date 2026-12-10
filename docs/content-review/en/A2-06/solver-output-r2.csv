@@ -1,0 +1,5 @@
+n,guess1,guess2,guess3,confidence,also_fits
+1,UNTIDY,,,high,
+2,AVERAGE,,,high,
+3,TERRIBLE,HORRIBLE,TERRIFIC,medium,HORRIBLE; TERRIFIC
+4,ELECTRICITY,,,high,
