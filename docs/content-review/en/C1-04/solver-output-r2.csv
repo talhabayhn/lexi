@@ -1,0 +1,6 @@
+n,guess1,guess2,guess3,confidence,also_fits
+1,HAMPER,,,high,
+2,STAGGER,SWAGGER,,medium,
+3,TIMESCALE,,,high,
+4,DEDUCE,DETECT,DIVINE,medium,
+5,EXCERPT,EXTRACT,,high,EXTRACT

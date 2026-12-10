@@ -1,0 +1,4 @@
+id,reasons
+c1-excerpt,editor:fix|solver:also_fits
+c1-hamper,editor:fix
+c1-timescale,editor:reject
