@@ -1,0 +1,11 @@
+id,flag,note
+c1-allegation,HARD,"rival ACCUSATION (A10); 'not yet known to be true' stresses the unproved claim, which is the core of ALLEGATION, but both can fit"
+c1-compliance,HARD,"rival CONFORMITY (C10, social norms); 'official rules, like safety laws' points to COMPLIANCE"
+c1-detrimental,HARD,"rival DESTRUCTIVE (D11); 'harmful to something, as lack of sleep is to health' uses the 'detrimental to' frame, which DESTRUCTIVE rarely takes"
+c1-implication,HARD,"rival INSINUATION (I11, unpleasant hint); 'a likely result' half of the clue rules it out"
+c1-linger,HARD,"rival LOITER (L6, people hanging around); 'like a smell that is slow to go' rules it out"
+c1-futile,HARD,"weak rival FAILED (F6); 'having no chance of working' is about the future, FAILED is past"
+c1-discreet,SPELLING,"homophone DISCRETE (D8, separate) has the same letter and length; clue sense 'careful not to tell secrets' fits only DISCREET"
+c1-sizeable,SPELLING,"SIZABLE is the more common US spelling; SIZEABLE is accepted in US dictionaries but the owner may prefer SIZABLE (CONTAINS Z, length changes to 7)"
+c1-manipulate,SENSE,"example_en uses UK 'adverts'; US form is 'ads' ('Some ads try to manipulate our feelings')"
+c1-equity,SENSE,"clue_tr has two senses (fairness; company shares); example fixes the fairness sense and the clue follows it"

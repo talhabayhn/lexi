@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+c1-abolish,C1,ABOLISH,verb,A,STARTS,Many countries chose to abolish the death penalty.,bir yasayı ya da uygulamayı tamamen kaldırmak
+c1-abrupt,C1,ABRUPT,adj,A,STARTS,The meeting came to an abrupt end.,"ani ve beklenmedik, sert bir biçimde olan"
+c1-acquit,C1,ACQUIT,verb,A,STARTS,The jury decided to acquit him.,mahkemede beraat ettirmek
+c1-acute,C1,ACUTE,adj,A,STARTS,There is an acute shortage of nurses.,"çok şiddetli veya ciddi, akut"
+c1-aftermath,C1,AFTERMATH,noun,A,STARTS,Many families lost their homes in the aftermath of the flood.,büyük bir olayın ardından gelen dönem
+c1-allegation,C1,ALLEGATION,noun,A,STARTS,The mayor denied the allegation.,kanıtsız ileri sürülen suçlama
+c1-analogy,C1,ANALOGY,noun,A,STARTS,He used an analogy to explain the idea.,"iki şey arasındaki benzerlik, benzetme"
+c1-bizarre,C1,BIZARRE,adj,B,STARTS,He told us a bizarre story about a talking dog.,"çok tuhaf, alışılmışın dışında"
+c1-blur,C1,BLUR,verb,B,STARTS,Tears began to blur her vision.,net görüntüyü bulanıklaştırmak
+c1-boycott,C1,BOYCOTT,verb,B,STARTS,Many fans will boycott the match.,protesto için bir şeyi kullanmamak
+c1-brutal,C1,BRUTAL,adj,B,STARTS,The winter was brutal for the animals.,acımasız ve çok sert
+c1-catalyst,C1,CATALYST,noun,C,STARTS,The crisis was a catalyst for reform.,bir değişimi hızlandıran etken
+c1-cohesion,C1,COHESION,noun,C,STARTS,Team cohesion is vital for success.,bir grubun parçalarının birbirine bağlılığı
+c1-commodity,C1,COMMODITY,noun,C,STARTS,Oil is an important global commodity.,"alınıp satılan ürün, emtia"
+c1-compliance,C1,COMPLIANCE,noun,C,STARTS,The firm checks compliance with safety laws.,"kurallara uygun davranma, uyum"
+c1-counterpart,C1,COUNTERPART,noun,C,STARTS,The minister met his French counterpart.,başka kurumda aynı görevi yapan kişi
+c1-credible,C1,CREDIBLE,adj,C,STARTS,There is no credible evidence of a fire.,güvenilir ve inandırıcı
+c1-criterion,C1,CRITERION,noun,C,STARTS,Experience is the main criterion for the job.,karar vermek için kullanılan ölçüt
+c1-crude,C1,CRUDE,adj,C,STARTS,They crossed the river on a crude raft.,işlenmemiş; kaba ve basit yapılmış
+c1-debris,C1,DEBRIS,noun,D,STARTS,Workers removed the debris after the storm.,"yıkımdan kalan parçalar, enkaz"
+c1-depreciate,C1,DEPRECIATE,verb,D,STARTS,A new car will depreciate quickly.,değer kaybetmek
+c1-detrimental,C1,DETRIMENTAL,adj,D,STARTS,Lack of sleep is detrimental to health.,"zarar veren, olumsuz etkileyen"
+c1-devastate,C1,DEVASTATE,verb,D,STARTS,The flood will devastate the village.,bir yeri veya kişiyi yıkıma uğratmak
+c1-discreet,C1,DISCREET,adj,D,STARTS,Please be discreet about this matter.,dikkatli ve gizliliğe saygılı
+c1-disposal,C1,DISPOSAL,noun,D,STARTS,The disposal of waste is expensive.,"bir şeyden kurtulma, bertaraf etme"
+c1-dread,C1,DREAD,verb,D,STARTS,I dread meeting his family.,kötü bir şeyden çok korkmak
+c1-empirical,C1,EMPIRICAL,adj,E,STARTS,The theory needs empirical evidence.,gözlem ve deneye dayanan
+c1-ensemble,C1,ENSEMBLE,noun,E,STARTS,The string ensemble performed at the opening ceremony.,birlikte çalan ya da oynayan küçük topluluk
+c1-entity,C1,ENTITY,noun,E,STARTS,The bank is a separate legal entity.,tüzel kişiliği olan bağımsız kuruluş
+c1-equity,C1,EQUITY,noun,E,STARTS,The group works for equity in education.,"hakkaniyet, fırsat eşitliği; şirket hissesi"
+c1-escalate,C1,ESCALATE,verb,E,STARTS,The dispute could escalate into a fight.,şiddetini veya boyutunu artırmak
+c1-exacerbate,C1,EXACERBATE,verb,E,STARTS,Stress can exacerbate the pain.,kötü bir durumu daha da kötüleştirmek
+c1-forthcoming,C1,FORTHCOMING,adj,F,STARTS,Her forthcoming book is about the sea.,yakında gerçekleşecek veya çıkacak
+c1-fragment,C1,FRAGMENT,noun,F,STARTS,The police found a fragment of glass.,bütünden kopmuş çok küçük bölüm
+c1-futile,C1,FUTILE,adj,F,STARTS,It is futile to argue with him.,"boşuna, hiçbir sonuç vermeyen"
+c1-greed,C1,GREED,noun,G,STARTS,Greed ruined the company.,daha fazlasına duyulan aşırı hırs
+c1-groundbreaking,C1,GROUNDBREAKING,adj,G,STARTS,Her groundbreaking study changed the field.,alanında çığır açan
+c1-gullible,C1,GULLIBLE,adj,G,STARTS,Gullible tourists bought fake tickets.,"her söylenene hemen inanıp kanan, saf"
+c1-heighten,C1,HEIGHTEN,verb,H,STARTS,The news will heighten public fear.,bir duyguyu veya etkiyi artırmak
+c1-hierarchy,C1,HIERARCHY,noun,H,STARTS,The company has a strict hierarchy.,rütbe veya önem sıralaması
+c1-hostage,C1,HOSTAGE,noun,H,STARTS,The hostage was released after two days.,rehin tutulan kişi
+c1-hypothesis,C1,HYPOTHESIS,noun,H,STARTS,The scientist tested her hypothesis.,kanıtlanmaya çalışılan varsayım
+c1-illusion,C1,ILLUSION,noun,I,STARTS,The mirrors create an illusion of space.,gerçek olmayan yanıltıcı görüntü veya inanç
+c1-impartial,C1,IMPARTIAL,adj,I,STARTS,A judge must remain impartial.,"taraf tutmayan, tarafsız"
+c1-implication,C1,IMPLICATION,noun,I,STARTS,The implication was that he had lied.,doğrudan söylenmeyen sonuç veya anlam
+c1-improvise,C1,IMPROVISE,verb,I,STARTS,The pianist began to improvise a new melody.,önceden hazırlanmadan anında çalmak ya da oynamak
+c1-intact,C1,INTACT,adj,I,STARTS,The old vase arrived intact.,"zarar görmemiş, bozulmamış"
+c1-intimate,C1,INTIMATE,adj,I,STARTS,They had an intimate dinner at home.,çok yakın ve samimi
+c1-intrinsic,C1,INTRINSIC,adj,I,STARTS,Honesty has intrinsic value.,bir şeyin doğasında bulunan
+c1-conjecture,C1,CONJECTURE,noun,J,CONTAINS,Their theory is pure conjecture.,kanıtsız tahmin
+c1-justification,C1,JUSTIFICATION,noun,J,STARTS,There is no justification for such behavior.,bir davranışı haklı gösteren neden
+c1-backfire,C1,BACKFIRE,verb,K,CONTAINS,The plan could backfire badly.,beklenenin tersi sonuç verip zarar vermek
+c1-keepsake,C1,KEEPSAKE,noun,K,STARTS,She bought a small keepsake in every city she visited.,"bir anı olarak saklanan eşya, yadigâr"
+c1-kiosk,C1,KIOSK,noun,K,STARTS,He bought a paper at the kiosk.,sokakta gazete satan küçük büfe
+c1-lapse,C1,LAPSE,noun,L,STARTS,He had a lapse of memory.,kısa süreli dikkat veya hafıza hatası
+c1-linger,C1,LINGER,verb,L,STARTS,The smell of smoke would linger for days.,"gitmeyip oyalanmak, sürüp gitmek"
+c1-logistics,C1,LOGISTICS,noun,L,STARTS,She works in logistics.,malların taşınması ve düzenlenmesi
+c1-mandatory,C1,MANDATORY,adj,M,STARTS,Helmets are mandatory for all riders.,yasa gereği zorunlu
+c1-manifest,C1,MANIFEST,verb,M,STARTS,The illness may manifest in different ways.,bir duyguyu veya belirtiyi açıkça göstermek
+c1-manipulate,C1,MANIPULATE,verb,M,STARTS,Some adverts try to manipulate our feelings.,birini kendi çıkarına yönlendirmek
+c1-narrate,C1,NARRATE,verb,N,STARTS,The actor will narrate the documentary.,bir olayı sırayla anlatmak
+c1-nonprofit,C1,NONPROFIT,adj,N,STARTS,She works for a nonprofit group.,kâr amacı gütmeyen
+c1-oblige,C1,OBLIGE,verb,O,STARTS,The law may oblige drivers to carry a license.,birini mecbur bırakmak veya bir iyilik yapmak
+c1-ongoing,C1,ONGOING,adj,O,STARTS,The ongoing talks may end soon.,hâlâ süren
+c1-outweigh,C1,OUTWEIGH,verb,O,STARTS,The benefits outweigh the costs.,değer veya ağırlık bakımından daha üstün olmak
+c1-oversee,C1,OVERSEE,verb,O,STARTS,A manager will oversee the project.,bir işi gözetip yönetmek
+c1-persevere,C1,PERSEVERE,verb,P,STARTS,You must persevere if you want to win.,zorluğa rağmen çabaya devam etmek
+c1-persist,C1,PERSIST,verb,P,STARTS,The pain may persist for several days.,"ısrarla sürmek, geçmemek"
+c1-precedent,C1,PRECEDENT,noun,P,STARTS,The ruling sets a precedent for future cases.,sonraki kararlara örnek olan önceki olay
+c1-predecessor,C1,PREDECESSOR,noun,P,STARTS,Her predecessor left after only a year.,aynı görevde daha önce bulunan kişi
+c1-prevail,C1,PREVAIL,verb,P,STARTS,We hope that common sense will prevail.,geçerli olmak veya galip gelmek
+c1-provision,C1,PROVISION,noun,P,STARTS,The law makes provision for free school meals.,bir şeyin sağlanması; sözleşme maddesi
+c1-qualm,C1,QUALM,noun,Q,STARTS,My only qualm is the cost.,"vicdani rahatsızlık, tereddüt"
+c1-quirk,C1,QUIRK,noun,Q,STARTS,Her quirk is that she never uses a pen.,kişiye özgü tuhaf alışkanlık
+c1-tranquil,C1,TRANQUIL,adj,Q,CONTAINS,It was a tranquil village.,huzurlu ve sakin
+c1-rehearse,C1,REHEARSE,verb,R,STARTS,The actors rehearse every evening.,gösteriden önce prova yapmak
+c1-remedy,C1,REMEDY,noun,R,STARTS,Rest is the best remedy for a cold.,bir sorunu çözen çare
+c1-resent,C1,RESENT,verb,R,STARTS,She began to resent his comments.,haksızlık sandığı bir şeye içerlemek
+c1-reservoir,C1,RESERVOIR,noun,R,STARTS,The reservoir supplies water to the city.,suyun biriktiği yapay göl
+c1-ripple,C1,RIPPLE,noun,R,STARTS,A ripple spread across the pond.,suda küçük dalga halkası
+c1-sanction,C1,SANCTION,noun,S,STARTS,The country faced a trade sanction last year.,bir ülkeye uygulanan yaptırım
+c1-shatter,C1,SHATTER,verb,S,STARTS,The glass will shatter if you drop it.,paramparça etmek veya olmak
+c1-speculate,C1,SPECULATE,verb,S,STARTS,Experts speculate about the cause of the fire.,kesin bilgi olmadan tahmin yürütmek
+c1-spur,C1,SPUR,verb,S,STARTS,Low prices should spur demand.,bir şeyi hızlandırıp teşvik etmek
+c1-stance,C1,STANCE,noun,S,STARTS,The party changed its stance on tax.,bir konudaki resmî duruş
+c1-steer,C1,STEER,verb,S,STARTS,He tried to steer the boat away from the rocks.,araç veya konuşmayı yönlendirmek
+c1-terminate,C1,TERMINATE,verb,T,STARTS,The firm may terminate your contract.,resmen sona erdirmek
+c1-trauma,C1,TRAUMA,noun,T,STARTS,The accident left him with deep trauma.,derin ruhsal yara
+c1-uprising,C1,UPRISING,noun,U,STARTS,The army crushed the uprising.,yönetime karşı halk ayaklanması
+c1-utter,C1,UTTER,verb,U,STARTS,She did not utter a word.,ses veya söz çıkarmak
+c1-viable,C1,VIABLE,adj,V,STARTS,It is not a viable plan.,uygulanabilir ve işe yarar
+c1-vigorous,C1,VIGOROUS,adj,V,STARTS,He took a vigorous walk every morning.,güçlü ve enerjik
+c1-withstand,C1,WITHSTAND,verb,W,STARTS,The bridge can withstand strong winds.,baskıya veya zorluğa dayanmak
+c1-complexity,C1,COMPLEXITY,noun,X,CONTAINS,The complexity of the case surprised everyone.,çok parçalı ve karışık olma durumu
+c1-taxation,C1,TAXATION,noun,X,CONTAINS,Taxation affects every worker.,vergi uygulama sistemi
+c1-eyewitness,C1,EYEWITNESS,noun,Y,CONTAINS,An eyewitness described the robber.,olayı gözüyle gören tanık
+c1-syndicate,C1,SYNDICATE,noun,Y,CONTAINS,A syndicate of banks funded the project.,ortak çıkar için kurulan iş birliği grubu
+c1-youthful,C1,YOUTHFUL,adj,Y,STARTS,She has a youthful face.,"genç görünüşlü, dinç"
+c1-sizeable,C1,SIZEABLE,adj,Z,CONTAINS,They won a sizeable amount of money.,oldukça büyük
+c1-zealous,C1,ZEALOUS,adj,Z,STARTS,A zealous fan waited all night outside.,aşırı hevesli ve tutkulu
