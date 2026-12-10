@@ -1,0 +1,76 @@
+id,verdict,suggested_clue,reason,note
+b2-absorb,approve,,,
+b2-activist,approve,,,
+b2-adventurous,approve,,,
+b2-arise,approve,,,
+b2-associate,approve,,,
+b2-break-a-leg,approve,,,
+b2-burn-out,approve,,,
+b2-by-heart,approve,,,
+b2-check-out,approve,,,
+b2-compose,approve,,,example_en names a real person (Mozart); content rule asks for no people - owner may swap the example
+b2-consult,approve,,,
+b2-count-on,approve,,,
+b2-crucial,fix,so important that winning or losing depends on it,AMBIG,"CENTRAL (C, 7) fits 'so important'; winning or losing points to CRUCIAL"
+b2-decline,approve,,,
+b2-diagnose,approve,,,
+b2-downturn,approve,,,
+b2-easygoing,approve,,,
+b2-emerge,approve,,,
+b2-eviction,approve,,,
+b2-exaggerate,approve,,,
+b2-fabulous,reject,,CULTURE,"editor-redraft; card problem: example_en 'fabulous holiday' is UK (US: vacation); clue kept, it fits the example"
+b2-furnish,reject,,CULTURE,"editor-redraft; card problem: example_en 'the flat' is UK (US: apartment); clue kept, it fits the example"
+b2-furthermore,approve,,,
+b2-get-over,approve,,,
+b2-give-away,approve,,,
+b2-glamorous,approve,,,
+b2-head-for,approve,,,
+b2-hedge,approve,,,
+b2-hold-out,approve,,,
+b2-immense,approve,,,
+b2-inflation,approve,,,
+b2-instruct,approve,,,example_en 'instruct us what to do' is unidiomatic ('instruct us on what to do'); clue fine
+b2-interpret,approve,,,
+b2-objection,fix,a reason you give for not agreeing with an idea or plan,AMBIG,"REJECTION (J-contains, 9) fits 'being against a plan'; 'a reason you give' rules it out"
+b2-rejection,approve,,,
+b2-breakdown,approve,,,
+b2-lay-off,fix,to end workers' jobs because there is not enough work,UNNATURAL,'as work is short' reads oddly in US English
+b2-likewise,approve,,,
+b2-literally,approve,,,
+b2-mansion,approve,,,
+b2-manual,approve,,,
+b2-monotonous,approve,,,
+b2-moreover,approve,,,
+b2-naive,approve,,,
+b2-nevertheless,approve,,,
+b2-numerous,approve,,,
+b2-organic,approve,,,
+b2-orphan,approve,,,
+b2-otter,approve,,,
+b2-oyster,approve,,,
+b2-prescribe,approve,,,
+b2-proportion,fix,a part of a whole; also the right balance between sizes,AMBIG,"PERCENTAGE (P, 10) fits 'size of one part compared with the whole'; balance sense rules it out"
+b2-publicity,approve,,,
+b2-boutique,approve,,,
+b2-frequency,approve,,,
+b2-rebel,approve,,,
+b2-reluctant,fix,not wanting to do something and slow to agree to it,UNNATURAL,'so slow to do it' is awkward
+b2-setting,approve,,,
+b2-shareholder,reject,,AMBIG,"editor-redraft; card problem: STOCKHOLDER (S, 11) is an exact US synonym; no clue separates them; best clue kept"
+b2-stimulate,approve,,,
+b2-tie-the-knot,approve,,,
+b2-turn-a-blind-eye,approve,,,
+b2-turn-out,approve,,,
+b2-underneath,approve,,,
+b2-unfamiliar,approve,,,
+b2-up-to-date,approve,,,
+b2-advance,approve,,,
+b2-evident,fix,a formal word for obvious; clear to see,AMBIG,"OBVIOUS (V-contains, 7) is the same length and fits 'clear and easy to see'"
+b2-warm-up,fix,to do light exercise to get your body ready for sports,UNNATURAL,'ready for sport' is UK usage; US says 'sports'
+b2-whereas,approve,,,
+b2-worsen,approve,,,
+b2-existence,approve,,,
+b2-symbolic,fix,"standing for an important idea, like a heart for love",UNNATURAL,'not just being itself' is unclear
+b2-authorize,approve,,,
+b2-modernize,approve,,,
