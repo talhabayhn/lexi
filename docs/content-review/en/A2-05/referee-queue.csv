@@ -1,0 +1,12 @@
+id,reasons
+a2-anything,editor:fix
+a2-astronaut,editor:fix
+a2-bench,editor:fix
+a2-dig,editor:fix
+a2-height,editor:fix
+a2-include,editor:fix
+a2-level,editor:fix
+a2-relaxed,editor:fix
+a2-safe,editor:fix
+a2-someone,solver:wrong
+a2-zebra-crossing,editor:fix
