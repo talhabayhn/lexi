@@ -1,0 +1,10 @@
+id,reasons
+c1-boast,solver:also_fits
+c1-embed,editor:fix
+c1-flawed,editor:fix
+c1-generic,editor:fix
+c1-mounting,solver:wrong
+c1-overshadow,editor:fix
+c1-segment,solver:also_fits
+c1-sheer,solver:also_fits
+c1-triumph,editor:fix
