@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a1-actress,A1,ACTRESS,noun,A,STARTS,Selin wants to be an actress.,filmlerde ve oyunlarda rol yapan kadın
+a1-alphabet,A1,ALPHABET,noun,A,STARTS,The alphabet starts with A.,harflerin belirli sırayla dizildiği takım
+a1-always,A1,ALWAYS,adv,A,STARTS,The baker always wakes at dawn.,her zaman
+a1-answer,A1,ANSWER,noun,A,STARTS,"Is this the answer, Mert?",soruya verilen karşılık
+a1-bear,A1,BEAR,noun,B,STARTS,The bear caught a salmon in the stream.,kış uykusuna yatan iri hayvan
+a1-bed,A1,BED,noun,B,STARTS,My bed is soft.,uyumak için üzerine yattığımız eşya
+a1-bee,A1,BEE,noun,B,STARTS,A bee stung Ali.,bal yapan sarı siyah çizgili böcek
+a1-behind,A1,BEHIND,phrase,B,STARTS,Mert stands behind Ayşe.,bir şeyin arka tarafında
+a1-both,A1,BOTH,adj,B,STARTS,Ayşe likes both songs.,iki kişi ya da şey için: ikisi de
+a1-bowl,A1,BOWL,noun,B,STARTS,Ayşe filled the bowl with apples.,çorba ya da salata yenen derin kap
+a1-brother,A1,BROTHER,noun,B,STARTS,My brother plays chess with his cousins.,erkek kardeş
+a1-cake,A1,CAKE,noun,C,STARTS,Mom made a cake for the guests.,"pasta, kek"
+a1-catch,A1,CATCH,verb,C,STARTS,"Ali, throw the frisbee and I will catch it.",havadaki bir şeyi tutmak
+a1-child,A1,CHILD,noun,C,STARTS,A lost child cried at the entrance.,büyümekte olan küçük insan
+a1-city,A1,CITY,noun,C,STARTS,Istanbul is a huge city.,büyük şehir
+a1-come,A1,COME,verb,C,STARTS,"Can you come with me, Ali?",bulunduğun yere doğru gelmek
+a1-cow,A1,COW,noun,C,STARTS,There is a cow by the barn.,süt veren çiftlik hayvanı
+a1-cream,A1,CREAM,noun,C,STARTS,Ayşe whipped some cream.,sütün yağlı beyaz üst kısmı
+a1-curtain,A1,CURTAIN,noun,C,STARTS,Selin washed the curtain.,pencereyi örten kumaş
+a1-daughter,A1,DAUGHTER,noun,D,STARTS,Mr. Kaya proudly watched his daughter graduate.,kız evlat
+a1-desk,A1,DESK,noun,D,STARTS,There is a stapler on the desk.,çalışma masası
+a1-donkey,A1,DONKEY,noun,D,STARTS,A donkey carried the sacks.,"uzun kulaklı, yük taşıyan ve anıran hayvan"
+a1-eighth,A1,EIGHTH,adj,E,STARTS,Her seat is in the eighth row.,sekizinci
+a1-enjoy,A1,ENJOY,verb,E,STARTS,Kids enjoy riding roller coasters at the fair.,bir şeyden zevk almak
+a1-every,A1,EVERY,adj,E,STARTS,Every lamb is cute.,tek tek hepsi; her bir
+a1-exam,A1,EXAM,noun,E,STARTS,Mert revised for the final exam with his notes.,okulda bilgiyi ölçen yazılı iş
+a1-far,A1,FAR,adj,F,STARTS,"Is it far, Ali?","yakın olmayan, uzakta"
+a1-film,A1,FILM,noun,F,STARTS,Ali and I watched a film.,sinemada ya da evde izlenen hikâyeli görüntüler
+a1-fourteen,A1,FOURTEEN,adj,F,STARTS,Fourteen players stood on the field.,on dört sayısı
+a1-fourth,A1,FOURTH,adj,F,STARTS,Ali sits in the fourth row.,dördüncü
+a1-france,A1,FRANCE,noun,F,STARTS,Paris is the capital of France.,başkenti Paris olan ülke
+a1-friend,A1,FRIEND,noun,F,STARTS,She is my best friend.,"sevdiğimiz, güvendiğimiz yakın kişi"
+a1-frog,A1,FROG,noun,F,STARTS,The frog sat on a rock.,"gölde yaşayan, sıçrayan yeşil hayvan"
+a1-give,A1,GIVE,verb,G,STARTS,I will give Selin a surprise.,bir şeyi başkasına vermek
+a1-grandmother,A1,GRANDMOTHER,noun,G,STARTS,Selin's grandmother knits woolly scarves for us.,"büyükanne, nine"
+a1-grape,A1,GRAPE,noun,G,STARTS,A raisin is a dried grape.,salkımda biten küçük meyve
+a1-head,A1,HEAD,noun,H,STARTS,A helmet protects your head in a crash.,boynun üstündeki vücut parçası
+a1-heater,A1,HEATER,noun,H,STARTS,The heater is broken.,odayı ısıtan cihaz
+a1-hotel,A1,HOTEL,noun,H,STARTS,We rest at a hotel.,tatilde kalınan yer
+a1-house,A1,HOUSE,noun,H,STARTS,They have a wooden house.,"konut, ev binası"
+a1-idea,A1,IDEA,noun,I,STARTS,Selin thought of a clever idea for the project.,aklımıza gelen düşünce
+a1-piece,A1,PIECE,noun,I,CONTAINS,Ali wants a piece of watermelon.,bir bütünden ayrılmış küçük bölüm
+a1-january,A1,JANUARY,noun,J,STARTS,Mom arrived in January.,yılın ilk ayı
+a1-july,A1,JULY,noun,J,STARTS,Our trip is in July.,temmuz
+a1-knee,A1,KNEE,noun,K,STARTS,Ali fell from his skateboard and hurt his knee.,bacağı büken eklem
+a1-language,A1,LANGUAGE,noun,L,STARTS,Mert is learning a language.,bir milletin konuştuğu dil
+a1-letter,A1,LETTER,noun,L,STARTS,I have a letter for you.,zarfla postalanan yazılı kâğıt
+a1-like,A1,LIKE,verb,L,STARTS,I like this song.,hoşlanmak veya beğenmek
+a1-mango,A1,MANGO,noun,M,STARTS,This mango is juicy.,"tropik bölgelerde yetişen sarı, sulu meyve"
+a1-meat,A1,MEAT,noun,M,STARTS,He avoids meat.,hayvanın yenen kas kısmı
+a1-motorbike,A1,MOTORBIKE,noun,M,STARTS,Ali rides a motorbike.,iki tekerlekli motorlu araç
+a1-mountain,A1,MOUNTAIN,noun,M,STARTS,The mountain is steep.,çok yüksek kayalık yer
+a1-night,A1,NIGHT,noun,N,STARTS,The stars shine at night.,"karanlık olan, uyuduğumuz zaman"
+a1-noon,A1,NOON,noun,N,STARTS,He arrives at noon.,"öğle vakti, gün ortası"
+a1-november,A1,NOVEMBER,noun,N,STARTS,It is misty in November.,yılın on birinci ayı
+a1-off,A1,OFF,adv,O,STARTS,Mert switched off the TV.,"çalışmayan, kapalı durumda"
+a1-only,A1,ONLY,adv,O,STARTS,I only have a few coins.,"yalnızca, bundan başkası değil"
+a1-outside,A1,OUTSIDE,adv,O,STARTS,The cats rest outside.,binanın dışında
+a1-over,A1,OVER,phrase,O,STARTS,Mert jumped over the puddle.,bir şeyin üstünden geçerek
+a1-pasta,A1,PASTA,noun,P,STARTS,She makes pasta on Fridays.,İtalyan usulü haşlanan hamur yemeği
+a1-peanut,A1,PEANUT,noun,P,STARTS,He ate a peanut.,toprak altında yetişen kuruyemiş
+a1-pear,A1,PEAR,noun,P,STARTS,She ate a pear.,"sulu, aşağıya doğru sivrilen meyve"
+a1-pepper,A1,PEPPER,noun,P,STARTS,She added pepper to the sauce.,yemeğe acılık katan toz baharat
+a1-place,A1,PLACE,noun,P,STARTS,This is a lovely place.,"yer, mekân"
+a1-quick,A1,QUICK,adj,Q,STARTS,"Be quick, Ali!",kısa sürede yapılan
+a1-rainy,A1,RAINY,adj,R,STARTS,It is rainy in Rize.,çok yağmur yağan
+a1-read,A1,READ,verb,R,STARTS,Selin loves to read novels on the ferry.,kitap veya yazıdaki sözcükleri izlemek
+a1-river,A1,RIVER,noun,R,STARTS,The river is wide.,dağdan denize akan uzun su
+a1-road,A1,ROAD,noun,R,STARTS,The road is wet.,"yol, cadde"
+a1-same,A1,SAME,adj,S,STARTS,Ali and Selin got the same mark.,birbirinin aynısı olan
+a1-scarf,A1,SCARF,noun,S,STARTS,Ayşe made this scarf.,boyna sarılan uzun kumaş
+a1-seventeen,A1,SEVENTEEN,adj,S,STARTS,There are seventeen eggs in the basket.,on yedi sayısı
+a1-seventy,A1,SEVENTY,adj,S,STARTS,The report has seventy pages.,yetmiş sayısı
+a1-shirt,A1,SHIRT,noun,S,STARTS,His shirt is wet.,üst gövdeye giyilen düğmeli giysi
+a1-shoe,A1,SHOE,noun,S,STARTS,My shoe is wet.,tek ayakkabı
+a1-sixth,A1,SIXTH,adj,S,STARTS,Kemal is the sixth runner.,altıncı
+a1-small,A1,SMALL,adj,S,STARTS,The ant is small.,"ölçüsü ufak, iri olmayan"
+a1-sorry,A1,SORRY,phrase,S,STARTS,"Sorry, I forgot.",özür dilerken söylenen söz
+a1-stop,A1,STOP,verb,S,STARTS,"Stop, thief!",hareketi bırakıp durmak
+a1-sweater,A1,SWEATER,noun,S,STARTS,Ayşe knitted a sweater.,yünden örülmüş sıcak tutan üst giysi
+a1-talk,A1,TALK,verb,T,STARTS,We talk for hours.,biriyle sohbet etmek
+a1-teach,A1,TEACH,verb,T,STARTS,Can you teach me?,birine bilgi öğretmek
+a1-tell,A1,TELL,verb,T,STARTS,Tell me the truth.,bir şeyi söyleyerek bildirmek
+a1-tennis,A1,TENNIS,noun,T,STARTS,Ali plays tennis.,raketle file üzerinden oynanan spor
+a1-think,A1,THINK,verb,T,STARTS,"Do you think so, Selin?",aklından bir şey geçirmek
+a1-toe,A1,TOE,noun,T,STARTS,My toe hurts.,ayağın parmaklarından biri
+a1-toothbrush,A1,TOOTHBRUSH,noun,T,STARTS,My toothbrush is electric.,dişleri temizlemek için kullanılan fırça
+a1-try,A1,TRY,verb,T,STARTS,Can I try it on?,bir şeyi denemek
+a1-bug,A1,BUG,noun,U,CONTAINS,Mert sees a bug on his pillow.,yatakta ya da evde çıkan küçük haşere
+a1-button,A1,BUTTON,noun,U,CONTAINS,Ali has a button on his sleeve.,gömleği iliğe takarak kapatan küçük yuvarlak parça
+a1-dust,A1,DUST,noun,U,CONTAINS,Dust is on the shelf.,eşyaların üstünde biriken ince toz
+a1-violin,A1,VIOLIN,noun,V,STARTS,Ayşe plays the violin.,yay ile çalınan dört telli müzik aleti
+a1-waiter,A1,WAITER,noun,W,STARTS,The waiter is polite.,restoranda yemek servisi yapan kişi
+a1-weather,A1,WEATHER,noun,W,STARTS,The weather is lovely.,hava durumu
+a1-when,A1,WHEN,phrase,W,STARTS,When is Selin's concert?,zamanı soran sözcük
+a1-wonderful,A1,WONDERFUL,adj,W,STARTS,That concert was wonderful.,"olağanüstü güzel, muhteşem"
+a1-taxi,A1,TAXI,noun,X,CONTAINS,The taxi is waiting.,ücretle binilen sarı araç
+a1-year,A1,YEAR,noun,Y,STARTS,It rains a lot this year.,on iki ay süren zaman dilimi
+a1-yesterday,A1,YESTERDAY,adv,Y,STARTS,I saw Ali yesterday.,bugünden önceki gün
+a1-prize,A1,PRIZE,noun,Z,CONTAINS,The winner gets a prize.,yarışmayı kazanana verilen şey
