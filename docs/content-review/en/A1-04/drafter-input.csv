@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a1-after,A1,AFTER,phrase,A,STARTS,Ali felt sleepy after the concert.,bir şeyden sonra
+a1-afternoon,A1,AFTERNOON,noun,A,STARTS,I rest in the afternoon.,öğleden sonra
+a1-airport,A1,AIRPORT,noun,A,STARTS,Passengers form lines for flights at the airport.,uçakların kalkıp indiği yer
+a1-america,A1,AMERICA,noun,A,STARTS,Hollywood films are made in America.,başkenti Washington olan ülke
+a1-armchair,A1,ARMCHAIR,noun,A,STARTS,Grandpa sleeps in the armchair.,kolluğu olan rahat tekli koltuk
+a1-basketball,A1,BASKETBALL,noun,B,STARTS,Ayşe plays basketball with Ali.,potaya top atılan takım sporu
+a1-before,A1,BEFORE,adv,B,STARTS,I have seen this before.,"daha önce, geçmişte"
+a1-belt,A1,BELT,noun,B,STARTS,Hasan wears a leather belt.,pantolonu belde tutan kemer
+a1-birthday,A1,BIRTHDAY,noun,B,STARTS,Selin blew out the candles on her birthday.,doğduğun günün her yılki kutlaması
+a1-bottle,A1,BOTTLE,noun,B,STARTS,The bottle is on the shelf.,su ya da süt konulan dar ağızlı kap
+a1-brazil,A1,BRAZIL,noun,B,STARTS,Samba is popular in Brazil.,Güney Amerika'nın en büyük ülkesi
+a1-bus,A1,BUS,noun,B,STARTS,The bus stops at the gate.,çok yolcu taşıyan büyük taşıt
+a1-cafe,A1,CAFE,noun,C,STARTS,Selin met Ali at the cafe for an espresso.,kahve ve hafif yiyecek satılan küçük mekân
+a1-car,A1,CAR,noun,C,STARTS,This car is electric.,dört tekerlekli motorlu aile taşıtı
+a1-class,A1,CLASS,noun,C,STARTS,Our class went on a trip.,öğrencilerin oluşturduğu sınıf topluluğu
+a1-classroom,A1,CLASSROOM,noun,C,STARTS,The pupils are in the classroom.,derslerin işlendiği oda
+a1-cold,A1,COLD,adj,C,STARTS,"The Arctic is freezing cold, so explorers pack parkas.",sıcaklığı çok düşük olan
+a1-computer,A1,COMPUTER,noun,C,STARTS,Selin typed her essay on the computer.,ekranı ve klavyesi olan makine
+a1-cousin,A1,COUSIN,noun,C,STARTS,My cousin lives in Izmir.,"amca, dayı, hala ya da teyze çocuğu"
+a1-dancer,A1,DANCER,noun,D,STARTS,Selin's mom is a dancer.,sahnede dans eden kişi
+a1-different,A1,DIFFERENT,adj,D,STARTS,Cats and dogs are different.,birbirine benzemeyen
+a1-dollar,A1,DOLLAR,noun,D,STARTS,She paid a dollar for it.,Amerika'nın para birimi
+a1-draw,A1,DRAW,verb,D,STARTS,She likes to draw flowers.,kalemle resim yapmak
+a1-easy,A1,EASY,adj,E,STARTS,"That quiz was easy, and Selin finished in minutes.",zor olmayan
+a1-elephant,A1,ELEPHANT,noun,E,STARTS,The elephant has huge ears.,hortumlu dev hayvan
+a1-everything,A1,EVERYTHING,noun,E,STARTS,Ali ate everything.,tüm nesnelerin hepsi
+a1-five,A1,FIVE,noun,F,STARTS,A starfish has five arms.,beş
+a1-food,A1,FOOD,noun,F,STARTS,The food smells lovely.,karnımızı doyurmak için yenen şeyler
+a1-football,A1,FOOTBALL,noun,F,STARTS,Football is popular in my area.,ayakla oynanan takım sporu
+a1-friendly,A1,FRIENDLY,adj,F,STARTS,The shopkeeper greets us with a friendly wave.,"sıcakkanlı, cana yakın"
+a1-fruit,A1,FRUIT,noun,F,STARTS,Fruit is sold at the stall.,ağaçta yetişen tatlı bitki ürünü
+a1-full,A1,FULL,adj,F,STARTS,The basket is full of apples.,içinde boş yer kalmayan
+a1-german,A1,GERMAN,noun,G,STARTS,Selin studies German online.,Almanya'da konuşulan dil
+a1-go,A1,GO,verb,G,STARTS,Let us go!,bir yerden başka yere hareket etmek
+a1-gym,A1,GYM,noun,G,STARTS,The gym has modern machines.,spor yapılan salon
+a1-hard,A1,HARD,adj,H,STARTS,"The cushion is soft, but the bench is hard.",yumuşak olmayan
+a1-hear,A1,HEAR,verb,H,STARTS,I cannot hear you in this noisy hall.,sesi kulakla algılamak
+a1-hen,A1,HEN,noun,H,STARTS,The hen makes a soft noise.,yumurta veren dişi çiftlik kuşu
+a1-hour,A1,HOUR,noun,H,STARTS,The ferry trip took almost an hour.,60 dakikalık süre
+a1-important,A1,IMPORTANT,adj,I,STARTS,Health is important for us.,"çok önemli, değerli"
+a1-iron,A1,IRON,noun,I,STARTS,The tailor pressed the wrinkles with a steam iron.,kıyafetlerin kırışıklığını gideren sıcak alet
+a1-spicy,A1,SPICY,adj,I,CONTAINS,Mert likes spicy sauce.,içinde acı baharat olan
+a1-jump,A1,JUMP,verb,J,STARTS,Frogs can jump.,yerden havaya sıçramak
+a1-kiss,A1,KISS,verb,K,STARTS,He wants to kiss her.,dudaklarla öpmek
+a1-know,A1,KNOW,verb,K,STARTS,I do not know the poem by heart yet.,bir konuda bilgi sahibi olmak
+a1-leave,A1,LEAVE,verb,L,STARTS,The tourists leave by ferry.,bir yerden ayrılmak
+a1-lesson,A1,LESSON,noun,L,STARTS,The lesson is finished.,öğretmenin verdiği ders saati
+a1-live,A1,LIVE,verb,L,STARTS,My cousins live in Bursa.,bir yerde yaşamak
+a1-many,A1,MANY,adj,M,STARTS,Selin has many friends.,"sayısı çok olan, çok sayıda"
+a1-match,A1,MATCH,noun,M,STARTS,The match was exciting.,iki takımın oynadığı karşılaşma
+a1-mirror,A1,MIRROR,noun,M,STARTS,The mirror is round.,yüzümüzü içinde gördüğümüz cam
+a1-month,A1,MONTH,noun,M,STARTS,This month is cooler.,yılın on iki bölümünden biri
+a1-more,A1,MORE,adv,M,STARTS,Selin reads more than Ali.,bir şeyden daha fazla
+a1-near,A1,NEAR,adj,N,STARTS,The bakery is near the mosque.,uzak olmayan
+a1-nine,A1,NINE,noun,N,STARTS,Ali has nine marbles.,dokuz
+a1-nothing,A1,NOTHING,noun,N,STARTS,Ali has nothing to do.,hiçbir şey
+a1-onion,A1,ONION,noun,O,STARTS,Peel the onion.,kesince gözümüzü yaşartan sebze
+a1-oven,A1,OVEN,noun,O,STARTS,The pie is in the oven.,yemeğin pişirildiği kapalı ısıtıcı
+a1-owl,A1,OWL,noun,O,STARTS,An owl sat on the branch.,"geceleri öten, iri gözlü kuş"
+a1-pain,A1,PAIN,noun,P,STARTS,Do you have any pain?,vücutta hissedilen ağrı
+a1-people,A1,PEOPLE,noun,P,STARTS,Lots of people are waiting.,bir araya gelen çok sayıda kişi
+a1-pig,A1,PIG,noun,P,STARTS,The pig is fat.,çiftlikte yaşayan pembe hayvan
+a1-problem,A1,PROBLEM,noun,P,STARTS,We have a problem with the printer.,çözülmesi gereken sorun
+a1-put,A1,PUT,verb,P,STARTS,Ali put the keys in his pocket.,bir şeyi bir yere koymak
+a1-ready,A1,READY,adj,R,STARTS,"Are you ready, Ali?",bir şeyi yapmaya hazır olan
+a1-really,A1,REALLY,adv,R,STARTS,That is really lovely!,"sahiden, cidden"
+a1-restaurant,A1,RESTAURANT,noun,R,STARTS,This restaurant is closed.,dışarıda yemek yenen yer
+a1-ride,A1,RIDE,verb,R,STARTS,Can you ride a scooter?,hayvanın ya da aracın üstünde gitmek
+a1-salad,A1,SALAD,noun,S,STARTS,This salad is fresh.,marullu çiğ sebze yemeği
+a1-sausage,A1,SAUSAGE,noun,S,STARTS,He fried a sausage.,kıymadan yapılan ince uzun et ürünü
+a1-school,A1,SCHOOL,noun,S,STARTS,Our school is modern.,öğrencilerin ders gördüğü bina
+a1-sell,A1,SELL,verb,S,STARTS,They sell lemons at the stall.,malı para karşılığında başkasına vermek
+a1-son,A1,SON,noun,S,STARTS,Our son is shy.,erkek evlat
+a1-soup,A1,SOUP,noun,S,STARTS,This soup is salty.,kaşıkla içilen sıcak sulu yemek
+a1-spain,A1,SPAIN,noun,S,STARTS,Madrid is the capital of Spain.,başkenti Madrid olan ülke
+a1-spider,A1,SPIDER,noun,S,STARTS,A spider lives in the shed.,ağ ören sekiz bacaklı küçük hayvan
+a1-stairs,A1,STAIRS,noun,S,STARTS,The stairs are steep.,iki kat arasındaki basamaklar
+a1-steak,A1,STEAK,noun,S,STARTS,He ordered a steak.,ızgarada pişen kalın et dilimi
+a1-surname,A1,SURNAME,noun,S,STARTS,Is this your surname?,adın yanına gelen aile adı
+a1-ten,A1,TEN,noun,T,STARTS,The ferry leaves at ten.,on
+a1-tent,A1,TENT,noun,T,STARTS,Ali sleeps in a tent.,kamp yaparken kurulan bezden barınak
+a1-tired,A1,TIRED,adj,T,STARTS,They are tired from the trip.,dinlenmeye ihtiyacı olan
+a1-toothpaste,A1,TOOTHPASTE,noun,T,STARTS,The toothpaste is almost finished.,diş fırçasına sürülen nanemli macun
+a1-top,A1,TOP,noun,T,STARTS,Ali is at the top of the ladder.,bir şeyin en üst kısmı
+a1-tourist,A1,TOURIST,noun,T,STARTS,The tourist is lost.,gezmek için başka bir yere gelen kişi
+a1-tuesday,A1,TUESDAY,noun,T,STARTS,I have swimming practice on Tuesday.,salı
+a1-twenty,A1,TWENTY,noun,T,STARTS,Ali is twenty.,yirmi
+a1-umbrella,A1,UMBRELLA,noun,U,STARTS,"It is raining, but I have an umbrella.",yağmurda başımızı koruyan açılır araç
+a1-under,A1,UNDER,phrase,U,STARTS,The coin is under the bench.,bir şeyin alt tarafında
+a1-up,A1,UP,adv,U,STARTS,"Hurry up, Ali.",aşağının tersi olan yön
+a1-wear,A1,WEAR,verb,W,STARTS,Do you wear contact lenses?,giysiyi üzerine geçirip taşımak
+a1-week,A1,WEEK,noun,W,STARTS,I bake cookies once a week.,yedi günlük zaman dilimi
+a1-white,A1,WHITE,adj,W,STARTS,My socks are white.,beyaz
+a1-winter,A1,WINTER,noun,W,STARTS,It snows a lot in winter.,yılın en soğuk mevsimi
+a1-wrong,A1,WRONG,adj,W,STARTS,It is the wrong way.,"doğru olmayan, hatalı"
+a1-box,A1,BOX,noun,X,CONTAINS,The toys are in the box.,içine eşya konulan köşeli kap
+a1-six,A1,SIX,noun,X,CONTAINS,The bakery opens at six.,altı
+a1-bunny,A1,BUNNY,noun,Y,CONTAINS,The bunny jumps.,"küçük tavşan, çocuk dili"
+a1-yummy,A1,YUMMY,adj,Y,STARTS,This dessert is yummy!,çok lezzetli (çocuk dili)
+a1-pizza,A1,PIZZA,noun,Z,CONTAINS,Let's order a pizza.,fırında pişen yuvarlak İtalyan hamur yemeği

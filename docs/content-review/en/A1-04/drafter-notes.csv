@@ -1,0 +1,10 @@
+id,flag,note
+a1-football,SPELLING,"clue_tr is soccer; in US English FOOTBALL is American football, so the clue says 'a British word for soccer'; example 'Football is popular in my area' is neutral but reads as the US sport under a US reading"
+a1-surname,SPELLING,"SURNAME is more British/formal; US everyday word is 'last name'; clue avoids 'name' (compound leak) with 'the family part of what you are called'"
+a1-america,SENSE,"clue_tr (capital Washington) fixes the USA sense, not the continents; clue 'the big country to the south of Canada' forces the country"
+a1-up,SENSE,"example 'Hurry up, Ali.' uses UP as a phrasal particle, but clue_tr is the direction (opposite of down); clue follows the direction sense"
+a1-really,SENSE,"'very' alone also fits RATHER (R, 6) in 'That is ___ nice'; the blank 'I ___ want to go' rules RATHER out"
+a1-armchair,HARD,"both parts leak (arm, chair) and 'seat'/'soft' are outside A1 defining words; clue 'a big, nice thing to sit in at home, for one person' relies on letter + length against SOFA"
+a1-basketball,HARD,"'ball', 'throw', 'net', 'basket' are leaks or outside A1 defining words; clue names the high ring at each end"
+a1-toothpaste,HARD,"'tooth'/'teeth' leak and 'stuff' is outside A1 defining words; clue 'the white cream you put on a small brush for your mouth'"
+a1-german,HARD,"'Germany' leaks GERMAN and Berlin/Austria are outside A1 defining words; clue uses 'the country east of France' plus 'language' to force the language noun"
