@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a1-agree,A1,AGREE,verb,A,STARTS,I agree with Ayşe.,aynı fikirde olmak
+a1-american,A1,AMERICAN,adj,A,STARTS,"Grace is American, but she lives in Paris.",Amerika'dan olan
+a1-apple,A1,APPLE,noun,A,STARTS,Mom baked an apple pie with cinnamon.,kırmızı veya yeşil yuvarlak meyve
+a1-aunt,A1,AUNT,noun,A,STARTS,My aunt lives in Ankara.,"teyze, hala"
+a1-bank,A1,BANK,noun,B,STARTS,Is there a bank in this area?,paranı yatırdığın kurum
+a1-begin,A1,BEGIN,verb,B,STARTS,"Let's begin, Mert.",bir işin ilk adımını atmak
+a1-blackboard,A1,BLACKBOARD,noun,B,STARTS,The blackboard is dusty.,öğretmenin tebeşirle yazı yazdığı tahta
+a1-boots,A1,BOOTS,noun,B,STARTS,Farmers trudge through the puddles in rubber boots.,bilekten yukarı çıkan sağlam ayakkabılar
+a1-boy,A1,BOY,noun,B,STARTS,The boy has a skateboard.,erkek çocuk
+a1-bread,A1,BREAD,noun,B,STARTS,Fresh bread smells lovely.,"fırında pişen, her gün yenen hamur"
+a1-butterfly,A1,BUTTERFLY,noun,B,STARTS,A butterfly landed on Ayşe's shoulder.,renkli kanatlarıyla çiçeklere konan böcek
+a1-card,A1,CARD,noun,C,STARTS,He sent a card from Paris.,üzerinde yazı olan küçük karton parça
+a1-cat,A1,CAT,noun,C,STARTS,Our cat sleeps in a basket.,"miyavlayan, tüylü evcil hayvan"
+a1-chinese,A1,CHINESE,noun,C,STARTS,Chinese has thousands of characters.,Çin'de konuşulan dil
+a1-climb,A1,CLIMB,verb,C,STARTS,Ali can climb the ladder.,eller ve ayaklarla yukarı tırmanmak
+a1-clock,A1,CLOCK,noun,C,STARTS,The clock is on the shelf.,saati gösteren duvar aleti
+a1-club,A1,CLUB,noun,C,STARTS,Mert joined the chess club.,ortak ilgisi olanların bir araya geldiği topluluk
+a1-cup,A1,CUP,noun,C,STARTS,Can I have a cup?,sıcak içecek içtiğimiz küçük kap
+a1-date,A1,DATE,noun,D,STARTS,Ali forgot the date.,"gün, ay ve yıl bilgisi"
+a1-delicious,A1,DELICIOUS,adj,D,STARTS,The baklava was crispy and delicious.,tadı çok güzel
+a1-difficult,A1,DIFFICULT,adj,D,STARTS,This puzzle is too difficult for me.,kolay olmayan
+a1-dish,A1,DISH,noun,D,STARTS,Manti is a tasty dish.,özel olarak pişirilmiş bir çeşit yemek
+a1-eleven,A1,ELEVEN,noun,E,STARTS,The church bell rang eleven times.,on bir
+a1-everyone,A1,EVERYONE,noun,E,STARTS,Everyone clapped for Selin.,bir yerdeki bütün insanlar
+a1-expensive,A1,EXPENSIVE,adj,E,STARTS,These shoes are too expensive.,fiyatı çok yüksek
+a1-february,A1,FEBRUARY,noun,F,STARTS,Sweethearts swap Valentine cards in February.,yılın en kısa ayı
+a1-feel,A1,FEEL,verb,F,STARTS,"Do you feel dizzy or sick, Selin?",kendini iyi ya da kötü hissetmek
+a1-fine,A1,FINE,adj,F,STARTS,"I am fine, thank you.","iyi, hoş; sağlıklı ya da memnun"
+a1-fire,A1,FIRE,noun,F,STARTS,Selin is afraid of fire.,odunu yakan alev ve sıcaklık
+a1-fork,A1,FORK,noun,F,STARTS,Mert ate the pancakes with a fork.,yemek yemek için çatal
+a1-friday,A1,FRIDAY,noun,F,STARTS,We have a test on Friday.,cuma
+a1-garage,A1,GARAGE,noun,G,STARTS,Mert keeps his tools in the garage.,arabanın park edildiği kapalı yer
+a1-garden,A1,GARDEN,noun,G,STARTS,There are flowers in our garden.,evin yanındaki çiçekli ve ağaçlı alan
+a1-gift,A1,GIFT,noun,G,STARTS,This is a gift for you.,sevdiğimize verdiğimiz armağan
+a1-half,A1,HALF,noun,H,STARTS,Half of the students are absent.,bir bütünün iki eşit parçasından biri
+a1-hat,A1,HAT,noun,H,STARTS,My hat is woolen.,başa takılan giysi
+a1-homework,A1,HOMEWORK,noun,H,STARTS,Mom checked Ali's homework and signed it.,evde yapılan ödev
+a1-hot,A1,HOT,adj,H,STARTS,The pan is hot.,sıcaklığı çok yüksek olan
+a1-in-front-of,A1,IN FRONT OF,phrase,I,STARTS,Ali is in front of Selin.,bir şeyin ön tarafında
+a1-india,A1,INDIA,noun,I,STARTS,Mert went to India alone.,başkenti Yeni Delhi olan Güney Asya ülkesi
+a1-interesting,A1,INTERESTING,adj,I,STARTS,The gallery has an interesting dinosaur exhibit.,ilgini çeken
+a1-japan,A1,JAPAN,noun,J,STARTS,Japan has thousands of islands.,başkenti Tokyo olan ada ülkesi
+a1-kangaroo,A1,KANGAROO,noun,K,STARTS,A kangaroo hops across the field.,"keseli, zıplayan Avustralya hayvanı"
+a1-kind,A1,KIND,adj,K,STARTS,She is kind to animals.,"nazik, iyi kalpli"
+a1-lake,A1,LAKE,noun,L,STARTS,The lake is calm.,etrafı karayla çevrili büyük su
+a1-last,A1,LAST,adj,L,STARTS,She was the last in line.,sıranın en sonunda olan
+a1-lion,A1,LION,noun,L,STARTS,The lion runs across the field.,yelesi olan büyük yırtıcı kedi
+a1-make,A1,MAKE,verb,M,STARTS,Let us make a poster.,bir şeyi yapıp ortaya çıkarmak
+a1-mat,A1,MAT,noun,M,STARTS,Wipe your shoes on the mat.,kapının önüne serilen küçük paspas
+a1-maths,A1,MATH,noun,M,STARTS,We have math on Tuesdays.,sayılarla ilgilenen okul dersi
+a1-move,A1,MOVE,verb,M,STARTS,Be still and do not move; the wasp is on you.,bulunduğu yerden başka yere kıpırdamak
+a1-movie,A1,MOVIE,noun,M,STARTS,The movie is a comedy.,sinema filmi
+a1-neck,A1,NECK,noun,N,STARTS,She wears a gold chain around her neck.,baş ile gövdeyi bağlayan kısım
+a1-ninety,A1,NINETY,adj,N,STARTS,Mr Aksoy is ninety.,doksan sayısı
+a1-number,A1,NUMBER,noun,N,STARTS,Mert dialed the number.,"sayı, numara"
+a1-comb,A1,COMB,noun,O,CONTAINS,Ayşe has a comb.,saçı düzeltmek için kullanılan dişli araç
+a1-october,A1,OCTOBER,noun,O,STARTS,Leaves drop in October.,ekim ayı
+a1-office,A1,OFFICE,noun,O,STARTS,The manager has a meeting in her office.,çalışılan büro
+a1-own,A1,OWN,adj,O,STARTS,Selin has her own diary.,"başkasına ait olmayan, kendine ait"
+a1-pencil,A1,PENCIL,noun,P,STARTS,Can I borrow your pencil?,kurşun kalem
+a1-phone,A1,PHONE,noun,P,STARTS,My phone rang.,uzaktakiyle konuşmaya yarayan cihaz
+a1-photo,A1,PHOTO,noun,P,STARTS,Her photo is in my purse.,kamerayla çekilen görüntü
+a1-picnic,A1,PICNIC,noun,P,STARTS,"Let's have a picnic, Mert.",doğada ya da parkta yenen açık hava yemeği
+a1-play,A1,PLAY,verb,P,STARTS,Do you play chess?,eğlenmek için bir oyuna katılmak
+a1-pull,A1,PULL,verb,P,STARTS,"Pull the rope, Mert.",bir şeyi kendine doğru çekmek
+a1-rainbow,A1,RAINBOW,noun,R,STARTS,We saw a rainbow.,yağmurdan sonra gökte beliren renkli yay
+a1-repeat,A1,REPEAT,verb,R,STARTS,"Can you repeat that, Ali?",aynı şeyi bir daha söylemek
+a1-ruler,A1,RULER,noun,R,STARTS,Ali has a plastic ruler.,çizgi çizmek ve ölçmek için düz araç
+a1-salt,A1,SALT,noun,S,STARTS,Fries taste better with a pinch of salt.,yemeğe lezzet veren beyaz tanecik
+a1-september,A1,SEPTEMBER,noun,S,STARTS,Ali travels in September.,yılın dokuzuncu ayı
+a1-seven,A1,SEVEN,noun,S,STARTS,The concert starts at seven.,yedi
+a1-show,A1,SHOW,verb,S,STARTS,Can you show me the way?,bir şeyi başkasına göstermek
+a1-sixty,A1,SIXTY,adj,S,STARTS,She waited sixty seconds.,altmış sayısı
+a1-snow,A1,SNOW,noun,S,STARTS,Children slide in the snow.,kışın beyaz pul gibi yağan yağış
+a1-soap,A1,SOAP,noun,S,STARTS,Ali bought some soap.,ellerin kirini temizleyen köpüren madde
+a1-south,A1,SOUTH,noun,S,STARTS,Antalya is in the south.,kuzeyin tersi yön
+a1-spanish,A1,SPANISH,noun,S,STARTS,Our guide teaches Spanish.,İspanya'da konuşulan dil
+a1-station,A1,STATION,noun,S,STARTS,The station is crowded with travelers.,tren durağı
+a1-their,A1,THEIR,adj,T,STARTS,Their song is lovely.,onlara ait olan
+a1-thin,A1,THIN,adj,T,STARTS,The string is thin.,"kalınlığı az, kalın olmayan"
+a1-together,A1,TOGETHER,adv,T,STARTS,We practice together.,"yalnız olmadan, bir arada"
+a1-tomato,A1,TOMATO,noun,T,STARTS,Slice the tomato.,salatada kullanılan kırmızı sulu sebze
+a1-town,A1,TOWN,noun,T,STARTS,My town is tiny.,şehirden küçük yerleşim
+a1-train,A1,TRAIN,noun,T,STARTS,The train is crowded.,raylarda giden araç
+a1-tree,A1,TREE,noun,T,STARTS,The tree has lots of leaves.,gövdesi ve dalları olan bitki
+a1-ugly,A1,UGLY,adj,U,STARTS,The monster is ugly.,görünüşü hoş olmayan
+a1-uncle,A1,UNCLE,noun,U,STARTS,My uncle lives in Ankara.,"amca, dayı"
+a1-upstairs,A1,UPSTAIRS,adv,U,STARTS,The bedrooms are upstairs.,üst katta
+a1-village,A1,VILLAGE,noun,V,STARTS,Our village is on a slope.,"az nüfuslu, tarım yapılan yerleşim"
+a1-wait,A1,WAIT,verb,W,STARTS,Wait for me!,biri gelene kadar yerinde durmak
+a1-whale,A1,WHALE,noun,W,STARTS,A whale swam by the ship.,okyanusta yaşayan dev memeli
+a1-where,A1,WHERE,phrase,W,STARTS,Where is Ali?,yeri soran sözcük
+a1-win,A1,WIN,verb,W,STARTS,Our team will win.,yarışı ya da oyunu kazanmak
+a1-window,A1,WINDOW,noun,W,STARTS,Wipe the window.,ışık girsin diye duvardaki camlı açıklık
+a1-extra,A1,EXTRA,adj,X,CONTAINS,Selin has an extra coin.,"gerekenden fazla, ek"
+a1-mix,A1,MIX,verb,X,CONTAINS,Mix the flour and the eggs.,iki ya da daha fazla şeyi karıştırmak
+a1-yes,A1,YES,adv,Y,STARTS,"Yes, sure.","hayır sözünün tersi, onay"
+a1-yoga,A1,YOGA,noun,Y,STARTS,Ayşe does yoga.,esneme ve nefes egzersizlerinden oluşan spor
+a1-lazy,A1,LAZY,adj,Z,CONTAINS,The hamster is lazy.,"çalışmaktan hoşlanmayan, tembel"
+a1-size,A1,SIZE,noun,Z,CONTAINS,My size is 38.,"bir şeyin büyüklüğü, beden"
