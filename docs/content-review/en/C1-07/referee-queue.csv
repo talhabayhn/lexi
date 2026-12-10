@@ -1,0 +1,9 @@
+id,reasons
+c1-bind,editor:fix
+c1-confiscate,editor:fix
+c1-devise,editor:fix
+c1-eradicate,editor:fix
+c1-framework,editor:fix
+c1-glimpse,editor:fix
+c1-redundant,editor:fix
+c1-unrest,solver:also_fits
