@@ -1,0 +1,13 @@
+id,reasons
+a2-antique,editor:fix
+a2-immediately,solver:also_fits
+a2-law,solver:wrong
+b1-consider,solver:also_fits
+b1-directly,solver:also_fits
+b1-friendship,editor:fix
+b1-ginger,editor:fix
+b1-loss,editor:fix|solver:also_fits
+b1-prefix,editor:fix
+b1-range,editor:fix
+b1-suffix,editor:fix
+b1-within,editor:fix|solver:also_fits
