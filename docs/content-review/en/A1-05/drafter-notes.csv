@@ -1,0 +1,7 @@
+id,flag,note
+a1-biscuit,SPELLING,"clue_tr and example (dunked in cocoa) are the UK sense (US: cookie; US 'biscuit' is a soft bread roll); clue says 'a British word for a small, dry, sweet cake' since 'cookie' is not A1 defining vocabulary"
+a1-cinema,SPELLING,"CINEMA is more British; US everyday word is 'movie theater'; clue 'a building where you go to watch a new movie' stays neutral, no 'British word' tag because US speakers use cinema too"
+a1-healthy,SENSE,"example 'Salmon and spinach are healthy choices' is the 'good for you' sense while clue_tr is 'not ill'; clue covers both: 'not ill; also good for your body'"
+a1-guitar,HARD,"'string' is exempt but the plural is not; clue uses the hyphenated 'six-string' to pass the defining check"
+a1-skin,HARD,"I-CONTAINS 4: HAIR and CHIN also fit 'outside of your body'; 'it can go brown in the sun' rules out HAIR and CHIN"
+a1-china,HARD,"'the country with the most people' is no longer true (India); clue uses the Great Wall instead"

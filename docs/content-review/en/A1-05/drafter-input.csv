@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a1-ago,A1,AGO,adv,A,STARTS,Ayşe arrived a few minutes ago.,"şimdiden geriye doğru, önce"
+a1-air,A1,AIR,noun,A,STARTS,The air is fresh in the mountains.,soluduğumuz görünmez gaz
+a1-all,A1,ALL,adj,A,STARTS,Ali ate all the cookies.,"bir şeyin tamamı, hepsi"
+a1-april,A1,APRIL,noun,A,STARTS,It rains a lot in April.,yılın dördüncü ayı
+a1-back,A1,BACK,noun,B,STARTS,The backpack straps hurt her back.,omurganın olduğu arka kısım
+a1-bad,A1,BAD,adj,B,STARTS,I had a bad dream.,iyi olmayan
+a1-band,A1,BAND,noun,B,STARTS,The band played for hours.,birlikte müzik çalan grup
+a1-beer,A1,BEER,noun,B,STARTS,Brewers brew beer from barley and hops.,"arpadan yapılan köpüklü, alkollü içki"
+a1-berry,A1,BERRY,noun,B,STARTS,He picked a berry from the bush.,çalıda yetişen küçük yuvarlak meyve
+a1-biscuit,A1,BISCUIT,noun,B,STARTS,She dunked a biscuit in her cocoa.,çayın yanında yenen kuru ve küçük tatlı
+a1-butter,A1,BUTTER,noun,B,STARTS,Melt the butter in a frying pan.,sütten yapılan sürülebilir yağ
+a1-canada,A1,CANADA,noun,C,STARTS,Ayşe studies in Canada.,başkenti Ottawa olan Kuzey Amerika ülkesi
+a1-change,A1,CHANGE,verb,C,STARTS,She will change her plans.,bir şeyi farklı hâle getirmek
+a1-china,A1,CHINA,noun,C,STARTS,This silk is made in China.,başkenti Pekin olan ülke
+a1-cinema,A1,CINEMA,noun,C,STARTS,We went to the cinema.,film izlemeye gidilen salon
+a1-classmate,A1,CLASSMATE,noun,C,STARTS,Ali borrowed a calculator from his classmate during the test.,aynı sınıfta okuyan kişi
+a1-corner,A1,CORNER,noun,C,STARTS,Ali waits at the corner.,iki duvarın ya da sokağın birleştiği yer
+a1-crayon,A1,CRAYON,noun,C,STARTS,Selin draws with a crayon.,çocukların resim yaparken kullandığı mumlu boya
+a1-dark,A1,DARK,adj,D,STARTS,It is dark and I cannot see anything.,ışığı olmayan
+a1-december,A1,DECEMBER,noun,D,STARTS,Santa Claus visits children in December.,yılın son ayı
+a1-drive,A1,DRIVE,verb,D,STARTS,He can drive a truck.,araç kullanmak
+a1-duck,A1,DUCK,noun,D,STARTS,The duck makes a strange noise.,vaklayan su kuşu
+a1-eighteen,A1,EIGHTEEN,adj,E,STARTS,Selin passed her driving test at eighteen.,on sekiz sayısı
+a1-email,A1,EMAIL,noun,E,STARTS,Mert wrote an email to his boss.,elektronik posta
+a1-empty,A1,EMPTY,adj,E,STARTS,The jar on the shelf is empty.,içinde hiçbir şey olmayan
+a1-end,A1,END,noun,E,STARTS,Ali is at the end of the queue.,bir şeyin son kısmı
+a1-family,A1,FAMILY,noun,F,STARTS,My family lives in Izmir.,"anne, baba ve çocuklardan oluşan topluluk"
+a1-find,A1,FIND,verb,F,STARTS,I cannot find my keys.,aranan şeye rastlamak
+a1-finish,A1,FINISH,verb,F,STARTS,Ali can finish the puzzle.,"bitirmek, sona ermek"
+a1-flower,A1,FLOWER,noun,F,STARTS,The flower smells lovely.,güzel kokan renkli bitki parçası
+a1-fly,A1,FLY,verb,F,STARTS,Birds can fly.,kanatla ya da uçakla havada gitmek
+a1-foot,A1,FOOT,noun,F,STARTS,Anna stepped on a sharp shell with her bare foot.,tek bir ayak
+a1-germany,A1,GERMANY,noun,G,STARTS,Selin works in Germany.,başkenti Berlin olan ülke
+a1-goodbye,A1,GOODBYE,phrase,G,STARTS,Selin hugged her grandpa goodbye at the harbor.,ayrılırken söylenen söz
+a1-grass,A1,GRASS,noun,G,STARTS,Mert mows the grass on Sundays.,"çimen, ot"
+a1-guitar,A1,GUITAR,noun,G,STARTS,Mert strummed his guitar by the campfire.,altı telli çalgı
+a1-healthy,A1,HEALTHY,adj,H,STARTS,Salmon and spinach are healthy choices.,"hasta olmayan, sağlığı yerinde"
+a1-heavy,A1,HEAVY,adj,H,STARTS,The closet is too heavy to lift alone.,kaldırması çok zor olan
+a1-horse,A1,HORSE,noun,H,STARTS,The horse runs in the meadow.,"binilen, kişneyen dört ayaklı hayvan"
+a1-husband,A1,HUSBAND,noun,H,STARTS,Her husband is a baker.,evli kadının eşi
+a1-inside,A1,INSIDE,adv,I,STARTS,"Thunder is loud, so the hens hide inside.","dışarıda değil, bir yerin iç kısmında"
+a1-internet,A1,INTERNET,noun,I,STARTS,The internet is not working.,dünya çapında bilgisayar ağı
+a1-skin,A1,SKIN,noun,I,CONTAINS,Her skin is soft.,vücudu dıştan saran doku
+a1-jam,A1,JAM,noun,J,STARTS,Ayşe makes plum jam.,meyveden yapılıp ekmeğe sürülen tatlı
+a1-kick,A1,KICK,verb,K,STARTS,Do not kick the fence.,ayakla vurmak
+a1-learn,A1,LEARN,verb,L,STARTS,Children learn quickly.,yeni bilgiyi aklına yerleştirmek
+a1-light,A1,LIGHT,adj,L,STARTS,A feather is very light and floats gently.,ağır olmayan
+a1-list,A1,LIST,noun,L,STARTS,"Check the list, Ali.",alt alta yazılmış şeylerin dizisi
+a1-look,A1,LOOK,verb,L,STARTS,"Look, it is snowing!",gözünü bir yöne çevirmek
+a1-maybe,A1,MAYBE,adv,M,STARTS,Maybe Ali knows.,olabilir ama kesin değil
+a1-minute,A1,MINUTE,noun,M,STARTS,She is coming in a minute.,saatin altmışta biri
+a1-monday,A1,MONDAY,noun,M,STARTS,The test is on Monday.,pazartesi
+a1-moon,A1,MOON,noun,M,STARTS,The moon is round and bright.,geceleri parlayan gök cismi
+a1-morning,A1,MORNING,noun,M,STARTS,The morning is calm.,"günün ilk saatleri, sabah"
+a1-north,A1,NORTH,noun,N,STARTS,Trabzon is in the north.,pusulada yukarıyı gösteren yön
+a1-nose,A1,NOSE,noun,N,STARTS,He has a pointed nose.,koku almamızı sağlayan organ
+a1-now,A1,NOW,adv,N,STARTS,Do it now!,şu anda
+a1-of-course,A1,OF COURSE,phrase,O,STARTS,Is Ali clever? Of course!,"tabii ki, elbette"
+a1-oil,A1,OIL,noun,O,STARTS,Ayşe cooks with oil.,yemek pişirirken kullanılan sıvı yağ
+a1-one,A1,ONE,adj,O,STARTS,I have one coin.,"sayıların ilki, bir"
+a1-page,A1,PAGE,noun,P,STARTS,A page is missing.,kitabın bir yaprağı
+a1-parents,A1,PARENTS,noun,P,STARTS,My parents are in Izmir.,anne ve baba
+a1-pen,A1,PEN,noun,P,STARTS,Can I borrow your pen?,tükenmez kalem
+a1-person,A1,PERSON,noun,P,STARTS,A person needs friends.,tek bir insan
+a1-pilot,A1,PILOT,noun,P,STARTS,The pilot speaks to the passengers.,uçağı kullanan kişi
+a1-pink,A1,PINK,adj,P,STARTS,She has a pink ribbon.,pembe
+a1-queen,A1,QUEEN,noun,Q,STARTS,The queen is wise.,taç giyen kadın hükümdar
+a1-relax,A1,RELAX,verb,R,STARTS,I relax in a hammock.,"gevşemek, rahatlamak"
+a1-robot,A1,ROBOT,noun,R,STARTS,The tiny robot is made of metal.,insan yerine iş yapan mekanik makine
+a1-roof,A1,ROOF,noun,R,STARTS,A pigeon sits on the roof.,binanın en üstündeki örtü
+a1-sad,A1,SAD,adj,S,STARTS,Ali looks sad.,keyfi kaçmış
+a1-sandwich,A1,SANDWICH,noun,S,STARTS,He made a sandwich.,iki dilim ekmek arasına konan yiyecek
+a1-shark,A1,SHARK,noun,S,STARTS,The shark circled the diver.,keskin dişli yırtıcı deniz balığı
+a1-sheep,A1,SHEEP,noun,S,STARTS,The sheep are in the field.,yünü için yetiştirilen çiftlik hayvanı
+a1-shorts,A1,SHORTS,noun,S,STARTS,Ali wears shorts for jogging.,"yazın giyilen, dizin üstünde biten pantolon"
+a1-slow,A1,SLOW,adj,S,STARTS,"The ferry is slow, but the trip is relaxing.",hızlı olmayan
+a1-sofa,A1,SOFA,noun,S,STARTS,Mert is sleeping on the sofa.,birkaç kişinin yan yana oturabildiği koltuk
+a1-strawberry,A1,STRAWBERRY,noun,S,STARTS,This strawberry is sour.,kırmızı ve küçük yaz meyvesi
+a1-street,A1,STREET,noun,S,STARTS,This street is noisy.,evlerin arasındaki sokak
+a1-supermarket,A1,SUPERMARKET,noun,S,STARTS,The supermarket is closed on Sundays.,her türlü gıdanın satıldığı büyük mağaza
+a1-swim,A1,SWIM,verb,S,STARTS,Ducks can swim in the pond.,suda kollarla ilerlemek
+a1-teacher,A1,TEACHER,noun,T,STARTS,Our teacher is strict.,okulda ders anlatan kişi
+a1-television,A1,TELEVISION,noun,T,STARTS,The television is broken.,yayınların izlendiği ekranlı cihaz
+a1-thirsty,A1,THIRSTY,adj,T,STARTS,Are you thirsty?,su içmek isteyen
+a1-three,A1,THREE,noun,T,STARTS,I have three cousins.,üç
+a1-tie,A1,TIE,noun,T,STARTS,Mr Demir wears a tie.,gömleğin yakasına bağlanan uzun kumaş
+a1-towel,A1,TOWEL,noun,T,STARTS,My towel is wet.,yıkandıktan sonra kurulanmak için kullanılan bez
+a1-two,A1,TWO,noun,T,STARTS,I have two brothers.,iki
+a1-jungle,A1,JUNGLE,noun,U,CONTAINS,Ali sees tigers in the jungle.,sıcak ülkelerdeki sık yağmur ormanı
+a1-suit,A1,SUIT,noun,U,CONTAINS,Ali wears a suit.,ceket ve pantolondan oluşan takım elbise
+a1-understand,A1,UNDERSTAND,verb,U,STARTS,I do not understand these instructions.,söylenenin anlamını kafada kavramak
+a1-view,A1,VIEW,noun,V,STARTS,Ali loves the view.,pencereden görülen manzara
+a1-wake,A1,WAKE,verb,W,STARTS,Ayşe will wake at dawn.,uykudan uyanmak
+a1-wall,A1,WALL,noun,W,STARTS,There is a poster on the wall.,odayı çevreleyen dik yapı
+a1-wallet,A1,WALLET,noun,W,STARTS,Ali lost his wallet.,para ve kart taşınan küçük cüzdan
+a1-west,A1,WEST,noun,W,STARTS,Izmir is in the west.,güneşin battığı yön
+a1-next,A1,NEXT,adj,X,CONTAINS,Selin is next.,bir sonraki
+a1-text,A1,TEXT,noun,X,CONTAINS,The text is too tiny.,kitapta veya ekranda yazılı kelimeler bütünü
+a1-yellow,A1,YELLOW,adj,Y,STARTS,My raincoat is yellow.,sarı
+a1-dozen,A1,DOZEN,noun,Z,CONTAINS,Ali buys a dozen eggs.,on iki tane
