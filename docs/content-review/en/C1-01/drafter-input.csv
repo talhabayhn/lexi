@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+c1-abundance,C1,ABUNDANCE,noun,A,STARTS,The valley has an abundance of fresh water.,"bol miktarda bulunma, bolluk"
+c1-aesthetic,C1,AESTHETIC,adj,A,STARTS,The room has a simple but pleasing aesthetic design.,"güzellik anlayışıyla ilgili, estetik"
+c1-alliance,C1,ALLIANCE,noun,A,STARTS,The two parties formed an alliance before the vote.,"ortak amaç için kurulan birlik, ittifak"
+c1-apparatus,C1,APPARATUS,noun,A,STARTS,The lab bought new apparatus for the tests.,belirli bir iş için kullanılan alet takımı
+c1-appraisal,C1,APPRAISAL,noun,A,STARTS,Every employee has a yearly appraisal.,bir kişinin ya da şeyin değerlendirilmesi
+c1-array,C1,ARRAY,noun,A,STARTS,The shop sells a wide array of spices.,geniş çeşitlilikte bir dizi
+c1-articulate,C1,ARTICULATE,adj,A,STARTS,She is an articulate speaker.,düşüncelerini açık ve akıcı anlatabilen
+c1-biodiversity,C1,BIODIVERSITY,noun,B,STARTS,Forests protect the biodiversity of the region.,bir bölgedeki canlı türlerinin çeşitliliği
+c1-boast,C1,BOAST,verb,B,STARTS,He likes to boast about his new car.,kendi başarılarıyla övünmek
+c1-breakthrough,C1,BREAKTHROUGH,noun,B,STARTS,Scientists announced a breakthrough in cancer research.,bir alandaki büyük atılım
+c1-briefing,C1,BRIEFING,noun,B,STARTS,The team had a briefing before the match.,bir konuda yapılan kısa bilgilendirme
+c1-censor,C1,CENSOR,verb,C,STARTS,The government tried to censor the news.,yayından rahatsız edici kısımları çıkarmak
+c1-climax,C1,CLIMAX,noun,C,STARTS,The film reaches its climax in the last scene.,bir hikâyenin ya da olayın en heyecanlı noktası
+c1-clutter,C1,CLUTTER,noun,C,STARTS,I need to clear the clutter from my desk.,"dağınık, gereksiz eşya yığını"
+c1-commemorate,C1,COMMEMORATE,verb,C,STARTS,The monument will commemorate those who died.,bir olayı anmak için tören yapmak
+c1-compound,C1,COMPOUND,noun,C,STARTS,Water is a compound of hydrogen and oxygen.,birkaç parçanın birleşiminden oluşan madde veya yapı
+c1-conform,C1,CONFORM,verb,C,STARTS,Children often feel pressure to conform.,kurala ya da topluma uyum sağlamak
+c1-consensus,C1,CONSENSUS,noun,C,STARTS,The group reached a consensus after a long talk.,herkesin üzerinde uzlaştığı ortak görüş
+c1-constraint,C1,CONSTRAINT,noun,C,STARTS,Lack of time is our main constraint.,"bir şeyi sınırlayan kısıt, engel"
+c1-daunting,C1,DAUNTING,adj,D,STARTS,The exam seemed a daunting task.,korkutucu ve gözünü yıldıran
+c1-dedicate,C1,DEDICATE,verb,D,STARTS,She will dedicate her life to medicine.,kendini bir amaca adamak; ithaf etmek
+c1-default,C1,DEFAULT,noun,D,STARTS,The default setting is English.,önceden ayarlı varsayılan seçenek
+c1-diplomacy,C1,DIPLOMACY,noun,D,STARTS,The crisis ended through quiet diplomacy.,devletler arası ilişkileri yürütme sanatı
+c1-discrepancy,C1,DISCREPANCY,noun,D,STARTS,There is a discrepancy between the two reports.,"iki şey arasındaki tutarsızlık, fark"
+c1-dissent,C1,DISSENT,noun,D,STARTS,The leader did not accept any dissent.,"çoğunluktan farklı düşünme, karşı çıkma"
+c1-dubious,C1,DUBIOUS,adj,D,STARTS,He made his money in dubious ways.,"(yöntem, para) dürüstlüğü kuşku uyandıran, şaibeli"
+c1-elaborate,C1,ELABORATE,adj,E,STARTS,They planned an elaborate surprise party.,ayrıntılı ve özenle hazırlanmış
+c1-elite,C1,ELITE,noun,E,STARTS,Only the elite could afford such schools.,"bir toplumun seçkin, ayrıcalıklı kesimi"
+c1-embed,C1,EMBED,verb,E,STARTS,Some websites embed videos in their pages.,bir şeyi sağlam biçimde içine yerleştirmek
+c1-encompass,C1,ENCOMPASS,verb,E,STARTS,The course will encompass history and art.,çok sayıda şeyi kapsamak
+c1-ethos,C1,ETHOS,noun,E,STARTS,The school has a strong ethos of kindness.,bir grubun ahlaki ilkeleri ve değerleri
+c1-evoke,C1,EVOKE,verb,E,STARTS,The smell of bread can evoke childhood memories.,anı veya duyguyu zihinde uyandırmak
+c1-flawed,C1,FLAWED,adj,F,STARTS,The plan was flawed from the start.,"hatası olan, kusurlu"
+c1-friction,C1,FRICTION,noun,F,STARTS,There is friction between the two partners.,sürtünme; taraflar arası gerginlik
+c1-fury,C1,FURY,noun,F,STARTS,She shouted in fury.,kontrolsüz büyük öfke
+c1-gauge,C1,GAUGE,verb,G,STARTS,It is hard to gauge how people will react.,bir şeyin derecesini ölçerek değerlendirmek
+c1-generic,C1,GENERIC,adj,G,STARTS,He bought a generic brand of aspirin.,"marka değil, genel nitelikte"
+c1-graffiti,C1,GRAFFITI,noun,G,STARTS,The wall was covered in graffiti.,duvara yazılmış veya çizilmiş yazı
+c1-hardship,C1,HARDSHIP,noun,H,STARTS,Many families faced hardship during the war.,yoksulluk veya acı çekilen zor dönem
+c1-haunt,C1,HAUNT,verb,H,STARTS,They say a ghost will haunt the old house.,hayalet gibi bir yere musallat olmak
+c1-herald,C1,HERALD,verb,H,STARTS,The report may herald a new era.,bir şeyin habercisi olmak
+c1-humiliate,C1,HUMILIATE,verb,H,STARTS,He did not mean to humiliate her.,birini herkesin önünde küçük düşürmek
+c1-idle,C1,IDLE,adj,I,STARTS,The machines stood idle during the strike.,"çalışmayan, boş duran"
+c1-immune,C1,IMMUNE,adj,I,STARTS,Most people are immune to the virus.,hastalığa karşı bağışık
+c1-incidence,C1,INCIDENCE,noun,I,STARTS,The incidence of the disease is falling.,bir olayın görülme sıklığı
+c1-inclusive,C1,INCLUSIVE,adj,I,STARTS,The school wants to be more inclusive.,herkesi kapsayan; her şey dahil
+c1-incur,C1,INCUR,verb,I,STARTS,The company will incur heavy losses.,istemeden bir masrafa veya zarara uğramak
+c1-indigenous,C1,INDIGENOUS,adj,I,STARTS,Indigenous people lived here for centuries.,bir bölgenin yerli halkı veya yerli türü
+c1-interface,C1,INTERFACE,noun,I,STARTS,The app has a simple interface.,kullanıcıyla sistem arasındaki ara yüz
+c1-jargon,C1,JARGON,noun,J,STARTS,The report is full of technical jargon.,belli bir mesleğin anlaşılması zor dili
+c1-majestic,C1,MAJESTIC,adj,J,CONTAINS,The mountains look majestic at dawn.,görkemli ve etkileyici
+c1-crackdown,C1,CRACKDOWN,noun,K,CONTAINS,The police started a crackdown on speeding.,suça karşı sert önlem
+c1-kindle,C1,KINDLE,verb,K,STARTS,The story helped kindle her interest in history.,ateş yakmak veya bir duyguyu uyandırmak
+c1-kinetic,C1,KINETIC,adj,K,STARTS,Kinetic energy depends on speed.,hareketle ilgili
+c1-lavish,C1,LAVISH,adj,L,STARTS,They held a lavish wedding.,aşırı bol ve gösterişli
+c1-liberate,C1,LIBERATE,verb,L,STARTS,Troops came to liberate the town.,esaretten kurtarmak
+c1-lure,C1,LURE,verb,L,STARTS,Free gifts lure new customers.,çekici bir şeyle cezbetmek
+c1-mobilise,C1,MOBILIZE,verb,M,STARTS,The party tried to mobilize young voters.,insanları veya kaynakları harekete geçirmek
+c1-monopoly,C1,MONOPOLY,noun,M,STARTS,The firm has a monopoly on rail travel.,bir pazarda tek satıcı olma durumu
+c1-mounting,C1,MOUNTING,adj,M,STARTS,There is mounting pressure on the government.,giderek artan
+c1-novice,C1,NOVICE,noun,N,STARTS,"As a novice, he made many mistakes.","bir işte yeni başlayan, acemi"
+c1-nurture,C1,NURTURE,verb,N,STARTS,Parents nurture their children's talents.,bakıp gelişmesini desteklemek
+c1-outspoken,C1,OUTSPOKEN,adj,O,STARTS,She is an outspoken critic of the plan.,düşüncesini açıkça söyleyen
+c1-overshadow,C1,OVERSHADOW,verb,O,STARTS,His fame began to overshadow his brother's.,başka bir şeyin önüne geçip gölgede bırakmak
+c1-overthrow,C1,OVERTHROW,verb,O,STARTS,Rebels tried to overthrow the king.,yönetimi zorla devirmek
+c1-overwhelm,C1,OVERWHELM,verb,O,STARTS,Too much work can overwhelm anyone.,güçlü duygu veya etkiyle bunaltmak
+c1-peripheral,C1,PERIPHERAL,adj,P,STARTS,These issues are peripheral to our main goal.,"ana konunun dışında, ikincil"
+c1-pioneer,C1,PIONEER,noun,P,STARTS,She was a pioneer of women's football.,bir alanda yolu ilk açan kişi
+c1-presume,C1,PRESUME,verb,P,STARTS,I presume you have read the contract.,olasılığa bakarak doğru saymak
+c1-prolific,C1,PROLIFIC,adj,P,STARTS,He was a prolific writer of crime novels.,"çok sayıda eser veren, üretken"
+c1-prolong,C1,PROLONG,verb,P,STARTS,Do not prolong the meeting any further.,süresini uzatmak
+c1-protocol,C1,PROTOCOL,noun,P,STARTS,Visitors must follow the safety protocol.,resmî kurallar ve usuller
+c1-qualitative,C1,QUALITATIVE,adj,Q,STARTS,They did a qualitative study.,"niteliğe ilişkin, sayısal olmayan"
+c1-quest,C1,QUEST,noun,Q,STARTS,They set off on a quest for the lost city.,bir şeyi bulmak için uzun arayış
+c1-squeamish,C1,SQUEAMISH,adj,Q,CONTAINS,I am too squeamish to watch the surgery.,kan veya kötü kokudan hemen tiksinen
+c1-reconcile,C1,RECONCILE,verb,R,STARTS,They tried to reconcile their different views.,uzlaştırmak veya barıştırmak
+c1-rectify,C1,RECTIFY,verb,R,STARTS,We will rectify the error immediately.,hatayı düzeltmek
+c1-refrain,C1,REFRAIN,verb,R,STARTS,Please refrain from smoking here.,bir şeyi yapmaktan kendini alıkoymak
+c1-resilient,C1,RESILIENT,adj,R,STARTS,Children are often more resilient than adults.,zorluklardan çabuk toparlanan
+c1-revolt,C1,REVOLT,noun,R,STARTS,A revolt broke out in the north.,yönetime karşı ayaklanma
+c1-segment,C1,SEGMENT,noun,S,STARTS,The show has a new segment on travel.,bir bütünün ayrılmış parçası
+c1-sheer,C1,SHEER,adj,S,STARTS,The sheer size of the building amazed us.,"saf, tam anlamıyla"
+c1-signify,C1,SIGNIFY,verb,S,STARTS,A red flag may signify danger.,bir anlama gelmek veya göstermek
+c1-simulate,C1,SIMULATE,verb,S,STARTS,The program can simulate an earthquake.,gerçeğe benzer şekilde taklit etmek
+c1-spontaneous,C1,SPONTANEOUS,adj,S,STARTS,The crowd gave a spontaneous cheer.,"önceden planlanmamış, kendiliğinden"
+c1-terrain,C1,TERRAIN,noun,T,STARTS,The jeep can cross rough terrain.,arazinin yapısı
+c1-testimony,C1,TESTIMONY,noun,T,STARTS,The witness gave her testimony.,mahkemede verilen ifade
+c1-triumph,C1,TRIUMPH,noun,T,STARTS,The match ended in a triumph for the home team.,büyük başarı veya zafer
+c1-unprecedented,C1,UNPRECEDENTED,adj,U,STARTS,The city faced an unprecedented flood.,daha önce eşi görülmemiş
+c1-unveil,C1,UNVEIL,verb,U,STARTS,The company will unveil its new phone in May.,yeni bir şeyi ilk kez göstermek
+c1-validate,C1,VALIDATE,verb,V,STARTS,You must validate your ticket before boarding.,bir şeyin geçerli olduğunu doğrulamak
+c1-vicinity,C1,VICINITY,noun,V,STARTS,There are no shops in the vicinity.,yakın çevre
+c1-wilderness,C1,WILDERNESS,noun,W,STARTS,They hiked through the wilderness for days.,insan eli değmemiş vahşi doğa
+c1-convex,C1,CONVEX,adj,X,CONTAINS,A convex lens is thicker in the middle.,"dışa doğru kıvrık, dışbükey"
+c1-taxpayer,C1,TAXPAYER,noun,X,CONTAINS,Every taxpayer helps pay for public roads.,vergi veren kişi
+c1-synthetic,C1,SYNTHETIC,adj,Y,CONTAINS,The jacket is made of synthetic fiber.,"doğal olmayan, yapay üretilmiş"
+c1-yearbook,C1,YEARBOOK,noun,Y,STARTS,The editors compiled the yearbook from hundreds of photographs and tributes.,"mezuniyette çıkarılan, öğrenci fotoğraflı okul kitabı"
+c1-yearn,C1,YEARN,verb,Y,STARTS,He began to yearn for his childhood home.,"özlem duymak, çok istemek"
+c1-frenzy,C1,FRENZY,noun,Z,CONTAINS,The crowd was in a frenzy.,kontrolsüz aşırı heyecan
+c1-zenith,C1,ZENITH,noun,Z,STARTS,His career reached its zenith in 1999.,bir şeyin en yüksek noktası
