@@ -1,0 +1,5 @@
+id,reasons
+b1-involve,editor:fix
+b1-nursery,editor:fix
+b1-revise,editor:fix|solver:also_fits
+b1-suppose,editor:fix
