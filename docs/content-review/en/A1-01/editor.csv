@@ -1,0 +1,101 @@
+id,verdict,suggested_clue,reason,note
+a1-africa,approve,,,
+a1-angry,approve,,,
+a1-apartment,approve,,,
+a1-arm,approve,,,
+a1-bedroom,approve,,,
+a1-bike,approve,,,
+a1-boat,approve,,,
+a1-book,approve,,,
+a1-boyfriend,approve,,,
+a1-bring,approve,,,
+a1-buy,approve,,,
+a1-camel,approve,,,
+a1-chair,approve,,,one person rules out COUCH
+a1-christmas,approve,,,
+a1-clean,approve,,,
+a1-cloud,approve,,,
+a1-cook,approve,,,
+a1-corn,approve,,,
+a1-day,approve,,,
+a1-dinner,approve,,,
+a1-dress,approve,,,
+a1-dry,approve,,,
+a1-each,approve,,,
+a1-eight,approve,,,
+a1-english,fix,the language you are reading now,CULTURE,avoid naming countries; old clue also fits several countries only partly
+a1-farmer,fix,someone whose job is to look after plants and cows,SENSE,"clue_tr/example point to fields and crops, not only cows and sheep"
+a1-favourite,approve,,,"id uses UK spelling, answer FAVORITE is fine"
+a1-fish,approve,,,
+a1-free,approve,,,
+a1-french,approve,,,
+a1-fun,approve,,,
+a1-glass,approve,,,
+a1-good,approve,,,
+a1-great,approve,,,
+a1-here,approve,,,
+a1-history,fix,the school class about people and life long ago,UNNATURAL,"US: school class/subject, not lesson"
+a1-honey,approve,,,
+a1-hundred,approve,,,
+a1-ill,approve,,,
+a1-insect,approve,,,
+a1-invite,approve,,,
+a1-japanese,approve,,,
+a1-black,approve,,,
+a1-kite,approve,,,
+a1-lady,fix,a nice word for a woman,UNNATURAL,kind word reads oddly; nice word is plainer
+a1-late,approve,,,
+a1-left,approve,,,
+a1-leg,approve,,,
+a1-million,fix,the number that is a thousand thousands,POS,old clue had no noun head
+a1-monkey,approve,,,
+a1-mouse,approve,,,
+a1-mouth,approve,,,
+a1-need,fix,to want something you must have to live or work well,UNNATURAL,to have to have is clumsy
+a1-nice,approve,,,
+a1-noodles,approve,,,
+a1-ocean,approve,,,
+a1-open,fix,"to make a box, bottle or door not closed",SENSE,example is a jar; door-only clue misses that sense
+a1-owner,approve,,,
+a1-soccer,approve,,,
+a1-piano,approve,,,
+a1-plant,approve,,,
+a1-please,approve,,,
+a1-policeman,approve,,,
+a1-postcard,fix,a small picture you write on the back of and send,UNNATURAL,thin picture is odd
+a1-pound,reject,"the money of England, like the dollar in America",CULTURE,"editor-redraft; clue text kept (best for example_en), but the card itself is UK-only (example: tickets cost a pound) - replace card or switch to the US weight sense"
+a1-squirrel,approve,,,
+a1-red,approve,,,
+a1-rubber,reject,a small thing you wear on your finger,OTHER,editor-redraft; odd id a1-rubber for answer RING - card id should be checked; clue kept for example_en
+a1-run,approve,,,
+a1-science,fix,"the school class about plants, animals, stars and more",UNNATURAL,"US: school class/subject, not lesson"
+a1-sea,approve,,,
+a1-second,approve,,,
+a1-shower,approve,,,
+a1-soda,fix,a sweet cold drink in a can or bottle,SENSE,example is a can
+a1-something,approve,,,
+a1-spaghetti,approve,,,
+a1-spring,approve,,,
+a1-story,fix,something you read or tell about people and what they do,UNNATURAL,text is thin/odd at A1
+a1-sun,approve,,,
+a1-tea,approve,,,
+a1-theatre,approve,,,"id uses UK spelling, answer THEATER is fine"
+a1-thursday,approve,,,
+a1-ticket,approve,,,
+a1-toast,approve,,,
+a1-toy,approve,,,
+a1-twelve,approve,,,
+a1-unhappy,approve,,,UPSET is 5 letters
+a1-use,approve,,,
+a1-useful,approve,,,
+a1-visit,approve,,,
+a1-walk,approve,,,
+a1-water,fix,the drink that comes from rain and rivers,UNNATURAL,the drink in rain is odd
+a1-wednesday,approve,,,
+a1-which,approve,,,
+a1-world,approve,,,
+a1-excuse-me,approve,,,
+a1-fix,approve,,,
+a1-copy,approve,,,
+a1-young,approve,,,
+a1-zero,approve,,,
