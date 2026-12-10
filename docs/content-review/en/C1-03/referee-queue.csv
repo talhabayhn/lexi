@@ -1,0 +1,7 @@
+id,reasons
+c1-allege,editor:fix
+c1-hinder,editor:reject
+c1-intrigue,editor:fix
+c1-lineup,solver:also_fits
+c1-quell,editor:fix
+c1-unify,editor:fix
