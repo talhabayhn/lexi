@@ -87,6 +87,17 @@ internal object GameLayoutFixtures {
         "a big dark thing on a classroom wall the teacher writes on",
         "a piece of paper with a picture that you write on and send",
         "a thing you wear on your hand, with a part for each finger",
+        // C1 (all 60 characters)
+        "a claim of wrongdoing without evidence; softer than accusing",
+        "a feeling of doubt or worry about whether something is right",
+        "a person who receives money or help, for example from a will",
+        "a short bit of a book, song or film, printed or played alone",
+        "a sudden increase; also a strong forward movement of a crowd",
+        "a terrible act of violence against many people, often in war",
+        "a young person who is no longer a child but not yet grown up",
+        "increasing over time as each new amount is added to the rest",
+        "private and warm, as between people who know each other well",
+        "the right to stay in a new country after running from danger",
     )
 
     fun withClue(clue: String, example: String? = null): GameUiState =
