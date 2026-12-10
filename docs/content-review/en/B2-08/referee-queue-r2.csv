@@ -1,0 +1,6 @@
+id,reasons
+b2-back-off,editor:fix
+b2-clear-up,solver:also_fits
+b2-cut-back,editor:fix
+b2-cut-down,editor:fix
+b2-wrapper,editor:reject
