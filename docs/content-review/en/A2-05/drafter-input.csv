@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a2-active,A2,ACTIVE,adj,A,STARTS,My grandfather is still very active.,"sürekli hareket eden, enerjik"
+a2-already,A2,ALREADY,adv,A,STARTS,I have already eaten lunch.,beklenenden önce olmuş bir şey için
+a2-ant,A2,ANT,noun,A,STARTS,An ant is carrying a crumb.,"koloni halinde yaşayan çok küçük böcek, karınca"
+a2-article,A2,ARTICLE,noun,A,STARTS,I read an article about robots.,gazete ya da dergideki yazı
+a2-astronaut,A2,ASTRONAUT,noun,A,STARTS,The astronaut walked on the moon.,uzaya giden kişi
+a2-bakery,A2,BAKERY,noun,B,STARTS,The bakery opens at seven.,ekmek ve pasta satılan dükkân
+a2-ballet,A2,BALLET,noun,B,STARTS,She learns ballet on Saturdays.,müzik eşliğinde yapılan klasik dans gösterisi
+a2-bench,A2,BENCH,noun,B,STARTS,We sat on a bench in the park.,parkta birkaç kişinin oturduğu uzun oturak
+a2-blow,A2,BLOW,verb,B,STARTS,Blow gently on your soup; it is very hot.,ağızdan hızla hava vermek
+a2-build,A2,BUILD,verb,B,STARTS,They will build a new bridge.,"inşa etmek, yapmak"
+a2-century,A2,CENTURY,noun,C,STARTS,A hundred years is one century.,"yüz yıllık süre, yüzyıl"
+a2-chance,A2,CHANCE,noun,C,STARTS,This is your chance to win.,bir şeyi yapabilmek için uygun fırsat
+a2-chef,A2,CHEF,noun,C,STARTS,The chef cooks fish very well.,restoran mutfağını yöneten baş aşçı
+a2-chess,A2,CHESS,noun,C,STARTS,My grandfather teaches me chess.,iki kişinin satranç tahtasında oynadığı oyun
+a2-coach,A2,COACH,noun,C,STARTS,The coach told the team to run faster.,sporcuları çalıştıran antrenör
+a2-conversation,A2,CONVERSATION,noun,C,STARTS,I had a long conversation with my aunt.,"uzunca, karşılıklı konuşma, sohbet"
+a2-correct,A2,CORRECT,adj,C,STARTS,Only one answer on the list is correct.,"doğru, yanlışı olmayan"
+a2-design,A2,DESIGN,noun,D,STARTS,I like the design of this bag.,bir şeyin görünüşünü belirleyen çizim
+a2-dessert,A2,DESSERT,noun,D,STARTS,"For dessert, we ate chocolate cake with cream.",yemekten sonra yenen tatlı
+a2-dig,A2,DIG,verb,D,STARTS,The dog likes to dig in the garden.,toprakta kazı yapmak
+a2-engineer,A2,ENGINEER,noun,E,STARTS,The engineer built a new bridge over the river.,makine ve yapı tasarlayan meslek insanı
+a2-euro,A2,EURO,noun,E,STARTS,The ticket costs one euro.,bazı Avrupa ülkelerinde kullanılan para birimi
+a2-teenager,A2,TEENAGER,noun,E,CONTAINS,My sister is a teenager.,on üç ile on dokuz yaş arasındaki genç
+a2-finally,A2,FINALLY,adv,F,STARTS,"After two hours, the train finally arrived.","uzun beklemeden sonra, en sonunda"
+a2-firefighter,A2,FIREFIGHTER,noun,F,STARTS,The firefighter wore a yellow hat.,"yangınları söndüren görevli, itfaiyeci"
+a2-flu,A2,FLU,noun,F,STARTS,I have the flu.,"ateş ve öksürükle gelen bulaşıcı hastalık, grip"
+a2-life,A2,LIFE,noun,F,CONTAINS,Life is beautiful.,"canlı olmanın süresi ve hali, hayat"
+a2-giant,A2,GIANT,noun,G,STARTS,The giant in the story lived on a hill.,"masallardaki kocaman yaratık, dev"
+a2-goalkeeper,A2,GOALKEEPER,noun,G,STARTS,The goalkeeper catches the ball.,futbolda kaleyi koruyan oyuncu
+a2-sign,A2,SIGN,noun,G,CONTAINS,Read the sign on the door.,bir şey bildiren işaret ya da tabela
+a2-height,A2,HEIGHT,noun,H,STARTS,The nurse wrote down Mert's height on a card.,"boy, yükseklik"
+a2-horrible,A2,HORRIBLE,adj,H,STARTS,The weather was horrible yesterday.,"çok kötü, korkunç"
+a2-horror,A2,HORROR,noun,H,STARTS,I do not like horror films.,"korku türü (film, kitap)"
+a2-whole,A2,WHOLE,adj,H,CONTAINS,He ate the whole cake.,"bölünmemiş, bütün"
+a2-impossible,A2,IMPOSSIBLE,adj,I,STARTS,It is impossible to finish today.,yapılması ya da olması mümkün olmayan
+a2-include,A2,INCLUDE,verb,I,STARTS,Does the price include breakfast?,bir şeyi parçası olarak içermek
+a2-iron,A2,IRON,noun,I,STARTS,I need an iron for this shirt.,kırışık giysileri düzleştiren elektrikli araç
+a2-jellyfish,A2,JELLYFISH,noun,J,STARTS,A jellyfish floated near the boat.,"denizde yaşayan, şeffaf ve yumuşak canlı"
+a2-jog,A2,JOG,verb,J,STARTS,Mum likes to jog in the park.,yavaş tempoda koşmak
+a2-pyjamas,A2,PYJAMAS,noun,J,CONTAINS,Ali wears blue pyjamas at night.,gece yatarken giyilen giysi takımı
+a2-ketchup,A2,KETCHUP,noun,K,STARTS,Do you want ketchup on your chips?,domatesten yapılan kırmızı sos
+a2-kill,A2,KILL,verb,K,STARTS,The cold weather can kill plants.,bir canlıyı öldürmek
+a2-knot,A2,KNOT,noun,K,STARTS,He tied a knot in his shoelace.,ip ya da kumaşın bağlanmasıyla oluşan düğüm
+a2-sneakers,A2,SNEAKERS,noun,K,CONTAINS,Mert wears white sneakers.,spor yapmak için giyilen rahat ayakkabılar
+a2-leader,A2,LEADER,noun,L,STARTS,She is the leader of our team.,bir grubu yöneten kişi
+a2-level,A2,LEVEL,noun,L,STARTS,My English level is good.,"derece, seviye"
+a2-loud,A2,LOUD,adj,L,STARTS,The music was too loud last night.,"yüksek sesli, gürültülü"
+a2-shell,A2,SHELL,noun,L,CONTAINS,I found a shell on the beach.,deniz canlısının dış kabuğu
+a2-mechanic,A2,MECHANIC,noun,M,STARTS,The mechanic is under the car.,arabaları tamir eden usta
+a2-microwave,A2,MICROWAVE,noun,M,STARTS,Put the soup in the microwave.,yemeği çabuk ısıtan mutfak aleti
+a2-miss,A2,MISS,verb,M,STARTS,I miss my grandmother when she is away.,yanında olmayan birini özlemek
+a2-modern,A2,MODERN,adj,M,STARTS,They live in a modern flat.,"çağdaş, yeni tarzda"
+a2-brain,A2,BRAIN,noun,N,CONTAINS,The brain controls the body.,kafatasında bulunan düşünme organı
+a2-nest,A2,NEST,noun,N,STARTS,There are three eggs in the nest.,kuşun yumurtalarını koyduğu yuva
+a2-note,A2,NOTE,noun,N,STARTS,I left a note on the fridge door.,kısa yazılmış mesaj ya da not
+a2-broken,A2,BROKEN,adj,O,CONTAINS,The window is broken.,"kırılmış, bozulmuş"
+a2-coconut,A2,COCONUT,noun,O,CONTAINS,The monkey climbed the tree for a coconut.,"tropik ağaçta yetişen, içi sulu sert meyve"
+a2-omelette,A2,OMELETTE,noun,O,STARTS,I made an omelette for breakfast.,"çırpılmış yumurtadan yapılan yemek, omlet"
+a2-pianist,A2,PIANIST,noun,P,STARTS,The pianist is only ten years old.,piyano çalan kişi
+a2-pineapple,A2,PINEAPPLE,noun,P,STARTS,I love pineapple on my pizza.,"dikenli kabuklu, sarı içli tropik meyve, ananas"
+a2-princess,A2,PRINCESS,noun,P,STARTS,The princess wore a long dress.,kralın ya da kraliçenin kızı
+a2-pyramid,A2,PYRAMID,noun,P,STARTS,We visited a pyramid in Egypt.,dört yüzü üçgen biçimli eski Mısır yapısı
+a2-simple,A2,SIMPLE,adj,P,CONTAINS,The rules are simple.,"kolay, karmaşık olmayan"
+a2-queue,A2,QUEUE,noun,Q,STARTS,There is a long queue at the bank.,sırada bekleyen insanlar dizisi
+a2-reception,A2,RECEPTION,noun,R,STARTS,Leave your key at reception.,otelde gelenleri karşılayan masa
+a2-return,A2,RETURN,verb,R,STARTS,When do you return from Rome?,geri gelmek ya da bir şeyi geri vermek
+a2-rude,A2,RUDE,adj,R,STARTS,It is rude to talk with food in your mouth.,"kaba, nezaketsiz"
+a2-safe,A2,SAFE,adj,S,STARTS,The park is safe for children.,"zarar görme tehlikesi olmayan, güvenli"
+a2-seat,A2,SEAT,noun,S,STARTS,Please give your seat to an older person.,"otobüs, sinema gibi yerlerde tek kişilik koltuk"
+a2-shine,A2,SHINE,verb,S,STARTS,The sun will shine tomorrow.,"parlamak, ışık saçmak"
+a2-sink,A2,SINK,noun,S,STARTS,There are dishes in the sink.,mutfakta bulaşık yıkanan lavabo
+a2-smoke,A2,SMOKE,noun,S,STARTS,There is smoke in the kitchen.,yanan şeyden çıkan gri gaz
+a2-soldier,A2,SOLDIER,noun,S,STARTS,The soldier stood at the door.,orduda görev yapan asker
+a2-someone,A2,SOMEONE,noun,S,STARTS,Someone is at the door.,bilinmeyen bir kişi
+a2-thief,A2,THIEF,noun,T,STARTS,The thief ran away.,başkasının malını çalan kişi
+a2-through,A2,THROUGH,phrase,T,STARTS,We walked through the park.,bir şeyin bir ucundan öbür ucuna geçerek
+a2-throw,A2,THROW,verb,T,STARTS,Throw the ball to me.,elindeki şeyi havaya doğru fırlatmak
+a2-transport,A2,TRANSPORT,noun,T,STARTS,The city has good transport.,insanları ya da malları taşıma sistemi
+a2-trumpet,A2,TRUMPET,noun,T,STARTS,He plays the trumpet in a band.,ağızdan üflenerek çalınan parlak metal çalgı
+a2-tube,A2,TUBE,noun,T,STARTS,The paint comes in a tube.,"boya ya da krem konan, sıkılarak boşaltılan kap"
+a2-plural,A2,PLURAL,noun,U,CONTAINS,The plural of child is children.,birden fazla olduğunu gösteren dil bilgisi biçimi
+a2-sound,A2,SOUND,noun,U,CONTAINS,I heard a strange sound.,bir şeyden çıkan ve kulakla duyulan ses
+a2-sunburn,A2,SUNBURN,noun,U,CONTAINS,Selin has sunburn on her nose.,güneşte kalınca derinin kızarması
+a2-sunshine,A2,SUNSHINE,noun,U,CONTAINS,We sit in the sunshine.,güneşin verdiği ışık ve sıcaklık
+a2-turtle,A2,TURTLE,noun,U,CONTAINS,A turtle walks on the beach.,sırtında sert kabuk taşıyan yavaş hayvan
+a2-save,A2,SAVE,verb,V,CONTAINS,I save ten lira every week.,ileride kullanmak için para biriktirmek
+a2-shave,A2,SHAVE,verb,V,CONTAINS,My father must shave every morning.,"sakalını kesmek, tıraş olmak"
+a2-verb,A2,VERB,noun,V,STARTS,Run is a verb and table is a noun.,eylemi bildiren sözcük türü
+a2-volcano,A2,VOLCANO,noun,V,STARTS,The volcano threw out hot lava.,içinden lav fışkıran dağ
+a2-wardrobe,A2,WARDROBE,noun,W,STARTS,My clothes are in the wardrobe.,giysilerin asıldığı büyük dolap
+a2-worst,A2,WORST,adj,W,STARTS,This is the worst day of the year.,en kötü olan
+a2-extra,A2,EXTRA,adj,X,CONTAINS,We need an extra chair.,"olması gerekenden fazla, ek"
+a2-relaxed,A2,RELAXED,adj,X,CONTAINS,Dad feels relaxed on holiday.,"stresi olmayan, rahatlamış"
+a2-anything,A2,ANYTHING,phrase,Y,CONTAINS,I cannot see anything.,herhangi bir şey
+a2-anywhere,A2,ANYWHERE,adv,Y,CONTAINS,You can sit anywhere.,herhangi bir yerde ya da yere
+a2-doorway,A2,DOORWAY,noun,Y,CONTAINS,A cat sits in the doorway.,kapının bulunduğu açıklık
+a2-guy,A2,GUY,noun,Y,CONTAINS,He is a really nice guy.,"günlük dilde adam, tip"
+a2-dozen,A2,DOZEN,noun,Z,CONTAINS,I bought a dozen eggs.,on iki tane
+a2-zebra-crossing,A2,ZEBRA CROSSING,noun,Z,STARTS,Wait at the zebra crossing.,yayaların yolu geçtiği çizgili alan
+a2-zip,A2,ZIP,verb,Z,STARTS,"Can you zip it, Ali?",fermuarı çekip kapatmak
