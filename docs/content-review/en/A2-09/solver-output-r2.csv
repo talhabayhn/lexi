@@ -1,0 +1,6 @@
+n,guess1,guess2,guess3,confidence,also_fits
+1,OUTDOOR,,,high,
+2,PHARMACY,,,high,
+3,SWING,,,high,
+4,ASLEEP,,,low,
+5,DISTANCE,,,high,
