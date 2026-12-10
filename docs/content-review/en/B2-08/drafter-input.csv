@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b2-abandon,B2,ABANDON,verb,A,STARTS,They had to abandon the car in the snow.,birini ya da bir şeyi bırakıp gitmek
+b2-adapt,B2,ADAPT,verb,A,STARTS,It takes time to adapt to a new school.,yeni koşullara uyum sağlamak
+b2-alter,B2,ALTER,verb,A,STARTS,We had to alter our travel plans.,bir şeyde değişiklik yapmak
+b2-analyse,B2,ANALYZE,verb,A,STARTS,Scientists analyze the data every week.,bir şeyi ayrıntılı inceleyip çözümlemek
+b2-assemble,B2,ASSEMBLE,verb,A,STARTS,It takes an hour to assemble this shelf.,parçaları birleştirmek veya bir araya toplanmak
+b2-back-off,B2,BACK OFF,phrasal,B,STARTS,Please back off and give me some space.,geri çekilip yaklaşmamak
+b2-balanced,B2,BALANCED,adj,B,STARTS,Eat a balanced diet.,"dengeli, her şeyi ölçülü içeren"
+b2-barely,B2,BARELY,adv,B,STARTS,I could barely hear the teacher.,"zar zor, çok az farkla"
+b2-break-out,B2,BREAK OUT,phrasal,B,STARTS,A fire may break out in the kitchen.,savaş ya da yangının aniden başlaması
+b2-catch-up,B2,CATCH UP,phrasal,C,STARTS,I have to catch up on my homework.,geride kalıp öndekilere yetişmek
+b2-clear-up,B2,CLEAR UP,phrasal,C,STARTS,Clear up your room before dinner.,ortalığı toplamak; havanın açılması
+b2-confirm,B2,CONFIRM,verb,C,STARTS,Please confirm your booking by email.,bir bilgiyi doğrulamak
+b2-cope,B2,COPE,verb,C,STARTS,How do you cope with stress?,zor bir durumla başa çıkmak
+b2-creditor,B2,CREDITOR,noun,C,STARTS,The creditor demanded payment within thirty days.,borç veren ve parasını geri isteyen kişi ya da kurum
+b2-crop-up,B2,CROP UP,phrasal,C,STARTS,Problems always crop up at the last minute.,beklenmedik biçimde ortaya çıkmak
+b2-cut-back,B2,CUT BACK,phrasal,C,STARTS,We need to cut back on spending.,harcamayı ya da miktarı kısmak
+b2-cut-down,B2,CUT DOWN,phrasal,C,STARTS,You should cut down on sugar.,miktarını azaltmak; ağacı kesmek
+b2-deprive,B2,DEPRIVE,verb,D,STARTS,Noise can deprive you of sleep.,birini bir şeyden yoksun bırakmak
+b2-discard,B2,DISCARD,verb,D,STARTS,Discard the old batteries safely.,işe yaramayan bir şeyi atmak
+b2-dividend,B2,DIVIDEND,noun,D,STARTS,The company paid a higher dividend this year.,şirketin ortaklara dağıttığı kâr payı
+b2-down-to-earth,B2,DOWN TO EARTH,idiom,D,STARTS,She is famous but very down to earth.,"gösterişsiz, ayakları yere basan"
+b2-draw-the-line,B2,DRAW THE LINE,idiom,D,STARTS,I draw the line at lying to my parents.,kabul edilebilir sınırı belirlemek
+b2-effortless,B2,EFFORTLESS,adj,E,STARTS,"Her dancing looked effortless, though she practiced daily.",hiç zorlanmadan yapılmış gibi görünen
+b2-emphasis,B2,EMPHASIS,noun,E,STARTS,The school puts great emphasis on reading.,bir şeye verilen özel önem
+b2-enable,B2,ENABLE,verb,E,STARTS,This app will enable you to learn faster.,bir şeyi yapılabilir hale getirmek
+b2-estimate,B2,ESTIMATE,verb,E,STARTS,Can you estimate the cost of the trip?,yaklaşık olarak hesaplamak
+b2-fight-back,B2,FIGHT BACK,phrasal,F,STARTS,The team must fight back to win.,saldırıya karşılık vermek
+b2-firm,B2,FIRM,adj,F,STARTS,Be firm with your decision.,sert ve sağlam; kararlı
+b2-fraud,B2,FRAUD,noun,F,STARTS,He went to prison for fraud.,para kazanmak için yapılan dolandırıcılık
+b2-fundamental,B2,FUNDAMENTAL,adj,F,STARTS,Reading is a fundamental skill.,temel ve çok önemli
+b2-gloomy,B2,GLOOMY,adj,G,STARTS,"It was a gloomy, rainy day.",karamsar veya kasvetli
+b2-go-ahead,B2,GO AHEAD,phrasal,G,STARTS,Go ahead and start without me.,"birine ""buyur, başla"" diye izin vermek"
+b2-grant,B2,GRANT,verb,G,STARTS,The school will grant him a place.,resmen izin veya hak vermek
+b2-grumble,B2,GRUMBLE,verb,G,STARTS,He likes to grumble about cold coffee.,homurdanarak şikâyet etmek
+b2-harmony,B2,HARMONY,noun,H,STARTS,The neighbors live in harmony.,uyum ve ahenk
+b2-hint,B2,HINT,noun,H,STARTS,Can you give me a hint?,dolaylı ipucu
+b2-humid,B2,HUMID,adj,H,STARTS,Summers here are hot and humid.,havası nemli
+b2-humorous,B2,HUMOROUS,adj,H,STARTS,He wrote a humorous story.,"komik, espriye yatkın"
+b2-identical,B2,IDENTICAL,adj,I,STARTS,The twins wore identical shirts.,birbirinin aynısı
+b2-ignorant,B2,IGNORANT,adj,I,STARTS,He is ignorant of the rules.,"bilgisiz, haberi olmayan"
+b2-intense,B2,INTENSE,adj,I,STARTS,He felt intense pain.,çok yoğun ve güçlü
+b2-irritate,B2,IRRITATE,verb,I,STARTS,Loud music can irritate the neighbors.,rahatsız edip sinirlendirmek
+b2-jury,B2,JURY,noun,J,STARTS,The jury found him not guilty.,mahkemede karar veren halk heyeti
+b2-booklet,B2,BOOKLET,noun,K,CONTAINS,The hotel gave us a booklet about the city.,"ince, kısa kitapçık"
+b2-checklist,B2,CHECKLIST,noun,K,CONTAINS,Use a checklist before the trip.,yapılacak işlerin kontrol listesi
+b2-workforce,B2,WORKFORCE,noun,K,CONTAINS,The factory has a young workforce.,bir şirketin tüm çalışanları
+b2-lay-out,B2,LAY OUT,phrasal,L,STARTS,She will lay out the clothes on the bed.,düzenli biçimde yaymak veya planlamak
+b2-layout,B2,LAYOUT,noun,L,STARTS,I like the layout of the kitchen.,bir şeyin yerleşim düzeni
+b2-line-up,B2,LINE UP,phrasal,L,STARTS,"Children, line up at the door.",sıraya girmek
+b2-linen,B2,LINEN,noun,L,STARTS,A white linen shirt is perfect for hot summer days.,ketenden dokunan hafif kumaş
+b2-masterpiece,B2,MASTERPIECE,noun,M,STARTS,Critics call the film a masterpiece.,bir sanatçının en değerli büyük eseri
+b2-misleading,B2,MISLEADING,adj,M,STARTS,The advertisement is misleading.,insanı yanıltan
+b2-motivation,B2,MOTIVATION,noun,M,STARTS,Low motivation is a common problem.,bir şeyi yapma isteği
+b2-mutual,B2,MUTUAL,adj,M,STARTS,They have mutual respect.,"iki taraf için de geçerli, karşılıklı"
+b2-necessarily,B2,NECESSARILY,adv,N,STARTS,Expensive does not necessarily mean better.,"zorunlu olarak, mutlaka"
+b2-nitrogen,B2,NITROGEN,noun,N,STARTS,Nitrogen makes up about 78 percent of the air we breathe.,havanın büyük kısmını oluşturan renksiz gaz
+b2-noticeable,B2,NOTICEABLE,adj,N,STARTS,The difference is clearly noticeable.,kolayca fark edilen
+b2-notion,B2,NOTION,noun,N,STARTS,The notion of free time is new to him.,bir konudaki kabaca fikir
+b2-output,B2,OUTPUT,noun,O,STARTS,The factory doubled its output.,üretilen miktar veya çıktı
+b2-outstanding,B2,OUTSTANDING,adj,O,STARTS,She gave an outstanding performance.,"çok başarılı, göze çarpan"
+b2-overdraft,B2,OVERDRAFT,noun,O,STARTS,He went into overdraft after paying the rent.,hesapta olmayan parayı bankadan çekme durumu
+b2-overtake,B2,OVERTAKE,verb,O,STARTS,It is dangerous to overtake on a bend.,yolda önündeki aracı hızla geçmek
+b2-peer,B2,PEER,noun,P,STARTS,Teens often listen to their peer group.,aynı yaş veya konumdaki kişi
+b2-percentage,B2,PERCENTAGE,noun,P,STARTS,A high percentage of students passed.,yüzde olarak ifade edilen oran
+b2-primarily,B2,PRIMARILY,adv,P,STARTS,The course is primarily for beginners.,"esas olarak, en çok"
+b2-principle,B2,PRINCIPLE,noun,P,STARTS,Honesty is a basic principle of fair play.,temel kural veya ilke
+b2-prompt,B2,PROMPT,adj,P,STARTS,We thank you for your prompt reply.,"gecikmeden yapılan, çabuk"
+b2-acquaintance,B2,ACQUAINTANCE,noun,Q,CONTAINS,"He is just an acquaintance, not a friend.",yakın arkadaş olmayan tanıdık
+b2-equation,B2,EQUATION,noun,Q,CONTAINS,Solve this equation in your notebook.,matematikte eşitlik denklemi
+b2-radical,B2,RADICAL,adj,R,STARTS,The city plans radical changes to its traffic system.,köklü ve ani değişiklik getiren
+b2-remote,B2,REMOTE,adj,R,STARTS,They live in a remote village.,"uzak, ıssız"
+b2-reveal,B2,REVEAL,verb,R,STARTS,The results will reveal the truth.,gizli bir şeyi açığa çıkarmak
+b2-robbery,B2,ROBBERY,noun,R,STARTS,Two men were arrested for the bank robbery.,silah ya da şiddet kullanarak para çalma
+b2-rule-of-thumb,B2,RULE OF THUMB,idiom,R,STARTS,"As a rule of thumb, drink two liters of water.","pratik, kabaca doğru kural"
+b2-seek,B2,SEEK,verb,S,STARTS,He decided to seek help.,(resmî) yardım ya da tavsiye talep etmek
+b2-significant,B2,SIGNIFICANT,adj,S,STARTS,There was a significant increase in sales.,"büyük önemi olan, kayda değer"
+b2-sort-out,B2,SORT OUT,phrasal,S,STARTS,We need to sort out this mess.,dağınık şeyleri ayıklayıp düzene koymak
+b2-sponsor,B2,SPONSOR,noun,S,STARTS,The company is the main sponsor of the team.,bir etkinliğe para veren destekçi
+b2-sufficient,B2,SUFFICIENT,adj,S,STARTS,We do not have sufficient time.,ihtiyacı karşılamaya yetecek kadar
+b2-tactic,B2,TACTIC,noun,T,STARTS,The coach changed his tactic in the second half.,bir mücadelede kullanılan özel yöntem
+b2-take-up,B2,TAKE UP,phrasal,T,STARTS,I want to take up painting.,yeni bir hobiye başlamak
+b2-the-last-straw,B2,THE LAST STRAW,idiom,T,STARTS,His rude comment was the last straw.,sabrı taşıran son olay
+b2-time-flies,B2,TIME FLIES,idiom,T,STARTS,Time flies when you have fun.,zamanın hızla geçtiğini söyleyen deyiş
+b2-tortoise,B2,TORTOISE,noun,T,STARTS,A tortoise can live for more than a hundred years.,sırtında kabuğu olan yavaş hayvan
+b2-unanimous,B2,UNANIMOUS,adj,U,STARTS,The vote was unanimous.,herkesin aynı fikirde olduğu
+b2-uncover,B2,UNCOVER,verb,U,STARTS,Reporters uncover the truth.,gizli olanı ortaya çıkarmak
+b2-underestimate,B2,UNDERESTIMATE,verb,U,STARTS,Don't underestimate your opponent.,bir şeyi olduğundan az değerlendirmek
+b2-unite,B2,UNITE,verb,U,STARTS,Sport can unite people.,birleştirmek veya birleşmek
+b2-convert,B2,CONVERT,verb,V,CONTAINS,You can convert the file to a PDF.,bir şeyi başka biçime dönüştürmek
+b2-division,B2,DIVISION,noun,V,CONTAINS,The company has a division in Izmir.,bir şeyin bölümlere ayrılması; bölüm
+b2-verbal,B2,VERBAL,adj,V,STARTS,They had a verbal agreement.,"sözlü, kelimelerle ilgili"
+b2-walk-of-life,B2,WALK OF LIFE,idiom,W,STARTS,People from every walk of life came.,toplumun farklı kesimleri
+b2-wear-out,B2,WEAR OUT,phrasal,W,STARTS,My shoes always wear out quickly.,kullanımdan aşınmak veya yıpranmak
+b2-wrapper,B2,WRAPPER,noun,W,STARTS,Please put the candy wrapper in the bin.,şeker ya da yiyecek paketinin dış kâğıdı
+b2-wrongdoing,B2,WRONGDOING,noun,W,STARTS,The company denied any wrongdoing in the case.,yasaya veya ahlaka aykırı davranış
+b2-exotic,B2,EXOTIC,adj,X,CONTAINS,They sell exotic fruit at the market.,"uzak diyarlardan gelen, egzotik"
+b2-exposure,B2,EXPOSURE,noun,X,CONTAINS,Long exposure to loud noise can damage your hearing.,"zararlı bir etkiye (güneş, gürültü) açık kalma durumu"
+b2-stylish,B2,STYLISH,adj,Y,CONTAINS,She wore a stylish black coat.,şık ve modaya uygun
+b2-seize,B2,SEIZE,verb,Z,CONTAINS,You must seize the opportunity.,bir şeyi aniden ve sıkıca yakalamak
+b2-utilize,B2,UTILIZE,verb,Z,CONTAINS,We must utilize every chance we get.,bir şeyi yararlı biçimde kullanmak
