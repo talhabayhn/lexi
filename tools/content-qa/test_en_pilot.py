@@ -208,6 +208,36 @@ class Score(unittest.TestCase):
             self.assertIn("G1 blind solver top-1 correct (B1, round 1): 1/2", (pilot / "gates.md").read_text("utf-8"))
             self.assertEqual(p.read_csv(pilot / "referee-queue.csv"), [dict(id="b1-job", reasons="solver:wrong")])
 
+    def test_g6_counts_a_card_solved_in_a_middle_round(self):
+        # Regression (A2-08): round 3 scoring ignored round 2, so a card missed in round 1 and solved in round 2
+        # was still listed as "not solved in any round".
+        cols = ["n", "guess1", "guess2", "guess3", "confidence", "also_fits"]
+
+        def guess(n, word):
+            return dict(n=n, guess1=word, guess2="", guess3="", confidence="high", also_fits="")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pilot, content = Path(tmp) / "pilot", Path(tmp) / "content"
+            pilot.mkdir()
+            cards = content / "cards" / "B1"
+            cards.mkdir(parents=True)
+            cols_c = ["id", "answer", "level", "pos", "rule", "letter", "category", "clue_tr", "example_en"]
+            p.write_csv(cards / "x.csv", cols_c, [card("b1-job", "JOB"), card("b1-kid", "KID")])
+            p.write_csv(pilot / "selection.csv", ["id"], [dict(id="b1-job"), dict(id="b1-kid")])
+            key = ["n", "id", "answer"]
+            p.write_csv(pilot / "solver-key.csv", key,
+                        [dict(n="1", id="b1-job", answer="JOB"), dict(n="2", id="b1-kid", answer="KID")])
+            p.write_csv(pilot / "solver-output.csv", cols, [guess("1", "WORK"), guess("2", "KIN")])
+            p.write_csv(pilot / "solver-key-r2.csv", key,
+                        [dict(n="1", id="b1-job", answer="JOB"), dict(n="2", id="b1-kid", answer="KID")])
+            p.write_csv(pilot / "solver-output-r2.csv", cols, [guess("1", "JOB"), guess("2", "KIN")])
+            p.write_csv(pilot / "solver-key-r3.csv", key, [dict(n="1", id="b1-kid", answer="KID")])
+            p.write_csv(pilot / "out3.csv", cols, [guess("1", "KIN")])
+            with contextlib.redirect_stdout(io.StringIO()):
+                p.cmd_score(types.SimpleNamespace(pilot=pilot, content=content, solver=pilot / "out3.csv",
+                                                  round=3, level="B1"))
+            self.assertIn("(referee exceptions needed): 1: b1-kid", (pilot / "gates.md").read_text("utf-8"))
+
 
 class Golden(unittest.TestCase):
     def build(self, seed=1, changed=("b1-bword", "c1-aword"), polysemous=("b1-cword", "b1-zzz")):

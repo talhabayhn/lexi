@@ -772,8 +772,10 @@ def cmd_score(a):
     keys = read_csv(key_path(pilot, a.round))
     this = solved(keys, read_csv(a.solver))
     rounds = {a.round: this}
-    if a.round != 1 and (pilot / "solver-output.csv").is_file() and key_path(pilot, 1).is_file():
-        rounds[1] = solved(read_csv(key_path(pilot, 1)), read_csv(pilot / "solver-output.csv"))
+    for rnd in range(1, a.round):  # every earlier round counts for G6, not only round 1
+        out = pilot / ("solver-output.csv" if rnd == 1 else f"solver-output-r{rnd}.csv")
+        if out.is_file() and key_path(pilot, rnd).is_file():
+            rounds[rnd] = solved(read_csv(key_path(pilot, rnd)), read_csv(out))
     editor = {r["id"]: r for r in read_csv(pilot / "editor.csv")} if (pilot / "editor.csv").is_file() else {}
     flags = defaultdict(set)
     if (pilot / "auto-checks.csv").is_file():
