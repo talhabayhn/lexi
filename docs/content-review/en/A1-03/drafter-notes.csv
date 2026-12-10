@@ -1,0 +1,11 @@
+id,flag,note
+a1-colour,SPELLING,"id uses UK spelling (colour); answer COLOR and example are US; clue has no spelling issue"
+a1-cooker,SPELLING,"COOKER is UK usage; the US word is STOVE; clue describes the object without naming either; consider retiring or replacing the card"
+a1-flat,SPELLING,"FLAT (home) is UK usage; US says APARTMENT; example 'Our flat has a tiny balcony' reads British under a US clue"
+a1-into,SPELLING,"example 'She stepped into the lift' uses UK 'lift'; US is 'elevator'; clue not affected"
+a1-arrive,SPELLING,"example 'arrive by coach' is UK usage; US says 'by bus'; clue not affected"
+a1-university,SPELLING,"example 'She studies at university' is UK usage; US says 'in college' or 'at a university'"
+a1-chips,SENSE,"clue_tr means fried potato sticks (US fries) but in US English CHIPS are thin crisp slices; clue 'thin pieces of potato made in hot oil' covers both senses"
+a1-holiday,SENSE,"example 'Easter holiday' uses the UK sense (US: vacation/break) and names a religious feast; clue uses the neutral 'time off work or school' sense"
+a1-thing,HARD,"defining words like object/item are not A1 and 'something/anything' leak THING; clue uses examples (pen, cup, box) plus 'when you do not name it'"
+a1-crazy,HARD,"strange/silly/mad/odd are not in the A1 vocabulary; clue 'very wrong; not at all a good idea' fits the example 'That plan is crazy!'"

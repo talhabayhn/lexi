@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a1-about,A1,ABOUT,phrase,A,STARTS,We talked about Selin.,"bir konu hakkında, ile ilgili"
+a1-address,A1,ADDRESS,noun,A,STARTS,The mailman lost the address on the envelope.,evin sokak ve numara bilgisi
+a1-another,A1,ANOTHER,adj,A,STARTS,Ali asked for another cookie.,bir tane daha
+a1-arrive,A1,ARRIVE,verb,A,STARTS,The guests arrive by coach.,yolculuk sonunda bir yere varmak
+a1-asia,A1,ASIA,noun,A,STARTS,Asia has the highest mountains.,Çin ve Japonya'nın bulunduğu en büyük kıta
+a1-beach,A1,BEACH,noun,B,STARTS,Children build sandcastles on the beach.,"plaj, kumsal"
+a1-big,A1,BIG,adj,B,STARTS,He has a big mustache.,"iri, kocaman"
+a1-board,A1,BOARD,noun,B,STARTS,Selin cleaned the board.,sınıfta üzerine yazı yazılan büyük levha
+a1-break,A1,BREAK,verb,B,STARTS,Do not break the vase.,bir şeyi parçalayıp kırmak
+a1-bridge,A1,BRIDGE,noun,B,STARTS,Ships sail beneath the suspension bridge.,iki yakayı birbirine bağlayan yapı
+a1-brush,A1,BRUSH,noun,B,STARTS,The brush is in the drawer.,boyamak veya temizlemek için kıllı araç
+a1-building,A1,BUILDING,noun,B,STARTS,Mert lives in that building.,ev ya da ofis gibi çok katlı yapı
+a1-cheap,A1,CHEAP,adj,C,STARTS,"These pants are cheap, just a few dollars.",fiyatı düşük
+a1-cheese,A1,CHEESE,noun,C,STARTS,Ali grated the cheese onto his omelet.,sütten yapılan sarı veya beyaz gıda
+a1-chips,A1,CHIPS,noun,C,STARTS,Ayşe is eating chips.,kızartılmış patates çubukları
+a1-chocolate,A1,CHOCOLATE,noun,C,STARTS,Ali bought a bar of chocolate at the store.,kakaodan yapılan tatlı
+a1-colour,A1,COLOR,noun,C,STARTS,A chameleon changes its color to hide.,"gökkuşağında görülen kırmızı, mavi gibi özellik"
+a1-cooker,A1,COOKER,noun,C,STARTS,Ayşe cleaned the cooker.,yemek pişirilen mutfak aleti
+a1-cupboard,A1,CUPBOARD,noun,C,STARTS,The plates are in the cupboard.,içine tabak ve yiyecek konan dolap
+a1-dictionary,A1,DICTIONARY,noun,D,STARTS,I checked the meaning in a dictionary.,kelimelerin anlamını bulduğun kitap
+a1-dirty,A1,DIRTY,adj,D,STARTS,His socks are dirty from the muddy path.,temiz olmayan
+a1-doll,A1,DOLL,noun,D,STARTS,Selin sewed tiny pajamas for her doll.,çocukların oynadığı küçük insan figürü
+a1-drink,A1,DRINK,verb,D,STARTS,Mert fills his mug with cocoa and starts to drink.,sıvı bir şeyi yutmak
+a1-ear,A1,EAR,noun,E,STARTS,My ear hurts.,sesleri duyduğumuz organ
+a1-exercise,A1,EXERCISE,noun,E,STARTS,Exercise makes you strong.,sağlık için yapılan spor hareketleri
+a1-eye,A1,EYE,noun,E,STARTS,My eye hurts.,görmemizi sağlayan organ
+a1-fifteen,A1,FIFTEEN,noun,F,STARTS,He paid fifteen lira.,on beş
+a1-first,A1,FIRST,adj,F,STARTS,This is my first trip.,sıralamada en başta gelen
+a1-flat,A1,FLAT,noun,F,STARTS,Our flat has a tiny balcony.,apartmanda tek bir konut
+a1-floor,A1,FLOOR,noun,F,STARTS,Selin dropped her keys on the floor.,ayakların bastığı zemin
+a1-four,A1,FOUR,noun,F,STARTS,I bought four eggs.,dört
+a1-fridge,A1,FRIDGE,noun,F,STARTS,Mert stored the leftovers in the fridge.,yiyecekleri soğuk tutan dolap
+a1-game,A1,GAME,noun,G,STARTS,Mert and Ali finished the chess game quickly.,kuralları olan eğlence etkinliği
+a1-glasses,A1,GLASSES,noun,G,STARTS,Ali cleaned his glasses.,iyi görmek için takılan çerçeveli camlar
+a1-glove,A1,GLOVE,noun,G,STARTS,The goalkeeper wore a padded glove to save penalties.,parmakları saran ve eli koruyan giysi
+a1-hamburger,A1,HAMBURGER,noun,H,STARTS,He ordered a hamburger with fries and ketchup.,köfteli sandviç
+a1-happy,A1,HAPPY,adj,H,STARTS,Mert looked happy with his results.,sevinçli ve neşeli hisseden
+a1-help,A1,HELP,verb,H,STARTS,Firefighters came quickly to help the villagers.,yardım etmek
+a1-holiday,A1,HOLIDAY,noun,H,STARTS,We spent our Easter holiday at the seaside.,çalışmayıp dinlendiğimiz özel günler
+a1-into,A1,INTO,phrase,I,STARTS,She stepped into the lift.,bir şeyin içine doğru
+a1-island,A1,ISLAND,noun,I,STARTS,There are lots of trees on the island.,her yanı suyla çevrili kara
+a1-italy,A1,ITALY,noun,I,STARTS,Rome and Venice are cities in Italy.,başkenti Roma olan ülke
+a1-joke,A1,JOKE,noun,J,STARTS,Mert told a joke.,güldürmek için söylenen kısa söz
+a1-kitten,A1,KITTEN,noun,K,STARTS,The kitten is asleep.,yavru kedi
+a1-listen,A1,LISTEN,verb,L,STARTS,Listen to this song.,kulak vererek sesi takip etmek
+a1-long,A1,LONG,adj,L,STARTS,It is a long journey.,bir uçtan ötekine mesafesi ya da süresi fazla
+a1-love,A1,LOVE,verb,L,STARTS,I love you.,"sevmek, âşık olmak"
+a1-lunch,A1,LUNCH,noun,L,STARTS,We have lunch outdoors.,öğle yemeği
+a1-magazine,A1,MAGAZINE,noun,M,STARTS,This magazine has colorful pictures.,"düzenli çıkan resimli yayın, dergi"
+a1-march,A1,MARCH,noun,M,STARTS,Flowers bloom in March.,yılın üçüncü ayı
+a1-meet,A1,MEET,verb,M,STARTS,Shall we meet at the gate?,biriyle buluşmak
+a1-message,A1,MESSAGE,noun,M,STARTS,I sent you a message.,yazıyla iletilen kısa not
+a1-never,A1,NEVER,adv,N,STARTS,"Ali never eats onions, but he likes tomatoes.",hiçbir zaman
+a1-new,A1,NEW,adj,N,STARTS,We have new neighbors.,daha önce kullanılmamış
+a1-news,A1,NEWS,noun,N,STARTS,I have news for you.,yeni olaylar hakkında verilen bilgi
+a1-okay,A1,OKAY,adj,O,STARTS,"Selin fell, but she is okay.",sorunu olmayan
+a1-old,A1,OLD,adj,O,STARTS,My neighbor is old but strong.,çok yıl yaşamış olan
+a1-other,A1,OTHER,adj,O,STARTS,I lost my other earring.,"diğer, öteki"
+a1-popcorn,A1,POPCORN,noun,O,CONTAINS,Ali eats popcorn at the movies.,sinemada yenen patlamış mısır
+a1-paint,A1,PAINT,verb,P,STARTS,Mert will paint the fence.,fırça ya da rulo ile boya sürmek
+a1-panda,A1,PANDA,noun,P,STARTS,The panda is slowly chewing.,"siyah beyaz renkli, bambu yiyen ayı"
+a1-paper,A1,PAPER,noun,P,STARTS,Do you have a sheet of paper?,üzerine yazı yazılan ince yaprak
+a1-pay,A1,PAY,verb,P,STARTS,I pay in cash.,karşılığında para vermek
+a1-penguin,A1,PENGUIN,noun,P,STARTS,A penguin swims quickly.,buzullarda yaşayan uçamayan siyah beyaz kuş
+a1-playground,A1,PLAYGROUND,noun,P,STARTS,The children are in the playground.,okulda çocukların oynadığı açık alan
+a1-rain,A1,RAIN,noun,R,STARTS,Rain is coming.,bulutlardan damla damla düşen su
+a1-remember,A1,REMEMBER,verb,R,STARTS,Do you remember me?,unutmayıp aklında tutmak
+a1-right,A1,RIGHT,adv,R,STARTS,The stadium is on the right.,solun zıddı yön
+a1-room,A1,ROOM,noun,R,STARTS,This room is bright.,evde duvarlarla ayrılmış bölüm
+a1-saturday,A1,SATURDAY,noun,S,STARTS,I see my friends on Saturday.,cumartesi
+a1-seventh,A1,SEVENTH,adj,S,STARTS,My seat is in the seventh row.,yedinci
+a1-shop,A1,SHOP,noun,S,STARTS,The shop is closed.,"dükkân, mağaza"
+a1-singer,A1,SINGER,noun,S,STARTS,That singer is excellent.,şarkı söylemeyi meslek edinmiş kişi
+a1-sister,A1,SISTER,noun,S,STARTS,My sister is cheerful.,kız kardeş
+a1-spoon,A1,SPOON,noun,S,STARTS,A spoon is in the drawer.,çorbayı ağza götüren çukur araç
+a1-star,A1,STAR,noun,S,STARTS,A star is shining.,geceleri gökyüzünde parlayan ışık noktası
+a1-sugar,A1,SUGAR,noun,S,STARTS,Do we have sugar?,çayı tatlandırmak için kullanılan beyaz toz
+a1-summer,A1,SUMMER,noun,S,STARTS,Summer is coming.,yaz mevsimi
+a1-sunday,A1,SUNDAY,noun,S,STARTS,Shops are closed on Sunday.,pazar günü
+a1-thing,A1,THING,noun,T,STARTS,That is a strange thing.,"adı söylenmeyen nesne, şey"
+a1-thirty,A1,THIRTY,noun,T,STARTS,Ali has thirty books.,otuz
+a1-tiger,A1,TIGER,noun,T,STARTS,The tiger is dangerous.,siyah çizgili turuncu yırtıcı hayvan
+a1-time,A1,TIME,noun,T,STARTS,I had no time for it.,"zaman, vakit"
+a1-travel,A1,TRAVEL,verb,T,STARTS,We travel a lot.,uzak yerlere yolculuk etmek
+a1-turkey,A1,TURKEY,noun,T,STARTS,Ankara is the capital of Turkey.,başkenti Ankara olan ülke
+a1-turkish,A1,TURKISH,noun,T,STARTS,Selin writes in Turkish.,Türkiye'de konuşulan dil
+a1-uniform,A1,UNIFORM,noun,U,STARTS,Selin wears a uniform.,okulda ya da işte giyilen aynı tip kıyafet
+a1-university,A1,UNIVERSITY,noun,U,STARTS,She studies at university.,liseden sonra gidilen okul
+a1-usually,A1,USUALLY,adv,U,STARTS,Usually I have porridge.,"çoğu zaman, sık sık"
+a1-very,A1,VERY,adv,V,STARTS,The tower is very narrow.,sıfatın önüne gelip anlamı güçlendiren 'çok'
+a1-want,A1,WANT,verb,W,STARTS,Do you want some olives?,bir şeye sahip olmayı dilemek
+a1-wash,A1,WASH,verb,W,STARTS,I wash the dishes while Selin dries them.,suyla ve sabunla temizlemek
+a1-wife,A1,WIFE,noun,W,STARTS,He and his wife are teachers.,"bir erkeğin eşi, karı"
+a1-windy,A1,WINDY,adj,W,STARTS,The summit is windy.,rüzgârın çok estiği
+a1-woman,A1,WOMAN,noun,W,STARTS,The woman is waiting patiently.,erkek olmayan yetişkin insan
+a1-fox,A1,FOX,noun,X,CONTAINS,A fox sleeps.,"kızıl tüylü, kurnaz bilinen ormandaki hayvan"
+a1-lucky,A1,LUCKY,adj,Y,CONTAINS,Ali is lucky.,şansı yaver giden
+a1-teddy,A1,TEDDY,noun,Y,CONTAINS,Ayşe sleeps with her teddy.,çocukların sarıldığı tüylü oyuncak ayı
+a1-yogurt,A1,YOGURT,noun,Y,STARTS,Ali eats yogurt.,"sütten yapılan, kaşıkla yenen ekşi gıda"
+a1-crazy,A1,CRAZY,adj,Z,CONTAINS,That plan is crazy!,"çok garip ve akıldışı, deli gibi"
