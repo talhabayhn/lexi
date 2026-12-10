@@ -1,1 +1,2 @@
 id,check,severity,detail
+b1-temple,vocabulary,flag,not in A1|A2 answers or core: pray
