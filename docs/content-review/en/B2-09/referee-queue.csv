@@ -1,0 +1,12 @@
+id,reasons
+b2-crucial,editor:fix
+b2-evident,editor:fix
+b2-fabulous,editor:reject|solver:also_fits
+b2-furnish,editor:reject
+b2-lay-off,editor:fix
+b2-objection,editor:fix
+b2-proportion,editor:fix
+b2-reluctant,editor:fix
+b2-shareholder,editor:reject
+b2-symbolic,editor:fix
+b2-warm-up,editor:fix
