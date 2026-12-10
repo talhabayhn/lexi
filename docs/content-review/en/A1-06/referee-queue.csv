@@ -1,0 +1,13 @@
+id,reasons
+a1-around,editor:fix
+a1-country,editor:fix
+a1-get,solver:also_fits
+a1-green,editor:fix
+a1-much,solver:also_fits
+a1-newspaper,editor:fix
+a1-pretty,solver:also_fits
+a1-purple,editor:fix
+a1-scissors,editor:fix
+a1-sport,solver:also_fits
+a1-toilet,editor:fix
+a1-tooth,solver:wrong
