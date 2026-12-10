@@ -1,0 +1,12 @@
+id,reasons
+b1-arrangement,editor:fix
+b1-behave,editor:fix
+b1-career,editor:fix
+b1-chemical,editor:fix
+b1-despite,editor:fix|solver:wrong
+b1-harm,editor:fix
+b1-heartbeat,editor:fix
+b1-heating,editor:fix
+b1-mainly,editor:reject|solver:also_fits
+b1-nerve,editor:fix
+b1-series,editor:fix
