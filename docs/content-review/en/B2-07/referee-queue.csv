@@ -1,0 +1,13 @@
+id,reasons
+b2-approximate,editor:reject
+b2-corrupt,editor:fix
+b2-dress-up,editor:fix
+b2-elegant,editor:fix
+b2-equip,editor:fix
+b2-former,editor:reject
+b2-groan,editor:fix
+b2-interval,editor:reject
+b2-secure,solver:wrong
+b2-turnover,editor:reject
+b2-under-pressure,editor:fix
+b2-up-in-the-air,editor:fix
