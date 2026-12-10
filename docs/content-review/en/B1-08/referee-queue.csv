@@ -1,0 +1,10 @@
+id,reasons
+b1-bookshelf,solver:wrong
+b1-custom,editor:fix
+b1-deserve,editor:fix
+b1-election,editor:fix
+b1-incorrect,editor:fix
+b1-limited,solver:wrong
+b1-movement,editor:fix
+b1-oversleep,solver:wrong
+b1-reliable,editor:fix
