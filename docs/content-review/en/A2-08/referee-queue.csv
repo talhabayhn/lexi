@@ -1,0 +1,14 @@
+id,reasons
+a2-dangerous,editor:fix
+a2-gentleman,editor:fix
+a2-glue,editor:fix
+a2-jazz,editor:fix
+a2-meaning,editor:fix
+a2-necklace,editor:fix
+a2-opinion,editor:fix
+a2-season,solver:wrong|solver:also_fits
+a2-shout,editor:fix|solver:wrong
+a2-smell,editor:fix
+a2-stick,solver:also_fits
+a2-sunglasses,editor:fix
+a2-tractor,editor:fix
