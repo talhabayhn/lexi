@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a2-actor,A2,ACTOR,noun,A,STARTS,The actor learned all his lines for the movie.,filmlerde ya da tiyatroda rol yapan kişi
+a2-amazing,A2,AMAZING,adj,A,STARTS,Our trip to the mountains was amazing.,"şaşkınlık uyandıran, hayret verici"
+a2-appointment,A2,APPOINTMENT,noun,A,STARTS,I have a doctor's appointment at ten.,doktor gibi biriyle önceden ayarlanan görüşme
+a2-average,A2,AVERAGE,adj,A,STARTS,The average age of the players is twelve.,"ne çok iyi ne çok kötü olan, ortalama"
+a2-badminton,A2,BADMINTON,noun,B,STARTS,We play badminton in the garden.,raketle ve tüylü topla oynanan spor
+a2-bake,A2,BAKE,verb,B,STARTS,I bake bread on Sundays.,fırında pişirmek
+a2-bean,A2,BEAN,noun,B,STARTS,I do not like green bean soup.,"sebze olarak yenen küçük çekirdek, fasulye"
+a2-blouse,A2,BLOUSE,noun,B,STARTS,She wears a white blouse.,kadınların giydiği hafif gömlek
+a2-brave,A2,BRAVE,adj,B,STARTS,The brave boy saved the cat.,"korkusuz, cesur"
+a2-captain,A2,CAPTAIN,noun,C,STARTS,The captain of our team is Mert.,bir takımın ya da geminin lideri
+a2-care,A2,CARE,noun,C,STARTS,The nurse takes care of the baby.,bir şeye gösterilen özen ve ilgi
+a2-circus,A2,CIRCUS,noun,C,STARTS,The children love the circus.,palyaço ve akrobatların gösteri yaptığı çadır
+a2-clown,A2,CLOWN,noun,C,STARTS,The clown made the children laugh.,renkli giyip insanları güldüren sirk sanatçısı
+a2-comb,A2,COMB,noun,C,STARTS,He used a comb on his long hair.,saçı düzeltmek için kullanılan dişli araç
+a2-common,A2,COMMON,adj,C,STARTS,Smith is a common name in England.,"çok görülen, yaygın"
+a2-cost,A2,COST,verb,C,STARTS,How much does this jacket cost?,bir şeyin fiyatı kadar olmak
+a2-since,A2,SINCE,phrase,C,CONTAINS,I have lived here since 2020.,belirli bir zamandan beri
+a2-diary,A2,DIARY,noun,D,STARTS,She writes in her diary at night.,her gün yaşananların yazıldığı defter
+a2-double,A2,DOUBLE,adj,D,STARTS,I would like a double room.,iki kat olan
+a2-dream,A2,DREAM,noun,D,STARTS,I had a strange dream last night.,uykuda görülen düş
+a2-education,A2,EDUCATION,noun,E,STARTS,Good education helps young people.,okullarda verilen öğretim
+a2-either,A2,EITHER,phrase,E,STARTS,You can have either tea or coffee.,iki seçenekten herhangi biri
+a2-electricity,A2,ELECTRICITY,noun,E,STARTS,We had no electricity for two hours.,lambaları yakan enerji
+a2-shelf,A2,SHELF,noun,E,CONTAINS,The books are on the shelf.,duvara takılan kitap rafı
+a2-feather,A2,FEATHER,noun,F,STARTS,I found a blue feather.,kuşun vücudunu kaplayan hafif tüy
+a2-fisherman,A2,FISHERMAN,noun,F,STARTS,The fisherman sells fish at the market.,balık tutarak geçinen kişi
+a2-fry,A2,FRY,verb,F,STARTS,Fry the onions in a pan.,"yağda pişirmek, kızartmak"
+a2-grade,A2,GRADE,noun,G,STARTS,She got a good grade.,okulda sınav sonucuna verilen not
+a2-group,A2,GROUP,noun,G,STARTS,A group of students is waiting.,birlikte duran ya da çalışan topluluk
+a2-magic,A2,MAGIC,noun,G,CONTAINS,The story is full of magic.,"olağanüstü şeyler yapan gizemli güç, sihir"
+a2-habit,A2,HABIT,noun,H,STARTS,Biting your nails is a bad habit.,sürekli tekrarlanan alışkanlık
+a2-heat,A2,HEAT,noun,H,STARTS,The heat is too much today.,havadaki bunaltıcı yüksek sıcaklık
+a2-hide,A2,HIDE,verb,H,STARTS,The cat likes to hide under the bed.,görünmeyecek şekilde saklamak ya da saklanmak
+a2-hippo,A2,HIPPO,noun,H,STARTS,A hippo lay in the river.,"nehirlerde yaşayan iri, kalın derili hayvan, su aygırı"
+a2-illness,A2,ILLNESS,noun,I,STARTS,A long illness kept him at home.,insanı hasta eden durum
+a2-improve,A2,IMPROVE,verb,I,STARTS,I want to improve my English.,bir şeyi daha iyi hale getirmek
+a2-invitation,A2,INVITATION,noun,I,STARTS,I got an invitation to her party.,birini bir etkinliğe çağıran mesaj
+a2-jelly,A2,JELLY,noun,J,STARTS,The red jelly wobbled on the plate.,"meyve sularından yapılan, sallanan tatlı"
+a2-jumper,A2,JUMPER,noun,J,STARTS,She wears a red jumper.,"yünden örülmüş, baştan geçirilen kazak"
+a2-chick,A2,CHICK,noun,K,CONTAINS,The chick is yellow.,yumurtadan yeni çıkmış tavuk yavrusu
+a2-keep,A2,KEEP,verb,K,STARTS,You can keep the book for a week.,"tutmak, saklamak"
+a2-kneel,A2,KNEEL,verb,K,STARTS,Ali has to kneel to find his pen.,dizlerinin üstüne çökmek
+a2-skate,A2,SKATE,verb,K,CONTAINS,Can you skate on ice?,buzda ya da yerde patenle kaymak
+a2-leather,A2,LEATHER,noun,L,STARTS,These boots are made of leather.,hayvan derisinden yapılan malzeme
+a2-less,A2,LESS,phrase,L,STARTS,I eat less meat now.,daha az miktarda
+a2-lifeguard,A2,LIFEGUARD,noun,L,STARTS,The lifeguard saved the little boy.,"plajda yüzenleri koruyan görevli, cankurtaran"
+a2-model,A2,MODEL,noun,L,CONTAINS,She wants to be a model.,giysi tanıtan kişi ya da küçük örnek kopya
+a2-mad,A2,MAD,adj,M,STARTS,My mother was mad at me.,"birine kızmış, öfkelenmiş (günlük dil)"
+a2-medicine,A2,MEDICINE,noun,M,STARTS,Take this medicine at night.,hastalığı iyileştirmek için alınan ilaç
+a2-mistake,A2,MISTAKE,noun,M,STARTS,There is a mistake in my homework.,yanlışlıkla yapılan hata
+a2-museum,A2,MUSEUM,noun,M,STARTS,The museum is closed on Mondays.,eski eserlerin sergilendiği bina
+a2-novel,A2,NOVEL,noun,N,STARTS,She read a long novel on the plane.,"uzun kurgusal kitap, roman"
+a2-nowhere,A2,NOWHERE,adv,N,STARTS,"I looked in every room, but my keys are nowhere.","hiçbir yerde, hiçbir yere"
+a2-nut,A2,NUT,noun,N,STARTS,There is a nut in the cake.,"kabuğu sert, yağlı yemiş"
+a2-opposite,A2,OPPOSITE,noun,O,STARTS,Hot is the opposite of cold.,bir şeyin tam tersi
+a2-orchestra,A2,ORCHESTRA,noun,O,STARTS,The orchestra played music for the dancers.,birçok çalgıcıdan oluşan müzik topluluğu
+a2-polite,A2,POLITE,adj,O,CONTAINS,The waiter is very polite.,başkalarına karşı kibar ve saygılı
+a2-passport,A2,PASSPORT,noun,P,STARTS,Show your passport at the airport desk.,yurt dışında gereken kimlik belgesi
+a2-piece,A2,PIECE,noun,P,STARTS,Ali ate a piece of cake.,bir bütünden ayrılmış küçük bölüm
+a2-post,A2,POST,verb,P,STARTS,I will post this letter today.,mektubu göndermek üzere kutuya atmak
+a2-poster,A2,POSTER,noun,P,STARTS,There is a film poster on my wall.,duvara asılan büyük resim ya da afiş
+a2-prince,A2,PRINCE,noun,P,STARTS,The young prince is the king's only son.,kralın oğlu
+a2-ship,A2,SHIP,noun,P,CONTAINS,The ship leaves at noon.,denizde yolcu ya da yük taşıyan büyük taşıt
+a2-quack,A2,QUACK,noun,Q,STARTS,The duck gives a quack.,ördeğin çıkardığı ses
+a2-square,A2,SQUARE,noun,Q,CONTAINS,Draw a square on the paper.,dört kenarı eşit olan şekil
+a2-recipe,A2,RECIPE,noun,R,STARTS,I love your cake recipe.,bir yemeğin nasıl yapılacağını anlatan tarif
+a2-rule,A2,RULE,noun,R,STARTS,Please follow this rule.,uyulması gereken kural
+a2-terrible,A2,TERRIBLE,adj,R,CONTAINS,I have a terrible headache.,"dayanılmaz derecede kötü (ağrı, hata vb.)"
+a2-scooter,A2,SCOOTER,noun,S,STARTS,My brother rides a scooter.,ayakla itilen iki tekerlekli küçük taşıt
+a2-seaside,A2,SEASIDE,noun,S,STARTS,We spent the weekend at the seaside.,deniz kıyısı
+a2-serious,A2,SERIOUS,adj,S,STARTS,This is a serious problem.,"şaka yapmayan, endişe verici ölçüde ciddi"
+a2-slowly,A2,SLOWLY,adv,S,STARTS,Please speak slowly.,"acele etmeden, yavaş bir şekilde"
+a2-song,A2,SONG,noun,S,STARTS,This is my favorite song.,sözlü ve melodili müzik parçası
+a2-space,A2,SPACE,noun,S,STARTS,There is no space in my bag.,içine bir şey sığabilen boşluk
+a2-stage,A2,STAGE,noun,S,STARTS,The singer walked onto the stage.,"tiyatroda oyuncuların çıktığı yükseltilmiş yer, sahne"
+a2-statue,A2,STATUE,noun,T,CONTAINS,There is a statue in the park.,taştan ya da metalden yapılmış insan heykeli
+a2-teapot,A2,TEAPOT,noun,T,STARTS,The teapot is on the table.,"içinde çay demlenen kap, demlik"
+a2-tin,A2,TIN,noun,T,STARTS,He opened a tin of tomatoes.,konserve kutusu ya da yapıldığı ince metal
+a2-toaster,A2,TOASTER,noun,T,STARTS,The toaster is next to the fridge.,ekmeği kızartan elektrikli alet
+a2-twin,A2,TWIN,noun,T,STARTS,She has a twin brother.,aynı anda doğan iki kardeşten biri
+a2-countryside,A2,COUNTRYSIDE,noun,U,CONTAINS,We live in the countryside.,şehir dışındaki kırsal alan
+a2-public,A2,PUBLIC,adj,U,CONTAINS,This is a public park.,"herkesin kullanabildiği, kamuya açık"
+a2-pump,A2,PUMP,noun,U,CONTAINS,Ali uses a pump for the bike tyre.,su veya havayı basan makine
+a2-rubbish,A2,RUBBISH,noun,U,CONTAINS,"Put the rubbish outside, please.","atılacak şeyler, çöp"
+a2-untidy,A2,UNTIDY,adj,U,STARTS,"Her desk is untidy, with papers everywhere.","düzensiz, toplanmamış"
+a2-dive,A2,DIVE,verb,V,CONTAINS,He likes to dive into the sea.,suyun içine başı önde atlamak
+a2-shovel,A2,SHOVEL,noun,V,CONTAINS,Dad digs with a shovel.,toprağı kazmak için kullanılan geniş uçlu alet
+a2-valley,A2,VALLEY,noun,V,STARTS,The village is in a green valley.,iki dağ arasındaki alçak arazi
+a2-vehicle,A2,VEHICLE,noun,V,STARTS,This vehicle is too big for the road.,araba ve otobüs gibi motorlu taşıt
+a2-waste,A2,WASTE,verb,W,STARTS,"Do not waste food, because many people are hungry.",bir şeyi boşuna harcamak
+a2-whistle,A2,WHISTLE,noun,W,STARTS,The referee blew his whistle.,"ağızla üflenerek ses çıkaran küçük alet, düdük"
+a2-wonder,A2,WONDER,verb,W,STARTS,I wonder where Ali is.,merak edip kendi kendine sormak
+a2-exciting,A2,EXCITING,adj,X,CONTAINS,The film was very exciting.,"insanı heyecanlandıran, sürükleyici"
+a2-anyway,A2,ANYWAY,adv,Y,CONTAINS,"It rains, but we go anyway.","her neyse, ne olursa olsun"
+a2-subway,A2,SUBWAY,noun,Y,CONTAINS,Mert takes the subway to work.,yerin altında giden şehir treni
+a2-tray,A2,TRAY,noun,Y,CONTAINS,The waiter carries a tray.,yemek ya da içecek taşımak için düz tepsi
+a2-type,A2,TYPE,noun,Y,CONTAINS,What type of music do you like?,aynı özellikleri taşıyan çeşit
+a2-amazed,A2,AMAZED,adj,Z,CONTAINS,I was amazed by the big show.,"çok şaşırmış, hayretler içinde"
+a2-dizzy,A2,DIZZY,adj,Z,CONTAINS,I feel dizzy after the ride.,etrafı dönüyormuş gibi hisseden
+a2-freeze,A2,FREEZE,verb,Z,CONTAINS,The lake will freeze tonight.,çok soğuktan buza dönüşmek
