@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a2-alarm,A2,ALARM,noun,A,STARTS,The alarm rang at six.,uyarmak için çalan ses ya da cihaz
+a2-album,A2,ALBUM,noun,A,STARTS,I like her new album.,fotoğraf ya da şarkıların toplandığı koleksiyon
+a2-along,A2,ALONG,phrase,A,STARTS,We walked along the beach.,bir yolun ya da hattın boyunca
+a2-ambulance,A2,AMBULANCE,noun,A,STARTS,The ambulance arrived in five minutes.,hastaları hastaneye taşıyan araç
+a2-ancient,A2,ANCIENT,adj,A,STARTS,We visited an ancient city.,çok eski çağlara ait
+a2-battery,A2,BATTERY,noun,B,STARTS,My phone battery is empty.,"saat gibi aletlere güç veren küçük parça, pil"
+a2-bell,A2,BELL,noun,B,STARTS,The bell rings at nine every morning.,"çalınca ses çıkaran metal alet, çan"
+a2-block,A2,BLOCK,noun,B,STARTS,He lives in the next block.,"içinde çok sayıda daire olan büyük bina, blok"
+a2-elbow,A2,ELBOW,noun,B,CONTAINS,I broke my elbow.,"kolun ortasındaki eklem, dirsek"
+a2-ribbon,A2,RIBBON,noun,B,CONTAINS,She has a red ribbon in her hair.,"süs olarak kullanılan ince şerit kumaş, kurdele"
+a2-cabbage,A2,CABBAGE,noun,C,STARTS,We cooked cabbage for dinner.,yaprakları sıkı sarılı yeşil sebze
+a2-corridor,A2,CORRIDOR,noun,C,STARTS,Students wait in the corridor before class.,"odalar arasındaki dar geçit, koridor"
+a2-couple,A2,COUPLE,noun,C,STARTS,The old couple walk in the park.,birlikte olan iki kişi ya da iki tane
+a2-course,A2,COURSE,noun,C,STARTS,I am on an English course.,belirli bir konuda verilen ders dizisi
+a2-cycling,A2,CYCLING,noun,C,STARTS,Cycling is good for your legs.,bisiklete binme sporu
+a2-decide,A2,DECIDE,verb,C,CONTAINS,We cannot decide where to eat.,bir konuda kesin karara varmak
+a2-peace,A2,PEACE,noun,C,CONTAINS,Everyone wants peace.,"savaşın olmadığı sakin durum, barış"
+a2-desert,A2,DESERT,noun,D,STARTS,It is very hot in the desert.,çok az yağmur alan kumlu kurak bölge
+a2-disco,A2,DISCO,noun,D,STARTS,They danced all night at the disco.,gece dans edilen eğlence yeri
+a2-field,A2,FIELD,noun,D,CONTAINS,The cows are in the field.,ekin ya da çimen ekili geniş açık alan
+a2-sand,A2,SAND,noun,D,CONTAINS,The children play in the sand.,çölde ve plajda bulunan ince taneler
+a2-eagle,A2,EAGLE,noun,E,STARTS,An eagle flew over the mountain.,"keskin gözlü, büyük yırtıcı kuş, kartal"
+a2-earring,A2,EARRING,noun,E,STARTS,Selin lost an earring at the beach.,kulağa takılan süs
+a2-explorer,A2,EXPLORER,noun,E,STARTS,The explorer crossed the mountains.,bilinmeyen yerleri keşfeden kişi
+a2-flour,A2,FLOUR,noun,F,STARTS,You need flour and eggs for this cake.,ekmek ve kek için öğütülmüş buğday tozu
+a2-future,A2,FUTURE,noun,F,STARTS,What will you do in the future?,henüz gelmemiş zaman
+a2-perfect,A2,PERFECT,adj,F,CONTAINS,Your English is perfect.,"hiç eksiği olmayan, kusursuz"
+a2-traffic,A2,TRAFFIC,noun,F,CONTAINS,There is a lot of traffic today.,"yolda giden araçların tümü, trafik"
+a2-gas,A2,GAS,noun,G,STARTS,Turn off the gas.,"ocakta yakılan yakıt, doğalgaz"
+a2-grow,A2,GROW,verb,G,STARTS,Tomatoes grow best in warm weather.,"boyu uzamak, büyümek"
+a2-single,A2,SINGLE,adj,G,CONTAINS,I did not eat a single biscuit.,bir tane olan ya da evli olmayan
+a2-hammer,A2,HAMMER,noun,H,STARTS,He used a hammer on the wall.,"çivi çakmak için kullanılan alet, çekiç"
+a2-handbag,A2,HANDBAG,noun,H,STARTS,She lost her handbag on the bus.,kadınların elde taşıdığı çanta
+a2-helicopter,A2,HELICOPTER,noun,H,STARTS,A helicopter flew over the town.,pervaneyle havalanan uçan araç
+a2-hug,A2,HUG,verb,H,STARTS,Please hug your little brother.,sevgiyle kollarını birine sarmak
+a2-while,A2,WHILE,phrase,H,CONTAINS,I read while I eat breakfast.,"bir şey olurken, aynı sırada"
+a2-ice-cream,A2,ICE CREAM,noun,I,STARTS,The children want ice cream.,"sütten yapılan soğuk ve tatlı yiyecek, dondurma"
+a2-international,A2,INTERNATIONAL,adj,I,STARTS,Istanbul has a big international airport.,birçok ülkeyi ilgilendiren
+a2-interview,A2,INTERVIEW,noun,I,STARTS,She has a job interview today.,iş için yapılan yüz yüze görüşme
+a2-lid,A2,LID,noun,I,CONTAINS,Put the lid on the pan.,tencerenin üstünü kapatan kapak
+a2-jealous,A2,JEALOUS,adj,J,STARTS,She is jealous of her sister's bike.,başkasının sahip olduğunu kıskanan
+a2-jogging,A2,JOGGING,noun,J,STARTS,Jogging in the park is fun.,sağlık için hafif tempoda koşma
+a2-object,A2,OBJECT,noun,J,CONTAINS,What is this object?,"elle tutulan, gözle görülen cisim"
+a2-bark,A2,BARK,verb,K,CONTAINS,The dog starts to bark.,köpeğin yüksek sesle ses çıkarması
+a2-kindergarten,A2,KINDERGARTEN,noun,K,STARTS,My little brother goes to kindergarten.,okuldan önceki yaşlarda gidilen anaokulu
+a2-knight,A2,KNIGHT,noun,K,STARTS,The knight fought a long battle.,"ortaçağda zırh giyen atlı savaşçı, şövalye"
+a2-laundry,A2,LAUNDRY,noun,L,STARTS,I do the laundry on Saturdays.,yıkanacak ya da yıkanmış giysiler
+a2-lightning,A2,LIGHTNING,noun,L,STARTS,We saw lightning in the sky.,fırtınada gökyüzünde çakan parlak ışık
+a2-lollipop,A2,LOLLIPOP,noun,L,STARTS,The girl has a red lollipop.,"çubuğa takılı sert şeker, lolipop"
+a2-main,A2,MAIN,adj,M,STARTS,The main street is closed.,"en önemli olan, ana"
+a2-mess,A2,MESS,noun,M,STARTS,The kids left a big mess in the kitchen.,"karmakarışık, dağınık bir ortam"
+a2-mobile,A2,MOBILE,adj,M,STARTS,I forgot my mobile phone.,"taşınabilir, her yere götürülebilir"
+a2-musician,A2,MUSICIAN,noun,M,STARTS,The musician plays the guitar well.,müzik çalan ya da besteleyen kişi
+a2-nail,A2,NAIL,noun,N,STARTS,I broke a nail yesterday.,parmak ucundaki sert tırnak
+a2-net,A2,NET,noun,N,STARTS,The ball went into the net.,iplerden örülmüş ağ
+a2-sentence,A2,SENTENCE,noun,N,CONTAINS,Write a sentence with this word.,"bir düşünceyi anlatan sözcük dizisi, cümle"
+a2-oak,A2,OAK,noun,O,STARTS,An old oak stands in the park.,palamut veren büyük orman ağacı
+a2-octopus,A2,OCTOPUS,noun,O,STARTS,The octopus has eight arms.,"sekiz kollu deniz canlısı, ahtapot"
+a2-once,A2,ONCE,adv,O,STARTS,I go swimming once a week.,"bir kere, bir defa"
+a2-parcel,A2,PARCEL,noun,P,STARTS,A parcel came for you today.,kargoyla ya da postayla gönderilen koli
+a2-popular,A2,POPULAR,adj,P,STARTS,This game is very popular with young people.,"çok sevilen, beğenilen"
+a2-pot,A2,POT,noun,P,STARTS,Put the pot on the cooker.,yemek pişirmek için kullanılan derin kap
+a2-prepare,A2,PREPARE,verb,P,STARTS,I prepare dinner at six.,bir şeyi önceden hazır hale getirmek
+a2-programme,A2,PROGRAM,noun,P,STARTS,My favorite TV program starts at eight.,televizyonda yayınlanan gösteri
+a2-pumpkin,A2,PUMPKIN,noun,P,STARTS,We made soup from a pumpkin.,"turuncu renkli büyük yuvarlak sebze, balkabağı"
+a2-aquarium,A2,AQUARIUM,noun,Q,CONTAINS,The fish swim in the aquarium.,balıkların yaşadığı cam fanus
+a2-request,A2,REQUEST,noun,Q,CONTAINS,I have a small request for you.,"nazikçe istenen şey, rica"
+a2-rent,A2,RENT,verb,R,STARTS,We rent a flat near the sea.,bir şeyi ücret karşılığında geçici olarak kullanmak
+a2-rich,A2,RICH,adj,R,STARTS,The rich man has three cars.,"çok parası olan, zengin"
+a2-rock,A2,ROCK,noun,R,STARTS,The cat sat on a big rock.,"büyük, sert taş kütlesi, kaya"
+a2-sailor,A2,SAILOR,noun,S,STARTS,The sailor tells an old story.,"gemide çalışan kişi, denizci"
+a2-shake,A2,SHAKE,verb,S,STARTS,Shake the bottle before you drink.,bir şeyi hızlıca ileri geri sallamak
+a2-sick,A2,SICK,adj,S,STARTS,I feel sick after the boat ride.,"midesi bulanan, kusacak gibi olan"
+a2-silver,A2,SILVER,noun,S,STARTS,This spoon is made of silver.,"beyazımsı parlak değerli maden, gümüş"
+a2-skateboard,A2,SKATEBOARD,noun,S,STARTS,He rides his skateboard to school.,tekerlekli kaykay
+a2-staff,A2,STAFF,noun,S,STARTS,The hotel staff are friendly.,bir işyerinde çalışan kişiler
+a2-sweatshirt,A2,SWEATSHIRT,noun,S,STARTS,He wears a gray sweatshirt.,pamuktan yapılmış kalın spor üst
+a2-taste,A2,TASTE,verb,T,STARTS,Taste the soup before you add salt.,yemeğin tadına bakmak
+a2-temperature,A2,TEMPERATURE,noun,T,STARTS,The temperature is very low today.,havanın veya cismin sıcaklık derecesi
+a2-title,A2,TITLE,noun,T,STARTS,What is the title of the book?,kitabın ya da filmin adı
+a2-treasure,A2,TREASURE,noun,T,STARTS,The pirates hid the treasure.,saklanmış değerli altın ve mücevherler
+a2-trouble,A2,TROUBLE,noun,T,STARTS,I had trouble with my bike.,"sıkıntı, güçlük"
+a2-stupid,A2,STUPID,adj,U,CONTAINS,That was a stupid answer.,"akılsızca olan, aptalca"
+a2-touch,A2,TOUCH,verb,U,CONTAINS,Do not touch the hot oven.,eliyle dokunmak
+a2-underground,A2,UNDERGROUND,noun,U,STARTS,I go to work by underground.,şehirde yer altından giden tren
+a2-uniform,A2,UNIFORM,noun,U,STARTS,The pilot wears a uniform.,aynı işi yapanların giydiği kıyafet
+a2-unlucky,A2,UNLUCKY,adj,U,STARTS,He was unlucky in the match.,şansı yaver gitmeyen
+a2-nervous,A2,NERVOUS,adj,V,CONTAINS,I am nervous before exams.,endişeyle gergin olan
+a2-several,A2,SEVERAL,adj,V,CONTAINS,I waited for several hours.,"ikiden fazla ama çok olmayan, birkaç"
+a2-volleyball,A2,VOLLEYBALL,noun,V,STARTS,The girls play volleyball.,file üzerinden top aşırılan takım oyunu
+a2-whisper,A2,WHISPER,verb,W,STARTS,Do not whisper in class.,"çok alçak sesle konuşmak, fısıldamak"
+a2-worried,A2,WORRIED,adj,W,STARTS,Her mother is worried about her.,bir şeyden endişelenen
+a2-wrist,A2,WRIST,noun,W,STARTS,She wears a watch on her wrist.,"elle kolu birleştiren eklem, bilek"
+a2-exactly,A2,EXACTLY,adv,X,CONTAINS,It is exactly ten o'clock.,"tam olarak, hiç eksiksiz"
+a2-explode,A2,EXPLODE,verb,X,CONTAINS,The balloon can explode.,büyük bir sesle patlamak
+a2-bicycle,A2,BICYCLE,noun,Y,CONTAINS,Selin goes to school by bicycle.,pedalla giden iki tekerlekli taşıt
+a2-worry,A2,WORRY,verb,Y,CONTAINS,Do not worry about the test.,bir şey yüzünden endişelenmek
+a2-yogurt,A2,YOGURT,noun,Y,STARTS,Mom adds honey to her yogurt.,sütten yapılan ekşi beyaz gıda
+a2-realize,A2,REALIZE,verb,Z,CONTAINS,I did not realize it was so late.,bir şeyin farkına varmak
+a2-zombie,A2,ZOMBIE,noun,Z,STARTS,The zombie in the film is ugly.,filmlerde ölüden dirilen korkunç yaratık
