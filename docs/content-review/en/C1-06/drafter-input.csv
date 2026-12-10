@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+c1-adhere,C1,ADHERE,verb,A,STARTS,All staff must adhere to the safety rules.,kurala ya da ilkeye sıkıca uymak
+c1-advocate,C1,ADVOCATE,verb,A,STARTS,Doctors advocate a healthy diet for everyone.,bir fikri açıkça savunmak ve desteklemek
+c1-affiliate,C1,AFFILIATE,noun,A,STARTS,The shop is an affiliate of a large chain.,büyük bir kuruluşa bağlı şirket ya da kuruluş
+c1-align,C1,ALIGN,verb,A,STARTS,Please align the text to the left.,bir şeyi başka bir şeyle aynı hizaya getirmek
+c1-artefact,C1,ARTIFACT,noun,A,STARTS,The museum shows an artifact from ancient Rome.,"geçmişten kalan, el yapımı tarihî buluntu"
+c1-automate,C1,AUTOMATE,verb,A,STARTS,The firm plans to automate the factory.,bir işi makineyle otomatik yapmak
+c1-await,C1,AWAIT,verb,A,STARTS,We await your reply with interest.,bir şeyin gerçekleşmesini beklemek
+c1-backdrop,C1,BACKDROP,noun,B,STARTS,The mountains made a perfect backdrop for the photo.,"bir olayın geçtiği fon, arka plan"
+c1-ballot,C1,BALLOT,noun,B,STARTS,The result of the ballot will be known tonight.,oy pusulası ya da gizli oylama
+c1-bogus,C1,BOGUS,adj,B,STARTS,He gave the police a bogus address.,"sahte, uydurma"
+c1-buffer,C1,BUFFER,noun,B,STARTS,The park acts as a buffer against city noise.,şiddeti azaltan koruyucu tampon
+c1-capitalism,C1,CAPITALISM,noun,C,STARTS,Many debates focus on the pros and cons of capitalism.,özel mülkiyete dayalı ekonomik düzen
+c1-cease,C1,CEASE,verb,C,STARTS,The factory will cease production next month.,sona ermek ya da bir şeyi durdurmak
+c1-circulate,C1,CIRCULATE,verb,C,STARTS,Warm air will circulate better with the fan on.,bir yerde dolaşmak veya dolaştırmak
+c1-compile,C1,COMPILE,verb,C,STARTS,She will compile a report from the survey data.,bilgileri toplayıp bir liste veya rapor yapmak
+c1-confine,C1,CONFINE,verb,C,STARTS,Please confine your answer to two pages.,bir yerde ya da sınırda tutmak
+c1-conscience,C1,CONSCIENCE,noun,C,STARTS,He had a guilty conscience after the lie.,"doğru ile yanlışı ayıran iç ses, vicdan"
+c1-consolidate,C1,CONSOLIDATE,verb,C,STARTS,The firm plans to consolidate its small offices.,pekiştirmek; birkaç şeyi tek yapıda birleştirmek
+c1-contempt,C1,CONTEMPT,noun,C,STARTS,He looked at the offer with contempt.,"birini değersiz görme, küçümseme duygusu"
+c1-deceive,C1,DECEIVE,verb,D,STARTS,He tried to deceive the customers with false prices.,"birini bilerek yanıltmak, kandırmak"
+c1-deficit,C1,DEFICIT,noun,D,STARTS,The country has a large budget deficit.,"gelirin giderden az olması, açık"
+c1-demolish,C1,DEMOLISH,verb,D,STARTS,They will demolish the old factory next spring.,binayı tamamen yıkmak
+c1-descent,C1,DESCENT,noun,D,STARTS,The plane began its descent into the city.,yüksekten aşağıya doğru hareket
+c1-designate,C1,DESIGNATE,verb,D,STARTS,The city will designate a new area for parking.,resmî olarak bir görev veya yer için belirlemek
+c1-deter,C1,DETER,verb,D,STARTS,High prices may deter new buyers.,birini vazgeçirerek bir şeyi yapmasını önlemek
+c1-detour,C1,DETOUR,noun,D,STARTS,We took a detour to avoid the traffic.,asıl yoldan ayrılıp yapılan dolambaçlı yol
+c1-dissolve,C1,DISSOLVE,verb,D,STARTS,Sugar will dissolve in warm water.,bir madde sıvıda erimek
+c1-embody,C1,EMBODY,verb,E,STARTS,The hero will embody the courage of the nation.,bir fikri veya özelliği somut olarak temsil etmek
+c1-enforce,C1,ENFORCE,verb,E,STARTS,Police must enforce the law fairly.,bir kuralı uygulamaya zorlamak
+c1-enrol,C1,ENROLL,verb,E,STARTS,You can enroll online before September.,bir kursa kayıt olmak veya kaydetmek
+c1-ensue,C1,ENSUE,verb,E,STARTS,A long argument will ensue if you mention it.,bir olayın ardından ortaya çıkmak
+c1-envisage,C1,ENVISAGE,verb,E,STARTS,I cannot envisage living in a big city.,gelecekte olabilecek bir şeyi zihinde canlandırmak
+c1-erode,C1,ERODE,verb,E,STARTS,Rain will erode the soil on the hill.,su veya rüzgârla yavaşça aşınmak
+c1-exert,C1,EXERT,verb,E,STARTS,The sun can exert a strong pull on the planets.,güç veya etki uygulamak
+c1-footage,C1,FOOTAGE,noun,F,STARTS,The news showed footage of the flood.,çekilmiş film görüntüsü
+c1-formulate,C1,FORMULATE,verb,F,STARTS,The team will formulate a new strategy.,bir fikri ya da planı dikkatle oluşturmak
+c1-fringe,C1,FRINGE,noun,F,STARTS,They live on the fringe of the city.,bir alanın kenar kısmı
+c1-fusion,C1,FUSION,noun,F,STARTS,The band plays a fusion of jazz and rock.,farklı şeylerin birleşimi
+c1-grassroots,C1,GRASSROOTS,noun,G,STARTS,Support for the plan came from the grassroots.,"halkın tabanı, sıradan insanlar"
+c1-guardian,C1,GUARDIAN,noun,G,STARTS,The guardian signed the school form.,reşit olmayan bir çocuğun yasal sorumlusu
+c1-harness,C1,HARNESS,verb,H,STARTS,Scientists want to harness the power of the waves.,bir kaynağı faydalı olacak şekilde kullanmak
+c1-hectic,C1,HECTIC,adj,H,STARTS,It was a hectic week at work.,çok yoğun ve telaşlı
+c1-homeland,C1,HOMELAND,noun,H,STARTS,She dreams of returning to her homeland.,insanın doğduğu yurt
+c1-humanitarian,C1,HUMANITARIAN,adj,H,STARTS,The charity gives humanitarian aid.,insanların acısını azaltmaya yönelik
+c1-implicit,C1,IMPLICIT,adj,I,STARTS,There was an implicit threat in his words.,açıkça söylenmeden anlaşılan
+c1-impulse,C1,IMPULSE,noun,I,STARTS,She bought the hat on impulse.,ani ve düşünmeden gelen istek
+c1-incompatible,C1,INCOMPATIBLE,adj,I,STARTS,The two programs are incompatible.,birbiriyle uyumsuz
+c1-induce,C1,INDUCE,verb,I,STARTS,Some drugs induce sleep.,bir sonuca neden olmak veya ikna etmek
+c1-intervene,C1,INTERVENE,verb,I,STARTS,Police had to intervene in the fight.,bir olaya karışarak yön vermek
+c1-irrelevant,C1,IRRELEVANT,adj,I,STARTS,Your question is irrelevant to this topic.,konuyla ilgisi olmayan
+c1-irreversible,C1,IRREVERSIBLE,adj,I,STARTS,The damage may be irreversible.,"geri alınamaz, eski haline dönmez"
+c1-jackpot,C1,JACKPOT,noun,J,STARTS,She won the jackpot in the lottery.,büyük ikramiye
+c1-blackout,C1,BLACKOUT,noun,K,CONTAINS,A storm caused a blackout in the city.,elektrik kesintisi
+c1-kernel,C1,KERNEL,noun,K,STARTS,Each almond kernel is protected by a hard shell.,"ceviz, badem gibi sert kabuklu meyvenin yenen içi"
+c1-lawsuit,C1,LAWSUIT,noun,L,STARTS,The firm faces a lawsuit.,mahkemede açılan hukuk davası
+c1-literacy,C1,LITERACY,noun,L,STARTS,The country has a high literacy rate.,okuma yazma bilme
+c1-livelihood,C1,LIVELIHOOD,noun,L,STARTS,Fishing is their main livelihood.,geçimini sağlayan iş veya gelir
+c1-mediate,C1,MEDIATE,verb,M,STARTS,A neutral judge will mediate between the two sides.,iki taraf arasında arabuluculuk yapmak
+c1-memoir,C1,MEMOIR,noun,M,STARTS,She wrote a memoir about her childhood.,kişinin kendi hayatını anlattığı kitap
+c1-misconception,C1,MISCONCEPTION,noun,M,STARTS,It is a common misconception that sugar makes children hyper.,yaygın yanlış kanı
+c1-motive,C1,MOTIVE,noun,M,STARTS,The police could not find a motive for the crime.,bir davranışın arkasındaki neden
+c1-nationwide,C1,NATIONWIDE,adj,N,STARTS,There was a nationwide strike.,ülkenin her yerinde
+c1-negligence,C1,NEGLIGENCE,noun,N,STARTS,The accident was caused by negligence.,dikkatsizlik yüzünden sorumluluğu ihmal etme
+c1-nominee,C1,NOMINEE,noun,N,STARTS,She is a nominee for best actress.,bir ödül veya göreve aday gösterilen kişi
+c1-optimum,C1,OPTIMUM,adj,O,STARTS,Plants grow best at optimum temperature.,"en uygun, ideal"
+c1-ordeal,C1,ORDEAL,noun,O,STARTS,Being trapped for three days was a terrible ordeal.,çok zor ve acı veren yaşantı
+c1-outburst,C1,OUTBURST,noun,O,STARTS,His outburst surprised the whole room.,ani öfke veya duygu patlaması
+c1-outskirts,C1,OUTSKIRTS,noun,O,STARTS,They live on the outskirts of the capital.,şehrin dış mahalleleri
+c1-partisan,C1,PARTISAN,adj,P,STARTS,The newspaper has become more partisan.,tek bir tarafı körü körüne tutan
+c1-plausible,C1,PLAUSIBLE,adj,P,STARTS,His excuse sounded plausible.,"akla yatkın, inandırıcı"
+c1-preliminary,C1,PRELIMINARY,adj,P,STARTS,Preliminary results look good.,asıl işten önce yapılan hazırlık niteliğinde
+c1-prevalent,C1,PREVALENT,adj,P,STARTS,The disease is prevalent in hot countries.,çok yaygın
+c1-profound,C1,PROFOUND,adj,P,STARTS,The book had a profound effect on me.,çok derin ve etkili
+c1-punitive,C1,PUNITIVE,adj,P,STARTS,The company faced punitive fines.,cezalandırma amaçlı
+c1-colloquial,C1,COLLOQUIAL,adj,Q,CONTAINS,"""Gonna"" is a colloquial form of ""going to"".",günlük konuşma diline özgü
+c1-equilibrium,C1,EQUILIBRIUM,noun,Q,CONTAINS,The market reached a new equilibrium.,karşıt güçlerin dengede olması
+c1-inadequate,C1,INADEQUATE,adj,Q,CONTAINS,Their training was inadequate.,gereken düzeyin altında kalan
+c1-refuge,C1,REFUGE,noun,R,STARTS,They took refuge in a cave.,tehlikeden korunacak sığınak
+c1-relentless,C1,RELENTLESS,adj,R,STARTS,The relentless rain lasted three days.,"durmayan, amansız"
+c1-rigorous,C1,RIGOROUS,adj,R,STARTS,The test was rigorous.,çok titiz ve kapsamlı
+c1-ruthless,C1,RUTHLESS,adj,R,STARTS,He was a ruthless businessman.,acımasız ve hiç merhamet göstermeyen
+c1-setback,C1,SETBACK,noun,S,STARTS,The injury was a major setback for the team.,ilerlemeyi geciktiren engel
+c1-spark,C1,SPARK,verb,S,STARTS,The decision may spark protests.,"bir olayı başlatmak, tetiklemek"
+c1-succession,C1,SUCCESSION,noun,S,STARTS,There was a succession of cold winters.,birbirini izleyen olaylar; halef olma
+c1-supplement,C1,SUPPLEMENT,noun,S,STARTS,She takes a vitamin supplement every day.,eksik olanı tamamlayan ek
+c1-suppress,C1,SUPPRESS,verb,S,STARTS,The police used force to suppress the protest.,bastırmak veya yayılmasını önlemek
+c1-synthesis,C1,SYNTHESIS,noun,S,STARTS,The song is a synthesis of jazz and rock.,farklı unsurların birleşimi
+c1-tangible,C1,TANGIBLE,adj,T,STARTS,We need tangible proof of the progress.,"elle tutulur, somut"
+c1-trivial,C1,TRIVIAL,adj,T,STARTS,They argued about a trivial matter.,önemsiz ve basit
+c1-unconditional,C1,UNCONDITIONAL,adj,U,STARTS,The team gave unconditional support.,hiçbir şart koşulmayan
+c1-underscore,C1,UNDERSCORE,verb,U,STARTS,The report will underscore the need for change.,önemini özellikle vurgulamak
+c1-veto,C1,VETO,noun,V,STARTS,The president used his veto against the bill.,bir kararı engelleme hakkı
+c1-violate,C1,VIOLATE,verb,V,STARTS,The firm will violate no safety laws.,kural veya yasayı çiğnemek
+c1-volatile,C1,VOLATILE,adj,V,STARTS,Oil prices are highly volatile this year.,ani ve öngörülemez biçimde değişen
+c1-whimsical,C1,WHIMSICAL,adj,W,STARTS,She has a whimsical sense of humor.,"tuhaf, oyunbaz ve ciddiyetten uzak"
+c1-witty,C1,WITTY,adj,W,STARTS,He is a witty speaker.,zekice ve eğlenceli konuşan
+c1-hexagon,C1,HEXAGON,noun,X,CONTAINS,A hexagon has six sides.,altı kenarlı şekil
+c1-paradox,C1,PARADOX,noun,X,CONTAINS,It is a paradox that he is poor but generous.,çelişkili görünen ama doğru olan ifade
+c1-synergy,C1,SYNERGY,noun,Y,CONTAINS,The merger created real synergy.,birlikte çalışmanın daha büyük etkisi
+c1-horizon,C1,HORIZON,noun,Z,CONTAINS,The sun sank below the horizon.,yer ile gökyüzünün birleştiği çizgi
