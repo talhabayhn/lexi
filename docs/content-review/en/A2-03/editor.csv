@@ -1,0 +1,101 @@
+id,verdict,suggested_clue,reason,note
+a2-adult,approve,,,
+a2-against,fix,"in a game, playing to win over the other team",UNNATURAL,'on the other team from' is not natural English
+a2-amount,fix,"how much there is of something, like money or salt",SENSE,AMOUNT is for uncountables (salt); 'a number' points to NUMBER
+a2-author,approve,,,
+a2-awful,approve,,,
+a2-beef,approve,,,
+a2-bite,approve,,,
+a2-bored,approve,,,
+a2-boss,approve,,,
+a2-business,approve,,,
+a2-calendar,approve,,,
+a2-chain,fix,"a lot of small iron rings, each one through the next",UNNATURAL,'a long piece of iron rings' is odd; chains are not only iron
+a2-church,approve,,,
+a2-coin,approve,,,
+a2-collection,approve,,,
+a2-cucumber,approve,,,
+a2-practise,approve,,,
+a2-deep,approve,,,
+a2-departure,fix,leaving a place when you start to travel,UNNATURAL,'the leaving of a place' is stiff
+a2-diamond,fix,"a very hard and expensive stone, often in rings",SENSE,"diamonds are clear, not white"
+a2-drawer,approve,,,
+a2-enter,approve,,,
+a2-eraser,approve,,,
+a2-escalator,approve,,,
+a2-pie,approve,,,
+a2-ferry,approve,,,
+a2-fever,fix,a very hot body that you get when you are ill,UNNATURAL,'a hot head and body that you get' is awkward
+a2-fireworks,approve,,,
+a2-fit,fix,healthy because you exercise a lot,UNNATURAL,'do a lot of sport' is UK usage
+a2-ghost,fix,"in stories, a person you can see through who walks at night",UNNATURAL,'a person who has no body' is self-contradictory
+a2-glad,approve,,,
+a2-guess,approve,,,
+a2-hall,approve,,,
+a2-heart,fix,the part inside you that works faster when you run,UNNATURAL,"you feel, not hear, it go faster"
+a2-machine,approve,,,
+a2-wheel,approve,,,
+a2-driving,fix,making a car go where you want on the road,UNNATURAL,'the use of a car' is stiff and fits travel by car too
+a2-indoor,approve,,,
+a2-injury,fix,a cut or a broken arm that you get in a fall or a game,UNNATURAL,'play sport' is UK usage; 'a bad knee' is vague
+a2-instrument,approve,,,
+a2-jaguar,fix,a big yellow and black cat that lives in the jungle,CULTURE,no place names in clues
+a2-jug,fix,a big cup-like thing that you use to put water into glasses,UNNATURAL,'a big open bottle' is not what a jug is
+a2-just,approve,,,
+a2-kebab,approve,,,
+a2-koala,fix,a gray animal like a small bear that lives in trees,CULTURE,no place names in clues
+a2-skin,approve,,,
+a2-excellent,fix,"very, very good; of the best kind",UNNATURAL,'like a student's top work' is clunky
+a2-lighthouse,approve,,,
+a2-living-room,approve,,,
+a2-special,approve,,,
+a2-marry,approve,,,
+a2-mask,approve,,,
+a2-mosquito,approve,,,
+a2-promise,approve,,,
+a2-nature,approve,,,
+a2-naughty,approve,,,
+a2-nearly,approve,,,
+a2-noisy,approve,,,
+a2-cookie,approve,,,
+a2-owner,approve,,,
+a2-wool,approve,,,
+a2-especially,approve,,,
+a2-pancake,approve,,,
+a2-pass,approve,,,
+a2-past,approve,,,
+a2-peach,approve,,,
+a2-postman,approve,,,
+a2-squid,approve,,,
+a2-reason,approve,,,
+a2-reply,approve,,,
+a2-surprise,approve,,,
+a2-sail,approve,,,
+a2-scientist,approve,,,
+a2-score,approve,,,
+a2-sheet,approve,,,
+a2-shopkeeper,approve,,,
+a2-step,approve,,,
+a2-thunder,approve,,,
+a2-trainer,fix,the British word for a shoe that you play sports in,UNNATURAL,"'do sport' is UK; PRODUCT: in US English TRAINER means a coach, card sense is UK-only"
+a2-triangle,fix,"something with three corners, like a piece of pizza",UNNATURAL,"a triangle is a shape, not a picture"
+a2-trick,fix,a fun thing you do with cards that people do not understand,UNNATURAL,'and people do not know how' is loose
+a2-true,approve,,,
+a2-huge,approve,,,
+a2-pupil,approve,,,
+a2-underwear,approve,,,
+a2-unpack,approve,,,
+a2-usual,approve,,,
+a2-believe,approve,,,
+a2-van,approve,,,
+a2-vanilla,fix,something from a plant that you put in cakes and ice cream,SENSE,example is the flavor; 'put a plant in white ice cream' is odd
+a2-switch,approve,,,
+a2-weight,approve,,,
+a2-expect,fix,to think that you will get or see something,UNNATURAL,'going to come' is odd for news/events
+a2-explain,approve,,,
+a2-daily,approve,,,
+a2-plenty,approve,,,
+a2-style,approve,,,
+a2-yard,approve,,,
+a2-lazy,approve,,,
+a2-puzzle,approve,,,
