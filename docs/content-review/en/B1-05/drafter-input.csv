@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b1-academic,B1,ACADEMIC,adj,A,STARTS,His academic results are excellent.,okul ve üniversite eğitimiyle ilgili
+b1-announce,B1,ANNOUNCE,verb,A,STARTS,The school will announce the results today.,önemli bir haberi herkese duyurmak
+b1-application,B1,APPLICATION,noun,A,STARTS,I sent my application yesterday.,iş veya okul için yapılan resmî başvuru
+b1-arrangement,B1,ARRANGEMENT,noun,A,STARTS,We made an arrangement to meet at six.,önceden yapılan plan ve hazırlık
+b1-attract,B1,ATTRACT,verb,A,STARTS,The festival will attract many tourists.,ilgi çekmek veya kendine çekmek
+b1-basement,B1,BASEMENT,noun,B,STARTS,We keep old boxes in the basement.,bir evin zemin katının altındaki bölüm
+b1-battle,B1,BATTLE,noun,B,STARTS,The battle lasted three days.,"muharebe, iki ordunun çarpışması"
+b1-behave,B1,BEHAVE,verb,B,STARTS,The children know how to behave at a party.,belirli bir biçimde davranmak
+b1-brand,B1,BRAND,noun,B,STARTS,What brand of shoes do you wear?,bir ürünün ticari markası
+b1-cable,B1,CABLE,noun,C,STARTS,The cable is too short to reach the wall.,elektrik veya internet taşıyan kalın tel
+b1-career,B1,CAREER,noun,C,STARTS,He started his career as a teacher.,meslekte yıllar içinde ilerleyiş
+b1-chemical,B1,CHEMICAL,noun,C,STARTS,This chemical is dangerous for children.,kimyasal madde
+b1-clothing,B1,CLOTHING,noun,C,STARTS,The shop sells children's clothing.,giyim (toplu ad; çocuk giyimi gibi)
+b1-current,B1,CURRENT,adj,C,STARTS,What is your current address?,"şu anda geçerli olan, güncel"
+b1-deadline,B1,DEADLINE,noun,D,STARTS,The deadline is next Friday.,bir işin teslimi için son gün
+b1-defend,B1,DEFEND,verb,D,STARTS,The players must defend their goal.,saldırıya karşı korumak veya savunmak
+b1-despite,B1,DESPITE,phrase,D,STARTS,"Despite the rain, we played football.",-e rağmen
+b1-detail,B1,DETAIL,noun,D,STARTS,Please tell me every detail.,bir şeyin küçük ayrıntısı
+b1-drama,B1,DRAMA,noun,D,STARTS,My sister loves a good drama.,ciddi konuları işleyen oyun veya dizi
+b1-editor,B1,EDITOR,noun,E,STARTS,The editor changed the title of the article.,gazete veya kitabı hazırlayan yayın görevlisi
+b1-elderly,B1,ELDERLY,adj,E,STARTS,The bus stops for elderly people.,"yaşlı, ileri yaşta"
+b1-electrician,B1,ELECTRICIAN,noun,E,STARTS,The electrician fixed the lights.,elektrik tesisatını kuran veya onaran usta
+b1-employer,B1,EMPLOYER,noun,E,STARTS,My employer gives us ten days of holiday.,insanları çalıştıran kişi veya şirket
+b1-false,B1,FALSE,adj,F,STARTS,The answer is false.,"doğru olmayan, yanlış"
+b1-figure,B1,FIGURE,noun,F,STARTS,Write the figure in the box.,rakam; bir kişinin dış hatları
+b1-forgive,B1,FORGIVE,verb,F,STARTS,Please forgive me for being late.,bir hatayı bağışlamak
+b1-giggle,B1,GIGGLE,verb,G,STARTS,The children began to giggle during the film.,hafif sesle ve kıkır kıkır gülmek
+b1-glance,B1,GLANCE,verb,G,STARTS,He will glance at the clock.,bir şeye kısaca göz atmak
+b1-gown,B1,GOWN,noun,G,STARTS,She wore a long blue gown to the party.,"uzun, şık ve süslü kadın elbisesi"
+b1-guilt,B1,GUILT,noun,G,STARTS,He felt guilt after the lie.,yanlış yapınca duyulan kötü his
+b1-harm,B1,HARM,verb,H,STARTS,Smoking can harm your health.,sağlığa ya da doğaya uzun vadede zarar vermek
+b1-heartbeat,B1,HEARTBEAT,noun,H,STARTS,You can hear your heartbeat after running.,kalbin düzenli atışı
+b1-heating,B1,HEATING,noun,H,STARTS,The heating is not working.,binayı ısıtan sistem
+b1-household,B1,HOUSEHOLD,noun,H,STARTS,There are five people in my household.,bir evde birlikte yaşayan insanlar
+b1-insist,B1,INSIST,verb,I,STARTS,I insist on paying for dinner.,bir şeyde ısrar etmek
+b1-inspire,B1,INSPIRE,verb,I,STARTS,Her story can inspire young people.,birine yeni fikir ve heves vermek
+b1-instruction,B1,INSTRUCTION,noun,I,STARTS,Read the instruction before you start.,nasıl yapılacağını anlatan talimat
+b1-insurance,B1,INSURANCE,noun,I,STARTS,Do you have car insurance?,olası zarara karşı yapılan sigorta
+b1-junk,B1,JUNK,noun,J,STARTS,The garage is full of junk.,"işe yaramaz eski eşyalar, hurda"
+b1-justice,B1,JUSTICE,noun,J,STARTS,Everyone wants justice for the victims.,herkese hak ettiğini veren adil sistem
+b1-reject,B1,REJECT,verb,J,CONTAINS,They reject every offer we make.,bir teklifi kabul etmeyip geri çevirmek
+b1-cracker,B1,CRACKER,noun,K,CONTAINS,She ate cheese on a cracker.,"peynirle yenen ince, kuru, tuzlu bisküvi"
+b1-package,B1,PACKAGE,noun,K,CONTAINS,A package arrived for you this morning.,postayla gönderilen kutu veya paket
+b1-track,B1,TRACK,noun,K,CONTAINS,The runners are on the track.,"yarış veya tren için yapılmış yol, pist"
+a2-lawyer,B1,LAWYER,noun,L,STARTS,The lawyer read the letter very carefully.,mahkemede insanları savunan hukukçu
+b1-lamb,B1,LAMB,noun,L,STARTS,We had roast lamb for dinner.,yavru koyun; eti de böyle anılır
+b1-leaflet,B1,LEAFLET,noun,L,STARTS,They gave me a leaflet about the museum.,tanıtım amacıyla dağıtılan tek sayfalık kâğıt
+b1-likely,B1,LIKELY,adj,L,STARTS,It is likely to rain tonight.,gerçekleşme ihtimali yüksek
+b1-mainly,B1,MAINLY,adv,M,STARTS,The class is mainly girls.,"çoğunlukla, esas olarak"
+b1-management,B1,MANAGEMENT,noun,M,STARTS,Good management saves money.,bir işi veya şirketi yönetme
+b1-method,B1,METHOD,noun,M,STARTS,This is an easy method to learn words.,bir işi yapma yöntemi
+b1-motivate,B1,MOTIVATE,verb,M,STARTS,A good teacher can motivate students.,"birini bir şeyi yapmaya isteklendirmek, güdülemek"
+b1-necessary,B1,NECESSARY,adj,N,STARTS,Is it necessary to book a table?,mutlaka gerekli
+b1-nerve,B1,NERVE,noun,N,STARTS,The doctor checked the nerve in his leg.,vücutta duyu taşıyan sinir
+b1-noun,B1,NOUN,noun,N,STARTS,"'Book' is a noun, not a verb.",varlıkları adlandıran sözcük türü
+b1-sensitive,B1,SENSITIVE,adj,N,CONTAINS,She is very sensitive to criticism.,çabuk duygulanan veya kolay etkilenen
+b1-obey,B1,OBEY,verb,O,STARTS,Dogs must obey their owners.,kurala veya emre uymak
+b1-occupation,B1,OCCUPATION,noun,O,STARTS,Please write your name and occupation.,"insanın yaptığı iş, meslek"
+b1-occur,B1,OCCUR,verb,O,STARTS,Accidents often occur at night.,meydana gelmek (resmî dil)
+b1-outgoing,B1,OUTGOING,adj,O,STARTS,She is an outgoing girl.,"girişken, herkesle kolay arkadaş olan"
+b1-patient,B1,PATIENT,adj,P,STARTS,"Be patient, the bus will come soon.",beklerken sakin kalabilen
+b1-performance,B1,PERFORMANCE,noun,P,STARTS,The performance starts at eight.,sahnede sunulan gösteri
+b1-privacy,B1,PRIVACY,noun,P,STARTS,Everyone needs some privacy.,başkalarından gizli kalma hakkı
+b1-professional,B1,PROFESSIONAL,adj,P,STARTS,He is a professional footballer.,işini para karşılığı ve uzmanca yapan
+b1-provide,B1,PROVIDE,verb,P,STARTS,The hotel will provide breakfast.,ihtiyacı olan şeyi sağlamak
+b1-squirrel,B1,SQUIRREL,noun,Q,CONTAINS,A squirrel ran up the tree.,"ağaçlarda yaşayan, kuyruğu gür küçük hayvan"
+b1-turquoise,B1,TURQUOISE,adj,Q,CONTAINS,The water near the island was a bright turquoise.,deniz mavisi ile yeşil arası renk
+b1-rather,B1,RATHER,adv,R,STARTS,The exam was rather difficult.,"biraz, oldukça; tercihen"
+b1-reality,B1,REALITY,noun,R,STARTS,He cannot accept reality.,"gerçekte olan şeyler, gerçeklik"
+b1-region,B1,REGION,noun,R,STARTS,This region is famous for its tea.,bir ülkenin belirli bir bölgesi
+b1-reporter,B1,REPORTER,noun,R,STARTS,The reporter asked a difficult question.,haber toplayıp yazan gazeteci
+b1-rural,B1,RURAL,adj,R,STARTS,She grew up in a rural area.,köy ve kırsal bölgeyle ilgili
+b1-schedule,B1,SCHEDULE,noun,S,STARTS,I have a busy schedule this week.,"zaman çizelgesi, program"
+b1-series,B1,SERIES,noun,S,STARTS,My favorite series starts again tonight.,birbirini izleyen bölümlerden oluşan dizi
+b1-smooth,B1,SMOOTH,adj,S,STARTS,The road is smooth.,"pürüzsüz, düz"
+b1-species,B1,SPECIES,noun,S,STARTS,This species of fish lives in warm water.,biyolojide birbirine benzeyen canlı türü
+b1-suspect,B1,SUSPECT,noun,S,STARTS,The police arrested a suspect.,suç işlediğinden şüphelenilen kişi
+b1-sweat,B1,SWEAT,noun,S,STARTS,Sweat ran down his face.,sıcakta veya efordan vücuttan çıkan ter
+b1-tattoo,B1,TATTOO,noun,T,STARTS,He has a tattoo on his arm.,deriye çizilen kalıcı resim
+b1-temporary,B1,TEMPORARY,adj,T,STARTS,It is only a temporary job.,"kısa süreliğine olan, geçici"
+b1-tradition,B1,TRADITION,noun,T,STARTS,It is a tradition to eat pasta on that day.,nesilden nesile geçen âdet
+b1-treatment,B1,TREATMENT,noun,T,STARTS,He is having treatment for his back.,hastalık için uygulanan tedavi
+b1-crumb,B1,CRUMB,noun,U,CONTAINS,There is a crumb on your chin.,ekmekten kopup dökülen minik tanecik
+b1-uneven,B1,UNEVEN,adj,U,STARTS,The road was uneven and full of holes.,"düz olmayan, engebeli"
+b1-unusual,B1,UNUSUAL,adj,U,STARTS,That is an unusual name.,"alışılmamış, sıra dışı"
+b1-upset,B1,UPSET,adj,U,STARTS,She was upset about the news.,"kötü bir olay yüzünden morali bozulmuş, kırılmış"
+b1-elevator,B1,ELEVATOR,noun,V,CONTAINS,Take the elevator to the sixth floor.,binada katlar arasında inip çıkaran kabin
+b1-venue,B1,VENUE,noun,V,STARTS,The venue is near the station.,konferansın ya da konserin yapıldığı mekan
+b1-volunteer,B1,VOLUNTEER,noun,V,STARTS,She works as a volunteer at the hospital.,karşılıksız çalışan gönüllü kişi
+b1-warehouse,B1,WAREHOUSE,noun,W,STARTS,The boxes are in the warehouse.,ürünlerin depolandığı büyük bina
+b1-waterproof,B1,WATERPROOF,adj,W,STARTS,"My jacket is waterproof, so I stay dry.",su geçirmeyen
+b1-wig,B1,WIG,noun,W,STARTS,The actor wore a long wig.,başa takılan sahte saç
+b1-worrying,B1,WORRYING,adj,W,STARTS,The news is worrying.,insanı endişelendiren
+b1-examine,B1,EXAMINE,verb,X,CONTAINS,The doctor will examine your neck.,bir şeye dikkatle ve ayrıntılı bakmak
+b1-mixture,B1,MIXTURE,noun,X,CONTAINS,Stir the mixture slowly.,iki ya da daha çok şeyin karışımı
+b1-everyday,B1,EVERYDAY,adj,Y,CONTAINS,Cooking is an everyday job.,"her gün olan, günlük"
+b1-loyalty,B1,LOYALTY,noun,Y,CONTAINS,Dogs are famous for their loyalty.,birine sadakatle bağlı olma
+b1-mayor,B1,MAYOR,noun,Y,CONTAINS,The mayor opened the new park.,bir şehrin belediye başkanı
+b1-dazzle,B1,DAZZLE,verb,Z,CONTAINS,The sun can dazzle your eyes.,parlak ışıkla gözü kamaştırmak
+b1-hazard,B1,HAZARD,noun,Z,CONTAINS,Wet floors are a hazard.,tehlike yaratan şey

@@ -1,0 +1,7 @@
+id,flag,note
+b1-mainly,HARD,"MOSTLY (M, 6) fits the example and any clue equally; no defining word separates them"
+b1-harm,HARD,"HURT (H, 4) is a near rival; 'be bad for' and 'nature' favor HARM over HURT"
+b1-series,SENSE,"SITCOM (S, 6) is a rare rival; 'one story told in many parts over weeks' favors SERIES"
+b1-chemical,SENSE,"COMPOUND (C, 8) is a rare near rival above level; 'often dangerous' favors CHEMICAL"
+b1-employer,SPELLING,"example_en uses UK 'holiday'; US example would say 'vacation'"
+b1-professional,SPELLING,"example_en uses UK 'footballer'; US example would say 'soccer player'"
