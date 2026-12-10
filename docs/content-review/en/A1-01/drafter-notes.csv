@@ -1,0 +1,7 @@
+id,flag,note
+a1-rubber,SENSE,"PRODUCT DECISION: id says rubber but answer is RING (example and clue_tr are about a finger ring); clue follows the answer RING; the id should be renamed a1-ring"
+a1-favourite,SPELLING,"id uses UK spelling (favourite); answer and example use US FAVORITE; clue is neutral"
+a1-theatre,SPELLING,"id uses UK spelling (theatre); answer and example use US THEATER; clue is neutral"
+a1-pound,CULTURE,"POUND is UK money; example 'The tickets cost a pound' is UK usage; clue names England and compares with the dollar so it reads well for US players; 'like the dollar' rules out PENCE"
+a1-christmas,CULTURE,"religious holiday; clue stays neutral (date, winter, gifts, tree) with no mention of religion"
+a1-great,HARD,"GRAND (G, 5) can also mean very good in informal use; no A1 wording rules it out fully; GREAT is the A1 word a beginner expects"
