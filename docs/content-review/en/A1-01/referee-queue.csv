@@ -1,0 +1,15 @@
+id,reasons
+a1-english,editor:fix
+a1-farmer,editor:fix
+a1-history,editor:fix
+a1-lady,editor:fix
+a1-million,editor:fix
+a1-need,editor:fix
+a1-open,editor:fix
+a1-postcard,editor:fix
+a1-pound,editor:reject
+a1-rubber,editor:reject
+a1-science,editor:fix
+a1-soda,editor:fix
+a1-story,editor:fix
+a1-water,editor:fix
