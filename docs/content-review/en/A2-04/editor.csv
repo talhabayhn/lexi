@@ -1,0 +1,101 @@
+id,verdict,suggested_clue,reason,note
+a2-across,approve,,,
+a2-alien,approve,,,
+a2-alone,approve,,,example 'small flat' is UK (US: apartment)
+a2-argue,approve,,,
+a2-artist,approve,,,
+a2-bat,approve,,,
+a2-beetle,approve,,,
+a2-below,approve,,,
+a2-bill,fix,a paper that tells you how much money you must pay,CULTURE,"US says 'check' at a restaurant; a general clue fits US usage. Example 'asked the waiter for the bill' is UK usage, owner may want 'for the check'-free example"
+a2-brake,approve,,,
+a2-candle,approve,,,
+a2-cereal,approve,,,
+a2-chat,approve,,,
+a2-chimney,approve,,,
+a2-competition,approve,,,
+a2-concert,approve,,,
+a2-crowded,approve,,,
+a2-degree,fix,one of the numbers you use to say how hot or cold it is,SENSE,"a degree is a unit of the scale, not the number itself; old clue reads as TEMPERATURE"
+a2-dust,approve,,,
+a2-ladder,fix,a thing like stairs that you can carry and climb,UNNATURAL,'a tall thing you can move' is vague; steps is the key feature
+a2-wide,approve,,,
+a2-energy,approve,,,
+a2-enough,approve,,,
+a2-entrance,approve,,,
+a2-fashion,approve,,,
+a2-fill,approve,,,
+a2-form,approve,,,
+a2-wolf,approve,,,
+a2-foreign,approve,,,
+a2-guest,approve,,,
+a2-guide,approve,,,
+a2-strong,fix,with a body that can carry very heavy things,UNNATURAL,'having the body to carry' is not natural English
+a2-fishing,fix,"trying to catch animals that live in rivers, for fun",UNNATURAL,"awkward comma tail; 'live in rivers' also rules out HUNTING (H, 7). Example 'at weekends' is UK (US: on weekends)"
+a2-hairdresser,approve,,,
+a2-health,fix,how well or ill your body is,UNNATURAL,"'sick' / 'mind' not allowed at A2; 'ill' kept, body only"
+a2-hurry,approve,,,
+a2-bride,approve,,,
+a2-important,fix,that you must think about first and not forget,SENSE,"'that you need very much' defines NEEDED/NECESSARY, not IMPORTANT"
+a2-information,fix,things you need to know about something,SENSE,'news' is a different word and fits NEWS better
+a2-pin,fix,"a short, thin piece of iron that you put through cloth",UNNATURAL,"pins are not 'put in cloth', they go through it. Example uses UK 'Mum' (US: Mom)"
+a2-jar,approve,,,
+a2-jolly,approve,,,
+a2-karate,approve,,,
+a2-kiwi,approve,,,
+a2-ski,approve,,,
+a2-lift,approve,,,product decision: UK-only word in a US-English set; clue flags it as British
+a2-line,approve,,,
+a2-lose,approve,,,
+a2-magician,approve,,,
+a2-medium,fix,"between small and big, as a size of clothes or food",AMBIG,"'between small and big in size' also points to MIDDLE (M, 6); naming the size use rules it out"
+a2-mind,fix,to feel that something is a problem for you,SENSE,"'Do you mind' is about being bothered, not 'angry'"
+a2-monster,fix,"a big, ugly, bad animal in stories for children",UNNATURAL,'makes children cry' is odd and not the core meaning
+a2-navy,approve,,,
+a2-neighbourhood,approve,,,
+a2-stone,approve,,,
+a2-olive,approve,,,
+a2-outfit,approve,,,
+a2-popcorn,approve,,,
+a2-packet,approve,,,example 'biscuits' is UK (US: cookies/crackers)
+a2-painter,approve,,,
+a2-pair,approve,,,
+a2-perfume,fix,a nice water from a small bottle that you put on your skin,UNNATURAL,'sweet water ... on your neck' is odd; 'smell' not in A1 vocab
+a2-poem,fix,"a piece of writing like the words you sing, often about love",UNNATURAL,"'short, pretty piece of writing' does not separate POEM from a story; 'song'/'lines' not in A1 vocab"
+a2-probably,approve,,,
+a2-equal,approve,,,
+a2-repair,approve,,,
+a2-report,approve,,,
+a2-rose,approve,,,
+a2-straight,approve,,,
+a2-secret,approve,,,
+a2-service,approve,,,
+a2-side,approve,,,
+a2-somewhere,approve,,,
+a2-spaceship,approve,,,
+a2-stadium,approve,,,
+a2-submarine,approve,,,
+a2-tiny,approve,,,
+a2-tip,approve,,,
+a2-torch,approve,,,product decision: UK-only word (US: flashlight); clue flags it as British
+a2-total,fix,the number you get when you add all the numbers together,UNNATURAL,'all of them' has no referent
+a2-tune,approve,,,
+a2-puddle,approve,,,
+a2-purse,approve,,,US purse is a handbag; clue still fits
+a2-round,approve,,,
+a2-rug,approve,,,
+a2-divide,approve,,,
+a2-vet,approve,,,
+a2-vowel,approve,,,
+a2-wave,approve,,,
+a2-warn,approve,,,
+a2-wish,approve,,,
+a2-worker,approve,,,
+a2-excited,approve,,,
+a2-mix,approve,,,
+a2-eyebrow,fix,"one of two parts of the face with hair, high over the nose",SENSE,'small places ... over the nose' was misleading; 'eye' would leak (compound)
+a2-spicy,approve,,,
+a2-yoga,approve,,,
+a2-breeze,approve,,,
+a2-sneeze,approve,,,
+a2-zigzag,fix,"a drawing that goes left, then right, again and again",SENSE,"a zigzag is a line or shape, not a road"
