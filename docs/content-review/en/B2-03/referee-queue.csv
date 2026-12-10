@@ -1,0 +1,10 @@
+id,reasons
+b2-circumstance,editor:reject
+b2-distinguish,solver:also_fits
+b2-embarrass,editor:fix
+b2-landmark,editor:fix
+b2-mysterious,editor:fix
+b2-outdated,solver:wrong|solver:also_fits
+b2-sensation,editor:fix
+b2-unstable,editor:fix
+b2-villain,editor:fix
