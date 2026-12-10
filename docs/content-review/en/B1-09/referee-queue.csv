@@ -1,0 +1,10 @@
+id,reasons
+b1-confused,editor:fix
+b1-demand,editor:fix
+b1-exhibition,editor:fix
+b1-locker,editor:fix
+b1-material,editor:fix
+b1-regular,editor:fix
+b1-slightly,solver:also_fits
+b1-waltz,editor:fix
+b1-windshield,solver:wrong
