@@ -76,6 +76,17 @@ internal object GameLayoutFixtures {
         "the will to give a lot of time and effort to a job or person",
         "to make a long, low sound to show you are unhappy or in pain",
         "to make a plant shorter to help it grow; also, to spend less",
+        // A1 (58-60 characters)
+        "a small thing with hair at one end, for painting or cleaning",
+        "a sweet yellow fruit from hot places, with a big hard center",
+        "the flat thing at the front of a classroom that you write on",
+        "the thing you use each morning and night to clean your mouth",
+        "a British word for a sweet fruit food that moves on a plate",
+        "things you hear from people or on TV about what is going on",
+        "a big car with no windows at the back, for carrying things",
+        "a big dark thing on a classroom wall the teacher writes on",
+        "a piece of paper with a picture that you write on and send",
+        "a thing you wear on your hand, with a part for each finger",
     )
 
     fun withClue(clue: String, example: String? = null): GameUiState =
