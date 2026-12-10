@@ -1,0 +1,60 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a1-again,A1,AGAIN,adv,A,STARTS,Selin missed the ferry again.,bir kez daha
+a1-ask,A1,ASK,verb,A,STARTS,Let us ask the guide.,merak ettiğini birine yöneltmek
+a1-beautiful,A1,BEAUTIFUL,adj,B,STARTS,The sunset at the bay was beautiful.,"çok güzel, göz alıcı"
+a1-because,A1,BECAUSE,phrase,B,STARTS,Selin smiled because she got a present.,bir şeyin nedenini bildiren bağlaç
+a1-born,A1,BORN,adj,B,STARTS,Ali was born in Izmir.,"dünyaya gelmiş, doğmuş"
+a1-busy,A1,BUSY,adj,B,STARTS,Ayşe is busy with her lessons.,"yapacak çok işi olan, meşgul"
+a1-close,A1,CLOSE,verb,C,STARTS,"Close the gate, Ali.",açık olanı kapatmak
+a1-coat,A1,COAT,noun,C,STARTS,My coat is in the hall.,kalın dış giysi
+a1-cool,A1,COOL,adj,C,STARTS,It is cool in the shade.,"hafif soğuk, serin"
+a1-cry,A1,CRY,verb,C,STARTS,Selin began to cry.,gözyaşı dökmek
+a1-dentist,A1,DENTIST,noun,D,STARTS,The dentist looks at my teeth.,dişleri tedavi eden kişi
+a1-dog,A1,DOG,noun,D,STARTS,My dog likes bones.,"havlayan, sadık evcil hayvan"
+a1-england,A1,ENGLAND,noun,E,STARTS,Ali studied in England.,başkenti Londra olan ülke
+a1-europe,A1,EUROPE,noun,E,STARTS,Europe has lots of countries.,İtalya ve Fransa'nın bulunduğu kıta
+a1-fall,A1,FALL,verb,F,STARTS,"Be careful, or you will fall.",yukarıdan aşağıya düşmek
+a1-fifty,A1,FIFTY,adj,F,STARTS,It costs fifty lira.,elli sayısı
+a1-forty,A1,FORTY,adj,F,STARTS,The hall has forty seats.,kırk sayısı
+a1-grandfather,A1,GRANDFATHER,noun,G,STARTS,My grandfather is a retired sailor.,"büyükbaba, dede"
+a1-grandma,A1,GRANDMA,noun,G,STARTS,My grandma tells long stories.,annenin veya babanın annesi
+a1-headache,A1,HEADACHE,noun,H,STARTS,Loud noise gives me a terrible headache.,başta duyulan ağrı
+a1-hello,A1,HELLO,phrase,H,STARTS,Selin smiled and said hello to the neighbors.,biriyle karşılaşınca söylenen selam
+a1-life,A1,LIFE,noun,I,CONTAINS,Selin loves her life.,doğumdan ölüme kadar süren zaman
+a1-jeans,A1,JEANS,noun,J,STARTS,These jeans are too tight.,kot pantolon
+a1-juice,A1,JUICE,noun,J,STARTS,The juice is fresh.,meyve suyu
+a1-key,A1,KEY,noun,K,STARTS,I lost my key.,kilidi açmaya yarayan küçük metal
+a1-kilometre,A1,KILOMETER,noun,K,STARTS,The pharmacy is a kilometer from the bakery.,bin metreye eşit uzunluk birimi
+a1-knife,A1,KNIFE,noun,K,STARTS,Be careful. The knife is sharp.,ekmek kesmeye yarayan keskin araç
+a1-lemonade,A1,LEMONADE,noun,L,STARTS,Ayşe likes lemonade.,limonlu soğuk içecek
+a1-lorry,A1,LORRY,noun,L,STARTS,The lorry was too wide for the gate.,ağır yük taşıyan büyük kara taşıtı
+a1-melon,A1,MELON,noun,M,STARTS,This melon is juicy.,"yazın yenen büyük, sulu meyve"
+a1-money,A1,MONEY,noun,M,STARTS,I don't have any money.,alışverişte ödediğimiz şey
+a1-mum,A1,MUM,noun,M,STARTS,My mum cooks nicely.,anneye kısaca seslenme biçimi
+a1-nineteen,A1,NINETEEN,adj,N,STARTS,The team has nineteen players.,on dokuz sayısı
+a1-broom,A1,BROOM,noun,O,CONTAINS,Ayşe has a broom.,yeri süpürmeye yarayan uzun saplı alet
+a1-wood,A1,WOOD,noun,O,CONTAINS,The shelf is made of wood.,"ağaçtan elde edilen, masa yapılan malzeme"
+a1-parrot,A1,PARROT,noun,P,STARTS,The parrot repeats whatever Ali says.,insan sesini taklit eden renkli kuş
+a1-party,A1,PARTY,noun,P,STARTS,The party was lovely.,arkadaşlarla yapılan eğlence
+a1-player,A1,PLAYER,noun,P,STARTS,Ali is the best player in his team.,bir oyunu ya da sporu oynayan kişi
+a1-price,A1,PRICE,noun,P,STARTS,The price is low.,bir şey için ödenecek para miktarı
+a1-quiet,A1,QUIET,adj,Q,STARTS,"Be quiet, Ali!","gürültü yapmayan, ses çıkarmayan"
+a1-rabbit,A1,RABBIT,noun,R,STARTS,The rabbit has soft ears.,"uzun kulaklı, havuç seven hayvan"
+a1-radio,A1,RADIO,noun,R,STARTS,The radio is noisy.,haber ve müzik dinlenen cihaz
+a1-sleep,A1,SLEEP,verb,S,STARTS,Babies sleep a lot.,gözleri kapatıp dinlenmek
+a1-sometimes,A1,SOMETIMES,adv,S,STARTS,Sometimes Ali cries.,"bazen, ara ara"
+a1-spell,A1,SPELL,verb,S,STARTS,Can you spell that?,bir sözcüğü harf harf söylemek
+a1-stand,A1,STAND,verb,S,STARTS,Pupils must stand.,ayakta durmak
+a1-study,A1,STUDY,verb,S,STARTS,Ayşe must study for the test.,sınava veya derse çalışmak
+a1-sweet,A1,SWEET,adj,S,STARTS,The grapes are sweet.,şeker gibi tadı olan
+a1-tall,A1,TALL,adj,T,STARTS,He is tall.,uzun boylu
+a1-today,A1,TODAY,adv,T,STARTS,I am sleepy today.,içinde bulunduğumuz gün
+a1-tomorrow,A1,TOMORROW,adv,T,STARTS,We have a quiz tomorrow.,bugünden sonra gelen gün
+a1-tonight,A1,TONIGHT,adv,T,STARTS,Ali watches TV tonight.,bu akşam ya da bu gece
+a1-plus,A1,PLUS,noun,U,CONTAINS,3 plus 4 is 7.,"toplama işareti, artı"
+a1-van,A1,VAN,noun,V,STARTS,A van stops.,küçük kapalı yük ve yolcu aracı
+a1-video,A1,VIDEO,noun,V,STARTS,Let's see the video.,hareketli görüntü kaydı
+a1-what,A1,WHAT,phrase,W,STARTS,"What is that, Ali?",bir nesnenin ne olduğunu soran sözcük
+a1-write,A1,WRITE,verb,W,STARTS,"Write a poem, Selin.",kalemle harfleri kâğıda dökmek
+a1-candy,A1,CANDY,noun,Y,CONTAINS,Selin gets candy.,çocukların sevdiği şekerli küçük tatlı
+a1-zoo,A1,ZOO,noun,Z,STARTS,We saw lions at the zoo.,hayvanat bahçesi
