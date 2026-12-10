@@ -445,6 +445,19 @@ def stems(word, irregular=None):
     return out
 
 
+# Copied from tools/content-compiler/.../ClueLeak.kt (PARTICLES, FUNCTION_WORDS); keep in step with it.
+COMPILER_PARTICLES = {
+    "a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "with", "from", "as", "and", "or", "up", "down",
+    "out", "off", "over", "away", "back", "about", "around", "through", "along", "across", "into", "onto",
+    "after", "upon", "one", "oneself", "someone", "something", "it", "be", "is",
+}
+COMPILER_CLUE_FREE = COMPILER_PARTICLES | {
+    "but", "not", "are", "was", "were", "has", "had", "have", "can", "will", "his", "her", "its", "our", "you",
+    "your", "who", "what", "that", "this", "these", "those", "when", "where", "which", "there", "than", "then",
+    "some", "any", "all", "each", "very", "too", "more", "most",
+}
+
+
 def _compound(a, b):
     """True when the ≥ 4-letter [a] starts or ends [b] with ≥ 3 letters left over."""
     return len(a) >= 4 and len(b) - len(a) >= 3 and (b.startswith(a) or b.endswith(a))
@@ -452,12 +465,14 @@ def _compound(a, b):
 
 def leaks(answer, pos, clue, function_words):
     """Leak details of [clue] for [answer]: the answer, its family or compound parts; for multi-word answers every
-    part (a phrasal verb's particle too, an idiom's function words not)."""
+    part (a phrasal verb's particle too, an idiom's particles not). Particles and the clue words that never leak
+    mirror the content compiler (ClueLeak.kt), so check fails on everything the compiler fails on."""
     parts = answer.lower().split()
     if len(parts) > 1:
-        parts = [p for p in parts if pos == PHRASAL or p not in function_words]
+        parts = [p for p in parts if pos == PHRASAL or p not in COMPILER_PARTICLES]
     found = []
-    clue_words = words(clue)
+    multi_idiom = len(answer.split()) > 1 and pos != PHRASAL
+    clue_words = [w for w in words(clue) if not multi_idiom or w not in COMPILER_CLUE_FREE]
     for part in parts:
         part_stems = stems(part, IRREGULAR_LEAK)
         for w in clue_words:

@@ -74,6 +74,13 @@ class Leaks(unittest.TestCase):
         self.assertEqual(self.leaks("PIECE OF CAKE", "something that is very easy to do", pos="idiom"), [])
         self.assertTrue(self.leaks("PIECE OF CAKE", "a sweet cake", pos="idiom"))
 
+    def test_function_word_parts_match_the_compiler(self):
+        # Regression (B2-04): the compiler (ClueLeak.kt) checks every answer word but its particles, so "no" in a
+        # NO MATTER clue failed the build although check passed. Clue words the compiler skips stay free.
+        self.assertTrue(self.leaks("NO MATTER", "said when it makes no difference", pos="phrase"))
+        self.assertEqual(self.leaks("MAKE UP YOUR MIND", "to decide, after thinking about your choices",
+                                    pos="idiom"), [])
+
 
 class Checks(unittest.TestCase):
     def check(self, c, clue, vocab=("person", "work", "kind", "make", "plan"), dup=None):
