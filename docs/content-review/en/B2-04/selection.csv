@@ -1,0 +1,101 @@
+id,level,answer,letter,rule,pos,category,why
+b2-abstract,B2,ABSTRACT,A,STARTS,adj,adjectives,batch
+b2-affordable,B2,AFFORDABLE,A,STARTS,adj,economy,batch
+b2-appropriate,B2,APPROPRIATE,A,STARTS,adj,adjectives,batch
+b2-assumption,B2,ASSUMPTION,A,STARTS,noun,ideas,batch
+b2-attribute,B2,ATTRIBUTE,A,STARTS,verb,verbs,batch
+b2-bankrupt,B2,BANKRUPT,B,STARTS,adj,economy,batch
+b2-belongings,B2,BELONGINGS,B,STARTS,noun,travel,batch
+b2-bring-up,B2,BRING UP,B,STARTS,phrasal,phrasal-verbs,batch
+b2-cabinet,B2,CABINET,C,STARTS,noun,society-law,batch
+b2-carry-out,B2,CARRY OUT,C,STARTS,phrasal,phrasal-verbs,batch
+b2-cite,B2,CITE,C,STARTS,verb,verbs,batch
+b2-constant,B2,CONSTANT,C,STARTS,adj,adjectives,batch
+b2-contemporary,B2,CONTEMPORARY,C,STARTS,adj,adjectives,batch
+b2-controversial,B2,CONTROVERSIAL,C,STARTS,adj,adjectives,batch
+b2-cut-corners,B2,CUT CORNERS,C,STARTS,idiom,idioms,batch
+b2-define,B2,DEFINE,D,STARTS,verb,verbs,batch
+b2-dribble,B2,DRIBBLE,D,STARTS,verb,hobbies,batch
+b2-drop-out,B2,DROP OUT,D,STARTS,phrasal,phrasal-verbs,batch
+b2-dynamic,B2,DYNAMIC,D,STARTS,adj,business,batch
+b2-eliminate,B2,ELIMINATE,E,STARTS,verb,verbs,batch
+b2-engage,B2,ENGAGE,E,STARTS,verb,verbs,batch
+b2-expose,B2,EXPOSE,E,STARTS,verb,verbs,batch
+b2-extend,B2,EXTEND,E,STARTS,verb,business,batch
+b2-factor,B2,FACTOR,F,STARTS,noun,business,batch
+b2-fall-for,B2,FALL FOR,F,STARTS,phrasal,phrasal-verbs,batch
+b2-fame,B2,FAME,F,STARTS,noun,hobbies,batch
+b2-furious,B2,FURIOUS,F,STARTS,adj,feelings,batch
+b2-gamble,B2,GAMBLE,G,STARTS,verb,hobbies,batch
+b2-gang,B2,GANG,G,STARTS,noun,society-law,batch
+b2-get-away,B2,GET AWAY,G,STARTS,phrasal,phrasal-verbs,batch
+b2-guidance,B2,GUIDANCE,G,STARTS,noun,ideas,batch
+b2-harsh,B2,HARSH,H,STARTS,adj,adjectives,batch
+b2-headquarters,B2,HEADQUARTERS,H,STARTS,noun,business,batch
+b2-healthcare,B2,HEALTHCARE,H,STARTS,noun,body-health,batch
+b2-humble,B2,HUMBLE,H,STARTS,adj,feelings,batch
+b2-increasingly,B2,INCREASINGLY,I,STARTS,adv,adjectives,batch
+b2-insight,B2,INSIGHT,I,STARTS,noun,ideas,batch
+b2-inspect,B2,INSPECT,I,STARTS,verb,travel,batch
+b2-institution,B2,INSTITUTION,I,STARTS,noun,business,batch
+b2-intermediate,B2,INTERMEDIATE,I,STARTS,adj,adjectives,batch
+b2-injustice,B2,INJUSTICE,J,CONTAINS,noun,society-law,batch
+b2-jet-lag,B2,JET LAG,J,STARTS,noun,travel,batch
+b2-journalism,B2,JOURNALISM,J,STARTS,noun,ideas,batch
+b2-clockwise,B2,CLOCKWISE,K,CONTAINS,adv,adjectives,batch
+b2-keen,B2,KEEN,K,STARTS,adj,adjectives,batch
+b2-keep-track,B2,KEEP TRACK,K,STARTS,idiom,idioms,batch
+b2-leadership,B2,LEADERSHIP,L,STARTS,noun,business,batch
+b2-limp,B2,LIMP,L,STARTS,verb,body-health,batch
+b2-look-down-on,B2,LOOK DOWN ON,L,STARTS,phrasal,phrasal-verbs,batch
+b2-loudspeaker,B2,LOUDSPEAKER,L,STARTS,noun,business,batch
+b2-make-out,B2,MAKE OUT,M,STARTS,phrasal,phrasal-verbs,batch
+b2-make-up,B2,MAKE UP,M,STARTS,phrasal,phrasal-verbs,batch
+b2-margin,B2,MARGIN,M,STARTS,noun,ideas,batch
+b2-miss-out,B2,MISS OUT,M,STARTS,phrasal,phrasal-verbs,batch
+b2-mount,B2,MOUNT,M,STARTS,verb,verbs,batch
+b2-nausea,B2,NAUSEA,N,STARTS,noun,body-health,batch
+b2-nibble,B2,NIBBLE,N,STARTS,verb,food-drink,batch
+b2-nightgown,B2,NIGHTGOWN,N,STARTS,noun,ideas,batch
+b2-no-matter,B2,NO MATTER,N,STARTS,idiom,idioms,batch
+b2-observe,B2,OBSERVE,O,STARTS,verb,verbs,batch
+b2-obstacle,B2,OBSTACLE,O,STARTS,noun,ideas,batch
+b2-offend,B2,OFFEND,O,STARTS,verb,feelings,batch
+b2-out-of-date,B2,OUT OF DATE,O,STARTS,idiom,idioms,batch
+b2-overdue,B2,OVERDUE,O,STARTS,adj,adjectives,batch
+b2-pass-out,B2,PASS OUT,P,STARTS,phrasal,phrasal-verbs,batch
+b2-perceive,B2,PERCEIVE,P,STARTS,verb,verbs,batch
+b2-psychology,B2,PSYCHOLOGY,P,STARTS,noun,ideas,batch
+b2-put-up-with,B2,PUT UP WITH,P,STARTS,phrasal,phrasal-verbs,batch
+b2-plaque,B2,PLAQUE,Q,CONTAINS,noun,travel,batch
+b2-questionnaire,B2,QUESTIONNAIRE,Q,STARTS,noun,ideas,batch
+b2-resolve,B2,RESOLVE,R,STARTS,verb,business,batch
+b2-retain,B2,RETAIN,R,STARTS,verb,verbs,batch
+b2-round-up,B2,ROUND UP,R,STARTS,phrasal,phrasal-verbs,batch
+b2-second-thoughts,B2,SECOND THOUGHTS,S,STARTS,idiom,idioms,batch
+b2-sophisticated,B2,SOPHISTICATED,S,STARTS,adj,business,batch
+b2-strategy,B2,STRATEGY,S,STARTS,noun,business,batch
+b2-strike,B2,STRIKE,S,STARTS,noun,business,batch
+b2-supervise,B2,SUPERVISE,S,STARTS,verb,verbs,batch
+b2-take-on,B2,TAKE ON,T,STARTS,phrasal,phrasal-verbs,batch
+b2-tragedy,B2,TRAGEDY,T,STARTS,noun,ideas,batch
+b2-trait,B2,TRAIT,T,STARTS,noun,ideas,batch
+b2-twilight,B2,TWILIGHT,T,STARTS,noun,ideas,batch
+b2-ultimate,B2,ULTIMATE,U,STARTS,adj,adjectives,batch
+b2-uncommon,B2,UNCOMMON,U,STARTS,adj,adjectives,batch
+b2-undergo,B2,UNDERGO,U,STARTS,verb,body-health,batch
+b2-unlawful,B2,UNLAWFUL,U,STARTS,adj,society-law,batch
+b2-vast,B2,VAST,V,STARTS,adj,travel,batch
+b2-verify,B2,VERIFY,V,STARTS,verb,business,batch
+b2-vivid,B2,VIVID,V,STARTS,adj,adjectives,batch
+b2-wisdom,B2,WISDOM,W,STARTS,noun,feelings,batch
+b2-wrap-up,B2,WRAP UP,W,STARTS,phrasal,phrasal-verbs,batch
+b2-wreck,B2,WRECK,W,STARTS,noun,travel,batch
+b2-exhaust,B2,EXHAUST,X,CONTAINS,verb,body-health,batch
+b2-expansion,B2,EXPANSION,X,CONTAINS,noun,economy,batch
+b2-expertise,B2,EXPERTISE,X,CONTAINS,noun,business,batch
+b2-consistency,B2,CONSISTENCY,Y,CONTAINS,noun,ideas,batch
+b2-enquiry,B2,INQUIRY,Y,CONTAINS,noun,business,batch
+b2-hazy,B2,HAZY,Z,CONTAINS,adj,adjectives,batch
+b2-neutralize,B2,NEUTRALIZE,Z,CONTAINS,verb,verbs,batch
+b2-stabilize,B2,STABILIZE,Z,CONTAINS,verb,body-health,batch

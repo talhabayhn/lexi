@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b2-abstract,B2,ABSTRACT,adj,A,STARTS,Love is an abstract idea.,"somut olmayan, soyut"
+b2-affordable,B2,AFFORDABLE,adj,A,STARTS,They sell affordable clothes for students.,fiyatı herkesin ödeyebileceği kadar makul
+b2-appropriate,B2,APPROPRIATE,adj,A,STARTS,Jeans are not appropriate for a wedding.,"duruma uygun, yerinde"
+b2-assumption,B2,ASSUMPTION,noun,A,STARTS,That is a false assumption.,kanıtsız kabul edilen varsayım
+b2-attribute,B2,ATTRIBUTE,verb,A,STARTS,She likes to attribute her success to hard work.,bir sonucu bir nedene bağlamak
+b2-bankrupt,B2,BANKRUPT,adj,B,STARTS,The company went bankrupt last year.,"borçlarını ödeyemeyecek duruma gelmiş, iflas etmiş"
+b2-belongings,B2,BELONGINGS,noun,B,STARTS,Take all your belongings with you.,kişinin sahip olduğu eşyalar
+b2-bring-up,B2,BRING UP,phrasal,B,STARTS,She likes to bring up old stories.,çocuk büyütmek; bir konuyu açmak
+b2-cabinet,B2,CABINET,noun,C,STARTS,The cabinet met to discuss the new budget plan.,bakanlardan oluşan hükümet kurulu
+b2-carry-out,B2,CARRY OUT,phrasal,C,STARTS,The police will carry out a full search.,planı ya da görevi uygulamak
+b2-cite,B2,CITE,verb,C,STARTS,Always cite your sources in an essay.,"kaynak olarak göstermek, alıntı yapmak"
+b2-constant,B2,CONSTANT,adj,C,STARTS,The constant noise made me tired.,"sürekli, durmayan"
+b2-contemporary,B2,CONTEMPORARY,adj,C,STARTS,He likes contemporary art.,günümüzle aynı döneme ait
+b2-controversial,B2,CONTROVERSIAL,adj,C,STARTS,The film is very controversial.,"tartışma yaratan, görüş ayrılığına yol açan"
+b2-cut-corners,B2,CUT CORNERS,idiom,C,STARTS,Don't cut corners when you repair the roof.,işi kolaylaştırmak için özensiz davranmak
+b2-define,B2,DEFINE,verb,D,STARTS,"Can you define the word ""freedom""?",bir sözcüğün anlamını belirtmek
+b2-dribble,B2,DRIBBLE,verb,D,STARTS,He can dribble past three defenders with ease.,topu yerde sürerek rakibin yanından geçmek
+b2-drop-out,B2,DROP OUT,phrasal,D,STARTS,He decided to drop out of university.,okulu ya da bir yarışı yarıda bırakmak
+b2-dynamic,B2,DYNAMIC,adj,D,STARTS,She is a dynamic young leader.,hareketli ve enerjik
+b2-eliminate,B2,ELIMINATE,verb,E,STARTS,One mistake can eliminate a team in the first round.,tamamen ortadan kaldırmak
+b2-engage,B2,ENGAGE,verb,E,STARTS,A good teacher can engage the whole class.,dikkat çekmek; bir işe girişmek
+b2-expose,B2,EXPOSE,verb,E,STARTS,Do not expose the photos to direct sunlight.,gizli olanı ortaya çıkarmak veya korunmasız bırakmak
+b2-extend,B2,EXTEND,verb,E,STARTS,They decided to extend the deadline.,süreyi ya da alanı uzatmak
+b2-factor,B2,FACTOR,noun,F,STARTS,Price is an important factor.,bir sonucu etkileyen etken
+b2-fall-for,B2,FALL FOR,phrasal,F,STARTS,Don't fall for his lies.,birine âşık olmak; bir oyuna gelmek
+b2-fame,B2,FAME,noun,F,STARTS,Fame came to her at the age of twenty.,ünlü olma durumu
+b2-furious,B2,FURIOUS,adj,F,STARTS,He was furious about the delay.,çok öfkeli
+b2-gamble,B2,GAMBLE,verb,G,STARTS,He lost his savings when he began to gamble at the casino.,"şansa güvenip para oynamak, kumar oynamak"
+b2-gang,B2,GANG,noun,G,STARTS,The police arrested a gang that stole cars across the city.,birlikte suç işleyen kişi grubu
+b2-get-away,B2,GET AWAY,phrasal,G,STARTS,The thief tried to get away.,bir yerden kaçmak veya uzaklaşmak
+b2-guidance,B2,GUIDANCE,noun,G,STARTS,Students need guidance from their teachers.,"yol gösterme, rehberlik"
+b2-harsh,B2,HARSH,adj,H,STARTS,The winter here is harsh.,"sert, acımasız"
+b2-headquarters,B2,HEADQUARTERS,noun,H,STARTS,The company's headquarters are in Ankara.,bir şirketin merkez binası
+b2-healthcare,B2,HEALTHCARE,noun,H,STARTS,Healthcare is free in some countries.,sağlık hizmetleri
+b2-humble,B2,HUMBLE,adj,H,STARTS,He is a humble man despite his success.,"alçakgönüllü, gösterişsiz"
+b2-increasingly,B2,INCREASINGLY,adv,I,STARTS,It is increasingly hard to find a flat.,giderek daha çok
+b2-insight,B2,INSIGHT,noun,I,STARTS,The book gives a fresh insight into history.,bir konuyu derinlemesine kavrayış
+b2-inspect,B2,INSPECT,verb,I,STARTS,The officer will inspect your bags.,dikkatle incelemek
+b2-institution,B2,INSTITUTION,noun,I,STARTS,The bank is a large financial institution.,"okul, banka gibi resmî kurum"
+b2-intermediate,B2,INTERMEDIATE,adj,I,STARTS,I am in the intermediate class.,orta seviyede olan
+b2-injustice,B2,INJUSTICE,noun,J,CONTAINS,We must fight injustice.,"haksızlık, adaletsizlik"
+b2-jet-lag,B2,JET LAG,noun,J,STARTS,I still have jet lag after the long flight from Tokyo.,uzun uçuşlarda saat farkından doğan yorgunluk
+b2-journalism,B2,JOURNALISM,noun,J,STARTS,She studied journalism at university.,haber toplayıp yayımlama mesleği
+b2-clockwise,B2,CLOCKWISE,adv,K,CONTAINS,Turn the handle clockwise.,saat yönünde
+b2-keen,B2,KEEN,adj,K,STARTS,She is keen on learning new languages.,bir şeye çok istekli ve hevesli
+b2-keep-track,B2,KEEP TRACK,idiom,K,STARTS,It is hard to keep track of all the dates.,bir şeyin gidişatını izleyip kaydetmek
+b2-leadership,B2,LEADERSHIP,noun,L,STARTS,Strong leadership helped the team through the crisis.,bir grubu yönetme becerisi ya da yönetici konumu
+b2-limp,B2,LIMP,verb,L,STARTS,He had to limp to the finish line after twisting his ankle.,ayağı ağrıdığı için düzensiz basarak yürümek
+b2-look-down-on,B2,LOOK DOWN ON,phrasal,L,STARTS,Don't look down on people who are poor.,kendini üstün görüp küçümsemek
+b2-loudspeaker,B2,LOUDSPEAKER,noun,L,STARTS,The announcement over the loudspeaker was hard to understand.,"sesi yükselterek yayan cihaz, hoparlör"
+b2-make-out,B2,MAKE OUT,phrasal,M,STARTS,I cannot make out what he is saying.,zor da olsa seçip anlamak
+b2-make-up,B2,MAKE UP,phrasal,M,STARTS,Don't make up stories.,uydurmak; barışmak; makyaj yapmak
+b2-margin,B2,MARGIN,noun,M,STARTS,Write your notes in the margin.,sayfanın kenar boşluğu
+b2-miss-out,B2,MISS OUT,phrasal,M,STARTS,Don't miss out on this offer.,güzel bir fırsatı kaçırmak
+b2-mount,B2,MOUNT,verb,M,STARTS,He will mount the horse slowly.,ata ya da bisiklete binmek
+b2-nausea,B2,NAUSEA,noun,N,STARTS,The smell of the hospital gave him a feeling of nausea.,mide bulantısı
+b2-nibble,B2,NIBBLE,verb,N,STARTS,Guests like to nibble on olives while they wait for dinner.,ufak ufak ısırarak yemek
+b2-nightgown,B2,NIGHTGOWN,noun,N,STARTS,She slipped on a cotton nightgown and turned off the lamp.,kadınların geceleri giydiği uzun uyku elbisesi
+b2-no-matter,B2,NO MATTER,idiom,N,STARTS,"No matter what happens, call me.",ne olursa olsun
+b2-observe,B2,OBSERVE,verb,O,STARTS,Scientists observe the stars at night.,dikkatle gözlemlemek
+b2-obstacle,B2,OBSTACLE,noun,O,STARTS,Fear is the biggest obstacle to success.,ilerlemeyi zorlaştıran ya da durduran sorun
+b2-offend,B2,OFFEND,verb,O,STARTS,I hope I did not offend you.,birini kırmak veya gücendirmek
+b2-out-of-date,B2,OUT OF DATE,idiom,O,STARTS,My phone is out of date.,"modası geçmiş, eski"
+b2-overdue,B2,OVERDUE,adj,O,STARTS,The library book is overdue.,zamanı geçmiş
+b2-pass-out,B2,PASS OUT,phrasal,P,STARTS,He might pass out in the heat.,bilincini bir anda kaybedip düşmek
+b2-perceive,B2,PERCEIVE,verb,P,STARTS,How do you perceive this problem?,duyularla fark etmek; yorumlamak
+b2-psychology,B2,PSYCHOLOGY,noun,P,STARTS,She wants to study psychology.,insan zihnini inceleyen bilim
+b2-put-up-with,B2,PUT UP WITH,phrasal,P,STARTS,I cannot put up with this noise.,bir şeye katlanmak
+b2-plaque,B2,PLAQUE,noun,Q,CONTAINS,A plaque on the wall marks the poet's house.,duvara asılan anma levhası; diş plağı
+b2-questionnaire,B2,QUESTIONNAIRE,noun,Q,STARTS,Please complete this questionnaire.,cevaplanması istenen soru listesi
+b2-resolve,B2,RESOLVE,verb,R,STARTS,We must resolve this problem today.,bir sorunu çözüme kavuşturmak
+b2-retain,B2,RETAIN,verb,R,STARTS,It is hard to retain so much information.,"bir şeyi elinde tutmak, korumak"
+b2-round-up,B2,ROUND UP,phrasal,R,STARTS,The teacher will round up the students.,bir araya toplamak veya yuvarlamak
+b2-second-thoughts,B2,SECOND THOUGHTS,idiom,S,STARTS,I am having second thoughts about the trip.,bir karar hakkında sonradan duyulan tereddüt
+b2-sophisticated,B2,SOPHISTICATED,adj,S,STARTS,The phone has sophisticated technology.,gelişmiş ve ince ayrıntılı
+b2-strategy,B2,STRATEGY,noun,S,STARTS,Our strategy is to save money first.,hedefe ulaşmak için uzun vadeli plan
+b2-strike,B2,STRIKE,noun,S,STARTS,The workers went on strike.,"işçilerin işi bırakması, grev"
+b2-supervise,B2,SUPERVISE,verb,S,STARTS,A teacher will supervise the children.,bir işi veya kişiyi gözetmek
+b2-take-on,B2,TAKE ON,phrasal,T,STARTS,I cannot take on any more work.,bir işi veya sorumluluğu üstlenmek
+b2-tragedy,B2,TRAGEDY,noun,T,STARTS,The flood was a tragedy for the whole village.,çok insanın acı çektiği büyük felaket
+b2-trait,B2,TRAIT,noun,T,STARTS,Patience is a useful trait.,bir kişinin kişisel özelliği
+b2-twilight,B2,TWILIGHT,noun,T,STARTS,The mountains turned purple in the twilight.,güneş battıktan sonraki loş ışık; alacakaranlık
+b2-ultimate,B2,ULTIMATE,adj,U,STARTS,Winning the title was her ultimate goal.,"sıfat: en sonda gelen, bunun ötesi olmayan; nihai"
+b2-uncommon,B2,UNCOMMON,adj,U,STARTS,It is uncommon to see snow in this part of the country.,yaygın olmayan; seyrek rastlanan
+b2-undergo,B2,UNDERGO,verb,U,STARTS,He will undergo surgery next week.,zorlu bir işlem veya değişim geçirmek
+b2-unlawful,B2,UNLAWFUL,adj,U,STARTS,The judge decided that the arrest was unlawful.,yasalara ya da kurallara aykırı olan
+b2-vast,B2,VAST,adj,V,STARTS,A vast desert lies to the south.,"çok geniş, uçsuz bucaksız"
+b2-verify,B2,VERIFY,verb,V,STARTS,Please verify your email address.,doğruluğunu kontrol etmek
+b2-vivid,B2,VIVID,adj,V,STARTS,She has vivid memories of her childhood.,"canlı, parlak"
+b2-wisdom,B2,WISDOM,noun,W,STARTS,Old people are full of wisdom.,deneyimle kazanılan bilgelik
+b2-wrap-up,B2,WRAP UP,phrasal,W,STARTS,Let's wrap up the meeting.,bir işi bitirmek; sarınmak
+b2-wreck,B2,WRECK,noun,W,STARTS,The wreck of the ship lay on the beach.,kaza sonucu parçalanmış araç veya yapı
+b2-exhaust,B2,EXHAUST,verb,X,CONTAINS,Do not exhaust yourself before the race even starts.,bir kişiyi çok yorup gücünü tüketmek
+b2-expansion,B2,EXPANSION,noun,X,CONTAINS,The company plans an expansion abroad.,"bir şeyin büyümesi, genişleme"
+b2-expertise,B2,EXPERTISE,noun,X,CONTAINS,We need someone with expertise in law.,"uzmanlık, derin bilgi"
+b2-consistency,B2,CONSISTENCY,noun,Y,CONTAINS,Consistency is the key to learning.,bir işi hep aynı düzenle sürdürme
+b2-enquiry,B2,INQUIRY,noun,Y,CONTAINS,Send your inquiry by email.,bilgi almak için yapılan soru
+b2-hazy,B2,HAZY,adj,Z,CONTAINS,The morning was hazy.,sisli veya belirsiz
+b2-neutralize,B2,NEUTRALIZE,verb,Z,CONTAINS,Baking soda can neutralize the smell.,etkisini yok etmek
+b2-stabilize,B2,STABILIZE,verb,Z,CONTAINS,The doctors managed to stabilize him.,durumu dengede tutmak
