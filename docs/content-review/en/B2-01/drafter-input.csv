@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b2-access,B2,ACCESS,noun,A,STARTS,Students have free access to the library.,bir yere ya da bilgiye ulaşma hakkı
+b2-accurate,B2,ACCURATE,adj,A,STARTS,The map is accurate.,hatasız ve doğru
+b2-accuse,B2,ACCUSE,verb,A,STARTS,They accuse him of stealing the bike.,birini suç işlemekle suçlamak
+b2-ask-out,B2,ASK OUT,phrasal,A,STARTS,He wants to ask out his classmate.,birine çıkma teklif etmek
+b2-authority,B2,AUTHORITY,noun,A,STARTS,Only the local authority can give permission.,karar verme yetkisi veya yetkili kurum
+b2-back-up,B2,BACK UP,phrasal,B,STARTS,You should back up your photos.,dosyanın yedeğini almak veya desteklemek
+b2-ban,B2,BAN,verb,B,STARTS,The school wants to ban phones in class.,resmî olarak yasaklamak
+b2-barrier,B2,BARRIER,noun,B,STARTS,Language can be a barrier.,geçişi engelleyen engel
+b2-believable,B2,BELIEVABLE,adj,B,STARTS,The actor was very believable.,"inanılabilir, gerçekçi"
+b2-carry-on,B2,CARRY ON,phrasal,C,STARTS,"Carry on reading, please.",bir işe ara vermeden devam etmek
+b2-clash,B2,CLASH,noun,C,STARTS,There was a clash between the fans.,taraflar arasında ani ve sert çatışma
+b2-commitment,B2,COMMITMENT,noun,C,STARTS,The job needs a lot of commitment.,bir işe veya kişiye bağlılık
+b2-compliment,B2,COMPLIMENT,noun,C,STARTS,He gave me a nice compliment.,"birine söylenen hoş söz, iltifat"
+b2-compromise,B2,COMPROMISE,noun,C,STARTS,We reached a compromise after a long talk.,iki tarafın karşılıklı ödün vermesi
+b2-confront,B2,CONFRONT,verb,C,STARTS,You must confront your fear.,bir sorunla veya kişiyle yüz yüze gelmek
+b2-contradict,B2,CONTRADICT,verb,C,STARTS,His words contradict his actions.,biriyle ya da kendisiyle çelişmek
+b2-die-out,B2,DIE OUT,phrasal,D,STARTS,Many animals could die out soon.,"(tür, gelenek) tamamen yok olmak, tükenmek"
+b2-dilemma,B2,DILEMMA,noun,D,STARTS,I am in a dilemma about the new job.,iki kötü seçenek arasında kalma durumu
+b2-discipline,B2,DISCIPLINE,noun,D,STARTS,The school is famous for its discipline.,kurallara uyma ve kendini denetleme
+b2-dominant,B2,DOMINANT,adj,D,STARTS,He was the dominant player in the match.,diğerlerinden daha güçlü veya baskın
+b2-embassy,B2,EMBASSY,noun,E,STARTS,She waited for hours at the embassy to replace her lost passport.,bir ülkenin başka bir ülkedeki resmi temsilciliği
+b2-essential,B2,ESSENTIAL,adj,E,STARTS,Water is essential for life.,"vazgeçilmez, çok gerekli"
+b2-evolve,B2,EVOLVE,verb,E,STARTS,Language continues to evolve.,zamanla yavaş yavaş gelişmek
+b2-extinct,B2,EXTINCT,adj,E,STARTS,Dinosaurs are extinct.,soyu tükenmiş
+b2-face-the-music,B2,FACE THE MUSIC,idiom,F,STARTS,"You broke it, so face the music.",yaptığının sonuçlarına katlanmak
+b2-fend-off,B2,FEND OFF,phrasal,F,STARTS,She tried to fend off the reporters.,saldırı ya da soruyu savuşturmak
+b2-for-good,B2,FOR GOOD,idiom,F,STARTS,He left the country for good.,"sonsuza dek, bir daha geri dönmemek üzere"
+b2-formula,B2,FORMULA,noun,F,STARTS,There is no magic formula for success.,bir sonuca ulaştıran kural veya bilimsel formül
+b2-gallon,B2,GALLON,noun,G,STARTS,The old car uses a gallon of fuel every thirty miles.,yaklaşık dört litre ölçü birimi
+b2-get-rid-of,B2,GET RID OF,phrasal,G,STARTS,I want to get rid of my old furniture.,istenmeyen bir şeyden kurtulmak
+b2-get-through,B2,GET THROUGH,phrasal,G,STARTS,She has to get through the exam week.,sınavı veya zor bir işi başarıyla bitirmek
+b2-graceful,B2,GRACEFUL,adj,G,STARTS,The dancer's graceful movements amazed the audience.,hareketleri akıcı ve narin
+b2-handbook,B2,HANDBOOK,noun,H,STARTS,Every new employee receives a handbook on the first day.,bir konunun temel bilgilerini veren kılavuz kitap
+b2-hiccup,B2,HICCUP,noun,H,STARTS,Every hiccup made the baby jump in her sleep.,diyaframın kasılmasıyla gelen ani 'hık' sesi
+b2-hijack,B2,HIJACK,verb,H,STARTS,Two men tried to hijack the plane but failed.,uçak ya da aracı zorla ele geçirmek
+b2-hilarious,B2,HILARIOUS,adj,H,STARTS,"The comedian was hilarious, and we laughed all night.",güldürmekten kırıp geçiren
+b2-implement,B2,IMPLEMENT,verb,I,STARTS,The school will implement a new rule.,bir planı uygulamaya koymak
+b2-infer,B2,INFER,verb,I,STARTS,What can you infer from this text?,ipuçlarından sonuç çıkarmak
+b2-initiative,B2,INITIATIVE,noun,I,STARTS,She took the initiative and called the manager.,bir işe başlama girişimi
+b2-instinct,B2,INSTINCT,noun,I,STARTS,Animals follow their instinct.,doğuştan gelen sezgi
+b2-adjacent,B2,ADJACENT,adj,J,CONTAINS,The hotel is adjacent to the beach.,"yan yana olan, bitişik"
+b2-jot-down,B2,JOT DOWN,phrasal,J,STARTS,Let me jot down your address.,hızlıca kısa not almak
+b2-jump-at,B2,JUMP AT,phrasal,J,STARTS,He will jump at the chance to travel.,fırsatı hemen değerlendirmek
+b2-knock-out,B2,KNOCK OUT,phrasal,K,STARTS,The boxer may knock out his rival.,bayıltmak veya turnuvadan elemek
+b2-knuckle,B2,KNUCKLE,noun,K,STARTS,He scraped a knuckle while repairing the engine.,parmak eklemlerinin çıkıntılı yeri
+b2-packaging,B2,PACKAGING,noun,K,CONTAINS,The packaging is made of paper.,ürünün ambalajı
+b2-skeptical,B2,SKEPTICAL,adj,K,CONTAINS,I am skeptical about the story.,"bir şeye inanmakta tereddüt eden, şüpheci"
+b2-lease,B2,LEASE,noun,L,STARTS,"Our lease ends in June, so we must find a new apartment.",uzun süreli yapılan kira sözleşmesi
+b2-lenient,B2,LENIENT,adj,L,STARTS,The teacher was lenient with late students.,"cezada hoşgörülü, yumuşak davranan"
+b2-literary,B2,LITERARY,adj,L,STARTS,She won a major literary prize for her first novel.,edebiyatla ilgili
+b2-manufacture,B2,MANUFACTURE,verb,M,STARTS,They manufacture cars in this city.,fabrikada büyük miktarda üretmek
+b2-mature,B2,MATURE,adj,M,STARTS,She is mature for her age.,"olgun, yetişkin gibi davranan"
+b2-mediocre,B2,MEDIOCRE,adj,M,STARTS,The food was mediocre at best.,"ne iyi ne kötü, vasat"
+b2-merely,B2,MERELY,adv,M,STARTS,It was merely a joke.,"sadece, yalnızca"
+b2-mumble,B2,MUMBLE,verb,M,STARTS,Please do not mumble; I cannot hear a word you say.,anlaşılmayacak kadar alçak sesle konuşmak
+b2-navigate,B2,NAVIGATE,verb,N,STARTS,Can you navigate with this app?,harita ya da uygulamayla yolu bulmak
+b2-necessity,B2,NECESSITY,noun,N,STARTS,Water is a basic necessity.,vazgeçilmez gereksinim
+b2-no-doubt,B2,NO DOUBT,idiom,N,STARTS,He is no doubt the best player.,"şüphesiz, kesinlikle"
+b2-oasis,B2,OASIS,noun,O,STARTS,"After days in the desert, the travelers finally reached an oasis.",çölün ortasında su ve ağaç bulunan bölge
+b2-once-in-a-while,B2,ONCE IN A WHILE,idiom,O,STARTS,I eat fast food once in a while.,arada bir (üç sözcüklü deyim)
+b2-orchid,B2,ORCHID,noun,O,STARTS,The orchid on the windowsill blooms once a year.,"gösterişli çiçekleriyle bilinen, saksıda yetişen bitki"
+b2-outcome,B2,OUTCOME,noun,O,STARTS,We are waiting for the outcome of the vote.,bir sürecin sonucu
+b2-overlook,B2,OVERLOOK,verb,O,STARTS,Don't overlook small details.,gözden kaçırmak; bir yere bakmak
+b2-persuade,B2,PERSUADE,verb,P,STARTS,I tried to persuade him to stay.,birini ikna edip fikrini değiştirmek
+b2-play-it-by-ear,B2,PLAY IT BY EAR,idiom,P,STARTS,We have no plan; let's play it by ear.,önceden plan yapmadan duruma göre davranmak
+b2-prospect,B2,PROSPECT,noun,P,STARTS,The prospect of moving abroad scares me.,gelecekte olabilecek ihtimal
+b2-pull-through,B2,PULL THROUGH,phrasal,P,STARTS,The doctors think he will pull through.,zor bir durumu atlatmak
+b2-consequently,B2,CONSEQUENTLY,adv,Q,CONTAINS,"He missed the bus; consequently, he was late.",bunun sonucunda
+b2-qualified,B2,QUALIFIED,adj,Q,STARTS,She is a qualified nurse.,gerekli eğitim ve belgeye sahip
+b2-sequel,B2,SEQUEL,noun,Q,CONTAINS,The sequel is better than the first film.,bir filmin ya da kitabın devamı
+b2-recruit,B2,RECRUIT,verb,R,STARTS,The company wants to recruit young graduates.,işe veya orduya eleman almak
+b2-relevant,B2,RELEVANT,adj,R,STARTS,Only write relevant information.,konuyla ilgili ve uygun
+b2-rule-out,B2,RULE OUT,phrasal,R,STARTS,Doctors cannot rule out an infection.,bir ihtimali dışlamak
+b2-scheme,B2,SCHEME,noun,S,STARTS,The city started a new recycling scheme.,kurumun ya da devletin yürüttüğü resmî program
+b2-smuggle,B2,SMUGGLE,verb,S,STARTS,They tried to smuggle gold across the border.,bir şeyi yasadışı yoldan sınırdan geçirmek
+b2-spectacular,B2,SPECTACULAR,adj,S,STARTS,The view from the top was spectacular.,çok etkileyici ve görkemli
+b2-stake,B2,STAKE,noun,S,STARTS,There is a lot at stake in this match.,kaybetme riskiyle ortaya konan değer
+b2-surrender,B2,SURRENDER,verb,S,STARTS,The thief decided to surrender.,mücadeleyi bırakıp teslim olmak
+b2-top-up,B2,TOP UP,phrasal,T,STARTS,I need to top up my phone credit.,"yarım kalanı doldurmak, yüklemek"
+b2-transform,B2,TRANSFORM,verb,T,STARTS,The new owner will transform the old house.,bir şeyi başka bir hale getirmek
+b2-tribe,B2,TRIBE,noun,T,STARTS,The tribe lives deep in the rainforest and hunts with bows.,ortak kültürü olan geleneksel topluluk
+b2-tuition,B2,TUITION,noun,T,STARTS,Tuition at private universities rises every year.,okul ya da üniversite için ödenen eğitim ücreti
+b2-unaware,B2,UNAWARE,adj,U,STARTS,He was unaware of the danger.,bir şeyden haberi olmayan
+b2-unwilling,B2,UNWILLING,adj,U,STARTS,He was unwilling to help.,bir şeyi yapmak istemeyen
+b2-urge,B2,URGE,verb,U,STARTS,Doctors urge everyone to get a flu shot each autumn.,fiil: birine bir şey yapması için ısrarla yüklenmek
+b2-overview,B2,OVERVIEW,noun,V,CONTAINS,The book gives a short overview of history.,bir konunun genel özeti
+b2-vague,B2,VAGUE,adj,V,STARTS,His answer was vague.,"ayrıntısız, muğlak"
+b2-variable,B2,VARIABLE,adj,V,STARTS,The weather is variable in spring.,"değişken, sabit olmayan"
+b2-vicious,B2,VICIOUS,adj,V,STARTS,The dog looked vicious.,çok acımasız ve saldırgan
+b2-walk-out,B2,WALK OUT,phrasal,W,STARTS,The audience started to walk out.,öfkeyle ayrılmak
+b2-warranty,B2,WARRANTY,noun,W,STARTS,"The laptop is still under warranty, so the repair is free.",üreticinin arıza durumunda verdiği onarım sözü
+b2-wrestle,B2,WRESTLE,verb,W,STARTS,He had to wrestle with a difficult decision for weeks.,güreşmek; zor bir sorunla uğraşmak
+b2-exhibit,B2,EXHIBIT,verb,X,CONTAINS,The museum will exhibit rare paintings.,sanat eserlerini halka göstermek
+b2-toxic,B2,TOXIC,adj,X,CONTAINS,Some cleaning products are toxic.,"zehirli, zararlı"
+b2-xylophone,B2,XYLOPHONE,noun,X,STARTS,She practiced the xylophone for months before the concert.,çubuklara küçük tokmakla vurularak çalınan çalgı
+b2-comply,B2,COMPLY,verb,Y,CONTAINS,All drivers must comply with the law.,kurallara uymak
+b2-yield,B2,YIELD,verb,Y,STARTS,These trees yield sweet fruit.,"ürün vermek, verim sağlamak"
+b2-privatize,B2,PRIVATIZE,verb,Z,CONTAINS,They plan to privatize the railway.,devlet şirketini özel sektöre devretmek
+b2-topaz,B2,TOPAZ,noun,Z,CONTAINS,The museum displayed a huge topaz found in the mountains.,sarı renkli değerli bir taş
+b2-zinc,B2,ZINC,noun,Z,STARTS,Workers coat the steel with zinc to protect it from rust.,paslanmayı önleyen gümüşi mavi metal
