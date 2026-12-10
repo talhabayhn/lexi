@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b2-accomplish,B2,ACCOMPLISH,verb,A,STARTS,We want to accomplish our goal.,zor bir görevi eksiksiz yerine getirmek
+b2-amuse,B2,AMUSE,verb,A,STARTS,The clown tried to amuse the children.,birini güldürüp eğlendirmek
+b2-apparent,B2,APPARENT,adj,A,STARTS,It was apparent that she was upset.,"açıkça görülen, belli olan"
+b2-appeal,B2,APPEAL,noun,A,STARTS,The film has a wide appeal for young people.,bir şeyin çekiciliği; yardım çağrısı
+b2-artificial,B2,ARTIFICIAL,adj,A,STARTS,The cake has no artificial colors.,"doğal olmayan, insan yapımı"
+b2-bias,B2,BIAS,noun,B,STARTS,The judge showed no bias.,bir tarafı kayıran önyargı
+b2-bite-the-bullet,B2,BITE THE BULLET,idiom,B,STARTS,I had to bite the bullet and tell him the truth.,zor bir şeye katlanmaya karar vermek
+b2-bond,B2,BOND,noun,B,STARTS,There is a strong bond between the twins.,insanları birbirine bağlayan güçlü bağ
+b2-call-off,B2,CALL OFF,phrasal,C,STARTS,They had to call off the match.,"son anda vazgeçip iptal etmek (maç, toplantı)"
+b2-collapse,B2,COLLAPSE,verb,C,STARTS,The old bridge could collapse in the storm.,(bina) çökmek; (kişi) birden yığılmak
+b2-compensate,B2,COMPENSATE,verb,C,STARTS,The airline will compensate passengers for the delay.,zararı karşılığını vererek telafi etmek
+b2-comprehensive,B2,COMPREHENSIVE,adj,C,STARTS,The guide offers a comprehensive list of hotels.,"her yönü kapsayan, geniş"
+b2-confess,B2,CONFESS,verb,C,STARTS,He will confess that he broke the window.,yapılan hatayı itiraf etmek
+b2-considerable,B2,CONSIDERABLE,adj,C,STARTS,He spent a considerable amount of money.,hatırı sayılır ölçüde büyük
+b2-critical,B2,CRITICAL,adj,C,STARTS,It is critical to arrive on time.,çok önemli; eleştirel
+b2-cut-off,B2,CUT OFF,phrasal,C,STARTS,The storm cut off the electricity.,bir şeyin bağlantısını veya akışını kesmek
+b2-dead-end,B2,DEAD END,idiom,D,STARTS,This job is a dead end.,çıkışı olmayan yol ya da durum
+b2-deal-with,B2,DEAL WITH,phrasal,D,STARTS,She knows how to deal with difficult people.,bir sorunla ilgilenip çözmek
+b2-detect,B2,DETECT,verb,D,STARTS,The machine can detect smoke.,"cihazla algılamak (duman, ses vb.)"
+b2-dig-up,B2,DIG UP,phrasal,D,STARTS,The dog likes to dig up bones.,toprağı kazarak çıkarmak
+b2-dismiss,B2,DISMISS,verb,D,STARTS,The company will dismiss ten workers.,birini işten çıkarmak; bir fikri reddetmek
+b2-eel,B2,EEL,noun,E,STARTS,The eel slipped through his fingers and back into the river.,"yılana benzeyen, uzun ve kaygan nehir balığı"
+b2-endure,B2,ENDURE,verb,E,STARTS,They had to endure a long winter.,uzun süre acıya katlanmak
+b2-exceed,B2,EXCEED,verb,E,STARTS,Do not exceed the speed limit.,bir sınırı aşmak
+b2-exclude,B2,EXCLUDE,verb,E,STARTS,Do not exclude anyone from the game.,bir kişiyi ya da şeyi dışarıda bırakmak
+b2-extraordinary,B2,EXTRAORDINARY,adj,E,STARTS,She has extraordinary talent.,"sıra dışı, olağanüstü"
+b2-flee,B2,FLEE,verb,F,STARTS,Thousands of people had to flee the flood.,tehlikeden kaçmak
+b2-fortunate,B2,FORTUNATE,adj,F,STARTS,We were fortunate to find a seat.,"şanslı, talihli"
+b2-frustration,B2,FRUSTRATION,noun,F,STARTS,I could hear the frustration in his voice.,isteneni yapamamaktan doğan hayal kırıklığı
+b2-get-around,B2,GET AROUND,phrasal,G,STARTS,It is easy to get around the city by bike.,bir yerde dolaşabilmek
+b2-go-for-it,B2,GO FOR IT,idiom,G,STARTS,"If you want the job, go for it!",çekinmeden hedefin peşine düşmek
+b2-go-over,B2,GO OVER,phrasal,G,STARTS,Let's go over the main points again.,bir şeyi baştan sona gözden geçirmek
+b2-hand-down,B2,HAND DOWN,phrasal,H,STARTS,I will hand down this ring to my daughter.,nesilden nesile aktarmak
+b2-hand-out,B2,HAND OUT,phrasal,H,STARTS,The teacher will hand out the papers.,insanlara dağıtmak
+b2-hatred,B2,HATRED,noun,H,STARTS,Years of war left a deep hatred between the two peoples.,birine duyulan derin nefret
+b2-in-the-long-run,B2,IN THE LONG RUN,idiom,I,STARTS,Saving money pays off in the long run.,"uzun vadede, sonunda"
+b2-indicate,B2,INDICATE,verb,I,STARTS,The sign will indicate the way out.,bir şeyin işareti olmak; göstermek
+b2-inevitable,B2,INEVITABLE,adj,I,STARTS,Change is inevitable.,kaçınılması mümkün olmayan
+b2-initial,B2,INITIAL,adj,I,STARTS,My initial reaction was fear.,"en baştaki, ilk"
+b2-isolate,B2,ISOLATE,verb,I,STARTS,Doctors isolate sick patients.,bir şeyi diğerlerinden ayrı tutmak
+b2-conjunction,B2,CONJUNCTION,noun,J,CONTAINS,"""And"" is a conjunction.","cümleleri bağlayan sözcük, bağlaç"
+b2-justify,B2,JUSTIFY,verb,J,STARTS,How can you justify this price?,bir davranışın haklı nedenini göstermek
+b2-justly,B2,JUSTLY,adv,J,STARTS,The company was justly praised for its honest advertising.,"haklı ve adil biçimde, hak ettiği gibi"
+b2-stroke,B2,STROKE,noun,K,CONTAINS,His grandfather had a stroke last year.,"beyne kan gitmemesiyle gelen inme, felç"
+b2-workload,B2,WORKLOAD,noun,K,CONTAINS,My workload is very heavy this month.,kişiye düşen iş miktarı
+b2-workplace,B2,WORKPLACE,noun,K,CONTAINS,Safety is important in the workplace.,insanların çalıştığı yer
+b2-lack,B2,LACK,noun,L,STARTS,A lack of sleep can make you ill.,bir şeyin eksikliği
+b2-liberty,B2,LIBERTY,noun,L,STARTS,Many people fought for liberty and equal rights.,insanın özgürce yaşama ve davranma hakkı
+b2-live-up-to,B2,LIVE UP TO,phrasal,L,STARTS,The film did not live up to my hopes.,beklentiyi karşılamak
+b2-lobster,B2,LOBSTER,noun,L,STARTS,We ordered grilled lobster at a restaurant by the sea.,"büyük pençeli, kırmızı kabuklu deniz canlısı"
+b2-meadow,B2,MEADOW,noun,M,STARTS,Wildflowers covered the meadow behind the old farmhouse.,çiçekli otlarla kaplı açık arazi; çayır
+b2-meaningful,B2,MEANINGFUL,adj,M,STARTS,It was a meaningful conversation.,anlamlı ve önemli
+b2-milestone,B2,MILESTONE,noun,M,STARTS,Graduation is a milestone in life.,"önemli bir aşama, dönüm noktası"
+b2-mistaken,B2,MISTAKEN,adj,M,STARTS,You are mistaken; the shop opens at nine.,"yanılmış, hatalı"
+b2-mortgage,B2,MORTGAGE,noun,M,STARTS,They took out a mortgage to buy their first home.,ev almak için bankadan alınan uzun vadeli kredi
+b2-neglect,B2,NEGLECT,verb,N,STARTS,Don't neglect your health.,gereken ilgiyi ve bakımı göstermemek
+b2-notify,B2,NOTIFY,verb,N,STARTS,Please notify us if you change your address.,"resmen bilgi vermek, haber vermek"
+b2-novelty,B2,NOVELTY,noun,N,STARTS,The novelty of the toy soon wore off.,yeni olmanın verdiği ilginçlik
+b2-nuisance,B2,NUISANCE,noun,N,STARTS,The noise is a real nuisance.,sürekli rahatsız eden sıkıntı kaynağı
+b2-obsession,B2,OBSESSION,noun,O,STARTS,Football is an obsession for him.,zihni sürekli meşgul eden saplantı
+b2-off-the-record,B2,OFF THE RECORD,idiom,O,STARTS,Can I say this off the record?,"resmî olmayan, kayda geçmeyen"
+b2-origin,B2,ORIGIN,noun,O,STARTS,The origin of this word is Greek.,"bir şeyin ilk çıktığı yer, köken"
+b2-overall,B2,OVERALL,adj,O,STARTS,The overall result was good.,"genel, tümünü kapsayan"
+b2-overcome,B2,OVERCOME,verb,O,STARTS,He wants to overcome his fear.,zorluğu aşmak
+b2-parliament,B2,PARLIAMENT,noun,P,STARTS,Parliament will vote on the new law tomorrow.,yasaları çıkaran seçilmiş ulusal meclis
+b2-phenomenon,B2,PHENOMENON,noun,P,STARTS,Rainbows are a natural phenomenon.,doğada ya da toplumda gözlenen olgu
+b2-philosophy,B2,PHILOSOPHY,noun,P,STARTS,He studies philosophy at university.,yaşamın anlamını inceleyen bilim dalı
+b2-pursue,B2,PURSUE,verb,P,STARTS,She wants to pursue a career in law.,bir hedefin peşinden gitmek
+b2-critique,B2,CRITIQUE,noun,Q,CONTAINS,He wrote a critique of the film.,bir eserin ayrıntılı eleştirisi
+b2-questionable,B2,QUESTIONABLE,adj,Q,STARTS,The quality of the food was questionable.,doğruluğu tartışmalı
+b2-referee,B2,REFEREE,noun,R,STARTS,The referee blew his whistle and stopped the match.,maçı yöneten ve kuralları uygulatan kişi
+b2-resemble,B2,RESEMBLE,verb,R,STARTS,She seems to resemble her mother.,birine ya da bir şeye benzemek
+b2-revenue,B2,REVENUE,noun,R,STARTS,The company's revenue grew by ten percent.,bir şirketin geliri
+b2-run-into,B2,RUN INTO,phrasal,R,STARTS,I might run into an old friend.,birine tesadüfen rastlamak
+b2-stand-out,B2,STAND OUT,phrasal,S,STARTS,Her red coat will stand out in the crowd.,diğerlerinden belirgin biçimde ayrılmak
+b2-stereotype,B2,STEREOTYPE,noun,S,STARTS,It is a stereotype that all teenagers are lazy.,bir gruba dair basmakalıp ve genellikle yanlış kanı
+b2-stick-to,B2,STICK TO,phrasal,S,STARTS,"Stick to the plan, please.",plan veya kurala sadık kalmak
+b2-structure,B2,STRUCTURE,noun,S,STARTS,The structure of the essay is clear.,bir şeyin yapısı ve düzeni
+b2-substitute,B2,SUBSTITUTE,noun,S,STARTS,He came on as a substitute in the second half.,bir başkasının yerine geçen kişi
+b2-take-after,B2,TAKE AFTER,phrasal,T,STARTS,She seems to take after her father.,anne babaya benzemek
+b2-tempt,B2,TEMPT,verb,T,STARTS,The cake will tempt him to break his diet.,birini yapmaması gereken bir şeye özendirmek
+b2-tenant,B2,TENANT,noun,T,STARTS,The tenant paid the rent on the first day of every month.,ev sahibine kira ödeyerek oturan kişi
+b2-turn-up,B2,TURN UP,phrasal,T,STARTS,Only ten people will turn up.,"bir yere gelmek, ortaya çıkmak"
+b2-underdog,B2,UNDERDOG,noun,U,STARTS,Nobody expected the underdog to win the final.,kazanma şansı düşük görülen takım ya da kişi
+b2-undermine,B2,UNDERMINE,verb,U,STARTS,Rumors can undermine trust.,güveni veya gücü içten zayıflatmak
+b2-unrealistic,B2,UNREALISTIC,adj,U,STARTS,Your plan is unrealistic.,gerçekçi olmayan
+b2-valid,B2,VALID,adj,V,STARTS,Your ticket is valid for one month.,hâlâ kullanılabilir ve kabul edilen
+b2-varied,B2,VARIED,adj,V,STARTS,She has a varied diet.,birbirinden farklı öğelerden oluşan
+b2-verdict,B2,VERDICT,noun,V,STARTS,The court reached a verdict.,mahkemenin kararı
+b2-wasteful,B2,WASTEFUL,adj,W,STARTS,It is wasteful to leave the lights on all night.,"gereksiz yere harcayan, israf eden"
+b2-wicked,B2,WICKED,adj,W,STARTS,The wicked queen locked the princess in a tower.,"çok kötü kalpli, zalim"
+b2-widespread,B2,WIDESPREAD,adj,W,STARTS,The flu is widespread this winter.,geniş bir alana yayılmış
+b2-worthwhile,B2,WORTHWHILE,adj,W,STARTS,The trip was worthwhile.,emeğe veya paraya değer
+b2-expedition,B2,EXPEDITION,noun,X,CONTAINS,The scientists went on an expedition to the Arctic.,keşif amaçlı uzun gezi
+b2-exploration,B2,EXPLORATION,noun,X,CONTAINS,Early exploration of the Arctic cost many sailors their lives.,bilinmeyen yerleri araştırarak keşfetme
+b2-systematic,B2,SYSTEMATIC,adj,Y,CONTAINS,They made a systematic search of the house.,belli bir düzene göre yapılan
+b2-typically,B2,TYPICALLY,adv,Y,CONTAINS,"Typically, the shop opens at nine.","genellikle, tipik olarak"
+b2-generalize,B2,GENERALIZE,verb,Z,CONTAINS,It is unfair to generalize about teenagers.,tek örnekten herkese yaymak
+b2-minimize,B2,MINIMIZE,verb,Z,CONTAINS,Wash your hands to minimize the risk.,bir şeyi en aza indirmek
+b2-prioritize,B2,PRIORITIZE,verb,Z,CONTAINS,You should prioritize your tasks.,öncelik sırasına koymak

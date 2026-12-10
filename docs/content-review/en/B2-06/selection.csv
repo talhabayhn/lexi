@@ -1,0 +1,101 @@
+id,level,answer,letter,rule,pos,category,why
+b2-accomplish,B2,ACCOMPLISH,A,STARTS,verb,business,batch
+b2-amuse,B2,AMUSE,A,STARTS,verb,verbs,batch
+b2-apparent,B2,APPARENT,A,STARTS,adj,adjectives,batch
+b2-appeal,B2,APPEAL,A,STARTS,noun,ideas,batch
+b2-artificial,B2,ARTIFICIAL,A,STARTS,adj,adjectives,batch
+b2-bias,B2,BIAS,B,STARTS,noun,ideas,batch
+b2-bite-the-bullet,B2,BITE THE BULLET,B,STARTS,idiom,idioms,batch
+b2-bond,B2,BOND,B,STARTS,noun,ideas,batch
+b2-call-off,B2,CALL OFF,C,STARTS,phrasal,phrasal-verbs,batch
+b2-collapse,B2,COLLAPSE,C,STARTS,verb,verbs,batch
+b2-compensate,B2,COMPENSATE,C,STARTS,verb,travel,batch
+b2-comprehensive,B2,COMPREHENSIVE,C,STARTS,adj,travel,batch
+b2-confess,B2,CONFESS,C,STARTS,verb,verbs,batch
+b2-considerable,B2,CONSIDERABLE,C,STARTS,adj,business,batch
+b2-critical,B2,CRITICAL,C,STARTS,adj,business,batch
+b2-cut-off,B2,CUT OFF,C,STARTS,phrasal,phrasal-verbs,batch
+b2-dead-end,B2,DEAD END,D,STARTS,idiom,idioms,batch
+b2-deal-with,B2,DEAL WITH,D,STARTS,phrasal,phrasal-verbs,batch
+b2-detect,B2,DETECT,D,STARTS,verb,business,batch
+b2-dig-up,B2,DIG UP,D,STARTS,phrasal,phrasal-verbs,batch
+b2-dismiss,B2,DISMISS,D,STARTS,verb,business,batch
+b2-eel,B2,EEL,E,STARTS,noun,daily-life,batch
+b2-endure,B2,ENDURE,E,STARTS,verb,verbs,batch
+b2-exceed,B2,EXCEED,E,STARTS,verb,verbs,batch
+b2-exclude,B2,EXCLUDE,E,STARTS,verb,business,batch
+b2-extraordinary,B2,EXTRAORDINARY,E,STARTS,adj,adjectives,batch
+b2-flee,B2,FLEE,F,STARTS,verb,verbs,batch
+b2-fortunate,B2,FORTUNATE,F,STARTS,adj,adjectives,batch
+b2-frustration,B2,FRUSTRATION,F,STARTS,noun,feelings,batch
+b2-get-around,B2,GET AROUND,G,STARTS,phrasal,phrasal-verbs,batch
+b2-go-for-it,B2,GO FOR IT,G,STARTS,idiom,idioms,batch
+b2-go-over,B2,GO OVER,G,STARTS,phrasal,phrasal-verbs,batch
+b2-hand-down,B2,HAND DOWN,H,STARTS,phrasal,phrasal-verbs,batch
+b2-hand-out,B2,HAND OUT,H,STARTS,phrasal,phrasal-verbs,batch
+b2-hatred,B2,HATRED,H,STARTS,noun,feelings,batch
+b2-in-the-long-run,B2,IN THE LONG RUN,I,STARTS,idiom,idioms,batch
+b2-indicate,B2,INDICATE,I,STARTS,verb,verbs,batch
+b2-inevitable,B2,INEVITABLE,I,STARTS,adj,adjectives,batch
+b2-initial,B2,INITIAL,I,STARTS,adj,adjectives,batch
+b2-isolate,B2,ISOLATE,I,STARTS,verb,body-health,batch
+b2-conjunction,B2,CONJUNCTION,J,CONTAINS,noun,ideas,batch
+b2-justify,B2,JUSTIFY,J,STARTS,verb,business,batch
+b2-justly,B2,JUSTLY,J,STARTS,adv,business,batch
+b2-stroke,B2,STROKE,K,CONTAINS,noun,body-health,batch
+b2-workload,B2,WORKLOAD,K,CONTAINS,noun,business,batch
+b2-workplace,B2,WORKPLACE,K,CONTAINS,noun,business,batch
+b2-lack,B2,LACK,L,STARTS,noun,body-health,batch
+b2-liberty,B2,LIBERTY,L,STARTS,noun,society-law,batch
+b2-live-up-to,B2,LIVE UP TO,L,STARTS,phrasal,phrasal-verbs,batch
+b2-lobster,B2,LOBSTER,L,STARTS,noun,food-drink,batch
+b2-meadow,B2,MEADOW,M,STARTS,noun,ideas,batch
+b2-meaningful,B2,MEANINGFUL,M,STARTS,adj,adjectives,batch
+b2-milestone,B2,MILESTONE,M,STARTS,noun,ideas,batch
+b2-mistaken,B2,MISTAKEN,M,STARTS,adj,adjectives,batch
+b2-mortgage,B2,MORTGAGE,M,STARTS,noun,economy,batch
+b2-neglect,B2,NEGLECT,N,STARTS,verb,body-health,batch
+b2-notify,B2,NOTIFY,N,STARTS,verb,verbs,batch
+b2-novelty,B2,NOVELTY,N,STARTS,noun,ideas,batch
+b2-nuisance,B2,NUISANCE,N,STARTS,noun,ideas,batch
+b2-obsession,B2,OBSESSION,O,STARTS,noun,feelings,batch
+b2-off-the-record,B2,OFF THE RECORD,O,STARTS,idiom,idioms,batch
+b2-origin,B2,ORIGIN,O,STARTS,noun,ideas,batch
+b2-overall,B2,OVERALL,O,STARTS,adj,business,batch
+b2-overcome,B2,OVERCOME,O,STARTS,verb,verbs,batch
+b2-parliament,B2,PARLIAMENT,P,STARTS,noun,society-law,batch
+b2-phenomenon,B2,PHENOMENON,P,STARTS,noun,ideas,batch
+b2-philosophy,B2,PHILOSOPHY,P,STARTS,noun,ideas,batch
+b2-pursue,B2,PURSUE,P,STARTS,verb,business,batch
+b2-critique,B2,CRITIQUE,Q,CONTAINS,noun,hobbies,batch
+b2-questionable,B2,QUESTIONABLE,Q,STARTS,adj,adjectives,batch
+b2-referee,B2,REFEREE,R,STARTS,noun,hobbies,batch
+b2-resemble,B2,RESEMBLE,R,STARTS,verb,verbs,batch
+b2-revenue,B2,REVENUE,R,STARTS,noun,economy,batch
+b2-run-into,B2,RUN INTO,R,STARTS,phrasal,phrasal-verbs,batch
+b2-stand-out,B2,STAND OUT,S,STARTS,phrasal,phrasal-verbs,batch
+b2-stereotype,B2,STEREOTYPE,S,STARTS,noun,ideas,batch
+b2-stick-to,B2,STICK TO,S,STARTS,phrasal,phrasal-verbs,batch
+b2-structure,B2,STRUCTURE,S,STARTS,noun,ideas,batch
+b2-substitute,B2,SUBSTITUTE,S,STARTS,noun,hobbies,batch
+b2-take-after,B2,TAKE AFTER,T,STARTS,phrasal,phrasal-verbs,batch
+b2-tempt,B2,TEMPT,T,STARTS,verb,verbs,batch
+b2-tenant,B2,TENANT,T,STARTS,noun,economy,batch
+b2-turn-up,B2,TURN UP,T,STARTS,phrasal,phrasal-verbs,batch
+b2-underdog,B2,UNDERDOG,U,STARTS,noun,hobbies,batch
+b2-undermine,B2,UNDERMINE,U,STARTS,verb,business,batch
+b2-unrealistic,B2,UNREALISTIC,U,STARTS,adj,business,batch
+b2-valid,B2,VALID,V,STARTS,adj,travel,batch
+b2-varied,B2,VARIED,V,STARTS,adj,adjectives,batch
+b2-verdict,B2,VERDICT,V,STARTS,noun,society-law,batch
+b2-wasteful,B2,WASTEFUL,W,STARTS,adj,adjectives,batch
+b2-wicked,B2,WICKED,W,STARTS,adj,adjectives,batch
+b2-widespread,B2,WIDESPREAD,W,STARTS,adj,body-health,batch
+b2-worthwhile,B2,WORTHWHILE,W,STARTS,adj,travel,batch
+b2-expedition,B2,EXPEDITION,X,CONTAINS,noun,travel,batch
+b2-exploration,B2,EXPLORATION,X,CONTAINS,noun,travel,batch
+b2-systematic,B2,SYSTEMATIC,Y,CONTAINS,adj,adjectives,batch
+b2-typically,B2,TYPICALLY,Y,CONTAINS,adv,adjectives,batch
+b2-generalize,B2,GENERALIZE,Z,CONTAINS,verb,verbs,batch
+b2-minimize,B2,MINIMIZE,Z,CONTAINS,verb,body-health,batch
+b2-prioritize,B2,PRIORITIZE,Z,CONTAINS,verb,business,batch

@@ -1,0 +1,6 @@
+id,flag,note
+b2-live-up-to,HARD,"TO is part of the answer, so a leading 'to ' would leak (error); clue uses the bare form and keeps the pos flag"
+b2-stick-to,HARD,"TO is part of the answer, so a leading 'to ' would leak (error); clue uses the bare form and keeps the pos flag"
+b2-stand-out,HARD,"STICK OUT (8, S) also means be easy to notice; 'because it is different' leans to STAND OUT, rival not fully excluded"
+b2-typically,HARD,"GENERALLY (9, contains Y) fits the example's 'usually' sense; clue leans on 'normal for a certain kind of thing', rival not fully excluded"
+b2-appeal,HARD,"ALLURE (6, A) is also an attractive quality; 'many people' leans to APPEAL, rival (C2) not fully excluded"
