@@ -1,0 +1,60 @@
+id,verdict,suggested_clue,reason,note
+a1-again,approve,,,
+a1-ask,fix,to say something to someone because you want an answer,UNNATURAL,"""say a question"" is not natural English"
+a1-beautiful,approve,,,
+a1-because,approve,,,
+a1-born,approve,,,
+a1-busy,approve,,,
+a1-close,approve,,,
+a1-coat,approve,,,
+a1-cool,approve,,,
+a1-cry,approve,,,
+a1-dentist,approve,,,
+a1-dog,approve,,,
+a1-england,fix,"a country north of France, on a big island",SENSE,"England is north of France, not west; drop ""with a king"" (royalty/politics)"
+a1-europe,approve,,,
+a1-fall,approve,,,
+a1-fifty,approve,,,
+a1-forty,approve,,,
+a1-grandfather,approve,,,
+a1-grandma,approve,,,
+a1-headache,approve,,,
+a1-hello,fix,a word you say when you meet someone or answer the phone,AMBIG,"HOWDY (H, 5) also fits the draft; phone use rules it out"
+a1-life,approve,,,
+a1-jeans,approve,,,
+a1-juice,approve,,,
+a1-key,approve,,,
+a1-kilometre,reject,,SENSE,"editor-redraft: draft defines a walking time, not a unit of length; new clue written to clue file"
+a1-knife,approve,,,
+a1-lemonade,approve,,,
+a1-lorry,approve,,,product decision: LORRY is UK usage in a US-standard set; clue marks it as British
+a1-melon,approve,,,
+a1-money,approve,,,
+a1-mum,approve,,,product decision: MUM is UK usage (MOM is the US form); clue marks it as British
+a1-nineteen,approve,,,
+a1-broom,approve,,,
+a1-wood,approve,,,
+a1-parrot,approve,,,
+a1-party,approve,,,
+a1-player,approve,,,
+a1-price,approve,,,
+a1-quiet,approve,,,
+a1-rabbit,approve,,,
+a1-radio,approve,,,
+a1-sleep,fix,to be in bed at night with your eyes closed,SENSE,closing your eyes is not sleeping; describe the rest
+a1-sometimes,approve,,,
+a1-spell,approve,,,
+a1-stand,approve,,,
+a1-study,approve,,,
+a1-sweet,fix,"having a lot of sugar in it, like cake",UNNATURAL,"""like sugar when you eat it"" reads oddly as an adjective clue"
+a1-tall,fix,higher than most people,UNNATURAL,"""big from head to feet"" is not natural English"
+a1-today,approve,,,
+a1-tomorrow,approve,,,
+a1-tonight,approve,,,
+a1-plus,approve,,,pos is noun but example uses it as preposition; harmless for the clue
+a1-van,approve,,,
+a1-video,approve,,,
+a1-what,approve,,,
+a1-write,approve,,,
+a1-candy,approve,,,
+a1-zoo,approve,,,
