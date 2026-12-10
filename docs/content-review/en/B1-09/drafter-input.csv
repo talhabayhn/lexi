@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b1-achieve,B1,ACHIEVE,verb,A,STARTS,She worked hard to achieve her dream.,çabayla hedefe ulaşmak
+b1-admit,B1,ADMIT,verb,A,STARTS,He did not want to admit that he was wrong.,yanlış bir şeyi yaptığını kabul etmek
+b1-apologise,B1,APOLOGIZE,verb,A,STARTS,I must apologize for being late.,yaptığı şey için özür dilemek
+b1-argument,B1,ARGUMENT,noun,A,STARTS,They had an argument about the bill.,iki kişi arasındaki sert tartışma; ileri sürülen gerekçe
+b1-avoid,B1,AVOID,verb,A,STARTS,I try to avoid sugar.,"bir şeyden uzak durmak, kaçınmak"
+b1-barbecue,B1,BARBECUE,noun,B,STARTS,We had a barbecue in the garden.,açık havada ateşte et pişirilen yemek
+b1-blank,B1,BLANK,adj,B,STARTS,Please leave the last page blank.,"üzerinde hiçbir şey yazılı olmayan, boş"
+b1-border,B1,BORDER,noun,B,STARTS,We crossed the border at night.,iki ülkenin sınırı
+b1-celebrity,B1,CELEBRITY,noun,B,CONTAINS,She wants to marry a celebrity.,ünlü kişi
+b1-tablet,B1,TABLET,noun,B,CONTAINS,She reads the news on her tablet.,"ince, dokunmatik ekranlı taşınabilir bilgisayar"
+b1-charity,B1,CHARITY,noun,C,STARTS,They gave the money to charity.,yoksullara yardım eden kuruluş
+b1-complain,B1,COMPLAIN,verb,C,STARTS,Guests often complain about the noise.,"memnuniyetsizliğini dile getirmek, şikâyet etmek"
+b1-confused,B1,CONFUSED,adj,C,STARTS,I am confused by this map.,"ne yapacağını bilemeyen, kafası karışmış"
+b1-connect,B1,CONNECT,verb,C,STARTS,Connect the printer to the computer.,iki şeyi birbirine bağlamak
+b1-culture,B1,CULTURE,noun,C,STARTS,I love learning about this culture.,"bir toplumun sanatı, inançları ve yaşam biçimi"
+b1-deaf,B1,DEAF,adj,D,STARTS,My grandfather is a little deaf.,duyma yetisi olmayan
+b1-deal,B1,DEAL,noun,D,STARTS,We made a good deal on the car.,"iki taraf arasında yapılan anlaşma, pazarlık"
+b1-defeat,B1,DEFEAT,verb,D,STARTS,Our team hopes to defeat them tomorrow.,bir rakibi yenmek
+b1-demand,B1,DEMAND,noun,D,STARTS,There is a big demand for new houses.,bir şeye duyulan güçlü talep
+b1-discuss,B1,DISCUSS,verb,D,STARTS,We need to discuss the plan.,bir konuyu birlikte tartışmak
+b1-electronic,B1,ELECTRONIC,adj,E,STARTS,He sells electronic equipment.,elektronik cihazlarla ilgili
+b1-embarrassed,B1,EMBARRASSED,adj,E,STARTS,I felt embarrassed when I forgot his name.,"utanmış, mahcup olmuş"
+b1-enthusiastic,B1,ENTHUSIASTIC,adj,E,STARTS,The students were enthusiastic about the visit.,bir işe büyük heyecan duyan
+b1-entire,B1,ENTIRE,adj,E,STARTS,He read the entire book in one day.,"hiçbir kısmı dışarıda kalmayan, tamamı"
+b1-fabric,B1,FABRIC,noun,F,STARTS,This fabric feels soft and warm.,elbise ve perde yapımında kullanılan kumaş
+b1-force,B1,FORCE,noun,F,STARTS,They opened the door by force.,güç ve zorlama
+b1-frame,B1,FRAME,noun,F,STARTS,She put the photo in a wooden frame.,tablo veya aynanın çevresindeki çerçeve
+b1-fully,B1,FULLY,adv,F,STARTS,I fully agree with you.,"eksiksiz biçimde, sonuna kadar"
+b1-gasoline,B1,GASOLINE,noun,G,STARTS,We stopped to buy gasoline on the way.,arabanın deposuna doldurulan yakıt
+b1-goods,B1,GOODS,noun,G,STARTS,The shop sells sports goods.,"satılan mallar, eşyalar"
+b1-government,B1,GOVERNMENT,noun,G,STARTS,The government plans to build new roads.,bir ülkeyi yöneten siyasi yönetim
+b1-growth,B1,GROWTH,noun,G,STARTS,The growth of the town is fast.,büyüme veya artış
+b1-hedgehog,B1,HEDGEHOG,noun,H,STARTS,A hedgehog was sleeping under the bush.,sırtı dikenlerle kaplı küçük hayvan
+b1-herb,B1,HERB,noun,H,STARTS,She added fresh herb leaves to the soup.,yemeğe lezzet katan yeşil yapraklı bitki (nane vb.)
+b1-horn,B1,HORN,noun,H,STARTS,The driver pressed the horn twice.,arabada uyarı sesi çıkaran düğme ya da cihaz
+b1-income,B1,INCOME,noun,I,STARTS,Her main income comes from teaching.,düzenli olarak kazanılan para
+b1-individual,B1,INDIVIDUAL,adj,I,STARTS,Each student gets individual help.,"tek bir kişiye ait, bireysel"
+b1-injure,B1,INJURE,verb,I,STARTS,He may injure his arm if he falls.,birini yaralamak
+b1-investigate,B1,INVESTIGATE,verb,I,STARTS,The police will investigate the case.,bir olayın nedenini araştırmak
+b1-jockey,B1,JOCKEY,noun,J,STARTS,The jockey won the race by a small distance.,yarışlarda atı süren kişi
+b1-junior,B1,JUNIOR,adj,J,STARTS,He is a junior doctor at the hospital.,yaşça ya da kıdemce daha alt konumda olan
+b1-projector,B1,PROJECTOR,noun,J,CONTAINS,The teacher turned on the projector.,görüntüyü perdeye yansıtan cihaz
+b1-locker,B1,LOCKER,noun,K,CONTAINS,I left my bag in my locker.,okulda ya da spor salonunda kilitli küçük dolap
+b1-sneaker,B1,SNEAKER,noun,K,CONTAINS,She lost one sneaker on the beach.,spor için giyilen bağcıklı ayakkabı
+b1-task,B1,TASK,noun,K,CONTAINS,Cleaning the garden was a hard task.,yapılacak belirli bir iş
+b1-landscape,B1,LANDSCAPE,noun,L,STARTS,The mountain landscape was beautiful.,bir bölgenin doğal manzarası
+b1-lately,B1,LATELY,adv,L,STARTS,I have been tired lately.,son zamanlarda
+b1-leopard,B1,LEOPARD,noun,L,STARTS,The leopard climbed up a tree.,benekli tüylü büyük yırtıcı kedi
+b1-loaf,B1,LOAF,noun,L,STARTS,She bought a loaf of bread.,bir bütün halinde pişmiş ekmek
+b1-makeup,B1,MAKEUP,noun,M,STARTS,She put on some makeup before the party.,"yüze sürülen ruj, far gibi güzellik ürünleri"
+b1-marble,B1,MARBLE,noun,M,STARTS,The floor of the hotel was made of marble.,heykel ve yer döşemesinde kullanılan parlak taş
+b1-material,B1,MATERIAL,noun,M,STARTS,What material is this chair made of?,bir şey yapılırken kullanılan malzeme
+b1-matter,B1,MATTER,noun,M,STARTS,It is a serious matter.,ele alınan konu veya sorun
+b1-mitten,B1,MITTEN,noun,M,STARTS,She lost one mitten in the snow.,parmakları ayrı olmayan kış eldiveni
+b1-naturally,B1,NATURALLY,adv,N,STARTS,She speaks English very naturally.,doğal bir biçimde; tabii ki
+b1-neither,B1,NEITHER,adv,N,STARTS,"I can't swim, and neither can my sister.","(olumsuz cümlede) ... da değil, ... de değil"
+b1-planet,B1,PLANET,noun,N,CONTAINS,Mars is the red planet.,Dünya gibi Güneş'in etrafında dönen gök cismi
+b1-obese,B1,OBESE,adj,O,STARTS,The doctor told him he was obese.,sağlığı tehlikeye atacak kadar çok kilolu
+b1-official,B1,OFFICIAL,adj,O,STARTS,This is the official website of the city.,"resmî, yetkili makamlarca onaylanan"
+b1-optimistic,B1,OPTIMISTIC,adj,O,STARTS,I am optimistic about the future.,"her şeyin iyi olacağına inanan, iyimser"
+b1-option,B1,OPTION,noun,O,STARTS,You have only one option.,seçilebilecek yollardan biri
+a2-prison,B1,PRISON,noun,P,STARTS,He was in prison for a year.,suçluların ceza çektiği büyük bina
+b1-painful,B1,PAINFUL,adj,P,STARTS,His knee is still painful.,acı veren
+b1-permit,B1,PERMIT,verb,P,STARTS,The school does not permit mobile phones.,izin vermek
+b1-poverty,B1,POVERTY,noun,P,STARTS,Many families live in poverty.,geçinmek için yeterli paranın olmaması
+b1-bouquet,B1,BOUQUET,noun,Q,CONTAINS,He gave her a bouquet of roses.,çiçeklerden oluşan demet
+b1-consequence,B1,CONSEQUENCE,noun,Q,CONTAINS,Being late had a bad consequence.,bir olayın sonucu
+b1-reduce,B1,REDUCE,verb,R,STARTS,The shop will reduce its prices in January.,miktarı veya fiyatı azaltmak
+b1-reflect,B1,REFLECT,verb,R,STARTS,Mirrors reflect light.,ışığı geri yansıtmak; üzerinde düşünmek
+b1-regular,B1,REGULAR,adj,R,STARTS,He takes regular exercise.,düzenli aralıklarla olan
+b1-replace,B1,REPLACE,verb,R,STARTS,I need to replace the battery.,eski olanın yerine yenisini koymak
+b1-rescue,B1,RESCUE,verb,R,STARTS,Firefighters came to rescue the cat.,tehlikedeki birini kurtarmak
+b1-satisfied,B1,SATISFIED,adj,S,STARTS,Are you satisfied with your new phone?,durumdan memnun olan
+b1-select,B1,SELECT,verb,S,STARTS,Please select your favorite color.,birçok şey arasından seçmek
+b1-selfish,B1,SELFISH,adj,S,STARTS,Don't be so selfish; share your toys.,"yalnızca kendini düşünen, bencil"
+b1-settle,B1,SETTLE,verb,S,STARTS,They want to settle in Canada.,bir yere yerleşmek veya bir sorunu çözmek
+b1-slightly,B1,SLIGHTLY,adv,S,STARTS,I am slightly tired today.,"biraz, hafifçe"
+b1-stubborn,B1,STUBBORN,adj,S,STARTS,My brother is very stubborn.,"fikrinden dönmeyen, inatçı"
+b1-tangerine,B1,TANGERINE,noun,T,STARTS,She peeled a tangerine for dessert.,"portakala benzeyen küçük, kolay soyulan meyve"
+b1-toddler,B1,TODDLER,noun,T,STARTS,The toddler is learning to walk.,yeni yürümeye başlayan 1-3 yaş arası çocuk
+b1-trailer,B1,TRAILER,noun,T,STARTS,The truck pulled a long trailer.,aracın arkasına bağlanan yük taşıyan kasa
+b1-tulip,B1,TULIP,noun,T,STARTS,A red tulip grew in the garden.,"soğanından yetişen, Hollanda ile anılan bahar çiçeği"
+b1-unfortunately,B1,UNFORTUNATELY,adv,U,STARTS,"Unfortunately, the store was closed.",ne yazık ki; kötü haber verirken (zarf)
+b1-unhealthy,B1,UNHEALTHY,adj,U,STARTS,Chips are unhealthy if you eat them every day.,sağlığa zararlı veya hasta görünümlü
+b1-unicorn,B1,UNICORN,noun,U,STARTS,The girl drew a unicorn.,alnında tek boynuz olan masal atı
+b1-unlimited,B1,UNLIMITED,adj,U,STARTS,The plan includes unlimited internet.,sınırı olmayan
+b1-victory,B1,VICTORY,noun,V,STARTS,The team celebrated its victory.,bir yarışta veya savaşta kazanılan zafer
+b1-virtual,B1,VIRTUAL,adj,V,STARTS,We took a virtual tour of the museum.,"bilgisayarda var olan, sanal"
+b1-wherever,B1,WHEREVER,phrase,W,STARTS,I will find you wherever you are.,nerede olursa olsun
+b1-widow,B1,WIDOW,noun,W,STARTS,The widow lives alone near the sea.,eşi ölmüş kadın
+b1-willing,B1,WILLING,adj,W,STARTS,Are you willing to help us?,"bir şeyi yapmaya hazır, gönüllü"
+b1-windshield,B1,WINDSHIELD,noun,W,STARTS,The rain hit the windshield hard.,arabanın ön camı
+b1-exception,B1,EXCEPTION,noun,X,CONTAINS,There is one exception to this rule.,kurala uymayan tek örnek
+b1-exhibition,B1,EXHIBITION,noun,X,CONTAINS,We visited a photo exhibition yesterday.,sanat eserlerinin sergilendiği etkinlik
+b1-experiment,B1,EXPERIMENT,noun,X,CONTAINS,We did an experiment in the lab.,bilimsel olarak yapılan deney
+b1-cyclist,B1,CYCLIST,noun,Y,CONTAINS,A cyclist stopped at the red light.,bisiklete binen kişi
+b1-survey,B1,SURVEY,noun,Y,CONTAINS,The survey asked people about their habits.,insanların fikrini öğrenmek için yapılan anket
+b1-voyage,B1,VOYAGE,noun,Y,CONTAINS,The voyage across the ocean took ten days.,denizde ya da uzayda yapılan uzun yolculuk
+b1-pizzeria,B1,PIZZERIA,noun,Z,CONTAINS,We had dinner in a small pizzeria.,pizza yapılıp satılan lokanta
+b1-waltz,B1,WALTZ,noun,Z,CONTAINS,They learned to waltz before their wedding.,üç zamanlı zarif bir dans
