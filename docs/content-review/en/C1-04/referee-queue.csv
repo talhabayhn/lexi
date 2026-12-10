@@ -1,0 +1,12 @@
+id,reasons
+c1-accountable,editor:fix
+c1-blatant,editor:fix
+c1-deduce,solver:also_fits
+c1-disrupt,editor:fix
+c1-excerpt,editor:fix|solver:also_fits
+c1-exempt,editor:fix
+c1-hamper,editor:fix
+c1-prominent,editor:fix
+c1-stagger,solver:also_fits
+c1-timescale,editor:reject|solver:also_fits
+c1-unfold,solver:also_fits
