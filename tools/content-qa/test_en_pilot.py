@@ -330,6 +330,7 @@ class SpellingVariantRivals(unittest.TestCase):
         self.assertEqual(p.rivals("colour, HUE", "COLOR"), ["HUE"])
         self.assertEqual(p.rivals("DISTORTED", "DECEPTIVE"), ["DISTORTED"])
         self.assertEqual(p.rivals("", "GRAY"), [])
+        self.assertEqual(p.rivals("TYRE", "TIRE"), [])
 
     def test_score_does_not_queue_a_spelling_variant(self):
         keys = [dict(n="1", id="a1-grey", answer="GRAY"), dict(n="2", id="b1-lasagna", answer="LASAGNA"),

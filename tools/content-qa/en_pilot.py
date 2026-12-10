@@ -496,7 +496,7 @@ UK_US_WORDS = {
     "aluminium": "aluminum", "woollen": "woolen", "manoeuvre": "maneuver", "enrol": "enroll", "fulfil": "fulfill",
     "labelled": "labeled", "labelling": "labeling", "modelled": "modeled", "modelling": "modeling",
     "fuelled": "fueled", "fuelling": "fueling", "levelled": "leveled", "signalled": "signaled",
-    "jeweller": "jeweler", "licenced": "licensed", "lasagne": "lasagna",
+    "jeweller": "jeweler", "licenced": "licensed", "lasagne": "lasagna", "tyre": "tire", "tyres": "tires",
 }
 
 
