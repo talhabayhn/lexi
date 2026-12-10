@@ -1,0 +1,101 @@
+id,verdict,suggested_clue,reason,note
+nat-abhor,approve,,,
+nat-abrasive,approve,,,
+nat-aggravate,approve,,,
+nat-amicable,approve,,,
+nat-audacious,approve,,,
+nat-belittle,approve,,,
+nat-bemused,approve,,,"BAFFLED (B,7) ruled out by 'slightly' and 'funny'"
+nat-bolster,approve,,,
+nat-bombastic,approve,,,
+nat-cantankerous,fix,"bad-tempered, hard to deal with and always ready to argue",AMBIG,"'often of an old person' fits CURMUDGEONLY (C,12) as well; lean on arguing instead"
+nat-catharsis,approve,,,
+nat-cavalier,approve,,,"CARELESS (C,8) is close; 'in a proud way' rules it out"
+nat-circumspect,approve,,,
+nat-complicit,approve,,,
+nat-culpable,approve,,,
+nat-deft,approve,,,
+nat-demise,approve,,,
+nat-diffident,approve,,,
+nat-disingenuous,approve,,,
+nat-dissipate,fix,"to slowly spread out and go away, like fog or a feeling",AMBIG,"draft ends in 'disappear', itself a D-9 word that fits the clue and the example"
+nat-eclectic,approve,,,
+nat-egregious,approve,,,
+nat-enigma,approve,,,
+nat-erudite,approve,,,
+nat-esoteric,approve,,,
+nat-fastidious,approve,,,
+nat-flagrant,approve,,,
+nat-forlorn,fix,"sad and lonely, as if no one cares anymore",UNNATURAL,US usage: 'anymore' as one word
+nat-frivolous,approve,,,
+nat-goad,approve,,,
+nat-gratuitous,approve,,,
+nat-gruelling,approve,,,"clue ok; id keeps UK spelling (answer GRUELING), ids never renamed"
+nat-guffaw,approve,,,
+nat-halcyon,approve,,,
+nat-hedonism,approve,,,clue ok; example uses UK 'holiday' - owner may change example to 'vacation'
+nat-heresy,approve,,,
+nat-idyllic,approve,,,
+nat-impasse,approve,,,
+nat-inundate,approve,,,
+nat-irreverent,approve,,,
+nat-adjudicate,approve,,,
+nat-jostle,approve,,,
+nat-jovial,approve,,,"JOYFUL (J,6) ruled out by 'liking jokes and good company'"
+nat-kindred,approve,,,
+nat-kitsch,approve,,,
+nat-mawkish,approve,,,
+nat-lacklustre,approve,,,clue ok; id keeps UK spelling (answer LACKLUSTER)
+nat-lethargic,approve,,,
+nat-luminary,approve,,,
+nat-meddle,approve,,,
+nat-menial,approve,,,"MANUAL (M,6) ruled out by 'needing no skill and seen as low'"
+nat-morose,approve,,,
+nat-naysayer,approve,,,
+nat-nonplussed,approve,,,
+nat-obfuscate,approve,,,
+nat-onslaught,approve,,,"OFFENSIVE (O,9) close; 'again and again without a break' favors onslaught"
+nat-oust,approve,,,
+nat-pander,fix,"to tell people what they want to hear, just to win support",AMBIG,"draft contains 'please' (P,6), a solver trap; new clue keeps the sense of the example"
+nat-pervasive,approve,,,"checked vs C1 PREVALENT (P,9): 'spreading into every part / can't escape' does not fit 'common'"
+nat-petulant,approve,,,
+nat-pompous,approve,,,
+nat-pristine,approve,,,
+nat-pungent,approve,,,
+nat-exquisite,approve,,,
+nat-quagmire,approve,,,
+nat-quixotic,fix,having high ideals and dreams that can never come true,UNNATURAL,'full of high ideals but unrealistic dreams' is not grammatical
+nat-relinquish,approve,,,
+nat-ramble,approve,,,
+nat-recant,approve,,,
+nat-rueful,approve,,,
+nat-ruse,approve,,,
+nat-sanctimonious,fix,lecturing others as if you are a far better person,SENSE,'more honest' is the wrong quality; sanctimonious is moral superiority. SELF-RIGHTEOUS (13 letters) remains a near rival; 'lecturing' keeps it apart
+nat-scathing,fix,"very critical in a harsh way, showing no respect at all",AMBIG,"'harsh words that really hurt' fits STINGING (S,8) too; scorn/no respect is the scathing part"
+nat-snub,approve,,,"SHUN (S,4) ruled out by 'rudely' + 'feel small'"
+nat-stupor,approve,,,
+nat-suave,approve,,,
+nat-temerity,approve,,,
+nat-thwart,approve,,,
+nat-tryst,approve,,,
+nat-unnerve,approve,,,
+nat-unruly,approve,,,
+nat-usurp,approve,,,
+nat-venerate,approve,,,clue ok; example 'old saint' is religious - owner may swap example (e.g. 'venerate their elders')
+nat-veracity,approve,,,
+nat-vitriolic,approve,,,
+nat-awry,approve,,,
+nat-bellwether,approve,,,
+nat-woeful,approve,,,
+nat-wrath,approve,,,
+nat-crux,approve,,,
+nat-lax,approve,,,
+nat-maxim,approve,,,
+nat-oxymoron,approve,,,
+nat-apocryphal,approve,,,
+nat-mayhem,approve,,,
+nat-yoke,approve,,,
+nat-frazzled,approve,,,
+nat-muzzle,approve,,,
+nat-zany,approve,,,
+nat-zeitgeist,approve,,,
