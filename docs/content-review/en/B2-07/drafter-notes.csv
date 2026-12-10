@@ -1,0 +1,11 @@
+id,flag,note
+b2-approximate,CULTURE,"example_en uses 'fifty pounds' (UK currency); clue is currency-neutral, US example would say dollars"
+b2-former,CULTURE,"example_en says 'footballer' (UK word for a soccer player); sense of FORMER is unaffected"
+b2-interval,CULTURE,"UK sense: break in a play or concert (US: intermission); clue defines that sense"
+b2-turnover,CULTURE,"UK sense: a company's total sales (US usually says revenue; US turnover more often means staff leaving)"
+b2-corrupt,HARD,"CROOKED (7, C) also means dishonest; 'taking money to break the rules for others' leans to CORRUPT, rival not fully excluded"
+b2-interfere,HARD,"INTERVENE (9, I) also means get involved; 'other people's matters when not wanted' leans to INTERFERE"
+b2-offensive,HARD,"OBNOXIOUS (9, O) is also rude and unpleasant; 'hurts people's feelings' leans to OFFENSIVE"
+b2-prediction,HARD,"PROJECTION (10, P) is a forecast of figures; 'a statement saying what will happen' leans to PREDICTION"
+b2-up-in-the-air,HARD,"UNRESOLVED (10, U) also means not decided yet; 'as if flying with no place to land' points to the idiom"
+b2-lengthy,HARD,"LASTING (7, L) means continuing a long time but is positive; 'too long, often in a boring way' rules it out"

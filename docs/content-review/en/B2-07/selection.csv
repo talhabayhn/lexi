@@ -1,0 +1,101 @@
+id,level,answer,letter,rule,pos,category,why
+b2-abuse,B2,ABUSE,A,STARTS,noun,society-law,batch
+b2-accommodate,B2,ACCOMMODATE,A,STARTS,verb,travel,batch
+b2-acknowledge,B2,ACKNOWLEDGE,A,STARTS,verb,verbs,batch
+b2-ambitious,B2,AMBITIOUS,A,STARTS,adj,business,batch
+b2-approximate,B2,APPROXIMATE,A,STARTS,adj,business,batch
+b2-beneficial,B2,BENEFICIAL,B,STARTS,adj,body-health,batch
+b2-break-down,B2,BREAK DOWN,B,STARTS,phrasal,phrasal-verbs,batch
+b2-break-in,B2,BREAK IN,B,STARTS,phrasal,phrasal-verbs,batch
+b2-build-up,B2,BUILD UP,B,STARTS,phrasal,phrasal-verbs,batch
+b2-cautious,B2,CAUTIOUS,C,STARTS,adj,feelings,batch
+b2-cheer-up,B2,CHEER UP,C,STARTS,phrasal,phrasal-verbs,batch
+b2-come-up-with,B2,COME UP WITH,C,STARTS,phrasal,phrasal-verbs,batch
+b2-conduct,B2,CONDUCT,C,STARTS,verb,verbs,batch
+b2-conflict,B2,CONFLICT,C,STARTS,noun,society-law,batch
+b2-convey,B2,CONVEY,C,STARTS,verb,verbs,batch
+b2-correspond,B2,CORRESPOND,C,STARTS,verb,verbs,batch
+b2-corrupt,B2,CORRUPT,C,STARTS,adj,business,batch
+b2-derive,B2,DERIVE,D,STARTS,verb,verbs,batch
+b2-devote,B2,DEVOTE,D,STARTS,verb,verbs,batch
+b2-draw-up,B2,DRAW UP,D,STARTS,phrasal,phrasal-verbs,batch
+b2-dress-up,B2,DRESS UP,D,STARTS,phrasal,phrasal-verbs,batch
+b2-durable,B2,DURABLE,D,STARTS,adj,business,batch
+b2-earnings,B2,EARNINGS,E,STARTS,noun,economy,batch
+b2-elegant,B2,ELEGANT,E,STARTS,adj,adjectives,batch
+b2-encore,B2,ENCORE,E,STARTS,noun,hobbies,batch
+b2-extent,B2,EXTENT,E,STARTS,noun,ideas,batch
+b2-fierce,B2,FIERCE,F,STARTS,adj,adjectives,batch
+b2-fluent,B2,FLUENT,F,STARTS,adj,adjectives,batch
+b2-foresee,B2,FORESEE,F,STARTS,verb,business,batch
+b2-former,B2,FORMER,F,STARTS,adj,adjectives,batch
+b2-genuinely,B2,GENUINELY,G,STARTS,adv,adjectives,batch
+b2-get-along,B2,GET ALONG,G,STARTS,phrasal,phrasal-verbs,batch
+b2-go-through,B2,GO THROUGH,G,STARTS,phrasal,phrasal-verbs,batch
+b2-groan,B2,GROAN,G,STARTS,verb,verbs,batch
+b2-hand-over,B2,HAND OVER,H,STARTS,phrasal,phrasal-verbs,batch
+b2-hassle,B2,HASSLE,H,STARTS,noun,ideas,batch
+b2-hit-the-road,B2,HIT THE ROAD,H,STARTS,idiom,idioms,batch
+b2-hold-back,B2,HOLD BACK,H,STARTS,phrasal,phrasal-verbs,batch
+b2-illustrate,B2,ILLUSTRATE,I,STARTS,verb,verbs,batch
+b2-imaginary,B2,IMAGINARY,I,STARTS,adj,adjectives,batch
+b2-influential,B2,INFLUENTIAL,I,STARTS,adj,adjectives,batch
+b2-interfere,B2,INTERFERE,I,STARTS,verb,verbs,batch
+b2-interval,B2,INTERVAL,I,STARTS,noun,hobbies,batch
+b2-jackal,B2,JACKAL,J,STARTS,noun,daily-life,batch
+b2-judgment,B2,JUDGMENT,J,STARTS,noun,ideas,batch
+b2-subjective,B2,SUBJECTIVE,J,CONTAINS,adj,adjectives,batch
+b2-checkup,B2,CHECKUP,K,CONTAINS,noun,body-health,batch
+b2-outlook,B2,OUTLOOK,K,CONTAINS,noun,business,batch
+b2-unlock,B2,UNLOCK,K,CONTAINS,verb,business,batch
+b2-league,B2,LEAGUE,L,STARTS,noun,hobbies,batch
+b2-lengthy,B2,LENGTHY,L,STARTS,adj,business,batch
+b2-luxurious,B2,LUXURIOUS,L,STARTS,adj,travel,batch
+b2-mass,B2,MASS,M,STARTS,noun,ideas,batch
+b2-memorable,B2,MEMORABLE,M,STARTS,adj,travel,batch
+b2-minority,B2,MINORITY,M,STARTS,noun,ideas,batch
+b2-modify,B2,MODIFY,M,STARTS,verb,business,batch
+b2-mugging,B2,MUGGING,M,STARTS,noun,society-law,batch
+b2-negotiate,B2,NEGOTIATE,N,STARTS,verb,business,batch
+b2-notorious,B2,NOTORIOUS,N,STARTS,adj,adjectives,batch
+b2-nutrient,B2,NUTRIENT,N,STARTS,noun,food-drink,batch
+b2-obtain,B2,OBTAIN,O,STARTS,verb,travel,batch
+b2-occupy,B2,OCCUPY,O,STARTS,verb,business,batch
+b2-offensive,B2,OFFENSIVE,O,STARTS,adj,adjectives,batch
+b2-optimism,B2,OPTIMISM,O,STARTS,noun,feelings,batch
+b2-optional,B2,OPTIONAL,O,STARTS,adj,adjectives,batch
+b2-payroll,B2,PAYROLL,P,STARTS,noun,economy,batch
+b2-prediction,B2,PREDICTION,P,STARTS,noun,ideas,batch
+b2-preference,B2,PREFERENCE,P,STARTS,noun,ideas,batch
+b2-preserve,B2,PRESERVE,P,STARTS,verb,travel,batch
+b2-promote,B2,PROMOTE,P,STARTS,verb,business,batch
+b2-equip,B2,EQUIP,Q,CONTAINS,verb,business,batch
+b2-recall,B2,RECALL,R,STARTS,verb,verbs,batch
+b2-regard,B2,REGARD,R,STARTS,verb,verbs,batch
+b2-register,B2,REGISTER,R,STARTS,verb,verbs,batch
+b2-scenario,B2,SCENARIO,S,STARTS,noun,ideas,batch
+b2-secure,B2,SECURE,S,STARTS,adj,adjectives,batch
+b2-severe,B2,SEVERE,S,STARTS,adj,adjectives,batch
+b2-statistics,B2,STATISTICS,S,STARTS,noun,ideas,batch
+b2-steal-the-show,B2,STEAL THE SHOW,S,STARTS,idiom,idioms,batch
+b2-take-over,B2,TAKE OVER,T,STARTS,phrasal,phrasal-verbs,batch
+b2-temper,B2,TEMPER,T,STARTS,noun,feelings,batch
+b2-thrill,B2,THRILL,T,STARTS,noun,feelings,batch
+b2-turn-down,B2,TURN DOWN,T,STARTS,phrasal,phrasal-verbs,batch
+b2-turnover,B2,TURNOVER,T,STARTS,noun,economy,batch
+b2-under-pressure,B2,UNDER PRESSURE,U,STARTS,idiom,idioms,batch
+b2-unload,B2,UNLOAD,U,STARTS,verb,travel,batch
+b2-up-in-the-air,B2,UP IN THE AIR,U,STARTS,idiom,idioms,batch
+b2-upbringing,B2,UPBRINGING,U,STARTS,noun,ideas,batch
+b2-venture,B2,VENTURE,V,STARTS,noun,economy,batch
+b2-virtually,B2,VIRTUALLY,V,STARTS,adv,adjectives,batch
+b2-vital,B2,VITAL,V,STARTS,adj,body-health,batch
+b2-warmth,B2,WARMTH,W,STARTS,noun,ideas,batch
+b2-when-in-rome,B2,WHEN IN ROME,W,STARTS,idiom,idioms,batch
+b2-withdraw,B2,WITHDRAW,W,STARTS,verb,business,batch
+b2-anxiety,B2,ANXIETY,X,CONTAINS,noun,body-health,batch
+b2-executive,B2,EXECUTIVE,X,CONTAINS,noun,business,batch
+b2-relaxation,B2,RELAXATION,X,CONTAINS,noun,body-health,batch
+b2-recovery,B2,RECOVERY,Y,CONTAINS,noun,body-health,batch
+b2-blaze,B2,BLAZE,Z,CONTAINS,noun,ideas,batch
+b2-fertilizer,B2,FERTILIZER,Z,CONTAINS,noun,ideas,batch

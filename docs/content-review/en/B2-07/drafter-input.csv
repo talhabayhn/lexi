@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b2-abuse,B2,ABUSE,noun,A,STARTS,Animal abuse is a crime.,birine kötü davranma veya bir şeyi kötüye kullanma
+b2-accommodate,B2,ACCOMMODATE,verb,A,STARTS,The hotel can accommodate two hundred guests.,birini yer ayırarak barındırmak
+b2-acknowledge,B2,ACKNOWLEDGE,verb,A,STARTS,She walked past without trying to acknowledge me.,birinin varlığını fark edip selam vermek
+b2-ambitious,B2,AMBITIOUS,adj,A,STARTS,She is an ambitious young lawyer.,"büyük hedefleri olan, hırslı"
+b2-approximate,B2,APPROXIMATE,adj,A,STARTS,The approximate cost is fifty pounds.,"yaklaşık, tam olmayan"
+b2-beneficial,B2,BENEFICIAL,adj,B,STARTS,Exercise is beneficial to health.,"yararlı, faydalı"
+b2-break-down,B2,BREAK DOWN,phrasal,B,STARTS,Our car might break down on the way.,araç ya da makinenin bozulması
+b2-break-in,B2,BREAK IN,phrasal,B,STARTS,Someone tried to break in last night.,zorla içeri girmek
+b2-build-up,B2,BUILD UP,phrasal,B,STARTS,Dust can build up under the bed.,azar azar birikmek veya biriktirmek
+b2-cautious,B2,CAUTIOUS,adj,C,STARTS,Be cautious when you cross the road.,"riskten kaçınan, tedbirli"
+b2-cheer-up,B2,CHEER UP,phrasal,C,STARTS,A call from you will cheer up my sister.,birinin moralini düzeltmek; neşelenmek
+b2-come-up-with,B2,COME UP WITH,phrasal,C,STARTS,She can come up with a great idea.,bir fikir ya da çözüm bulup ortaya atmak
+b2-conduct,B2,CONDUCT,verb,C,STARTS,They conduct tests in the school lab.,araştırma ya da deney yürütmek; orkestra yönetmek
+b2-conflict,B2,CONFLICT,noun,C,STARTS,The conflict lasted for years.,uzun süren anlaşmazlık veya savaş
+b2-convey,B2,CONVEY,verb,C,STARTS,Music can convey strong feelings.,bir fikri veya duyguyu aktarmak
+b2-correspond,B2,CORRESPOND,verb,C,STARTS,The two stories do not correspond.,birbirine uymak; mektuplaşmak
+b2-corrupt,B2,CORRUPT,adj,C,STARTS,The mayor was corrupt.,"çıkar için yasa dışı davranan, yozlaşmış"
+b2-derive,B2,DERIVE,verb,D,STARTS,Many English words derive from Latin.,bir şeyin kaynağından çıkmak
+b2-devote,B2,DEVOTE,verb,D,STARTS,She wants to devote her life to music.,zamanını ve emeğini bir işe ayırmak
+b2-draw-up,B2,DRAW UP,phrasal,D,STARTS,The lawyer will draw up a contract.,bir belgeyi hazırlamak
+b2-dress-up,B2,DRESS UP,phrasal,D,STARTS,The children love to dress up as animals.,özel giyinmek veya kostüm giymek
+b2-durable,B2,DURABLE,adj,D,STARTS,This bag is made of durable material.,uzun süre dayanan
+b2-earnings,B2,EARNINGS,noun,E,STARTS,His earnings rose sharply after he changed jobs.,çalışarak kazanılan toplam gelir
+b2-elegant,B2,ELEGANT,adj,E,STARTS,She wore an elegant black dress to the concert.,"şık ve incelikli, zarif"
+b2-encore,B2,ENCORE,noun,E,STARTS,The band played one more song as an encore.,konserin sonunda seyircinin istediği ek parça
+b2-extent,B2,EXTENT,noun,E,STARTS,Nobody knows the extent of the damage.,bir şeyin kapsamı veya ölçüsü
+b2-fierce,B2,FIERCE,adj,F,STARTS,A fierce wind blew all night.,çok sert ve saldırgan
+b2-fluent,B2,FLUENT,adj,F,STARTS,She is fluent in three languages.,bir dili akıcı konuşabilen
+b2-foresee,B2,FORESEE,verb,F,STARTS,Nobody could foresee the problem.,olacakları önceden görmek
+b2-former,B2,FORMER,adj,F,STARTS,He is a former footballer.,"eskiden olan, önceki"
+b2-genuinely,B2,GENUINELY,adv,G,STARTS,She was genuinely surprised.,"içtenlikle, gerçekten"
+b2-get-along,B2,GET ALONG,phrasal,G,STARTS,Do you get along with your neighbors?,biriyle iyi anlaşmak
+b2-go-through,B2,GO THROUGH,phrasal,G,STARTS,She has to go through a hard time.,zor bir dönemden geçmek
+b2-groan,B2,GROAN,verb,G,STARTS,The students groan whenever the teacher mentions a test.,acı ya da sıkıntıyla inler gibi ses çıkarmak
+b2-hand-over,B2,HAND OVER,phrasal,H,STARTS,He will hand over the keys to the owner.,bir şeyi resmen birine teslim etmek
+b2-hassle,B2,HASSLE,noun,H,STARTS,Renewing a visa can be a real hassle.,"can sıkan zahmet, dert"
+b2-hit-the-road,B2,HIT THE ROAD,idiom,H,STARTS,"It is late, so let's hit the road.","ayrılma vakti gelmek, yola koyulmak"
+b2-hold-back,B2,HOLD BACK,phrasal,H,STARTS,She tried to hold back her tears.,"kendini ya da bir şeyi tutmak, engellemek"
+b2-illustrate,B2,ILLUSTRATE,verb,I,STARTS,The chart can illustrate the changes in prices.,örnek veya resimle açıklamak
+b2-imaginary,B2,IMAGINARY,adj,I,STARTS,The child has an imaginary friend.,"gerçekte olmayan, hayali"
+b2-influential,B2,INFLUENTIAL,adj,I,STARTS,She is an influential writer.,başkalarını etkileyebilen
+b2-interfere,B2,INTERFERE,verb,I,STARTS,Please don't interfere in my work.,bir işe izinsiz karışmak
+b2-interval,B2,INTERVAL,noun,I,STARTS,There was a short interval in the middle of the play.,iki olay arasındaki ara
+b2-jackal,B2,JACKAL,noun,J,STARTS,"A jackal howled somewhere in the dark, far from the camp.","kurda benzeyen, leşle beslenen yabani hayvan"
+b2-judgment,B2,JUDGMENT,noun,J,STARTS,"Good judgment comes from experience, not from books.","iyi karar verebilme yeteneği, sağduyu"
+b2-subjective,B2,SUBJECTIVE,adj,J,CONTAINS,Taste in music is subjective.,"kişisel görüşe dayanan, nesnel olmayan"
+b2-checkup,B2,CHECKUP,noun,K,CONTAINS,I have a checkup at the clinic tomorrow.,doktorun yaptığı genel sağlık kontrolü
+b2-outlook,B2,OUTLOOK,noun,K,CONTAINS,The economic outlook is not good.,gelecekle ilgili genel görünüm veya bakış
+b2-unlock,B2,UNLOCK,verb,K,CONTAINS,Use the key to unlock the door.,kilidi açmak
+b2-league,B2,LEAGUE,noun,L,STARTS,Our team finished second in the league this year.,takımların sezon boyunca yarıştığı organizasyon
+b2-lengthy,B2,LENGTHY,adj,L,STARTS,The lengthy meeting ended after midnight.,"çok uzun süren, uzayıp giden"
+b2-luxurious,B2,LUXURIOUS,adj,L,STARTS,They stayed in a luxurious hotel.,çok lüks ve rahat
+b2-mass,B2,MASS,noun,M,STARTS,A mass of people waited outside.,büyük yığın veya kitle
+b2-memorable,B2,MEMORABLE,adj,M,STARTS,It was a memorable trip.,hatırlanmaya değer
+b2-minority,B2,MINORITY,noun,M,STARTS,Only a minority of students disagreed.,"bir grubun küçük bölümü, azınlık"
+b2-modify,B2,MODIFY,verb,M,STARTS,You can modify the settings.,"uyarlamak, düzenlemek"
+b2-mugging,B2,MUGGING,noun,M,STARTS,The mugging took place near the bus station.,sokakta birine saldırıp parasını çalma
+b2-negotiate,B2,NEGOTIATE,verb,N,STARTS,They will negotiate a new contract.,anlaşmaya varmak için görüşmek
+b2-notorious,B2,NOTORIOUS,adj,N,STARTS,The street is notorious for traffic jams.,kötü bir şey yüzünden herkesçe bilinen
+b2-nutrient,B2,NUTRIENT,noun,N,STARTS,This food has an important nutrient.,vücudun beslenmek için ihtiyaç duyduğu besin öğesi
+b2-obtain,B2,OBTAIN,verb,O,STARTS,You need to obtain a visa first.,çaba göstererek bir şeyi elde etmek
+b2-occupy,B2,OCCUPY,verb,O,STARTS,The meeting will occupy the whole morning.,bir yeri ya da zamanı kaplamak
+b2-offensive,B2,OFFENSIVE,adj,O,STARTS,His offensive jokes made several guests leave.,"insanları rahatsız eden, saygısız"
+b2-optimism,B2,OPTIMISM,noun,O,STARTS,His optimism helped the team.,iyimserlik; olumlu bakış
+b2-optional,B2,OPTIONAL,adj,O,STARTS,Joining the workshop is optional.,"zorunlu olmayan, isteğe bağlı"
+b2-payroll,B2,PAYROLL,noun,P,STARTS,The company has more than fifty people on its payroll.,şirketin çalışanlara ödediği maaşların listesi
+b2-prediction,B2,PREDICTION,noun,P,STARTS,His prediction came true.,gelecekle ilgili tahmin
+b2-preference,B2,PREFERENCE,noun,P,STARTS,Do you have a preference for tea or coffee?,bir şeyi başkasına tercih etme
+b2-preserve,B2,PRESERVE,verb,P,STARTS,We must preserve old buildings.,eski hâlini bozmadan muhafaza etmek
+b2-promote,B2,PROMOTE,verb,P,STARTS,The company will promote him next year.,terfi ettirmek; tanıtmak
+b2-equip,B2,EQUIP,verb,Q,CONTAINS,The school will equip every room with a screen.,bir kişiyi ya da yeri gerekli donanımla donatmak
+b2-recall,B2,RECALL,verb,R,STARTS,I cannot recall his name.,(resmî) akla getirmek; kusurlu ürünü geri çağırmak
+b2-regard,B2,REGARD,verb,R,STARTS,Many people regard him as a hero.,birine veya bir şeye belli gözle bakmak
+b2-register,B2,REGISTER,verb,R,STARTS,You must register before the course starts.,bir listeye ya da kursa kaydolmak
+b2-scenario,B2,SCENARIO,noun,S,STARTS,"In the worst-case scenario, we will cancel the trip.",olabilecek durum; film senaryosu
+b2-secure,B2,SECURE,adj,S,STARTS,Make sure the door is secure.,sağlam kilitli ya da sıkıca bağlanmış
+b2-severe,B2,SEVERE,adj,S,STARTS,A severe storm hit the coast.,çok ciddi ve şiddetli
+b2-statistics,B2,STATISTICS,noun,S,STARTS,The statistics show a rise in prices.,"sayısal veriler, istatistik"
+b2-steal-the-show,B2,STEAL THE SHOW,idiom,S,STARTS,The little girl may steal the show.,herkesin dikkatini üzerine çekmek
+b2-take-over,B2,TAKE OVER,phrasal,T,STARTS,She will take over the business next year.,bir şirketin ya da işin yönetimini devralmak
+b2-temper,B2,TEMPER,noun,T,STARTS,He has a terrible temper and shouts when he loses.,kolay öfkelenmeye yatkın huy
+b2-thrill,B2,THRILL,noun,T,STARTS,Riding the roller coaster gave him a thrill he would never forget.,"ani ve güçlü bir heyecan, haz"
+b2-turn-down,B2,TURN DOWN,phrasal,T,STARTS,She will turn down the job offer.,teklifi geri çevirmek; sesi kısmak
+b2-turnover,B2,TURNOVER,noun,T,STARTS,The company's turnover doubled last year.,bir şirketin yıllık satış cirosu
+b2-under-pressure,B2,UNDER PRESSURE,idiom,U,STARTS,She works well under pressure.,baskı altında
+b2-unload,B2,UNLOAD,verb,U,STARTS,The crew needed two hours to unload the cargo ship.,araçtaki ya da gemideki yükü boşaltmak
+b2-up-in-the-air,B2,UP IN THE AIR,idiom,U,STARTS,Our plans are still up in the air.,"kararı henüz verilmemiş, askıda olan"
+b2-upbringing,B2,UPBRINGING,noun,U,STARTS,She had a strict upbringing.,çocuğun yetiştirilme biçimi
+b2-venture,B2,VENTURE,noun,V,STARTS,The shop is a new business venture.,riskli yeni girişim
+b2-virtually,B2,VIRTUALLY,adv,V,STARTS,It is virtually impossible.,"neredeyse, hemen hemen"
+b2-vital,B2,VITAL,adj,V,STARTS,Water is vital for life.,hayati derecede önemli
+b2-warmth,B2,WARMTH,noun,W,STARTS,I enjoyed the warmth of the fire.,sıcaklık veya sıcakkanlılık
+b2-when-in-rome,B2,WHEN IN ROME,idiom,W,STARTS,"When in Rome, do as the Romans do.",gittiğin yerin adetlerine uymak gerektiğini söyleyen deyiş
+b2-withdraw,B2,WITHDRAW,verb,W,STARTS,I need to withdraw some cash.,hesaptan para çekmek
+b2-anxiety,B2,ANXIETY,noun,X,CONTAINS,Exams cause anxiety in many students.,endişe ve huzursuzluk
+b2-executive,B2,EXECUTIVE,noun,X,CONTAINS,She is a senior executive at the bank.,şirkette üst düzey yönetici
+b2-relaxation,B2,RELAXATION,noun,X,CONTAINS,Yoga gives her a sense of calm and relaxation after work.,dinlenip gerginlikten kurtulma
+b2-recovery,B2,RECOVERY,noun,Y,CONTAINS,The recovery after surgery was quick.,hastalıktan ya da krizden iyileşme
+b2-blaze,B2,BLAZE,noun,Z,CONTAINS,Firefighters fought the blaze all night.,"büyük, şiddetli yangın"
+b2-fertilizer,B2,FERTILIZER,noun,Z,CONTAINS,Farmers use fertilizer on their fields.,toprağı verimli kılan gübre
