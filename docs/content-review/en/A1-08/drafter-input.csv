@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a1-add,A1,ADD,verb,A,STARTS,"Can you add these numbers, Selin?",sayıları toplama işlemini yapmak
+a1-also,A1,ALSO,adv,A,STARTS,Ali plays the drums and also writes songs.,bunun yanında
+a1-animal,A1,ANIMAL,noun,A,STARTS,The fastest animal is the cheetah.,insan dışındaki canlıların genel adı
+a1-australia,A1,AUSTRALIA,noun,A,STARTS,Selin went to Australia by ship.,Sidney'in bulunduğu Güney Yarımküre ülkesi
+a1-away,A1,AWAY,adv,A,STARTS,The thief ran away.,"uzağa, başka bir yere"
+a1-bag,A1,BAG,noun,B,STARTS,Her bag is leather.,eşyaları içine koyup taşıdığımız şey
+a1-ball,A1,BALL,noun,B,STARTS,Selin throws the ball.,oyunlarda tepilen ya da atılan yuvarlak nesne
+a1-balloon,A1,BALLOON,noun,B,STARTS,Ayşe is holding a balloon.,içine hava üflenerek şişirilen renkli lastik
+a1-bath,A1,BATH,noun,B,STARTS,Mara fills the tub and takes a relaxing bath.,küvette yıkanma
+a1-bathroom,A1,BATHROOM,noun,B,STARTS,Shampoo and towels are in the bathroom.,lavabo ve duşun olduğu oda
+a1-between,A1,BETWEEN,phrase,B,STARTS,Ali sits between Ayşe and Selin.,iki şeyin arasında
+a1-boring,A1,BORING,adj,B,STARTS,The trip was so boring that I almost fell asleep.,insanı sıkan
+a1-brown,A1,BROWN,adj,B,STARTS,A deer has soft brown fur.,toprak rengi
+a1-call,A1,CALL,verb,C,STARTS,Ali must call Ayşe.,birini telefonla aramak
+a1-camera,A1,CAMERA,noun,C,STARTS,Tourists photographed the castle with a camera.,fotoğraf çeken alet
+a1-cap,A1,CAP,noun,C,STARTS,This cap is too tight.,siperlikli yumuşak başlık
+a1-cartoon,A1,CARTOON,noun,C,STARTS,Ali is watching a cartoon.,çocukların televizyonda izlediği çizgi film
+a1-clothes,A1,CLOTHES,noun,C,STARTS,She hangs her wet clothes on the line.,insanların üzerine giydiği şeyler
+a1-cloudy,A1,CLOUDY,adj,C,STARTS,It is cloudy in Bursa.,gökyüzünün bulutlarla kaplı olduğu
+a1-crocodile,A1,CROCODILE,noun,C,STARTS,Ali is afraid of the crocodile.,nehirde yaşayan sivri dişli büyük sürüngen
+a1-cut,A1,CUT,verb,C,STARTS,Can you cut this ribbon?,makasla ya da bıçakla parçalara ayırmak
+a1-dolphin,A1,DOLPHIN,noun,D,STARTS,A dolphin swam beside us.,denizde yaşayan zeki ve sevimli memeli
+a1-door,A1,DOOR,noun,D,STARTS,Someone knocked on the front door at midnight.,odaya girip çıktığımız açılır kapanır parça
+a1-down,A1,DOWN,adv,D,STARTS,Mert ran down the steps.,aşağıya doğru
+a1-driver,A1,DRIVER,noun,D,STARTS,The driver is waiting for us.,araba ya da otobüs süren kişi
+a1-early,A1,EARLY,adv,E,STARTS,Mehmet arrived early.,"zamanından önce, vaktinden evvel"
+a1-east,A1,EAST,noun,E,STARTS,Erzurum is in the east.,güneşin doğduğu yön
+a1-egg,A1,EGG,noun,E,STARTS,I boil an egg.,"tavuğun bıraktığı, kabuklu kahvaltılık gıda"
+a1-face,A1,FACE,noun,F,STARTS,He has a round face.,gözleri ve ağzı olan ön kısım
+a1-famous,A1,FAMOUS,adj,F,STARTS,The painter is famous in Greece.,herkesin tanıdığı ve adı duyulmuş
+a1-fast,A1,FAST,adj,F,STARTS,He is a fast runner.,yüksek hızla giden
+a1-finger,A1,FINGER,noun,F,STARTS,Mert pricked his finger with a needle.,elin ucundaki beş uzuvdan biri
+a1-foggy,A1,FOGGY,adj,F,STARTS,It was foggy at the harbor.,sisin çöktüğü
+a1-funny,A1,FUNNY,adj,F,STARTS,"Ali's jokes are funny, so everybody giggles.",insanı güldüren
+a1-giraffe,A1,GIRAFFE,noun,G,STARTS,The giraffe is taller than the fence.,boynu çok uzun hayvan
+a1-girl,A1,GIRL,noun,G,STARTS,The girl in the raincoat jumped in puddles.,kız çocuğu
+a1-girlfriend,A1,GIRLFRIEND,noun,G,STARTS,His girlfriend lives in Rome.,bir erkeğin kız sevgilisi
+a1-grandparents,A1,GRANDPARENTS,noun,G,STARTS,We spend Eid with my grandparents.,anne ve babanın anne babası
+a1-hair,A1,HAIR,noun,H,STARTS,He trims his hair and beard.,kafada biten ince teller
+a1-hand,A1,HAND,noun,H,STARTS,Ali held my hand tightly and grinned.,"parmakları olan, tutmaya yarayan uzuv"
+a1-hobby,A1,HOBBY,noun,H,STARTS,Collecting stamps is Mert's hobby.,boş zamanda yapılan sevilen iş
+a1-home,A1,HOME,noun,H,STARTS,Ali finished his shift and walked home.,"yuva, insanın yaşadığı yer"
+a1-how,A1,HOW,phrase,H,STARTS,"How are you, Ali?",bir şeyin nasıl olduğunu soran sözcük
+a1-chin,A1,CHIN,noun,I,CONTAINS,Ali has a beard on his chin.,ağzın altındaki yüz bölümü
+a1-ice,A1,ICE,noun,I,STARTS,Ice melts quickly.,donmuş suyun sert hali
+a1-job,A1,JOB,noun,J,STARTS,She loves her job.,"iş, meslek"
+a1-kid,A1,KID,noun,K,STARTS,A kid is crying.,"küçük çocuk, ufaklık"
+a1-king,A1,KING,noun,K,STARTS,The king wears a crown.,ülkeyi yöneten erkek hükümdar
+a1-lamp,A1,LAMP,noun,L,STARTS,The lamp is broken.,masa veya yer lambası
+a1-laptop,A1,LAPTOP,noun,L,STARTS,She carries a laptop in her backpack.,taşınabilir bilgisayar
+a1-laugh,A1,LAUGH,verb,L,STARTS,We laugh at his jokes.,komik bir şeye sesle gülmek
+a1-lemon,A1,LEMON,noun,L,STARTS,This lemon is sour.,ekşi sarı narenciye
+a1-man,A1,MAN,noun,M,STARTS,That man is my neighbor.,"erkek, adam"
+a1-market,A1,MARKET,noun,M,STARTS,The market is noisy.,sebze meyve satılan açık alan
+a1-meal,A1,MEAL,noun,M,STARTS,The meal was tasty.,gün içinde oturup yenen yemek
+a1-menu,A1,MENU,noun,M,STARTS,Ayşe looked at the menu.,restoranda yemeklerin fiyatıyla yazıldığı kâğıt
+a1-milk,A1,MILK,noun,M,STARTS,The milk is fresh.,inekten sağılan beyaz içecek
+a1-ninth,A1,NINTH,adj,N,STARTS,Ali was ninth in the race.,dokuzuncu
+a1-notebook,A1,NOTEBOOK,noun,N,STARTS,Her notebook has lovely drawings.,not tutulan defter
+a1-nurse,A1,NURSE,noun,N,STARTS,The nurse is helping a sick patient.,doktora yardım eden bakım görevlisi
+a1-rose,A1,ROSE,noun,O,CONTAINS,Ali gives Selin a rose.,"dikenli saplı, güzel kokulu çiçek"
+a1-snowman,A1,SNOWMAN,noun,O,CONTAINS,Ali builds a snowman.,kardan yapılan havuç burunlu figür
+a1-stone,A1,STONE,noun,O,CONTAINS,Mert throws a stone.,yerde bulunan sert küçük kaya parçası
+a1-pet,A1,PET,noun,P,STARTS,A canary is her pet.,evde bakılan hayvan
+a1-picture,A1,PICTURE,noun,P,STARTS,That picture is lovely.,boya ya da kalemle yapılan resim
+a1-plane,A1,PLANE,noun,P,STARTS,The plane is landing.,havalimanından kalkan taşıt
+a1-police,A1,POLICE,noun,P,STARTS,The police are on the way.,suçluları yakalayan kurum
+a1-pool,A1,POOL,noun,P,STARTS,The pool is deep.,içinde yüzülen su dolu çukur
+a1-question,A1,QUESTION,noun,Q,STARTS,The speaker answered Ali's question clearly.,bilgi öğrenmek için söylenen cümle
+a1-rice,A1,RICE,noun,R,STARTS,Rice is a tasty side.,"pirinç, pilav"
+a1-roll,A1,ROLL,noun,R,STARTS,He bought a fresh roll.,küçük yuvarlak ekmek
+a1-russia,A1,RUSSIA,noun,R,STARTS,Selin has friends in Russia.,başkenti Moskova olan dünyanın en büyük ülkesi
+a1-say,A1,SAY,verb,S,STARTS,Mert did not say anything.,"söylemek, demek"
+a1-send,A1,SEND,verb,S,STARTS,Send me the file.,bir şeyi başka birine göndermek
+a1-shopping,A1,SHOPPING,noun,S,STARTS,Ali hates shopping.,mağazalardan bir şeyler satın alma işi
+a1-sit,A1,SIT,verb,S,STARTS,"Sit with me, Ali.",ayakta durmayı bırakıp sandalyeye yerleşmek
+a1-smile,A1,SMILE,verb,S,STARTS,"Smile, Ayşe!",dudaklarını kıvırıp gülümsemek
+a1-snowy,A1,SNOWY,adj,S,STARTS,The path is snowy.,karla kaplı veya çok kar yağan
+a1-soon,A1,SOON,adv,S,STARTS,"See you soon, Ayşe.","çok geçmeden, birazdan"
+a1-speak,A1,SPEAK,verb,S,STARTS,I speak some Arabic.,dil kullanarak konuşmak
+a1-stay,A1,STAY,verb,S,STARTS,Stay with me.,bir yerde kalmak
+a1-sunny,A1,SUNNY,adj,S,STARTS,It is sunny in Antalya.,güneşin açık olduğu
+a1-tenth,A1,TENTH,adj,T,STARTS,This is my tenth attempt.,onuncu
+a1-thanks,A1,THANKS,phrase,T,STARTS,Thanks for the invitation!,teşekkür ederken söylenen söz
+a1-then,A1,THEN,adv,T,STARTS,"Ali sang, then Selin danced.",bir şeyden hemen sonra
+a1-third,A1,THIRD,adj,T,STARTS,It is on the third shelf.,ikinciden sonra gelen
+a1-thirteen,A1,THIRTEEN,adj,T,STARTS,There are thirteen candles on the shelf.,on üç sayısı
+a1-thousand,A1,THOUSAND,adj,T,STARTS,A thousand fans were at the stadium.,yüzün on katı
+a1-trousers,A1,TROUSERS,noun,T,STARTS,Ali bought trousers.,iki bacağı da örten uzun giysi
+a1-mud,A1,MUD,noun,U,CONTAINS,Ali has mud on his shoes.,yağmurdan sonra yerde oluşan ıslak çamur
+a1-sound,A1,SOUND,noun,U,CONTAINS,Ali likes the sound of birds.,kulakla duyduğumuz şey
+a1-vegetable,A1,VEGETABLE,noun,V,STARTS,Spinach is a vegetable.,ıspanak ve havuç gibi bitkisel yiyecek
+a1-warm,A1,WARM,adj,W,STARTS,This jumper is warm.,ne soğuk ne de çok sıcak
+a1-who,A1,WHO,phrase,W,STARTS,Who called Selin?,bir kişinin kim olduğunu soran sözcük
+a1-why,A1,WHY,phrase,W,STARTS,Why is Ali crying?,bir şeyin nedenini soran sözcük
+a1-word,A1,WORD,noun,W,STARTS,Selin knows this word.,anlamı olan harf dizisi
+a1-work,A1,WORK,verb,W,STARTS,They work in a factory.,gelir için bir iş yapmak
+a1-exit,A1,EXIT,noun,X,CONTAINS,The exit is there.,binadan çıkış kapısı
+a1-jelly,A1,JELLY,noun,Y,CONTAINS,Selin loves jelly.,çocukların sevdiği sallanan meyveli tatlı
+a1-zebra,A1,ZEBRA,noun,Z,STARTS,A zebra has stripes.,"çizgili, at benzeri hayvan"

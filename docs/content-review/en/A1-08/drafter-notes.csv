@@ -1,0 +1,7 @@
+id,flag,note
+a1-trousers,SPELLING,"TROUSERS is the UK word (US: 'pants', an A1 core word); clue says 'a British word for pants', no T-rival of 8 letters"
+a1-jelly,SPELLING,"sense per clue_tr is the wobbly dessert, which is UK 'jelly' (US: 'Jell-O'/gelatin; US 'jelly' = fruit spread); clue marks it 'a British word for ...'; 'shake', 'soft', 'wobble' are not A1 defining words, so 'moves on a plate'"
+a1-warm,SPELLING,"example 'This jumper is warm' uses UK 'jumper' (US: 'sweater'); clue 'a little hot, in a nice way' is neutral"
+a1-grandparents,SENSE,"example 'We spend Eid with my grandparents' names a religious holiday (CONTENT.md: culturally neutral, no religion); clue is unaffected, example may need a neutral holiday"
+a1-snowman,HARD,"'snow', 'man' are leaks and 'figure' is not A1, so the clue reads 'a cold white person that children make in winter'"
+a1-word,HARD,"'group', 'meaning', 'sentence' are not A1 defining words; clue uses examples: something you say or write, like 'cat' or 'go'"
