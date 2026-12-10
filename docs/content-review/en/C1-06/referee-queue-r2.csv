@@ -1,0 +1,4 @@
+id,reasons
+c1-envisage,editor:reject|solver:also_fits
+c1-optimum,solver:also_fits
+c1-preliminary,editor:fix
