@@ -1,0 +1,76 @@
+id,level,answer,letter,rule,pos,category,why
+b2-absorb,B2,ABSORB,A,STARTS,verb,verbs,batch
+b2-activist,B2,ACTIVIST,A,STARTS,noun,society-law,batch
+b2-adventurous,B2,ADVENTUROUS,A,STARTS,adj,travel,batch
+b2-arise,B2,ARISE,A,STARTS,verb,verbs,batch
+b2-associate,B2,ASSOCIATE,A,STARTS,verb,verbs,batch
+b2-break-a-leg,B2,BREAK A LEG,B,STARTS,idiom,idioms,batch
+b2-burn-out,B2,BURN OUT,B,STARTS,phrasal,phrasal-verbs,batch
+b2-by-heart,B2,BY HEART,B,STARTS,idiom,idioms,batch
+b2-check-out,B2,CHECK OUT,C,STARTS,phrasal,phrasal-verbs,batch
+b2-compose,B2,COMPOSE,C,STARTS,verb,hobbies,batch
+b2-consult,B2,CONSULT,C,STARTS,verb,body-health,batch
+b2-count-on,B2,COUNT ON,C,STARTS,phrasal,phrasal-verbs,batch
+b2-crucial,B2,CRUCIAL,C,STARTS,adj,body-health,batch
+b2-decline,B2,DECLINE,D,STARTS,noun,economy,batch
+b2-diagnose,B2,DIAGNOSE,D,STARTS,verb,body-health,batch
+b2-downturn,B2,DOWNTURN,D,STARTS,noun,economy,batch
+b2-easygoing,B2,EASYGOING,E,STARTS,adj,feelings,batch
+b2-emerge,B2,EMERGE,E,STARTS,verb,verbs,batch
+b2-eviction,B2,EVICTION,E,STARTS,noun,society-law,batch
+b2-exaggerate,B2,EXAGGERATE,E,STARTS,verb,verbs,batch
+b2-fabulous,B2,FABULOUS,F,STARTS,adj,travel,batch
+b2-furnish,B2,FURNISH,F,STARTS,verb,verbs,batch
+b2-furthermore,B2,FURTHERMORE,F,STARTS,adv,business,batch
+b2-get-over,B2,GET OVER,G,STARTS,phrasal,phrasal-verbs,batch
+b2-give-away,B2,GIVE AWAY,G,STARTS,phrasal,phrasal-verbs,batch
+b2-glamorous,B2,GLAMOROUS,G,STARTS,adj,hobbies,batch
+b2-head-for,B2,HEAD FOR,H,STARTS,phrasal,phrasal-verbs,batch
+b2-hedge,B2,HEDGE,H,STARTS,noun,ideas,batch
+b2-hold-out,B2,HOLD OUT,H,STARTS,phrasal,phrasal-verbs,batch
+b2-immense,B2,IMMENSE,I,STARTS,adj,travel,batch
+b2-inflation,B2,INFLATION,I,STARTS,noun,economy,batch
+b2-instruct,B2,INSTRUCT,I,STARTS,verb,verbs,batch
+b2-interpret,B2,INTERPRET,I,STARTS,verb,verbs,batch
+b2-objection,B2,OBJECTION,J,CONTAINS,noun,business,batch
+b2-rejection,B2,REJECTION,J,CONTAINS,noun,ideas,batch
+b2-breakdown,B2,BREAKDOWN,K,CONTAINS,noun,ideas,batch
+b2-lay-off,B2,LAY OFF,L,STARTS,phrasal,phrasal-verbs,batch
+b2-likewise,B2,LIKEWISE,L,STARTS,adv,adjectives,batch
+b2-literally,B2,LITERALLY,L,STARTS,adv,adjectives,batch
+b2-mansion,B2,MANSION,M,STARTS,noun,ideas,batch
+b2-manual,B2,MANUAL,M,STARTS,adj,business,batch
+b2-monotonous,B2,MONOTONOUS,M,STARTS,adj,business,batch
+b2-moreover,B2,MOREOVER,M,STARTS,adv,business,batch
+b2-naive,B2,NAIVE,N,STARTS,adj,feelings,batch
+b2-nevertheless,B2,NEVERTHELESS,N,STARTS,adv,adjectives,batch
+b2-numerous,B2,NUMEROUS,N,STARTS,adj,adjectives,batch
+b2-organic,B2,ORGANIC,O,STARTS,adj,food-drink,batch
+b2-orphan,B2,ORPHAN,O,STARTS,noun,society-law,batch
+b2-otter,B2,OTTER,O,STARTS,noun,daily-life,batch
+b2-oyster,B2,OYSTER,O,STARTS,noun,food-drink,batch
+b2-prescribe,B2,PRESCRIBE,P,STARTS,verb,body-health,batch
+b2-proportion,B2,PROPORTION,P,STARTS,noun,ideas,batch
+b2-publicity,B2,PUBLICITY,P,STARTS,noun,hobbies,batch
+b2-boutique,B2,BOUTIQUE,Q,CONTAINS,noun,ideas,batch
+b2-frequency,B2,FREQUENCY,Q,CONTAINS,noun,ideas,batch
+b2-rebel,B2,REBEL,R,STARTS,noun,society-law,batch
+b2-reluctant,B2,RELUCTANT,R,STARTS,adj,feelings,batch
+b2-setting,B2,SETTING,S,STARTS,noun,hobbies,batch
+b2-shareholder,B2,SHAREHOLDER,S,STARTS,noun,economy,batch
+b2-stimulate,B2,STIMULATE,S,STARTS,verb,verbs,batch
+b2-tie-the-knot,B2,TIE THE KNOT,T,STARTS,idiom,idioms,batch
+b2-turn-a-blind-eye,B2,TURN A BLIND EYE,T,STARTS,idiom,idioms,batch
+b2-turn-out,B2,TURN OUT,T,STARTS,phrasal,phrasal-verbs,batch
+b2-underneath,B2,UNDERNEATH,U,STARTS,adv,adjectives,batch
+b2-unfamiliar,B2,UNFAMILIAR,U,STARTS,adj,travel,batch
+b2-up-to-date,B2,UP TO DATE,U,STARTS,phrase,business,batch
+b2-advance,B2,ADVANCE,V,CONTAINS,noun,business,batch
+b2-evident,B2,EVIDENT,V,CONTAINS,adj,adjectives,batch
+b2-warm-up,B2,WARM UP,W,STARTS,phrasal,phrasal-verbs,batch
+b2-whereas,B2,WHEREAS,W,STARTS,phrase,adjectives,batch
+b2-worsen,B2,WORSEN,W,STARTS,verb,verbs,batch
+b2-existence,B2,EXISTENCE,X,CONTAINS,noun,ideas,batch
+b2-symbolic,B2,SYMBOLIC,Y,CONTAINS,adj,adjectives,batch
+b2-authorize,B2,AUTHORIZE,Z,CONTAINS,verb,business,batch
+b2-modernize,B2,MODERNIZE,Z,CONTAINS,verb,business,batch

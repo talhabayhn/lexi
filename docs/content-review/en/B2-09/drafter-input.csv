@@ -1,0 +1,76 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b2-absorb,B2,ABSORB,verb,A,STARTS,A sponge can absorb a lot of water.,sıvıyı ya da bilgiyi içine çekip almak
+b2-activist,B2,ACTIVIST,noun,A,STARTS,The activist spoke about climate change at the meeting.,toplumsal ya da siyasi değişim için çalışan kişi
+b2-adventurous,B2,ADVENTUROUS,adj,A,STARTS,He is an adventurous traveler.,yeni ve riskli şeyleri denemeyi seven
+b2-arise,B2,ARISE,verb,A,STARTS,Problems may arise during the trip.,sorun ya da fırsatın baş göstermesi
+b2-associate,B2,ASSOCIATE,verb,A,STARTS,Many people associate green with nature.,iki şeyi zihinde birbirine bağlamak
+b2-break-a-leg,B2,BREAK A LEG,idiom,B,STARTS,Break a leg tonight!,sahneye çıkana başarı dileme sözü
+b2-burn-out,B2,BURN OUT,phrasal,B,STARTS,Teachers can burn out if they work too hard.,aşırı çalışmaktan bitkin düşmek
+b2-by-heart,B2,BY HEART,idiom,B,STARTS,She knows the whole poem by heart.,"ezberden, bakmadan"
+b2-check-out,B2,CHECK OUT,phrasal,C,STARTS,We must check out before noon.,otelden ayrılmak; bir şeye göz atmak
+b2-compose,B2,COMPOSE,verb,C,STARTS,Mozart began to compose at the age of five.,müzik ya da yazı oluşturmak
+b2-consult,B2,CONSULT,verb,C,STARTS,You should consult a doctor.,bir uzmana danışmak
+b2-count-on,B2,COUNT ON,phrasal,C,STARTS,You can count on me.,birine güvenip dayanmak
+b2-crucial,B2,CRUCIAL,adj,C,STARTS,Sleep is crucial for teenagers.,"çok önemli, belirleyici"
+b2-decline,B2,DECLINE,noun,D,STARTS,There has been a decline in sales.,azalma veya düşüş
+b2-diagnose,B2,DIAGNOSE,verb,D,STARTS,The doctor will diagnose the problem.,bir hastalığı belirtilerinden tanımak
+b2-downturn,B2,DOWNTURN,noun,D,STARTS,The economic downturn forced many shops to close.,ekonomik faaliyetlerin gerilediği dönem
+b2-easygoing,B2,EASYGOING,adj,E,STARTS,My boss is easygoing and rarely gets upset.,"rahat tavırlı, kolay kızmayan"
+b2-emerge,B2,EMERGE,verb,E,STARTS,The sun will emerge from behind the clouds.,ortaya çıkmak
+b2-eviction,B2,EVICTION,noun,E,STARTS,Many families face eviction when they cannot pay the rent.,kiracıyı evden yasal olarak çıkarma işlemi
+b2-exaggerate,B2,EXAGGERATE,verb,E,STARTS,Don't exaggerate; it wasn't that bad.,bir şeyi olduğundan büyük göstermek
+b2-fabulous,B2,FABULOUS,adj,F,STARTS,We had a fabulous holiday.,"masal gibi muhteşem, şahane"
+b2-furnish,B2,FURNISH,verb,F,STARTS,They plan to furnish the flat with old pieces.,bir yeri mobilyalarla donatmak
+b2-furthermore,B2,FURTHERMORE,adv,F,STARTS,"Furthermore, the prices are very low.","dahası, bunun üzerine"
+b2-get-over,B2,GET OVER,phrasal,G,STARTS,It took her weeks to get over the flu.,hastalık ya da üzüntüyü atlatmak
+b2-give-away,B2,GIVE AWAY,phrasal,G,STARTS,They give away free books.,bir şeyi karşılıksız vermek
+b2-glamorous,B2,GLAMOROUS,adj,G,STARTS,Not every actor lives a glamorous life.,göz alıcı ve gösterişli
+b2-head-for,B2,HEAD FOR,phrasal,H,STARTS,Let's head for the beach.,belirli bir yöne doğru ilerlemek
+b2-hedge,B2,HEDGE,noun,H,STARTS,A tall hedge separates our garden from the road.,"bahçeyi çeviren, düzenli kesilen sık çalı sırası"
+b2-hold-out,B2,HOLD OUT,phrasal,H,STARTS,They cannot hold out much longer.,direnip dayanmak; ele uzatmak
+b2-immense,B2,IMMENSE,adj,I,STARTS,The ship was immense.,"çok büyük, devasa"
+b2-inflation,B2,INFLATION,noun,I,STARTS,Inflation makes life more expensive.,"fiyatların genel olarak artması, enflasyon"
+b2-instruct,B2,INSTRUCT,verb,I,STARTS,The guard will instruct us what to do.,talimat vermek veya öğretmek
+b2-interpret,B2,INTERPRET,verb,I,STARTS,How do you interpret this poem?,bir şeyin anlamını yorumlamak; sözlü çevirmek
+b2-objection,B2,OBJECTION,noun,J,CONTAINS,Does anyone have an objection?,bir fikre karşı yapılan itiraz
+b2-rejection,B2,REJECTION,noun,J,CONTAINS,He could not accept the rejection.,bir teklifin reddedilmesi
+b2-breakdown,B2,BREAKDOWN,noun,K,CONTAINS,Please send me a breakdown of the costs.,"bir toplamın ayrıntılı dökümü, kalemlere ayırma"
+b2-lay-off,B2,LAY OFF,phrasal,L,STARTS,The factory will lay off fifty workers.,işçiyi işten çıkarmak
+b2-likewise,B2,LIKEWISE,adv,L,STARTS,"She smiled, and he did likewise.",aynı şekilde
+b2-literally,B2,LITERALLY,adv,L,STARTS,I was literally freezing.,kelimenin tam anlamıyla
+b2-mansion,B2,MANSION,noun,M,STARTS,A security guard patrols the mansion at night.,"bahçeli, çok büyük ve lüks ev; konak"
+b2-manual,B2,MANUAL,adj,M,STARTS,It is a manual job.,elle yapılan
+b2-monotonous,B2,MONOTONOUS,adj,M,STARTS,The work is boring and monotonous.,sıkıcı ve değişmeyen
+b2-moreover,B2,MOREOVER,adv,M,STARTS,"Moreover, the food was cheap.","ayrıca, üstelik"
+b2-naive,B2,NAIVE,adj,N,STARTS,It was naive to believe everything he said.,"deneyimsiz ve kolay kandırılan, saf"
+b2-nevertheless,B2,NEVERTHELESS,adv,N,STARTS,"It rained; nevertheless, we went out.","buna rağmen, yine de"
+b2-numerous,B2,NUMEROUS,adj,N,STARTS,I have called him on numerous occasions.,sayısı çok olan
+b2-organic,B2,ORGANIC,adj,O,STARTS,We buy organic vegetables from the farmers' market.,kimyasal gübre kullanılmadan yetiştirilen
+b2-orphan,B2,ORPHAN,noun,O,STARTS,The charity helps every orphan find a safe home.,anne babasını yitirmiş çocuk
+b2-otter,B2,OTTER,noun,O,STARTS,An otter carried a fish up onto the river bank.,suda yüzen kahverengi kürklü hayvan
+b2-oyster,B2,OYSTER,noun,O,STARTS,The pearl was hidden inside a single oyster.,kabuğunun içinde inci yapabilen deniz hayvanı
+b2-prescribe,B2,PRESCRIBE,verb,P,STARTS,The doctor will prescribe some medicine.,doktorun ilaç yazması
+b2-proportion,B2,PROPORTION,noun,P,STARTS,A large proportion of people agree.,iki şey arasındaki oran; orantı
+b2-publicity,B2,PUBLICITY,noun,P,STARTS,The film got a lot of publicity.,bir şeyin kamuoyuna duyurulması
+b2-boutique,B2,BOUTIQUE,noun,Q,CONTAINS,She bought a dress at a small boutique.,şık giysiler satan küçük mağaza
+b2-frequency,B2,FREQUENCY,noun,Q,CONTAINS,The frequency of buses is low at night.,bir şeyin birim zamandaki tekrar sayısı
+b2-rebel,B2,REBEL,noun,R,STARTS,He was a rebel in his teenage years.,"düzene karşı gelen kişi, asi"
+b2-reluctant,B2,RELUCTANT,adj,R,STARTS,He was reluctant to speak in public.,bir şeyi yapmaya isteksiz
+b2-setting,B2,SETTING,noun,S,STARTS,The story has a beautiful setting.,bir olayın geçtiği yer ve ortam
+b2-shareholder,B2,SHAREHOLDER,noun,S,STARTS,Each shareholder received a letter about the merger.,bir şirketin hisselerine sahip olan kişi
+b2-stimulate,B2,STIMULATE,verb,S,STARTS,Games can stimulate a child's mind.,"harekete geçirmek, canlandırmak"
+b2-tie-the-knot,B2,TIE THE KNOT,idiom,T,STARTS,They plan to tie the knot in June.,resmî olarak karı koca olmak
+b2-turn-a-blind-eye,B2,TURN A BLIND EYE,idiom,T,STARTS,The teacher will turn a blind eye to the noise.,gördüğü hâlde görmezden gelmek
+b2-turn-out,B2,TURN OUT,phrasal,T,STARTS,I hope the party will turn out well.,sonuçta ... olduğu ortaya çıkmak
+b2-underneath,B2,UNDERNEATH,adv,U,STARTS,She lifted the rug and found a coin underneath.,"bir şeyin hemen altında, onun örttüğü yerde"
+b2-unfamiliar,B2,UNFAMILIAR,adj,U,STARTS,The street was unfamiliar to me.,"tanıdık gelmeyen, yabancı"
+b2-up-to-date,B2,UP TO DATE,phrase,U,STARTS,Keep your software up to date.,"güncel, en yeni bilgilere sahip"
+b2-advance,B2,ADVANCE,noun,V,CONTAINS,Doctors announced a new advance in medicine.,bilimde ya da teknolojide atılım
+b2-evident,B2,EVIDENT,adj,V,CONTAINS,It was evident that he was tired.,açıkça belli
+b2-warm-up,B2,WARM UP,phrasal,W,STARTS,Warm up before you run.,ısınmak veya ısıtmak
+b2-whereas,B2,WHEREAS,phrase,W,STARTS,"He likes tea, whereas she prefers coffee.","oysa, -e karşılık"
+b2-worsen,B2,WORSEN,verb,W,STARTS,Heavy rain could worsen the flooding in the valley.,daha kötü hale gelmek ya da getirmek
+b2-existence,B2,EXISTENCE,noun,X,CONTAINS,Many people still doubt the existence of life on other planets.,"bir şeyin var olması, gerçekten mevcut olma durumu"
+b2-symbolic,B2,SYMBOLIC,adj,Y,CONTAINS,The dove is a symbolic bird.,bir şeyi simgeleyen
+b2-authorize,B2,AUTHORIZE,verb,Z,CONTAINS,Only the manager can authorize this.,resmî izin vermek
+b2-modernize,B2,MODERNIZE,verb,Z,CONTAINS,They want to modernize the school.,çağdaş hale getirmek
