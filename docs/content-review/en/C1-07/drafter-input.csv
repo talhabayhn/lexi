@@ -1,0 +1,88 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+c1-accelerate,C1,ACCELERATE,verb,A,STARTS,The driver began to accelerate on the empty road.,hızı artırmak ya da hızlanmak
+c1-adverse,C1,ADVERSE,adj,A,STARTS,Adverse weather delayed the flight by hours.,olumsuz ve zarar verici nitelikte
+c1-albeit,C1,ALBEIT,adv,A,STARTS,"He agreed, albeit reluctantly.",karşıt bir durumu kabul eden bağlaç: ...se de
+c1-amend,C1,AMEND,verb,A,STARTS,Parliament voted to amend the law.,metni ya da yasayı düzeltip değiştirmek
+c1-arguably,C1,ARGUABLY,adv,A,STARTS,He is arguably the best chef in the city.,"belki de, pek çok kişiye göre (en ...)"
+c1-avid,C1,AVID,adj,A,STARTS,She is an avid reader of crime novels.,"(okur, hayran) çok hevesli, tutkulu"
+c1-benevolent,C1,BENEVOLENT,adj,B,STARTS,A benevolent donor paid for the new library.,"iyiliksever, yardım etmeyi seven"
+c1-bind,C1,BIND,verb,B,STARTS,The contract will bind both sides.,iple bağlamak veya kurala bağlı kılmak
+c1-bleak,C1,BLEAK,adj,B,STARTS,The future looked bleak for the small farm.,"umutsuz, kasvetli ve soğuk"
+c1-blunt,C1,BLUNT,adj,B,STARTS,She gave a blunt answer to the question.,"açık sözlü, nezaketle yumuşatmayan"
+c1-charitable,C1,CHARITABLE,adj,C,STARTS,She gave money to a charitable organization.,yardımsever; hayır işleriyle ilgili
+c1-collide,C1,COLLIDE,verb,C,STARTS,Two cars collide at this junction every month.,araçlar ya da insanlar birbirine çarpmak
+c1-complement,C1,COMPLEMENT,verb,C,STARTS,A light salad will complement the fish well.,bir şeyi tamamlayıp daha iyi göstermek
+c1-comprise,C1,COMPRISE,verb,C,STARTS,Ten players comprise the team.,bir bütünü oluşturan parçalardan biri olmak
+c1-confiscate,C1,CONFISCATE,verb,C,STARTS,Teachers can confiscate phones in class.,yetkili olarak birinin eşyasına el koymak
+c1-correlate,C1,CORRELATE,verb,C,STARTS,Sleep and mood often correlate.,iki şey arasında ilişki bulunmak
+c1-cynical,C1,CYNICAL,adj,C,STARTS,He is cynical about politicians.,"insanlara kuşkuyla bakan, her şeye inanmayan"
+c1-deviate,C1,DEVIATE,verb,D,STARTS,Never deviate from the original plan.,normal yoldan veya plandan sapmak
+c1-devise,C1,DEVISE,verb,D,STARTS,Engineers had to devise a new method.,bir plan ya da sistem tasarlayıp bulmak
+c1-dictate,C1,DICTATE,verb,D,STARTS,The boss would dictate a letter to his secretary.,söyleyerek yazdırmak veya buyruk vermek
+c1-disclose,C1,DISCLOSE,verb,D,STARTS,The bank refused to disclose the names.,gizli bilgiyi açığa vurmak
+c1-dispatch,C1,DISPATCH,verb,D,STARTS,They will dispatch a team to the scene.,mesaj veya birini bir yere göndermek
+c1-divert,C1,DIVERT,verb,D,STARTS,Police had to divert traffic to the side street.,yönünü veya dikkatini başka yere çevirmek
+c1-eccentric,C1,ECCENTRIC,adj,E,STARTS,The eccentric professor wore two different socks.,davranışları sıra dışı ve tuhaf
+c1-eradicate,C1,ERADICATE,verb,E,STARTS,The country hopes to eradicate the disease.,bir şeyi kökünden yok etmek
+c1-evade,C1,EVADE,verb,E,STARTS,He tried to evade the question.,bir sorumluluktan veya kişiden kaçınmak
+c1-extinguish,C1,EXTINGUISH,verb,E,STARTS,Firefighters worked to extinguish the flames.,ateşi söndürmek
+c1-extract,C1,EXTRACT,verb,E,STARTS,Dentists extract damaged teeth.,bir şeyi içinden çıkarıp almak
+c1-facilitate,C1,FACILITATE,verb,F,STARTS,New software will facilitate the work of the staff.,bir işi kolaylaştırıp hızlandırmak
+c1-fanatic,C1,FANATIC,noun,F,STARTS,He is a football fanatic.,bir şeye aşırı bağlı kimse
+c1-frontier,C1,FRONTIER,noun,F,STARTS,They crossed the frontier at night.,iki ülke arasındaki sınır
+c1-gimmick,C1,GIMMICK,noun,G,STARTS,Critics dismissed the 3D screen as a mere gimmick to boost ticket sales.,ilgi çekmek için kullanılan numara
+c1-glimpse,C1,GLIMPSE,noun,G,STARTS,I caught a glimpse of the singer.,bir şeye kısa bir bakış
+c1-grim,C1,GRIM,adj,G,STARTS,The doctor had grim news for the family.,"korkunç, ümitsiz ve kasvetli"
+c1-behalf,C1,BEHALF,noun,H,CONTAINS,She spoke on behalf of the whole team.,"""on ___ of"": birinin adına"
+c1-heartbreaking,C1,HEARTBREAKING,adj,H,STARTS,It was a heartbreaking story.,yürek parçalayıcı
+c1-hooligan,C1,HOOLIGAN,noun,H,STARTS,The hooligan was banned from every stadium for five years.,spor maçlarında şiddet çıkaran taraftar
+c1-impair,C1,IMPAIR,verb,I,STARTS,Loud noise can impair your hearing.,bir yeteneği veya işlevi zayıflatmak
+c1-incentive,C1,INCENTIVE,noun,I,STARTS,Lower taxes are an incentive to invest.,bir şeyi yapmaya teşvik eden ödül
+c1-incorporate,C1,INCORPORATE,verb,I,STARTS,Try to incorporate more fruit into your diet.,bir şeyi bütünün içine katmak
+c1-inflict,C1,INFLICT,verb,I,STARTS,Storms can inflict heavy damage on the coast.,acı veya zarar vermek
+c1-inherent,C1,INHERENT,adj,I,STARTS,Risk is inherent in any investment.,"bir şeyin ayrılmaz, doğal parçası olan"
+c1-jeopardy,C1,JEOPARDY,noun,J,STARTS,His reckless driving put many lives in jeopardy.,ciddi tehlike altında olma durumu
+c1-jurisdiction,C1,JURISDICTION,noun,J,STARTS,The case falls under federal jurisdiction.,bir mahkemenin yetki alanı
+c1-framework,C1,FRAMEWORK,noun,K,CONTAINS,The law provides a framework for trade.,bir sistemin temel yapısı
+c1-spokesperson,C1,SPOKESPERSON,noun,K,CONTAINS,A spokesperson denied the claim.,bir kurum adına konuşan sözcü
+c1-landslide,C1,LANDSLIDE,noun,L,STARTS,A landslide blocked the mountain road.,toprak kayması; ezici seçim zaferi
+c1-legitimate,C1,LEGITIMATE,adj,L,STARTS,Is this a legitimate business?,yasal ve haklı olan
+c1-liable,C1,LIABLE,adj,L,STARTS,You are liable for any damage.,yasal olarak sorumlu veya yatkın
+c1-linguistic,C1,LINGUISTIC,adj,L,STARTS,Linguistic skills matter in this job.,dille veya dil bilimiyle ilgili
+c1-merit,C1,MERIT,noun,M,STARTS,The idea has real merit.,"bir şeyin sahip olduğu değer, artı yön"
+c1-mindset,C1,MINDSET,noun,M,STARTS,A positive mindset helps you learn.,"bir kişinin düşünme biçimi, zihniyet"
+c1-morale,C1,MORALE,noun,M,STARTS,Morale in the team was low after the defeat.,bir grubun güveni ve şevki
+c1-nonetheless,C1,NONETHELESS,adv,N,STARTS,"The test was hard; nonetheless, she passed.","bununla birlikte, yine de (daha resmî)"
+c1-nostalgia,C1,NOSTALGIA,noun,N,STARTS,The old song filled him with nostalgia.,geçmişi özleyiş duygusu
+c1-nuance,C1,NUANCE,noun,N,STARTS,The translation misses the nuance of the poem.,ince anlam farkı
+c1-offset,C1,OFFSET,verb,O,STARTS,Savings will offset the higher rent.,bir etkiyi dengeleyerek azaltmak
+c1-optimise,C1,OPTIMIZE,verb,O,STARTS,We can optimize the schedule to save time.,en verimli hâle getirmek
+c1-overhaul,C1,OVERHAUL,verb,O,STARTS,The team will overhaul the old engine.,bir sistemi baştan sona elden geçirmek
+c1-override,C1,OVERRIDE,verb,O,STARTS,The pilot can override the autopilot.,bir kararı veya ayarı geçersiz kılmak
+c1-parody,C1,PARODY,noun,P,STARTS,The show is a parody of old spy films.,bir eseri güldürmek için taklit eden eser
+c1-pending,C1,PENDING,adj,P,STARTS,The decision is still pending.,"henüz karara bağlanmamış, bekleyen"
+c1-pivotal,C1,PIVOTAL,adj,P,STARTS,She played a pivotal role in the talks.,belirleyici ve çok önemli
+c1-premise,C1,PREMISE,noun,P,STARTS,The story is based on a simple premise.,bir düşüncenin dayandığı temel varsayım
+c1-pronounced,C1,PRONOUNCED,adj,P,STARTS,He walks with a pronounced limp.,belirgin ve fark edilir
+c1-acquisition,C1,ACQUISITION,noun,Q,CONTAINS,The acquisition cost millions.,bir şeyi satın alma veya elde etme
+c1-recession,C1,RECESSION,noun,R,STARTS,The recession cost many jobs.,ekonomide geçici gerileme dönemi
+c1-redundant,C1,REDUNDANT,adj,R,STARTS,Hundreds of workers were made redundant.,artık gereksiz; işine son verilmiş
+c1-renowned,C1,RENOWNED,adj,R,STARTS,She is a renowned violinist.,ünü geniş çevrelere ulaşmış
+c1-retail,C1,RETAIL,noun,R,STARTS,He works in retail.,"ürünün tek tek satışı, perakende"
+c1-robust,C1,ROBUST,adj,R,STARTS,The new design is robust.,güçlü ve sağlam
+c1-sabotage,C1,SABOTAGE,verb,S,STARTS,Rivals tried to sabotage the launch.,bir planı gizlice bozmak veya zarar vermek
+c1-sovereign,C1,SOVEREIGN,adj,S,STARTS,The island became a sovereign state.,bağımsız ve kendi kendini yöneten
+c1-stumble,C1,STUMBLE,verb,S,STARTS,He might stumble on the icy path.,ayağı takılıp sendelemek
+c1-subsidy,C1,SUBSIDY,noun,S,STARTS,Farmers receive a government subsidy.,devletin verdiği mali destek
+c1-toll,C1,TOLL,noun,T,STARTS,The war took a heavy toll on the city.,"ağır bir bedel, zarar"
+c1-transcript,C1,TRANSCRIPT,noun,T,STARTS,The court released a transcript of the call.,konuşmanın yazıya geçirilmiş hâli
+c1-turmoil,C1,TURMOIL,noun,T,STARTS,The country was in political turmoil.,büyük karışıklık ve kargaşa
+c1-underlying,C1,UNDERLYING,adj,U,STARTS,We need to find the underlying cause of the problem.,görünenin altında yatan asıl
+c1-unrest,C1,UNREST,noun,U,STARTS,The city suffers from political unrest.,toplumsal huzursuzluk ve kargaşa
+c1-vandalism,C1,VANDALISM,noun,V,STARTS,The park suffered from vandalism.,kamu malına kasten zarar verme
+c1-verbatim,C1,VERBATIM,adv,V,STARTS,He repeated her words verbatim.,kelimesi kelimesine
+c1-whereabouts,C1,WHEREABOUTS,noun,W,STARTS,His whereabouts are still unknown.,bir kişinin şu an bulunduğu konum
+c1-syntax,C1,SYNTAX,noun,X,CONTAINS,The syntax of the sentence is wrong.,cümlede sözcük dizilişi kuralları
+c1-royalty,C1,ROYALTY,noun,Y,CONTAINS,The author earns a royalty on every copy.,yazara ya da sanatçıya ödenen telif payı
+c1-synonym,C1,SYNONYM,noun,Y,CONTAINS,"""Big"" is a synonym of ""large"".",eş anlamlı sözcük
+c1-drizzle,C1,DRIZZLE,noun,Z,CONTAINS,A fine drizzle fell all morning.,ince ve hafif yağmur

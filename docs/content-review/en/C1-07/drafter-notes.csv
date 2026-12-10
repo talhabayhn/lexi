@@ -1,0 +1,8 @@
+id,flag,note
+c1-optimise,SPELLING,"id uses the UK spelling (optimise) but answer and example are US OPTIMIZE; clue is spelling-neutral, id left unchanged"
+c1-redundant,SENSE,example 'workers were made redundant' is British usage (US: laid off); clue covers it as 'in British use'; a US example such as 'The new system made the old reports redundant.' is suggested to the curator
+c1-amend,SENSE,example 'Parliament voted to amend the law.' reads British; 'Congress voted to amend the law.' or 'Lawmakers voted to amend the law.' suggested; clue unaffected
+c1-dictate,SENSE,example 'his secretary' assigns a gender role; 'The boss would dictate a letter to an assistant.' suggested; clue unaffected
+c1-eradicate,HARD,rival ELIMINATE (E9) for 'wipe out completely'; the literal 'pull up by the roots' sense points to ERADICATE
+c1-devise,HARD,"rival DESIGN (D6); 'clever plan ... in your mind' favors DEVISE, but DESIGN may still be accepted by some solvers"
+c1-unrest,HARD,"rival UPROAR (U6); 'lasting state' rules out a short noisy reaction, but the line is fine"
