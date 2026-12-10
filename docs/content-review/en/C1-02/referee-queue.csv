@@ -1,0 +1,6 @@
+id,reasons
+c1-allegation,editor:reject
+c1-detrimental,editor:fix
+c1-narrate,editor:fix
+c1-oblige,solver:also_fits
+c1-persist,solver:wrong
