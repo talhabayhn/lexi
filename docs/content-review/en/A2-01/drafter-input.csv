@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a2-abroad,A2,ABROAD,adv,A,STARTS,They travel abroad every summer.,kendi ülkesinin dışında
+a2-accident,A2,ACCIDENT,noun,A,STARTS,There was an accident on the road.,"istemeden olan, zarar veren kötü olay"
+a2-activity,A2,ACTIVITY,noun,A,STARTS,Swimming is my favorite activity.,insanların yaptığı eğlenceli iş ya da etkinlik
+a2-advice,A2,ADVICE,noun,A,STARTS,Can you give me some advice?,birine verilen öğüt
+a2-athlete,A2,ATHLETE,noun,A,STARTS,The athlete trains every day.,spor yapan ya da yarışan kişi
+a2-beauty,A2,BEAUTY,noun,B,STARTS,She admired the beauty of the lake.,güzel olmanın niteliği
+a2-biology,A2,BIOLOGY,noun,B,STARTS,Selin has a biology test on Friday.,canlıları inceleyen bilim dalı
+a2-bottom,A2,BOTTOM,noun,B,STARTS,The coins fell to the bottom of the well.,bir şeyin en alt kısmı
+a2-bright,A2,BRIGHT,adj,B,STARTS,The sun is bright today.,"çok ışık veren, parlak"
+a2-robber,A2,ROBBER,noun,B,CONTAINS,The robber ran out of the bank.,zorla ya da silahla soygun yapan kişi
+a2-cash,A2,CASH,noun,C,STARTS,Do you pay by card or by cash?,banknot ve bozuk para olarak elde bulunan para
+a2-champion,A2,CHAMPION,noun,C,STARTS,She is the school swimming champion.,bir yarışmayı kazanan kişi
+a2-chemistry,A2,CHEMISTRY,noun,C,STARTS,Chemistry is my favorite lesson.,maddeleri inceleyen okul dersi
+a2-circle,A2,CIRCLE,noun,C,STARTS,Draw a circle on the paper.,"ortası boş yuvarlak şekil, daire"
+a2-company,A2,COMPANY,noun,C,STARTS,My uncle works for a big company.,"birçok insanın çalıştığı iş yeri, şirket"
+a2-crab,A2,CRAB,noun,C,STARTS,A crab walked on the beach.,"yana doğru yürüyen, kıskaçlı deniz canlısı"
+a2-cross,A2,CROSS,verb,C,STARTS,Look left before you cross the road.,bir yolun öbür tarafına geçmek
+a2-diet,A2,DIET,noun,D,STARTS,The doctor told him to follow a healthy diet.,"sağlık için seçilen yeme düzeni, perhiz"
+a2-download,A2,DOWNLOAD,verb,D,STARTS,I download songs on my phone.,internetten bilgisayara dosya indirmek
+a2-drum,A2,DRUM,noun,D,STARTS,Mert plays the drum in a band.,çubuklarla vurularak çalınan müzik aleti
+a2-wedding,A2,WEDDING,noun,D,CONTAINS,Their wedding is in June.,iki kişinin evlendiği tören
+a2-enemy,A2,ENEMY,noun,E,STARTS,The soldiers fought the enemy.,"karşı tarafta savaşılan kişi, düşman"
+a2-engine,A2,ENGINE,noun,E,STARTS,The car engine is hot.,"aracı hareket ettiren makine, motor"
+a2-ever,A2,EVER,adv,E,STARTS,Have you ever seen a whale?,herhangi bir zamanda
+a2-screen,A2,SCREEN,noun,E,CONTAINS,The screen is very big.,televizyon ya da bilgisayarın görüntü yüzeyi
+a2-fat,A2,FAT,adj,F,STARTS,The cat is very fat.,"çok kilolu, şişman"
+a2-feed,A2,FEED,verb,F,STARTS,I feed the birds every morning.,"yemek vermek, beslemek"
+a2-fireman,A2,FLAG,noun,F,STARTS,The flag is red and white.,"bir ülkeyi simgeleyen kumaş, bayrak"
+a2-fog,A2,FOG,noun,F,STARTS,The fog was heavy this morning.,yere yakın yoğun bulut gibi hava
+a2-grill,A2,GRILL,verb,G,STARTS,We grill fish on Sundays.,ızgarada pişirmek
+a2-gymnastics,A2,GYMNASTICS,noun,G,STARTS,She does gymnastics after school.,beden esnekliğine dayanan jimnastik sporu
+a2-paragraph,A2,PARAGRAPH,noun,G,CONTAINS,Read the first paragraph.,yazıda birkaç cümleden oluşan bölüm
+a2-hero,A2,HERO,noun,H,STARTS,The pilot is a real hero.,"cesaretiyle örnek olan kişi, kahraman"
+a2-housework,A2,HOUSEWORK,noun,H,STARTS,My mother does the housework in the morning.,evde yapılan temizlik ve düzen işleri
+a2-shampoo,A2,SHAMPOO,noun,H,CONTAINS,I need new shampoo.,saç yıkamak için kullanılan sıvı sabun
+a2-share,A2,SHARE,verb,H,CONTAINS,Please share your sweets.,bir şeyi başkasıyla paylaşmak
+a2-ink,A2,INK,noun,I,STARTS,My pen has no ink.,kalemle yazmak için kullanılan renkli sıvı
+a2-insect,A2,INSECT,noun,I,STARTS,An insect is on the wall.,"altı bacaklı küçük canlı, böcek"
+a2-shiny,A2,SHINY,adj,I,CONTAINS,She wears shiny shoes.,ışıkta parlayan
+a2-skinny,A2,SKINNY,adj,I,CONTAINS,The cat is small and skinny.,çok zayıf ve ince
+a2-join,A2,JOIN,verb,J,STARTS,Do you want to join our team?,bir gruba ya da etkinliğe katılmak
+a2-journey,A2,JOURNEY,noun,J,STARTS,The journey to Izmir takes five hours.,bir yerden başka bir yere yapılan uzun yolculuk
+a2-judo,A2,JUDO,noun,J,STARTS,He goes to judo class on Mondays.,yere atma ve tutuş tekniklerine dayanan spor
+a2-brick,A2,BRICK,noun,K,CONTAINS,The wall is made of red brick.,"duvar örmekte kullanılan pişmiş toprak blok, tuğla"
+a2-kettle,A2,KETTLE,noun,K,STARTS,Put the kettle on for tea.,çay veya kahve için su kaynatan kap
+a2-kilo,A2,KILO,noun,K,STARTS,I bought a kilo of apples.,bin gram ağırlığındaki ölçü birimi
+a2-lock,A2,LOCK,verb,L,STARTS,Do not forget to lock the door.,"anahtarla kapatmak, kilitlemek"
+a2-lucky,A2,LUCKY,adj,L,STARTS,I was lucky to catch the last bus home.,şansı yaver giden
+a2-luggage,A2,LUGGAGE,noun,L,STARTS,Our luggage was very heavy at the airport.,yolculukta yanımızda taşıdığımız bavullar
+a2-plus,A2,PLUS,phrase,L,CONTAINS,Two plus two is four.,"toplama işleminde kullanılan sözcük, artı"
+a2-mattress,A2,MATTRESS,noun,M,STARTS,I bought a new mattress for my bed.,yatağın üstündeki yumuşak döşek
+a2-medal,A2,MEDAL,noun,M,STARTS,She won a medal last year.,"boyna asılan altın, gümüş ya da bronz ödül"
+a2-myself,A2,MYSELF,phrase,M,STARTS,I made this cake myself.,konuşanın kendisi
+a2-stomach,A2,STOMACH,noun,M,CONTAINS,My stomach hurts.,"yenen yiyeceklerin gittiği organ, mide"
+a2-nod,A2,NOD,verb,N,STARTS,Ali gives a nod and smiles.,kafayı aşağı yukarı sallamak
+a2-noise,A2,NOISE,noun,N,STARTS,The noise from the street woke me up.,"rahatsız edici ses, gürültü"
+a2-normal,A2,NORMAL,adj,N,STARTS,It is normal to feel tired after a long trip.,"olağan, sıra dışı olmayan"
+a2-hockey,A2,HOCKEY,noun,O,CONTAINS,My cousin plays hockey.,sopayla oynanan takım sporu
+a2-oil,A2,OIL,noun,O,STARTS,Put some oil in the pan.,sıvı yağ
+a2-own,A2,OWN,adj,O,STARTS,She has her own room.,"başkasına değil, kişinin kendisine ait"
+a2-partner,A2,PARTNER,noun,P,STARTS,Find a partner for this game.,birlikte iş yapan ya da yaşayan kişi
+a2-plan,A2,PLAN,noun,P,STARTS,"Do you have a plan, Mert?",yapılacak işin önceden belirlenmiş düzeni
+a2-power,A2,POWER,noun,P,STARTS,The king had great power over the people.,"güç, yetki"
+a2-present,A2,PRESENT,noun,P,STARTS,This is a present for you.,sevdiğimiz birine verilen hediye
+a2-spend,A2,SPEND,verb,P,CONTAINS,I spend too much money on books.,para harcamak ya da zaman geçirmek
+a2-tape,A2,TAPE,noun,P,CONTAINS,I need some tape for this box.,yapıştırmaya yarayan ince bant
+a2-mosque,A2,MOSQUE,noun,Q,CONTAINS,The mosque is near the market.,Müslümanların ibadet ettiği yapı
+a2-squeeze,A2,SQUEEZE,verb,Q,CONTAINS,Squeeze a lemon into the tea.,bir şeyi sıkıp suyunu çıkarmak
+a2-result,A2,RESULT,noun,R,STARTS,The exam result is good.,bir sınav ya da yarışmanın sonunda çıkan netice
+a2-route,A2,ROUTE,noun,R,STARTS,What is the best route to the station?,bir yere giden yol
+a2-scary,A2,SCARY,adj,R,CONTAINS,The film was too scary for me.,"korku veren, ürkütücü"
+a2-sauce,A2,SAUCE,noun,S,STARTS,I like tomato sauce on pasta.,yemeğin üstüne eklenen sıvı
+a2-sharp,A2,SHARP,adj,S,STARTS,The knife is very sharp.,"keskin, kolayca kesen"
+a2-slice,A2,SLICE,noun,S,STARTS,Would you like a slice of cake?,pastadan ya da ekmekten kesilen ince bölüm
+a2-slide,A2,SLIDE,noun,S,STARTS,The little girl is on the slide.,"çocukların kayarak indiği oyun aleti, kaydırak"
+a2-speaker,A2,SPEAKER,noun,S,STARTS,The speaker on my phone is too quiet.,sesi yükselten hoparlör ya da konuşmacı
+a2-speech,A2,SPEECH,noun,S,STARTS,The teacher gave a short speech.,topluluk önünde yapılan konuşma
+a2-suit,A2,SUIT,noun,S,STARTS,He wears a dark suit at work.,aynı kumaştan ceket ve pantolon takımı
+a2-takeaway,A2,TAKEAWAY,noun,T,STARTS,Let's get a takeaway tonight.,dışarı alınıp evde yenen yemek
+a2-telescope,A2,TELESCOPE,noun,T,STARTS,We looked at the stars with a telescope.,uzaktaki yıldızları yakına getiren gözlem aracı
+a2-tight,A2,TIGHT,adj,T,STARTS,These shoes are too tight.,vücuda çok yapışan ya da sıkı
+a2-tongue,A2,TONGUE,noun,T,STARTS,The doctor looked at my tongue.,"ağız içindeki tat alan organ, dil"
+a2-trust,A2,TRUST,verb,T,STARTS,I trust my best friend.,birine güvenmek
+a2-hurt,A2,HURT,verb,U,CONTAINS,Did you hurt your leg?,"bedende acı hissettirmek, incitmek"
+a2-unhappy,A2,UNHAPPY,adj,U,STARTS,He looks unhappy today.,"mutlu olmayan, hüzünlü"
+a2-unit,A2,UNIT,noun,U,STARTS,Ali reads unit 9.,kitabın ayrı bir konu bölümü
+a2-user,A2,USER,noun,U,STARTS,Every user needs a password.,bir ürünü ya da hizmeti kullanan kişi
+a2-cave,A2,CAVE,noun,V,CONTAINS,Bats sleep in the cave.,dağ ya da kayalıktaki doğal oyuk
+a2-vase,A2,VASE,noun,V,STARTS,She put the flowers in a vase.,çiçek koymak için kullanılan süslü kap
+a2-violin,A2,VIOLIN,noun,V,STARTS,The violin sounds lovely.,"yayla çalınan, dört telli çalgı"
+a2-waterfall,A2,WATERFALL,noun,W,STARTS,The waterfall is very high.,"yüksekten dökülen doğal su akıntısı, şelale"
+a2-wild,A2,WILD,adj,W,STARTS,Wild animals live in the forest.,"doğada yaşayan, evcilleştirilmemiş"
+a2-extremely,A2,EXTREMELY,adv,X,CONTAINS,The soup is extremely hot.,"aşırı derecede, çok çok"
+a2-fix,A2,FIX,verb,X,CONTAINS,Can you fix my bike?,bozuk bir şeyi onarmak
+a2-royal,A2,ROYAL,adj,Y,CONTAINS,The royal family lives in a big house.,kral ve kraliçeyle ilgili
+a2-weekday,A2,WEEKDAY,noun,Y,CONTAINS,I work every weekday.,cumartesi ve pazar dışındaki herhangi bir gün
+a2-yacht,A2,YACHT,noun,Y,STARTS,They have a big white yacht.,"zevk için kullanılan büyük yelkenli tekne, yat"
+a2-fizzy,A2,FIZZY,adj,Z,CONTAINS,I do not like fizzy drinks.,içinde gaz kabarcıkları olan
+a2-frozen,A2,FROZEN,adj,Z,CONTAINS,The lake is frozen in winter.,içindeki su buza dönmüş olan
+a2-zucchini,A2,ZUCCHINI,noun,Z,STARTS,Mum cooks zucchini for dinner.,yeşil uzun yazlık sebze
