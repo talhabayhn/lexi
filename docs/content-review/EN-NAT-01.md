@@ -15,7 +15,7 @@ NAT: defining words up to B2 (enforced by `check`). First NAT batch (100 cards).
 | Referee queue | 8 cards (7 editor fix, 1 solver also_fits) |
 | Verdicts (queue) | 6 editor fix taken (cantankerous, dissipate, forlorn, pander, quixotic, sanctimonious), 2 referee rewrites (bemused, scathing) |
 | Outside the queue | GRUELING, RUSE, LUMINARY solved (medium), keep; WOEFUL solved (medium), guess2 WRETCH is a noun and fails, keep; named rivals checked below, all keep |
-| Clues changed by the referee | **2** (`NAT-01/referee-changed.csv`; round 2 needed) |
+| Clues changed by the referee | **2** (`NAT-01/referee-changed.csv`; round 2: both solved) + **1** round 3 rewrite (scathing, `NAT-01/referee-changed-r3.csv`) |
 | G6 exceptions (solver missed a fair clue) | **0** |
 | Open vocabulary flags | 0 |
 | `check --lang en --batch NAT-01` after the referee pass | exit 0, no findings |
@@ -31,7 +31,7 @@ NAT: defining words up to B2 (enforced by `check`). First NAT batch (100 cards).
 | nat-pander (P, 6) | to try to please people by feeding their fears or wishes | to tell people what they want to hear, just to win support (AMBIG) | PANDER (medium) | to tell people what they want to hear, just to win support | editor | PLEASE is P-6 and the draft's key verb. The editor's version keeps the sense of the example and was solved in round 1. Example is political (owner follow-up). |
 | nat-quixotic (Q, 8) | full of high ideals but unrealistic dreams | having high ideals and dreams that can never come true (UNNATURAL) | QUIXOTIC (high) | having high ideals and dreams that can never come true | editor | Draft was not grammatical. Only Q-8 word for the sense. |
 | nat-sanctimonious (S, 13) | lecturing others as if you are a better, more honest person | lecturing others as if you are a far better person (SENSE) | SANCTIMONIOUS (high) | lecturing others as if you are a far better person | editor | "more honest" named the wrong quality; the trait is moral superiority. SELF-RIGHTEOUS has a hyphen, so it cannot be an answer (A–Z and spaces only): not real ambiguity. |
-| nat-scathing (S, 8) | attacking with harsh words that really hurt | very critical in a harsh way, showing no respect at all (AMBIG) | SCATHING (high) | harshly critical, like an angry review with no praise at all | referee | Draft fits STINGING (S-8); the editor's "showing no respect at all" moves it toward SCORNFUL (S-8, the drafter's named rival). The review image fits the example ("a scathing review") and is criticism, not contempt. "tears a work apart" and "cruel" failed the vocabulary check. |
+| nat-scathing (S, 8) | attacking with harsh words that really hurt | very critical in a harsh way, showing no respect at all (AMBIG) | SCATHING (high); r2 SCATHING (high), also_fits STINGING | harshly critical, as if the work has no value at all | referee (r3) | Draft fits STINGING (S-8); the editor's "showing no respect at all" moves it toward SCORNFUL (S-8, the drafter's named rival). The review image fits the example ("a scathing review") and is criticism, not contempt. "tears a work apart" and "cruel" failed the vocabulary check. Round 2 (clue "harshly critical, like an angry review with no praise at all") listed STINGING again ("a stinging review" is idiomatic), so round 3 adds the scorn half: the work treated as worthless, which STINGING lacks, while "harshly critical" keeps SCORNFUL (contempt without criticism) out. "contempt" and "worthless" failed the vocabulary check. |
 
 ## Named rivals outside the queue (all keep)
 
@@ -50,7 +50,7 @@ NAT: defining words up to B2 (enforced by `check`). First NAT batch (100 cards).
 1. **Mixed-feeling adjectives need both halves named.** When a word means "X and also Y" (BEMUSED = confused + amused),
    the clue must state Y outright; softening X ("slightly") does not block a pure-X rival (BAFFLED).
 2. **Fixing one rival can invite another.** An AMBIG fix must re-list the same-letter, same-length rivals for the new
-   wording (SCATHING: removing STINGING brought in SCORNFUL).
+   wording (SCATHING: removing STINGING brought in SCORNFUL). SCATHING/STINGING is a near-synonym pair for criticism; the clue must name the scorn ("as if the work has no value"), not just the harshness.
 3. **Hyphenated rivals are not ambiguity.** Answers are A–Z and spaces only, so a hyphenated word (SELF-RIGHTEOUS) can
    never be an answer; `score` could ignore such `also_fits` entries like spelling variants.
 
