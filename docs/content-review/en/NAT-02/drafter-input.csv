@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+nat-abject,NAT,ABJECT,adj,A,STARTS,They lived in abject poverty.,"(yoksulluk, başarısızlık) son derece sefil, perişan"
+nat-adroit,NAT,ADROIT,adj,A,STARTS,He is adroit at handling reporters.,"(zor durumu idare etmede) becerikli, kıvrak"
+nat-affable,NAT,AFFABLE,adj,A,STARTS,Our affable host made us feel welcome.,"konuşması kolay, sıcak ve nazik (kişi)"
+nat-arduous,NAT,ARDUOUS,adj,A,STARTS,It was an arduous climb to the top.,"(yolculuk, iş) çok yorucu, meşakkatli"
+nat-atone,NAT,ATONE,verb,A,STARTS,He wanted to atone for his mistakes.,"bir hatanın, günahın kefaretini ödemek"
+nat-badger,NAT,BADGER,verb,B,STARTS,Don't badger your father about the trip.,bir şey için birinin başının etini yemek
+nat-beleaguered,NAT,BELEAGUERED,adj,B,STARTS,The beleaguered minister resigned.,"dört bir yandan sıkıştırılmış, zor durumda"
+nat-boisterous,NAT,BOISTEROUS,adj,B,STARTS,The boisterous children ran outside.,"gürültülü, coşkulu ve hareketli"
+nat-bygone,NAT,BYGONE,adj,B,STARTS,The old photo reminds me of a bygone era.,"geçmişte kalmış (çağ, gün)"
+nat-callous,NAT,CALLOUS,adj,C,STARTS,It was a callous remark.,"başkalarının acısına karşı duyarsız, katı yürekli"
+nat-clandestine,NAT,CLANDESTINE,adj,C,STARTS,They held clandestine meetings at night.,"gizli kapaklı, el altından (buluşma, ilişki)"
+nat-contrite,NAT,CONTRITE,adj,C,STARTS,He looked truly contrite.,yaptığından pişman ve üzgün
+nat-copious,NAT,COPIOUS,adj,C,STARTS,She took copious notes in class.,"(not, miktar) bol, çok"
+nat-covet,NAT,COVET,verb,C,STARTS,Many players covet this trophy.,başkasına ait olana göz dikmek
+nat-crestfallen,NAT,CRESTFALLEN,adj,C,STARTS,He looked crestfallen after the loss.,"umudu kırılmış, yüzü düşmüş"
+nat-defunct,NAT,DEFUNCT,adj,D,STARTS,The airline has been defunct since 2010.,"(şirket, kurum) artık var olmayan, işlemeyen"
+nat-desolate,NAT,DESOLATE,adj,D,STARTS,We drove along a desolate road.,"ıssız, boş ve iç karartıcı"
+nat-dichotomy,NAT,DICHOTOMY,noun,D,STARTS,There is a false dichotomy between work and play.,birbirine karşıt iki şey arasındaki keskin ayrım
+nat-dilapidated,NAT,DILAPIDATED,adj,D,STARTS,They bought a dilapidated farmhouse.,(bina) bakımsızlıktan harap olmuş
+nat-discern,NAT,DISCERN,verb,D,STARTS,I could barely discern the path in the fog.,gözle veya sezgiyle zorlukla seçebilmek
+nat-disgruntled,NAT,DISGRUNTLED,adj,D,STARTS,A disgruntled employee leaked the files.,haksızlığa uğradığını düşünüp içerlemiş (çalışan)
+nat-engender,NAT,ENGENDER,verb,E,STARTS,Such policies engender distrust.,"(duygu, durum) doğurmak, yol açmak"
+nat-ephemeral,NAT,EPHEMERAL,adj,E,STARTS,Fame is often ephemeral.,"çok kısa süren, gelip geçici"
+nat-epitaph,NAT,EPITAPH,noun,E,STARTS,His epitaph says simply: he tried.,mezar taşına yazılan söz
+nat-erroneous,NAT,ERRONEOUS,adj,E,STARTS,The report contained erroneous data.,"(bilgi, varsayım) hatalı, yanlış"
+nat-euphemism,NAT,EUPHEMISM,noun,E,STARTS,"""Let go"" is a euphemism for ""fired"".",kaba gerçeği yumuşatan dolaylı söz
+nat-facile,NAT,FACILE,adj,F,STARTS,That is a facile answer to a complex problem.,"(fikir, cevap) yüzeysel, fazla basite indirgenmiş"
+nat-flounder,NAT,FLOUNDER,verb,F,STARTS,The new manager began to flounder.,ne yapacağını bilemeyip bocalamak
+nat-foible,NAT,FOIBLE,noun,F,STARTS,Being late is his only foible.,insana sevimli gelen zararsız tuhaf huy
+nat-fortuitous,NAT,FORTUITOUS,adj,F,STARTS,Our meeting was entirely fortuitous.,tesadüfen olan ve şans getiren
+nat-gamut,NAT,GAMUT,noun,G,STARTS,Her feelings ran the whole gamut from joy to despair.,bir şeyin baştan uca bütün yelpazesi
+nat-gloat,NAT,GLOAT,verb,G,STARTS,It is rude to gloat over a rival's failure.,rakibin başarısızlığına sevinip böbürlenmek
+nat-gruff,NAT,GRUFF,adj,G,STARTS,He has a gruff voice but a kind heart.,"(ses, tavır) kaba, boğuk ve sert"
+nat-gusto,NAT,GUSTO,noun,G,STARTS,He ate the meal with gusto.,"büyük zevk, iştah ve şevk"
+nat-harangue,NAT,HARANGUE,verb,H,STARTS,He would harangue the crowd for hours.,birine uzun ve öfkeli nutuk çekmek
+nat-harrowing,NAT,HARROWING,adj,H,STARTS,She told a harrowing story of the war.,(yaşantı) dehşet verici ve insanı sarsan
+nat-heinous,NAT,HEINOUS,adj,H,STARTS,It was a heinous crime.,"(suç) ahlaken son derece iğrenç, affedilmez"
+nat-illicit,NAT,ILLICIT,adj,I,STARTS,They had an illicit affair.,"(ilişki, kazanç) gizli tutulan, ahlaken onaylanmayan"
+nat-impeccable,NAT,IMPECCABLE,adj,I,STARTS,He has impeccable manners.,"(davranış, zevk, iş) hiç kusuru olmayan"
+nat-imperious,NAT,IMPERIOUS,adj,I,STARTS,She spoke in an imperious tone.,"buyurgan, emir veren tavırlı"
+nat-inane,NAT,INANE,adj,I,STARTS,I am tired of their inane chatter.,son derece anlamsız ve aptalca
+nat-cajole,NAT,CAJOLE,verb,J,CONTAINS,She tried to cajole him into staying.,tatlı dille kandırıp ikna etmek
+nat-jubilant,NAT,JUBILANT,adj,J,STARTS,Jubilant fans poured into the streets.,(zafer sonrası) zafer sarhoşluğuyla bayram eden
+nat-juxtapose,NAT,JUXTAPOSE,verb,J,STARTS,The artist likes to juxtapose old and new.,karşılaştırmak için yan yana koymak
+nat-kowtow,NAT,KOWTOW,verb,K,STARTS,I refuse to kowtow to anyone.,güçlü birine boyun eğip yaltaklanmak
+nat-kudos,NAT,KUDOS,noun,K,STARTS,Kudos to the team for finishing on time.,"başarı sayesinde kazanılan takdir, itibar"
+nat-snarky,NAT,SNARKY,adj,K,CONTAINS,Stop making snarky comments.,iğneleyici ve alaycı (yorum)
+nat-lament,NAT,LAMENT,verb,L,STARTS,Many fans lament the loss of the old stadium.,(bir kaybın) yasını tutup hayıflanmak
+nat-limbo,NAT,LIMBO,noun,L,STARTS,My visa application is in limbo.,karar beklerken belirsizlikte askıda kalma
+nat-linchpin,NAT,LINCHPIN,noun,L,STARTS,She is the linchpin of the whole team.,bir işin bağlı olduğu kilit kişi
+nat-magnanimous,NAT,MAGNANIMOUS,adj,M,STARTS,She was magnanimous in victory.,"(yenilen rakibe karşı) yüce gönüllü, kin gütmeyen"
+nat-meander,NAT,MEANDER,verb,M,STARTS,Small rivers meander through the valley.,"(nehir, yol) kıvrıla kıvrıla ilerlemek"
+nat-minutiae,NAT,MINUTIAE,noun,M,STARTS,She loves the minutiae of planning.,"bir işin en ince, küçük ayrıntıları"
+nat-nascent,NAT,NASCENT,adj,N,STARTS,The nascent industry needs investment.,"(sektör, hareket) henüz doğmakta, emekleme çağında"
+nat-nettle,NAT,NETTLE,verb,N,STARTS,His tone seemed to nettle her.,(küçük bir şey) sinirine dokunmak
+nat-ogle,NAT,OGLE,verb,O,STARTS,It is rude to ogle people on the beach.,şehvetle dik dik bakmak
+nat-opulent,NAT,OPULENT,adj,O,STARTS,They stayed in an opulent hotel.,"(saray, otel) zenginlik saçan, son derece lüks"
+nat-ostensible,NAT,OSTENSIBLE,adj,O,STARTS,The ostensible reason for the trip was business.,"görünürdeki, sözde (sebep)"
+nat-paltry,NAT,PALTRY,adj,P,STARTS,They offered a paltry sum.,"(miktar) gülünç derecede az, değersiz"
+nat-pandemonium,NAT,PANDEMONIUM,noun,P,STARTS,Pandemonium broke out when the lights went off.,"kargaşa, kıyamet kopması"
+nat-parochial,NAT,PAROCHIAL,adj,P,STARTS,Their view of the world is rather parochial.,"kendi küçük dünyasıyla sınırlı, dar görüşlü"
+nat-penchant,NAT,PENCHANT,noun,P,STARTS,He has a penchant for fast cars.,"(bir şeye) zaaf, özel düşkünlük"
+nat-plucky,NAT,PLUCKY,adj,P,STARTS,The plucky team beat the champions.,"küçük ama yürekli, cesur"
+nat-puerile,NAT,PUERILE,adj,P,STARTS,His puerile jokes annoyed everyone.,"(espri, davranış) çocukça, aptalca"
+nat-equanimity,NAT,EQUANIMITY,noun,Q,CONTAINS,She accepted the bad news with equanimity.,"zor anda bile bozulmayan soğukkanlılık, ruh dengesi"
+nat-quaint,NAT,QUAINT,adj,Q,STARTS,We found a quaint little shop.,"(dükkân, gelenek) eski usul ve sevimli"
+nat-quintessential,NAT,QUINTESSENTIAL,adj,Q,STARTS,Fish and chips is the quintessential British meal.,"bir şeyin en tipik, en saf örneği olan"
+nat-ubiquitous,NAT,UBIQUITOUS,adj,Q,CONTAINS,Smartphones are now ubiquitous.,"her yerde karşına çıkan, her yerde bulunan"
+nat-raucous,NAT,RAUCOUS,adj,R,STARTS,We heard raucous laughter from the bar.,"(kahkaha, ses) kulak tırmalayacak kadar gürültülü"
+nat-rife,NAT,RIFE,adj,R,STARTS,The city was rife with crime.,"(kötü şey) her yeri sarmış, kol gezen"
+nat-riveting,NAT,RIVETING,adj,R,STARTS,The final episode was riveting.,"(dizi, kitap) insanı ekrana çivileyen, sürükleyici"
+nat-rowdy,NAT,ROWDY,adj,R,STARTS,Rowdy fans were thrown out of the stadium.,(kalabalık) gürültücü ve kavgacı
+nat-serendipity,NAT,SERENDIPITY,noun,S,STARTS,We met by pure serendipity.,"aranmadan bulunan güzel şey, mutlu tesadüf"
+nat-sombre,NAT,SOMBER,adj,S,STARTS,The funeral was a somber occasion.,"(renk, hava) koyu, kasvetli ve hüzünlü"
+nat-soporific,NAT,SOPORIFIC,adj,S,STARTS,The lecture had a soporific effect.,"insana uyku getiren, uyutucu"
+nat-swindle,NAT,SWINDLE,verb,S,STARTS,They tried to swindle old people out of their savings.,"hileyle birinin parasını almak, dolandırmak"
+nat-sycophant,NAT,SYCOPHANT,noun,S,STARTS,Only a sycophant would praise such a bad plan.,"yağcı, dalkavuk kişi"
+nat-tirade,NAT,TIRADE,noun,T,STARTS,She launched into a tirade against her boss.,"öfkeli, uzun suçlama konuşması"
+nat-trepidation,NAT,TREPIDATION,noun,T,STARTS,She entered the exam hall with trepidation.,yapılacak şeyden duyulan korku ve endişe
+nat-truant,NAT,TRUANT,noun,T,STARTS,The police found the truant at the arcade.,okulu kıran öğrenci
+nat-unassuming,NAT,UNASSUMING,adj,U,STARTS,"Despite his fame, he is quiet and unassuming.",başarısına rağmen gösterişsiz ve sade
+nat-unfathomable,NAT,UNFATHOMABLE,adj,U,STARTS,Her decision remains unfathomable to me.,"akıl erdirilemeyen, derinliği ölçülemez"
+nat-upshot,NAT,UPSHOT,noun,U,STARTS,The upshot was that we had to start again.,bir olaylar zincirinin nihai sonucu
+nat-vapid,NAT,VAPID,adj,V,STARTS,The lyrics are vapid.,"(sohbet, şarkı) yavan ve ruhsuz"
+nat-vernacular,NAT,VERNACULAR,noun,V,STARTS,The poem is written in the local vernacular.,halkın konuştuğu gündelik dil
+nat-vindicate,NAT,VINDICATE,verb,V,STARTS,The results will vindicate her decision.,(birinin) haklı olduğunu kanıtlamak
+nat-unwieldy,NAT,UNWIELDY,adj,W,CONTAINS,The old system is unwieldy and slow.,"büyüklüğü yüzünden taşınması, yönetilmesi zor"
+nat-wanton,NAT,WANTON,adj,W,STARTS,It was an act of wanton destruction.,"(yıkım, şiddet) kasıtlı ve hiçbir nedeni olmayan"
+nat-wheedle,NAT,WHEEDLE,verb,W,STARTS,She tried to wheedle some money out of her dad.,dil dökerek bir şey koparmak
+nat-wince,NAT,WINCE,verb,W,STARTS,I wince every time I hear my recorded voice.,"(acı, utançtan) yüzünü buruşturup irkilmek"
+nat-expunge,NAT,EXPUNGE,verb,X,CONTAINS,The court agreed to expunge his record.,"(kayıttan, hafızadan) tamamen silmek"
+nat-extricate,NAT,EXTRICATE,verb,X,CONTAINS,It took hours to extricate the driver from the car.,"(zor durumdan, kapandan) güçlükle kurtarmak"
+nat-flux,NAT,FLUX,noun,X,CONTAINS,The industry is in a state of flux.,sürekli değişim hali
+nat-vexed,NAT,VEXED,adj,X,CONTAINS,Immigration is a vexed issue.,(sorun) yıllardır tartışılıp bir türlü çözülemeyen
+nat-byword,NAT,BYWORD,noun,Y,CONTAINS,The brand is a byword for quality.,bir niteliğin simgesi haline gelmiş ad
+nat-crony,NAT,CRONY,noun,Y,CONTAINS,The mayor gave the contract to an old crony.,(olumsuz) kayırılan yakın ahbap
+nat-yardstick,NAT,YARDSTICK,noun,Y,STARTS,Sales are not the only yardstick of success.,başarıyı ölçmek için kullanılan kıstas
+nat-bamboozle,NAT,BAMBOOZLE,verb,Z,CONTAINS,Don't let the salesman bamboozle you.,kafasını karıştırarak kandırmak
+nat-brazen,NAT,BRAZEN,adj,Z,CONTAINS,It was a brazen attempt to cheat.,"utanmaz, yüzsüzce cüretkâr"
+nat-daze,NAT,DAZE,noun,Z,CONTAINS,She walked around in a daze after the news.,"(şok haberden sonra) afallama, kendinde olmama"
