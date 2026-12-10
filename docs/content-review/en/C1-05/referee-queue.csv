@@ -1,0 +1,8 @@
+id,reasons
+c1-contend,solver:wrong
+c1-enact,editor:fix
+c1-governance,editor:fix
+c1-harass,solver:also_fits
+c1-imperative,editor:fix
+c1-ingenious,editor:fix
+c1-strain,solver:also_fits
