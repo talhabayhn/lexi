@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+c1-accumulate,C1,ACCUMULATE,verb,A,STARTS,Dust began to accumulate on the old shelves.,zamanla birikmek ya da biriktirmek
+c1-agile,C1,AGILE,adj,A,STARTS,The young goalkeeper was agile and quick.,"çevik, hızlı ve kolay hareket eden"
+c1-alleviate,C1,ALLEVIATE,verb,A,STARTS,Some tea can alleviate a sore throat.,acıyı ya da sorunu hafifletmek
+c1-ambiguous,C1,AMBIGUOUS,adj,A,STARTS,The contract wording was ambiguous.,"birden fazla anlama gelebilen, belirsiz"
+c1-apathy,C1,APATHY,noun,A,STARTS,Voter apathy is a real problem.,"her şeye karşı ilgisizlik, umursamazlık"
+c1-assert,C1,ASSERT,verb,A,STARTS,She continues to assert that she is innocent.,bir şeyin doğru olduğunu kesinlikle ileri sürmek
+c1-atrocity,C1,ATROCITY,noun,A,STARTS,The army was accused of an atrocity against civilians.,korkunç ve vahşi bir şiddet olayı
+c1-audit,C1,AUDIT,noun,A,STARTS,The company passed the annual audit.,hesapların resmî olarak denetlenmesi
+c1-blueprint,C1,BLUEPRINT,noun,B,STARTS,The report is a blueprint for the future of the city.,"bir işin ayrıntılı planı, ana taslak"
+c1-boom,C1,BOOM,noun,B,STARTS,The city enjoyed an economic boom in the nineties.,ekonomide ani ve hızlı yükseliş
+c1-bribe,C1,BRIBE,noun,B,STARTS,The officer refused to take a bribe.,çıkar sağlamak için verilen rüşvet
+c1-bulk,C1,BULK,noun,B,STARTS,The bulk of the work is already finished.,bir şeyin büyük kısmı veya yığın hacmi
+c1-bypass,C1,BYPASS,verb,B,STARTS,Some drivers bypass the town by using the ring road.,bir engeli ya da sistemi atlayarak geçmek
+c1-compel,C1,COMPEL,verb,C,STARTS,The law will compel companies to publish their results.,birini bir şeyi yapmaya mecbur bırakmak
+c1-concede,C1,CONCEDE,verb,C,STARTS,He had to concede that she was right.,karşısındakinin haklı olduğunu isteksizce kabul etmek
+c1-conceive,C1,CONCEIVE,verb,C,STARTS,It is hard to conceive of such a huge number.,bir fikri ya da planı akılda tasarlamak
+c1-constitute,C1,CONSTITUTE,verb,C,STARTS,Women constitute half of the workforce.,bir bütünü oluşturmak ya da sayılmak
+c1-contaminate,C1,CONTAMINATE,verb,C,STARTS,Waste can contaminate the drinking water.,bir şeyi zararlı maddeyle kirletmek
+c1-contemplate,C1,CONTEMPLATE,verb,C,STARTS,She began to contemplate a career change.,bir adımı ciddi ciddi düşünüp tartmak
+c1-contend,C1,CONTEND,verb,C,STARTS,Three teams contend for the title this year.,rekabet etmek veya iddia etmek
+c1-convict,C1,CONVICT,verb,C,STARTS,The jury could not convict him without proof.,mahkemede birini suçlu bulup mahkûm etmek
+c1-defer,C1,DEFER,verb,D,STARTS,The bank agreed to defer the payment for a month.,bir şeyi daha sonraya ertelemek
+c1-degrade,C1,DEGRADE,verb,D,STARTS,Dumping waste will degrade the beach.,değerini düşürmek veya aşağılamak
+c1-delegate,C1,DELEGATE,verb,D,STARTS,A good manager knows how to delegate.,görevi veya yetkiyi başkasına devretmek
+c1-denote,C1,DENOTE,verb,D,STARTS,A red light may denote danger.,"bir işaretin bir anlamı göstermesi, belirtmek"
+c1-deteriorate,C1,DETERIORATE,verb,D,STARTS,The weather will deteriorate during the night.,giderek kötüleşmek
+c1-disguise,C1,DISGUISE,verb,D,STARTS,He tried to disguise his voice on the phone.,görünüşünü değiştirip tanınmaz hâle getirmek
+c1-duration,C1,DURATION,noun,D,STARTS,Stay seated for the duration of the flight.,bir şeyin sürdüğü zaman aralığı
+c1-embark,C1,EMBARK,verb,E,STARTS,They will embark on a new project in May.,gemiye binmek veya bir işe girişmek
+c1-eminent,C1,EMINENT,adj,E,STARTS,She is an eminent scientist.,alanında çok saygın ve tanınmış
+c1-empathy,C1,EMPATHY,noun,E,STARTS,A good nurse shows empathy for patients.,başkasının duygularını anlayabilme
+c1-enact,C1,ENACT,verb,E,STARTS,Parliament will enact the new law in June.,bir yasayı resmen yürürlüğe koymak
+c1-endorse,C1,ENDORSE,verb,E,STARTS,Several stars endorse this brand.,bir kişiyi veya ürünü açıkça desteklemek
+c1-explicit,C1,EXPLICIT,adj,E,STARTS,Her instructions were explicit.,"hiçbir yoruma yer bırakmayan açık, net"
+c1-flourish,C1,FLOURISH,verb,F,STARTS,Small shops can flourish in this district.,"gelişip serpilmek, başarılı olmak"
+c1-fraction,C1,FRACTION,noun,F,STARTS,He paid only a fraction of the price.,bir bütünün küçük bir parçası
+c1-fundraising,C1,FUNDRAISING,noun,F,STARTS,The school held a fundraising evening.,bir amaç için para toplama etkinliği
+c1-governance,C1,GOVERNANCE,noun,G,STARTS,Good governance builds public trust.,kurumların yönetilme ve denetlenme biçimi
+c1-gratitude,C1,GRATITUDE,noun,G,STARTS,She wrote a letter to show her gratitude.,"minnet, teşekkür duygusu"
+c1-grave,C1,GRAVE,adj,G,STARTS,The doctors have grave concerns about his health.,çok ciddi ve tehlikeli
+c1-handicap,C1,HANDICAP,noun,H,STARTS,A lack of experience is a serious handicap.,bir kişiyi dezavantajlı kılan engel
+c1-harass,C1,HARASS,verb,H,STARTS,Reporters continued to harass the family.,sürekli rahatsız edip taciz etmek
+c1-holistic,C1,HOLISTIC,adj,H,STARTS,The clinic takes a holistic approach to health.,parçaya değil bütüne bakan
+c1-hostile,C1,HOSTILE,adj,H,STARTS,The crowd was hostile to the speaker.,düşmanca ve saldırgan
+c1-imperative,C1,IMPERATIVE,adj,I,STARTS,It is imperative that we act now.,çok acil ve zorunlu
+c1-indefinite,C1,INDEFINITE,adj,I,STARTS,The match was postponed for an indefinite period.,bitiş zamanı belli olmayan
+c1-indispensable,C1,INDISPENSABLE,adj,I,STARTS,A phone is indispensable these days.,"olmadan olmaz, vazgeçilmez"
+c1-infamous,C1,INFAMOUS,adj,I,STARTS,He is infamous for his harsh methods.,kötü şöhretli
+c1-ingenious,C1,INGENIOUS,adj,I,STARTS,It was an ingenious way to save water.,zekice ve yaratıcı
+c1-inherit,C1,INHERIT,verb,I,STARTS,She will inherit the house from her aunt.,ölen birinden mal veya özellik devralmak
+c1-invoke,C1,INVOKE,verb,I,STARTS,He may invoke the law to protect his rights.,yasayı veya hakkı dayanak olarak öne sürmek
+c1-jeopardise,C1,JEOPARDIZE,verb,J,STARTS,Lying could jeopardize your career.,bir şeyi tehlikeye atmak
+c1-judicial,C1,JUDICIAL,adj,J,STARTS,The country has an independent judicial system.,mahkemeler ve yargıyla ilgili
+c1-checkpoint,C1,CHECKPOINT,noun,K,CONTAINS,We were stopped at a checkpoint.,kimlik denetim noktası
+c1-knockout,C1,KNOCKOUT,noun,K,STARTS,He won the fight by a knockout in the third round.,boksta rakibi yere serip kazanılan galibiyet
+c1-stakeholder,C1,STAKEHOLDER,noun,K,CONTAINS,Every stakeholder was invited to the meeting.,bir işte çıkarı olan kişi veya grup
+c1-legislation,C1,LEGISLATION,noun,L,STARTS,New legislation protects renters.,"bir konudaki yasaların bütünü, mevzuat"
+c1-lethal,C1,LETHAL,adj,L,STARTS,The snake has a lethal bite.,ölüme yol açabilecek kadar tehlikeli
+c1-likelihood,C1,LIKELIHOOD,noun,L,STARTS,There is a high likelihood of rain.,bir şeyin olma ihtimali
+c1-magnitude,C1,MAGNITUDE,noun,M,STARTS,Nobody understood the magnitude of the problem.,bir şeyin büyüklüğü veya önemi
+c1-maritime,C1,MARITIME,adj,M,STARTS,The town has a rich maritime history.,denizle ilgili
+c1-migrant,C1,MIGRANT,noun,M,STARTS,He came to the city as a migrant looking for work.,iş veya yaşam için yer değiştiren kişi
+c1-momentum,C1,MOMENTUM,noun,M,STARTS,The campaign is gaining momentum.,bir sürecin kazandığı hız ve ivme
+c1-nomad,C1,NOMAD,noun,N,STARTS,The nomad moved with his sheep across the plain.,yerleşik düzeni olmayan göçebe
+c1-nominal,C1,NOMINAL,adj,N,STARTS,A nominal fee is charged for entry.,"çok düşük, sembolik düzeyde"
+c1-obsolete,C1,OBSOLETE,adj,O,STARTS,Many old phones are now obsolete.,"eskimiş, artık kullanılmayan"
+c1-onset,C1,ONSET,noun,O,STARTS,Pain marked the onset of the illness.,kötü bir şeyin başlangıcı
+c1-outcry,C1,OUTCRY,noun,O,STARTS,The plan caused a public outcry.,halkın sert protestosu
+c1-outrage,C1,OUTRAGE,noun,O,STARTS,She could not hide her outrage at the decision.,haksızlığa duyulan öfke
+c1-pragmatic,C1,PRAGMATIC,adj,P,STARTS,"We need a pragmatic solution, not a perfect one.",kuramdan çok pratik sonuca bakan
+c1-predominant,C1,PREDOMINANT,adj,P,STARTS,Red is the predominant color in the room.,"diğerlerine baskın gelen, ağır basan"
+c1-proficient,C1,PROFICIENT,adj,P,STARTS,She is proficient in three languages.,"bir işte yetkin, becerikli"
+c1-prosperous,C1,PROSPEROUS,adj,P,STARTS,The town became a prosperous trading center.,zengin ve gelişmiş
+c1-proximity,C1,PROXIMITY,noun,P,STARTS,The hotel is in close proximity to the beach.,iki şey arasındaki az mesafe
+c1-liquidity,C1,LIQUIDITY,noun,Q,CONTAINS,The bank has strong liquidity.,paraya çevrilebilirlik
+c1-quandary,C1,QUANDARY,noun,Q,STARTS,I am in a quandary about which offer to accept.,ne yapacağını bilemeyip kararsız kalma hâli
+c1-query,C1,QUERY,noun,Q,STARTS,Send us your query by email.,bilgi almak için sorulan soru
+c1-recipient,C1,RECIPIENT,noun,R,STARTS,The recipient of the award thanked the judges.,bir şeyi alan kişi
+c1-regime,C1,REGIME,noun,R,STARTS,The old regime fell in 1990.,bir ülkeyi yöneten sistem
+c1-replica,C1,REPLICA,noun,R,STARTS,The museum sells a replica of the statue.,"birebir kopyası, taklidi"
+c1-retrieve,C1,RETRIEVE,verb,R,STARTS,Can you retrieve the lost file?,bir şeyi geri alıp çıkarmak
+c1-sentiment,C1,SENTIMENT,noun,S,STARTS,Public sentiment turned against the plan.,bir konudaki yaygın duygu veya görüş
+c1-span,C1,SPAN,noun,S,STARTS,Her career covered a span of forty years.,süre aralığı veya iki uç arası genişlik
+c1-spectrum,C1,SPECTRUM,noun,S,STARTS,The party covers a wide spectrum of opinions.,geniş çeşitlilik veya renk yelpazesi
+c1-strain,C1,STRAIN,noun,S,STARTS,The long hours put a strain on his health.,aşırı yük veya gerginlik
+c1-surge,C1,SURGE,noun,S,STARTS,There was a surge in demand for masks.,talep veya fiyatta ani sıçrama
+c1-tedious,C1,TEDIOUS,adj,T,STARTS,Filling in forms is tedious.,"bitmek bilmeyen, tekdüze ve sıkıcı (iş)"
+c1-thereby,C1,THEREBY,adv,T,STARTS,"He signed, thereby ending the dispute.","bu yolla, bunun sonucu olarak"
+c1-tribute,C1,TRIBUTE,noun,T,STARTS,The film is a tribute to its director.,"saygı belirten anma, övgü"
+c1-undertake,C1,UNDERTAKE,verb,U,STARTS,The firm will undertake the repairs.,bir işi üstlenmek
+c1-upbeat,C1,UPBEAT,adj,U,STARTS,The band played an upbeat song to cheer up the crowd.,"neşeli, enerjik ve olumlu havada olan"
+c1-usage,C1,USAGE,noun,U,STARTS,The dictionary explains the usage of each word.,bir kelimenin kullanılış biçimi; kullanım miktarı
+c1-versatile,C1,VERSATILE,adj,V,STARTS,She is a versatile actress.,"birçok işe uygun, çok yönlü"
+c1-virtue,C1,VIRTUE,noun,V,STARTS,Patience is a virtue.,ahlaki iyilik; bir şeyin artı yanı
+c1-withhold,C1,WITHHOLD,verb,W,STARTS,The bank may withhold the money until he signs.,bilgiyi veya parayı vermemek
+c1-hoax,C1,HOAX,noun,X,CONTAINS,The bomb threat turned out to be a hoax.,"aldatmaca, asılsız ihbar veya şaka"
+c1-textile,C1,TEXTILE,noun,X,CONTAINS,Cotton is the main textile made in the town.,dokuma kumaş
+c1-hypothetical,C1,HYPOTHETICAL,adj,Y,CONTAINS,It is only a hypothetical case.,"varsayıma dayanan, gerçek olmayan"
+c1-syllable,C1,SYLLABLE,noun,Y,CONTAINS,Say the word one syllable at a time.,bir sözcüğün hece birimi
+c1-synthesize,C1,SYNTHESIZE,verb,Z,CONTAINS,Students must synthesize several sources.,parçaları birleştirip yeni bir bütün yapmak

@@ -1,0 +1,13 @@
+id,flag,note
+c1-jeopardise,SPELLING,"id uses the UK spelling (jeopardise) but answer and example are US JEOPARDIZE; clue is spelling-neutral, id left unchanged"
+c1-assert,HARD,"rival AFFIRM (A6, 'state firmly'); gap-fill '___ yourself' only takes ASSERT; ALLEGE (A6, existing C1) implies no proof, not 'firmly'"
+c1-harass,HARD,"rival HASSLE (H6, informal near-synonym); 'threatening ... again and again' leans to HARASS, but overlap remains"
+c1-ingenious,HARD,"rival INVENTIVE (I9); 'inventive' itself failed the defining-vocabulary check, so it cannot be used to rule the rival out; 'a smart way to fix a problem' (solution, not person) leans to INGENIOUS"
+c1-obsolete,HARD,"rival OUTDATED (O8); clue uses 'outdated' so the clue word rules it out and 'no longer in use at all' marks the stronger sense"
+c1-pragmatic,HARD,"rival PRACTICAL (P9); clue uses 'practical' so the clue word rules it out; 'not ideals' marks the pragmatic sense"
+c1-defer,HARD,"rival DELAY (D5); clue uses 'delay' to rule it out and adds the 'defer to someone' sense"
+c1-contend,HARD,"rival COMPETE (C7) fits the first half; 'also to claim strongly' only fits CONTEND"
+c1-strain,HARD,"rival STRESS (S6); clue uses 'stress' to rule it out and adds the virus-type sense"
+c1-surge,HARD,"rival SPIKE (S5, sudden increase); 'strong forward movement of a crowd' only fits SURGE"
+c1-handicap,HARD,"rival HARDSHIP (H8, existing C1 answer); 'holds you back' and 'golf score' only fit HANDICAP"
+c1-compel,HARD,"rival COERCE (C6); COERCE implies threats, 'as a law or duty does' leans to COMPEL; referee should confirm"
