@@ -214,7 +214,7 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
   before the B1 batches. Smaller than the ~500 planned: the A1/A2 answer lists already hold most core words
 - [ ] One cross-family check (agy/Gemini) of the 50-card golden set before mass production
 - [ ] Follow-up: US usage in `example_en` (list in `docs/content-review/EN-B1-pilot.md` "Follow-ups")
-- [x] B1 (1,050 cards, `docs/content-review/en/PROGRESS.md`) · [x] A2 (940 cards) · [ ] B2 · [ ] A1 · [ ] C1 · [ ] NAT (this order; batches of ~100, full QA pipeline)
+- [x] B1 (1,050 cards, `docs/content-review/en/PROGRESS.md`) · [x] A2 (940 cards) · [x] B2 (875 cards) · [ ] A1 · [ ] C1 · [ ] NAT (this order; batches of ~100, full QA pipeline)
 - [ ] Playtest every level in EN mode on a debug build: long-clue wrapping, 320×568 and 200 % font (Roborazzi)
 
 ### Phase 4 — global UX and store (Normal)

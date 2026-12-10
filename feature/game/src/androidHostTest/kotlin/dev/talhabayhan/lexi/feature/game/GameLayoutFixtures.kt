@@ -65,6 +65,17 @@ internal object GameLayoutFixtures {
         "something small and flat with many thin teeth, for your hair",
         "something that comes into a home and makes lamps and TV work",
         "something you play music on with your mouth, often in a band",
+        // B2 (all 60 characters)
+        "a company that pays for an event or team, often to advertise",
+        "a famous building or place that is easy to see from far away",
+        "a sudden strong fear that stops people from thinking clearly",
+        "a surprising event when two things happen together by chance",
+        "a time when sick people or animals are kept away from others",
+        "someone who buys and sells goods, often with other countries",
+        "the habit of accepting people whose views are not like yours",
+        "the will to give a lot of time and effort to a job or person",
+        "to make a long, low sound to show you are unhappy or in pain",
+        "to make a plant shorter to help it grow; also, to spend less",
     )
 
     fun withClue(clue: String, example: String? = null): GameUiState =
