@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a2-across,A2,ACROSS,phrase,A,STARTS,He swam across the river.,bir şeyin bir yanından öbür yanına
+a2-alien,A2,ALIEN,noun,A,STARTS,The film is about an alien.,başka gezegenden geldiği düşünülen yaratık
+a2-alone,A2,ALONE,adj,A,STARTS,She lives alone in a small flat.,"yanında kimse olmayan, tek başına"
+a2-argue,A2,ARGUE,verb,A,STARTS,Please do not argue about the TV again.,biriyle fikir ayrılığı yüzünden tartışmak
+a2-artist,A2,ARTIST,noun,A,STARTS,The artist painted a blue horse.,resim ya da heykel yapan kişi
+a2-bat,A2,BAT,noun,B,STARTS,The bat flew out of the tree.,"geceleri uçan küçük memeli, yarasa"
+a2-beetle,A2,BEETLE,noun,B,STARTS,A beetle crawled over the leaf.,sert kanatlı küçük böcek
+a2-below,A2,BELOW,phrase,B,STARTS,It is below zero outside.,"bir şeyin altında, daha aşağıda"
+a2-bill,A2,BILL,noun,B,STARTS,Dad asked the waiter for the bill.,restoranda yemekten sonra ödenen hesap
+a2-brake,A2,BRAKE,noun,B,STARTS,He pressed the brake when the light turned red.,aracı durdurmaya yarayan fren
+a2-candle,A2,CANDLE,noun,C,STARTS,Dad lit a candle when the lights went out.,yanınca ışık veren mum
+a2-cereal,A2,CEREAL,noun,C,STARTS,I eat cereal with milk every morning.,sütle yenen kahvaltılık tahıl
+a2-chat,A2,CHAT,verb,C,STARTS,We chat on the phone every night.,biriyle rahat ve kısa konuşmak
+a2-chimney,A2,CHIMNEY,noun,C,STARTS,Our house has a tall chimney.,evin çatısındaki duman çıkış borusu
+a2-competition,A2,COMPETITION,noun,C,STARTS,She won the singing competition.,birçok kişinin kazanmak için yarıştığı etkinlik
+a2-concert,A2,CONCERT,noun,C,STARTS,We went to a concert last night.,canlı müzik dinletisi
+a2-crowded,A2,CROWDED,adj,C,STARTS,The bus is crowded this morning.,içinde çok insan olan
+a2-degree,A2,DEGREE,noun,D,STARTS,One degree is not very cold.,sıcaklığın ölçü birimi
+a2-dust,A2,DUST,noun,D,STARTS,There is dust on the table.,eşyaların üstünde biriken ince toz
+a2-ladder,A2,LADDER,noun,D,CONTAINS,He climbed the ladder to the roof.,yüksek yere çıkmak için basamaklı araç
+a2-wide,A2,WIDE,adj,D,CONTAINS,The river is very wide here.,"iki yan arasındaki mesafesi çok olan, geniş"
+a2-energy,A2,ENERGY,noun,E,STARTS,Children have a lot of energy in the morning.,bir işi yapmak için gereken güç
+a2-enough,A2,ENOUGH,adj,E,STARTS,We have enough chairs for all the guests.,ihtiyacı karşılayacak kadar
+a2-entrance,A2,ENTRANCE,noun,E,STARTS,Let us meet at the park entrance at noon.,bir yere girilen kapı ya da geçit
+a2-fashion,A2,FASHION,noun,F,STARTS,Her sister works in the fashion industry.,giyim tarzındaki geçici moda
+a2-fill,A2,FILL,verb,F,STARTS,Fill the glass with water.,boş bir yeri dolu hale getirmek
+a2-form,A2,FORM,noun,F,STARTS,Please write your name on this form.,doldurulacak bilgi sayfası
+a2-wolf,A2,WOLF,noun,F,CONTAINS,The wolf howled at the moon.,ormanda sürü halinde yaşayan vahşi hayvan
+a2-foreign,A2,FOREIGN,adj,G,CONTAINS,She speaks three foreign languages.,"başka bir ülkeden olan, yabancı"
+a2-guest,A2,GUEST,noun,G,STARTS,Our guest arrives at seven.,evimize davet edilen kişi
+a2-guide,A2,GUIDE,noun,G,STARTS,The guide showed us the old tower.,turistlere yerleri gezdiren kişi
+a2-strong,A2,STRONG,adj,G,CONTAINS,He is very strong.,"gücü çok olan, kuvvetli"
+a2-fishing,A2,FISHING,noun,H,CONTAINS,My uncle goes fishing at weekends.,olta ile balık tutma
+a2-hairdresser,A2,HAIRDRESSER,noun,H,STARTS,The hairdresser cut my hair.,"saç kesen kişi, kuaför"
+a2-health,A2,HEALTH,noun,H,STARTS,Good food is good for your health.,beden ve zihnin genel durumu
+a2-hurry,A2,HURRY,verb,H,STARTS,Hurry up or we will be late.,bir işi çabucak yapmaya çalışmak
+a2-bride,A2,BRIDE,noun,I,CONTAINS,The bride wears a white dress.,düğünde evlenen kadın
+a2-important,A2,IMPORTANT,adj,I,STARTS,Sleep is important for children.,önemi çok büyük olan
+a2-information,A2,INFORMATION,noun,I,STARTS,I need more information about the trip.,bir konu hakkında verilen ya da aranan bilgi
+a2-pin,A2,PIN,noun,I,CONTAINS,Mum puts a pin in the cloth.,"kumaşları tutturan ince, sivri uçlu metal"
+a2-jar,A2,JAR,noun,J,STARTS,Can you open this jar of jam?,reçel gibi şeylerin konduğu ağzı geniş cam kap
+a2-jolly,A2,JOLLY,adj,J,STARTS,Grandpa is a jolly man.,"şen, keyfi yerinde"
+a2-karate,A2,KARATE,noun,K,STARTS,She wears a white belt in karate class.,el ve ayakla yapılan Japon savunma sporu
+a2-kiwi,A2,KIWI,noun,K,STARTS,I put a kiwi in my bag.,"yeşil içli, tüylü kahverengi kabuklu meyve"
+a2-ski,A2,SKI,verb,K,CONTAINS,We ski in the mountains every winter.,karda uzun tahtalarla kaymak
+a2-lift,A2,LIFT,noun,L,STARTS,Take the lift to the third floor.,insanları binanın katları arasında taşıyan kabin
+a2-line,A2,LINE,noun,L,STARTS,Draw a line under the word.,uzun ince çizgi
+a2-lose,A2,LOSE,verb,L,STARTS,Try not to lose your ticket on the trip.,"yitirmek, elinden kaçırmak"
+a2-magician,A2,MAGICIAN,noun,M,STARTS,The magician pulled a rabbit out of a hat.,sihir numaralarıyla insanları şaşırtan kişi
+a2-medium,A2,MEDIUM,adj,M,STARTS,I wear a medium T-shirt.,"ne büyük ne küçük, orta boy"
+a2-mind,A2,MIND,verb,M,STARTS,Do you mind if I sit here?,"bir şeyden rahatsız olmak, sakıncası olmak"
+a2-monster,A2,MONSTER,noun,M,STARTS,There is a monster in the story.,"korkunç ve garip görünümlü masal yaratığı, canavar"
+a2-navy,A2,NAVY,noun,N,STARTS,My grandfather served in the navy for years.,"bir ülkenin denizdeki askerî gücü, donanma"
+a2-neighbourhood,A2,NEIGHBORHOOD,noun,N,STARTS,Our neighborhood has a small park and a library.,insanın yaşadığı mahalle
+a2-stone,A2,STONE,noun,N,CONTAINS,He threw a stone into the lake.,yerden toplanan küçük sert kaya parçası
+a2-olive,A2,OLIVE,noun,O,STARTS,He put an olive on the pizza.,yeşil ya da siyah küçük yağlı meyve
+a2-outfit,A2,OUTFIT,noun,O,STARTS,She chose a blue outfit for the party.,birlikte giyilen kıyafetler
+a2-popcorn,A2,POPCORN,noun,O,CONTAINS,We ate popcorn at the cinema.,ısıtılınca patlayan mısır
+a2-packet,A2,PACKET,noun,P,STARTS,He bought a packet of biscuits.,"bisküvi, cips gibi şeylerin satıldığı küçük ambalaj"
+a2-painter,A2,PAINTER,noun,P,STARTS,The painter works in a small studio.,resim yapan sanatçı ya da boya yapan usta
+a2-pair,A2,PAIR,noun,P,STARTS,I need a new pair of shoes.,birlikte kullanılan iki parçadan oluşan takım
+a2-perfume,A2,PERFUME,noun,P,STARTS,She wears a sweet perfume.,"güzel koku veren sıvı, parfüm"
+a2-poem,A2,POEM,noun,P,STARTS,She wrote a poem for her mother.,"dizelerle yazılmış edebî eser, şiir"
+a2-probably,A2,PROBABLY,adv,P,STARTS,It will probably rain tomorrow.,büyük olasılıkla
+a2-equal,A2,EQUAL,adj,Q,CONTAINS,Two and two is equal to four.,miktarı ya da değeri birbirine denk olan
+a2-repair,A2,REPAIR,verb,R,STARTS,Dad can repair my bike.,bozulan bir şeyi tamir etmek
+a2-report,A2,REPORT,noun,R,STARTS,I must write a report for school.,bir olay ya da konu hakkında yazılan rapor
+a2-rose,A2,ROSE,noun,R,STARTS,He gave her a red rose.,"dikenli, güzel kokulu çiçek, gül"
+a2-straight,A2,STRAIGHT,adv,R,CONTAINS,"Go straight on, then turn left.","eğri olmayan biçimde, doğruca"
+a2-secret,A2,SECRET,noun,S,STARTS,It is a big secret.,başkalarına söylenmemesi gereken bilgi
+a2-service,A2,SERVICE,noun,S,STARTS,The service in this cafe is slow.,müşteriye sunulan hizmet
+a2-side,A2,SIDE,noun,S,STARTS,Sit on this side of the table.,"bir şeyin bir tarafı, yanı"
+a2-somewhere,A2,SOMEWHERE,adv,S,STARTS,I left my keys somewhere.,belirsiz bir yer
+a2-spaceship,A2,SPACESHIP,noun,S,STARTS,The spaceship landed on the moon.,"uzayda yolculuk yapan araç, uzay gemisi"
+a2-stadium,A2,STADIUM,noun,S,STARTS,The stadium is full tonight.,büyük spor karşılaşmalarının yapıldığı yapı
+a2-submarine,A2,SUBMARINE,noun,S,STARTS,The submarine went under the sea.,"suyun altında giden gemi, denizaltı"
+a2-tiny,A2,TINY,adj,T,STARTS,A tiny spider sat on my hand.,"çok küçük, minicik"
+a2-tip,A2,TIP,noun,T,STARTS,We left a tip for the waiter.,garsona bırakılan fazladan para ya da küçük öneri
+a2-torch,A2,TORCH,noun,T,STARTS,Take a torch with you.,karanlıkta yolu aydınlatan el lambası
+a2-total,A2,TOTAL,noun,T,STARTS,The total on the receipt was twenty dollars.,"toplanınca çıkan sayı, toplam"
+a2-tune,A2,TUNE,noun,T,STARTS,I know the tune but not the words.,akılda kalan kısa ezgi
+a2-puddle,A2,PUDDLE,noun,U,CONTAINS,The boy jumps in a puddle.,yağmurdan sonra yerde biriken küçük su
+a2-purse,A2,PURSE,noun,U,CONTAINS,She keeps coins in her purse.,bozuk para koymak için küçük kese
+a2-round,A2,ROUND,adj,U,CONTAINS,The table is round.,top gibi yuvarlak olan
+a2-rug,A2,RUG,noun,U,CONTAINS,The cat sleeps on the rug.,odanın zeminine serilen küçük halı
+a2-divide,A2,DIVIDE,verb,V,CONTAINS,Divide the cake into eight parts.,bir şeyi parçalara ayırmak
+a2-vet,A2,VET,noun,V,STARTS,Take the dog to the vet.,hasta hayvanları tedavi eden doktor
+a2-vowel,A2,VOWEL,noun,V,STARTS,The word apple starts with a vowel.,"A, E, I, O, U gibi harf"
+a2-wave,A2,WAVE,verb,V,CONTAINS,Wave to your friends.,elini bir yandan öbür yana sallamak
+a2-warn,A2,WARN,verb,W,STARTS,The red light will warn drivers.,birini olası tehlikeye karşı uyarmak
+a2-wish,A2,WISH,verb,W,STARTS,I wish you a happy birthday.,birine iyi bir şey dilemek
+a2-worker,A2,WORKER,noun,W,STARTS,The factory worker starts at seven.,"bir işte çalışan kişi, işçi"
+a2-excited,A2,EXCITED,adj,X,CONTAINS,The children are excited about the trip.,güzel bir şey için heyecan duyan
+a2-mix,A2,MIX,verb,X,CONTAINS,Mix the eggs and the sugar.,birkaç şeyi bir araya getirip karıştırmak
+a2-eyebrow,A2,EYEBROW,noun,Y,CONTAINS,He raised one eyebrow.,"gözün üstündeki kıl çizgisi, kaş"
+a2-spicy,A2,SPICY,adj,Y,CONTAINS,I do not like spicy food.,baharatlı ve acı olan
+a2-yoga,A2,YOGA,noun,Y,STARTS,She does yoga every morning.,beden ve zihin egzersizi
+a2-breeze,A2,BREEZE,noun,Z,CONTAINS,A cool breeze came into the room.,hafif ve serin esen rüzgâr
+a2-sneeze,A2,SNEEZE,verb,Z,CONTAINS,Use a tissue when you sneeze.,burundan ani ve gürültülü hava vermek
+a2-zigzag,A2,ZIGZAG,noun,Z,STARTS,The road goes in a zigzag up the hill.,"iki yana kıvrılan kırık çizgi, zikzak"
