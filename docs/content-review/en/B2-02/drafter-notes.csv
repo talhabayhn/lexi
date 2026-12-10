@@ -1,0 +1,11 @@
+id,flag,note
+b2-fulfil,SPELLING,"id uses UK spelling 'fulfil'; answer and example are US 'FULFILL'; clue unaffected, owner may rename the id"
+b2-grasp,SENSE,"clue_tr gives two senses (hold tightly; understand); example 'grasp the idea' fixes the understand sense, clue defines that one"
+b2-commit,SENSE,"clue_tr gives two senses (commit a crime; commit to a task); example fixes the crime sense"
+b2-hold-up,SENSE,"clue_tr gives delay or rob; example (traffic) fixes the delay sense"
+b2-gorgeous,HARD,"same-pattern rival GLORIOUS (G, 8); 'attractive, like a person' rules it out, as a glorious person is unusual"
+b2-oppose,HARD,"same-pattern rival OBJECT (O, 6); clue is transitive ('be against a plan'), OBJECT needs 'to'; editor may sharpen"
+b2-capability,HARD,"same-pattern rival COMPETENCE (C, 10, C2 word); 'means' (resources) leans to CAPABILITY; editor may sharpen"
+b2-substantial,HARD,"same-pattern rival SIGNIFICANT (S, 11); 'big and strongly made' rules it out"
+b2-maximize,HARD,"same-pattern rival OPTIMIZE (Z at position 7, 8 letters); 'amount as large as possible' rules it out"
+b2-external,HARD,"same-pattern rival EXTERIOR (X, 8); 'connected from the outside, not built in' fits the example (external drive), not EXTERIOR"

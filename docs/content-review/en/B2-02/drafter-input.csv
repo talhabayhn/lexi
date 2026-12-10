@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b2-adequate,B2,ADEQUATE,adj,A,STARTS,The food was adequate but not exciting.,ihtiyacı karşılayacak ölçüde yeterli
+b2-agenda,B2,AGENDA,noun,A,STARTS,What is on the agenda for today?,toplantıda ele alınacak konuların listesi
+b2-applaud,B2,APPLAUD,verb,A,STARTS,The audience began to applaud.,beğenisini el çırparak göstermek
+b2-ask-around,B2,ASK AROUND,phrasal,A,STARTS,I will ask around for a cheap flat.,çevredeki insanlara sorup araştırmak
+b2-aspect,B2,ASPECT,noun,A,STARTS,Which aspect of the job do you like most?,bir konunun belirli bir yönü
+b2-blend,B2,BLEND,verb,B,STARTS,Blend the fruit with milk.,birkaç şeyi karıştırıp birleştirmek
+b2-boundary,B2,BOUNDARY,noun,B,STARTS,Everyone needs a personal boundary.,bir kişinin ya da alanın aşılmaması gereken sınırı
+b2-broad,B2,BROAD,adj,B,STARTS,The river is broad here.,"geniş, kapsamı geniş"
+b2-burden,B2,BURDEN,noun,B,STARTS,Debt is a heavy burden for many families.,taşınması zor yük veya sorumluluk
+b2-capability,B2,CAPABILITY,noun,C,STARTS,The team has the capability to finish on time.,bir işi yapabilme gücü ve yeteneği
+b2-chaos,B2,CHAOS,noun,C,STARTS,The storm caused chaos at the airport.,tam bir düzensizlik ve karışıklık
+b2-commit,B2,COMMIT,verb,C,STARTS,He did not commit the crime.,bir suçu işlemek; bir işe bağlanmak
+b2-concern,B2,CONCERN,noun,C,STARTS,Her main concern is her health.,bir konuda duyulan endişe
+b2-conscious,B2,CONSCIOUS,adj,C,STARTS,She was conscious of the noise.,bir şeyin farkında olan
+b2-context,B2,CONTEXT,noun,C,STARTS,You can guess the meaning from the context.,bir sözcüğü çevreleyen metin ya da koşullar
+b2-contrast,B2,CONTRAST,noun,C,STARTS,There is a big contrast between summer and winter here.,iki şey arasındaki belirgin zıtlık
+b2-deliberate,B2,DELIBERATE,adj,D,STARTS,It was a deliberate mistake.,"bile bile yapılan, kasıtlı"
+b2-distinct,B2,DISTINCT,adj,D,STARTS,The two cities have a distinct character.,diğerlerinden açıkça ayrı
+b2-drag-on,B2,DRAG ON,phrasal,D,STARTS,I hope the meeting does not drag on until midnight.,gereğinden uzun sürmek
+b2-dramatic,B2,DRAMATIC,adj,D,STARTS,There was a dramatic change in her life.,etkileyici ve büyük çaplı
+b2-ensure,B2,ENSURE,verb,E,STARTS,Please ensure that all windows are closed.,bir şeyin olacağından emin olmak
+b2-entrepreneur,B2,ENTREPRENEUR,noun,E,STARTS,The young entrepreneur opened three shops.,kendi işini kuran iş insanı
+b2-equivalent,B2,EQUIVALENT,noun,E,STARTS,What is the Turkish equivalent of this word?,başka bir şeyle aynı değeri taşıyan karşılık
+b2-eye-to-eye,B2,EYE TO EYE,idiom,E,STARTS,We don't always see eye to eye.,bir konuda tamamen aynı fikirde
+b2-fairly,B2,FAIRLY,adv,F,STARTS,The test was fairly easy.,"oldukça, makul ölçüde"
+b2-fall-out,B2,FALL OUT,phrasal,F,STARTS,The brothers might fall out over money.,biriyle tartışıp araları bozulmak
+b2-follow-up,B2,FOLLOW UP,phrasal,F,STARTS,The doctor will follow up next week.,bir konuyu yeniden ele alıp izlemek
+b2-fulfil,B2,FULFILL,verb,F,STARTS,She worked hard to fulfill her dream.,bir isteği ya da görevi yerine getirmek
+b2-generate,B2,GENERATE,verb,G,STARTS,Wind can generate electricity.,enerji ya da fikir üretmek
+b2-get-across,B2,GET ACROSS,phrasal,G,STARTS,It is hard to get across my ideas in English.,fikri karşı tarafa anlatabilmek
+b2-gorgeous,B2,GORGEOUS,adj,G,STARTS,What a gorgeous view!,göz kamaştıracak kadar güzel
+b2-grasp,B2,GRASP,verb,G,STARTS,I could not grasp the idea.,bir şeyi sıkıca tutmak; anlamak
+b2-haggle,B2,HAGGLE,verb,H,STARTS,Tourists often haggle with the sellers at the bazaar.,satıcıyla fiyat üzerinde tartışıp pazarlık etmek
+b2-hold-up,B2,HOLD UP,phrasal,H,STARTS,The traffic may hold up the bus for an hour.,geciktirmek veya soymak
+b2-humanity,B2,HUMANITY,noun,H,STARTS,The doctor served humanity all her life.,"insanlık, insan türü"
+b2-imply,B2,IMPLY,verb,I,STARTS,I did not mean to imply that you are wrong.,doğrudan söylemeden anlatmak
+b2-imprison,B2,IMPRISON,verb,I,STARTS,The government can imprison anyone who breaks this law.,birini hapse atıp özgürlüğünden yoksun bırakmak
+b2-integrate,B2,INTEGRATE,verb,I,STARTS,Schools try to integrate new students quickly.,bir bütünün parçası haline getirmek
+b2-interact,B2,INTERACT,verb,I,STARTS,Children learn to interact at school.,başkalarıyla karşılıklı iletişim kurmak
+b2-juggle,B2,JUGGLE,verb,J,STARTS,She has to juggle work and school.,birkaç işi aynı anda yetiştirmeye çalışmak
+b2-junction,B2,JUNCTION,noun,J,STARTS,Turn left at the next junction.,iki yolun kesiştiği kavşak
+b2-projection,B2,PROJECTION,noun,J,CONTAINS,The sales projection looks good for next year.,gelecek hakkında yapılan hesap; yansıtma
+b2-kick-out,B2,KICK OUT,phrasal,K,STARTS,They might kick out the noisy fans.,birini zorla dışarı atmak
+b2-kidnap,B2,KIDNAP,verb,K,STARTS,Two men tried to kidnap the businessman outside his hotel.,bir kişiyi zorla kaçırıp alıkoymak
+b2-knock-down,B2,KNOCK DOWN,phrasal,K,STARTS,They will knock down the old school.,bir şeyi yıkmak veya yere devirmek
+b2-less-is-more,B2,LESS IS MORE,idiom,L,STARTS,"In design, less is more.",sadelik daha etkilidir anlamına gelen deyiş
+b2-lifespan,B2,LIFESPAN,noun,L,STARTS,A butterfly has a short lifespan.,bir canlının veya aletin ömrü
+b2-loneliness,B2,LONELINESS,noun,L,STARTS,Many older people feel deep loneliness after retirement.,yalnız olmanın verdiği hüzün
+b2-make-ends-meet,B2,MAKE ENDS MEET,idiom,M,STARTS,It is hard to make ends meet these days.,geliri ile zar zor geçinmek
+b2-migrate,B2,MIGRATE,verb,M,STARTS,Birds migrate south in winter.,mevsimsel ya da toplu olarak göç etmek
+b2-minor,B2,MINOR,adj,M,STARTS,It was only a minor accident.,"önemsiz, küçük çaplı"
+b2-moderate,B2,MODERATE,adj,M,STARTS,Doctors suggest moderate exercise.,"ölçülü, aşırı olmayan"
+b2-multiply,B2,MULTIPLY,verb,M,STARTS,Multiply six by seven.,çarpmak veya katlanarak artmak
+b2-neutral,B2,NEUTRAL,adj,N,STARTS,The judge must stay neutral.,taraf tutmayan; renk olarak sade
+b2-nod-off,B2,NOD OFF,phrasal,N,STARTS,I might nod off during the film.,istemeden uyuyakalmak
+b2-notable,B2,NOTABLE,adj,N,STARTS,She is a notable artist.,dikkat çekecek ölçüde önemli
+b2-obligation,B2,OBLIGATION,noun,O,STARTS,You have no obligation to buy anything.,yapmak zorunda olunan görev
+b2-oppose,B2,OPPOSE,verb,O,STARTS,Many people oppose the new law.,bir fikre karşı çıkmak
+b2-opt-for,B2,OPT FOR,phrasal,O,STARTS,Most people opt for the cheaper plan.,bir seçeneği tercih etmek
+b2-overwhelming,B2,OVERWHELMING,adj,O,STARTS,She felt an overwhelming sense of relief.,çok yoğun ve ezici
+b2-ownership,B2,OWNERSHIP,noun,O,STARTS,The ownership of the house is unclear.,bir şeye sahip olma
+b2-pay-off,B2,PAY OFF,phrasal,P,STARTS,Hard work will pay off.,emeğin karşılığını vermek
+b2-pollute,B2,POLLUTE,verb,P,STARTS,Factories pollute the river.,çevreyi kirletmek
+b2-potential,B2,POTENTIAL,noun,P,STARTS,She has great potential.,gelişme ihtimali olan yetenek
+b2-purchase,B2,PURCHASE,noun,P,STARTS,Keep the receipt as proof of purchase.,para karşılığı bir şey alma işlemi
+b2-equally,B2,EQUALLY,adv,Q,CONTAINS,Share the cake equally.,"aynı oranda, eşit biçimde"
+b2-quartet,B2,QUARTET,noun,Q,STARTS,The jazz quartet performed every Friday in the old hotel.,dört müzisyenin birlikte çaldığı topluluk
+b2-quota,B2,QUOTA,noun,Q,STARTS,Each country has a fishing quota.,izin verilen ya da hedeflenen pay
+b2-rain-check,B2,RAIN CHECK,idiom,R,STARTS,Can I take a rain check on dinner?,daveti sonraya erteleme isteği
+b2-reputation,B2,REPUTATION,noun,R,STARTS,The restaurant has a good reputation.,insanların bir kişi veya yer hakkındaki genel kanısı
+b2-resource,B2,RESOURCE,noun,R,STARTS,Water is a valuable resource.,bir işte kullanılan kaynak
+b2-rip-off,B2,RIP OFF,phrasal,R,STARTS,Some shops rip off tourists.,müşteriyi haksız yere kazıklamak
+b2-safe-and-sound,B2,SAFE AND SOUND,idiom,S,STARTS,They arrived safe and sound.,sağ salim
+b2-scarce,B2,SCARCE,adj,S,STARTS,Water is scarce in the desert.,"az bulunan, kıt"
+b2-selection,B2,SELECTION,noun,S,STARTS,The shop has a wide selection of books.,seçilmiş çeşitler topluluğu
+b2-standard,B2,STANDARD,noun,S,STARTS,The hotel has a high standard of service.,kabul edilen kalite ölçüsü
+b2-substantial,B2,SUBSTANTIAL,adj,S,STARTS,They received a substantial amount of money.,"miktarı ya da boyutu büyük, hatırı sayılır"
+b2-thrive,B2,THRIVE,verb,T,STARTS,Plants thrive in warm weather.,iyi gelişip büyümek
+b2-tolerance,B2,TOLERANCE,noun,T,STARTS,Schools should teach tolerance.,farklılıklara saygı gösterme
+b2-tolerate,B2,TOLERATE,verb,T,STARTS,I cannot tolerate this noise.,rahatsız edici bir şeye katlanmak
+b2-tragic,B2,TRAGIC,adj,T,STARTS,It was a tragic accident.,çok üzücü ve acı
+b2-uneasy,B2,UNEASY,adj,U,STARTS,I felt uneasy in the dark street.,"huzursuz, tedirgin"
+b2-unpredictable,B2,UNPREDICTABLE,adj,U,STARTS,The weather here is unpredictable.,ne olacağı önceden bilinemeyen
+b2-upcoming,B2,UPCOMING,adj,U,STARTS,We are preparing for the upcoming exam.,çok yakında gerçekleşecek olan
+b2-invade,B2,INVADE,verb,V,CONTAINS,The army planned to invade the island.,bir ülkeye silahla girmek
+b2-variation,B2,VARIATION,noun,V,STARTS,There is little variation in temperature.,miktar ya da düzeyde görülen farklılık
+b2-viewpoint,B2,VIEWPOINT,noun,V,STARTS,Try to see it from her viewpoint.,"kişisel görüş noktası, bakış açısı"
+b2-vision,B2,VISION,noun,V,STARTS,She has a clear vision for the company.,görme gücü; gelecek hayali
+b2-wellness,B2,WELLNESS,noun,W,STARTS,Many offices now offer yoga classes to improve staff wellness.,beden ve ruh sağlığının iyi olması
+b2-wind-up,B2,WIND UP,phrasal,W,STARTS,We might wind up in a small village.,sonunda bir durumda bitirmek
+b2-wipe-out,B2,WIPE OUT,phrasal,W,STARTS,A flood can wipe out the village.,tamamen yok etmek
+b2-anxious,B2,ANXIOUS,adj,X,CONTAINS,She felt anxious before the interview.,kaygılı ve huzursuz
+b2-explosive,B2,EXPLOSIVE,adj,X,CONTAINS,"The gas is highly explosive, so keep it away from the flame.","patlamaya yol açabilen, kolay patlayan"
+b2-external,B2,EXTERNAL,adj,X,CONTAINS,Use an external hard drive.,"dışarıdaki, dışa ait"
+b2-crystal,B2,CRYSTAL,noun,Y,CONTAINS,The glass looks like crystal.,"şeffaf, sert mineral parçası; kristal"
+b2-currency,B2,CURRENCY,noun,Y,CONTAINS,The Turkish currency is the lira.,bir ülkenin parası
+b2-sympathetic,B2,SYMPATHETIC,adj,Y,CONTAINS,The nurse was kind and sympathetic.,"başkalarının derdini anlayan, ilgili"
+b2-maximize,B2,MAXIMIZE,verb,Z,CONTAINS,Try to maximize your study time.,bir şeyi en üst düzeye çıkarmak
+b2-standardize,B2,STANDARDIZE,verb,Z,CONTAINS,The company decided to standardize its forms.,bir şeyi tek tip hale getirmek
+b2-sympathize,B2,SYMPATHIZE,verb,Z,CONTAINS,I sympathize with your situation.,başkasının duygularını anlayıp paylaşmak
