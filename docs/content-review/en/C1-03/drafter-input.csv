@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+c1-allege,C1,ALLEGE,verb,A,STARTS,Neighbors allege that the factory pollutes the river.,kanıt göstermeden bir şeyi iddia etmek
+c1-allocate,C1,ALLOCATE,verb,A,STARTS,The council will allocate more money to schools.,kaynağı ya da parayı bir amaca ayırmak
+c1-ample,C1,AMPLE,adj,A,STARTS,There is ample room for all the guests.,"ihtiyaçtan bile fazla, yeterince bol"
+c1-aspire,C1,ASPIRE,verb,A,STARTS,Many young players aspire to join a big club.,büyük bir hedefe ulaşmayı çok istemek
+c1-assault,C1,ASSAULT,noun,A,STARTS,The man was arrested for assault.,birine yönelik fiziksel saldırı
+c1-asylum,C1,ASYLUM,noun,A,STARTS,The family applied for asylum last year.,tehlikeden kaçan kişiye verilen sığınma
+c1-autonomy,C1,AUTONOMY,noun,A,STARTS,The region wants more autonomy from the capital.,bağımsız karar verebilme özgürlüğü
+c1-benchmark,C1,BENCHMARK,noun,B,STARTS,The test sets a benchmark for the whole industry.,başkalarını karşılaştırmak için ölçüt
+c1-benign,C1,BENIGN,adj,B,STARTS,The doctor said the lump was benign.,"zararsız, kötü huylu olmayan"
+c1-brainstorm,C1,BRAINSTORM,verb,B,STARTS,Let's brainstorm some names for the shop.,grup olarak fikir üretmek
+c1-bureaucracy,C1,BUREAUCRACY,noun,B,STARTS,Getting a permit means dealing with a lot of bureaucracy.,kâğıt işleri yüzünden yavaşlayan resmî düzen
+c1-chronic,C1,CHRONIC,adj,C,STARTS,He suffers from chronic back pain.,"uzun süredir geçmeyen, kronik"
+c1-coherent,C1,COHERENT,adj,C,STARTS,She gave a clear and coherent argument.,parçaları tutarlı ve mantıklı bir bütün olan
+c1-complacent,C1,COMPLACENT,adj,C,STARTS,We cannot afford to be complacent now.,başarısına güvenip çabasını bırakan
+c1-condemn,C1,CONDEMN,verb,C,STARTS,Leaders will condemn the attack on the school.,bir şeyi sert biçimde kınamak
+c1-confidential,C1,CONFIDENTIAL,adj,C,STARTS,The files are strictly confidential.,gizli tutulması gereken
+c1-courteous,C1,COURTEOUS,adj,C,STARTS,The staff were courteous and helpful.,kibar ve saygılı davranan
+c1-cumulative,C1,CUMULATIVE,adj,C,STARTS,The cumulative effect of stress harmed his health.,"zamanla eklenerek artan, birikimli"
+c1-curb,C1,CURB,verb,C,STARTS,The city wants to curb air pollution.,bir şeyin artışını kontrol altına almak
+c1-debatable,C1,DEBATABLE,adj,D,STARTS,Whether the plan will work is debatable.,doğruluğu tartışmaya açık olan
+c1-depict,C1,DEPICT,verb,D,STARTS,The painting seems to depict a stormy sea.,bir şeyi resim veya sözle betimlemek
+c1-deploy,C1,DEPLOY,verb,D,STARTS,The army will deploy more troops to the border.,asker veya kaynağı bir yere konuşlandırmak
+c1-despair,C1,DESPAIR,noun,D,STARTS,She wept in despair at the news.,tamamen umudunu yitirme duygusu
+c1-distinctive,C1,DISTINCTIVE,adj,D,STARTS,The bird has a distinctive call.,kolayca ayırt edilen kendine özgü
+c1-drastic,C1,DRASTIC,adj,D,STARTS,The company took drastic steps to save money.,çok sert ve köklü
+c1-dwell,C1,DWELL,verb,D,STARTS,Try not to dwell on past mistakes.,bir yerde yaşamak; bir konuya takılıp kalmak
+c1-elicit,C1,ELICIT,verb,E,STARTS,The question failed to elicit a reply.,soru veya davranışla bir yanıt almak
+c1-endeavour,C1,ENDEAVOR,noun,E,STARTS,The team's endeavor was finally rewarded.,ciddi ve kararlı çaba
+c1-entitle,C1,ENTITLE,verb,E,STARTS,This ticket will entitle you to a free drink.,birine bir hak tanımak
+c1-essence,C1,ESSENCE,noun,E,STARTS,The essence of the plan is simplicity.,"bir şeyin en temel özelliği, özü"
+c1-exploit,C1,EXPLOIT,verb,E,STARTS,Some firms exploit cheap labor.,bir fırsatı veya kişiyi kendi çıkarına kullanmak
+c1-extremist,C1,EXTREMIST,noun,E,STARTS,The attack was blamed on a known extremist.,aşırı uçta görüşleri olan kimse
+c1-fatigue,C1,FATIGUE,noun,F,STARTS,Long flights can cause fatigue.,aşırı yorgunluk
+c1-forefront,C1,FOREFRONT,noun,F,STARTS,The firm is at the forefront of green energy.,en önde ve en etkili konum
+c1-franchise,C1,FRANCHISE,noun,F,STARTS,He bought a franchise of a burger chain.,bir markanın adını kullanma hakkı
+c1-freelance,C1,FREELANCE,adj,F,STARTS,She works as a freelance writer.,belirli bir işverene bağlı olmayan
+c1-glitch,C1,GLITCH,noun,G,STARTS,A software glitch delayed the flights.,küçük teknik arıza
+c1-grief,C1,GRIEF,noun,G,STARTS,She was overcome by grief.,birinin ölümünden duyulan derin acı
+c1-hinder,C1,HINDER,verb,H,STARTS,Heavy rain may hinder the rescue work.,engelleyerek ilerlemeyi zorlaştırmak
+c1-hindsight,C1,HINDSIGHT,noun,H,STARTS,"In hindsight, we should have left earlier.",olaydan sonra durumu anlama
+c1-hypocrisy,C1,HYPOCRISY,noun,H,STARTS,People criticised the hypocrisy of the leaders.,söylediği gibi yaşamayan ikiyüzlülük
+c1-impetus,C1,IMPETUS,noun,I,STARTS,The prize gave new impetus to her research.,bir şeyi hızlandıran itici güç
+c1-inclination,C1,INCLINATION,noun,I,STARTS,She had no inclination to argue.,"bir şeye karşı eğilim, istek"
+c1-inhibit,C1,INHIBIT,verb,I,STARTS,Fear can inhibit learning.,bir süreci veya davranışı bastırıp kısıtlamak
+c1-integrity,C1,INTEGRITY,noun,I,STARTS,He is a man of great integrity.,dürüstlük ve ilkelere bağlılık
+c1-intimidate,C1,INTIMIDATE,verb,I,STARTS,The big dog may intimidate small children.,korkutarak sindirmek
+c1-intrigue,C1,INTRIGUE,verb,I,STARTS,The plot will intrigue viewers.,merak uyandırıp ilgi çekmek
+c1-irony,C1,IRONY,noun,I,STARTS,The irony is that he missed his own party.,söylenenin tersini kastetme; talihin cilvesi
+c1-jingle,C1,JINGLE,noun,J,STARTS,The brand's jingle became so familiar that shoppers hummed it in the aisles.,reklamlarda kullanılan kısa ve akılda kalan ezgi
+c1-rejoice,C1,REJOICE,verb,J,CONTAINS,The nation will rejoice at the news.,büyük sevinç duymak
+c1-backlash,C1,BACKLASH,noun,K,CONTAINS,The new rule caused a public backlash.,bir olaya karşı sert toplumsal tepki
+c1-keynote,C1,KEYNOTE,noun,K,STARTS,The CEO gave the keynote speech.,etkinliğin ana konuşması
+c1-knack,C1,KNACK,noun,K,STARTS,She has a knack for languages.,bir işi kolayca yapma yeteneği
+c1-lifelong,C1,LIFELONG,adj,L,STARTS,They shared a lifelong friendship.,bir ömür boyu süren
+c1-lineup,C1,LINEUP,noun,L,STARTS,This year's festival lineup includes several famous bands.,sahneye çıkacak sanatçıların ya da oyuncuların listesi
+c1-loophole,C1,LOOPHOLE,noun,L,STARTS,The firm found a loophole in the tax law.,yasadaki açıktan yararlanma boşluğu
+c1-marginal,C1,MARGINAL,adj,M,STARTS,There was only a marginal improvement in sales.,"çok küçük, önemsiz düzeyde olan"
+c1-mentor,C1,MENTOR,noun,M,STARTS,She had a mentor in her first job.,deneyimli akıl hocası
+c1-mitigate,C1,MITIGATE,verb,M,STARTS,Trees can mitigate the effects of heat.,zararı veya etkiyi hafifletmek
+c1-mortality,C1,MORTALITY,noun,M,STARTS,Infant mortality has fallen sharply.,ölüm oranı; ölümlü olma
+c1-nocturnal,C1,NOCTURNAL,adj,N,STARTS,Owls are nocturnal birds.,(hayvan) geceleri etkin olan
+c1-numerical,C1,NUMERICAL,adj,N,STARTS,Put the files in numerical order.,sayılarla ilgili
+c1-obscure,C1,OBSCURE,adj,O,STARTS,The poet remains obscure outside her country.,az bilinen veya anlaşılması zor
+c1-omit,C1,OMIT,verb,O,STARTS,Do not omit any step in the process.,bilerek veya unutarak dışarıda bırakmak
+c1-orthodox,C1,ORTHODOX,adj,O,STARTS,His methods were far from orthodox.,geleneksel kurallara uyan
+c1-outset,C1,OUTSET,noun,O,STARTS,We made our goals clear at the outset.,bir sürecin en başı (at the ___)
+c1-paradigm,C1,PARADIGM,noun,P,STARTS,The discovery caused a paradigm shift in physics.,bir alanda kabul gören temel model
+c1-penalise,C1,PENALIZE,verb,P,STARTS,Schools should not penalize honest mistakes.,kural çiğneyeni cezalandırmak
+c1-plunge,C1,PLUNGE,verb,P,STARTS,Share prices began to plunge on Monday.,aniden dalmak veya sert düşmek
+c1-polarise,C1,POLARIZE,verb,P,STARTS,The issue could polarize the nation.,insanları zıt iki uca bölmek
+c1-prestige,C1,PRESTIGE,noun,P,STARTS,The job carries great prestige.,başarıdan doğan saygınlık
+c1-pursuit,C1,PURSUIT,noun,P,STARTS,She left her job in pursuit of a dream.,bir hedefin peşinden gitme; uğraş
+c1-quantify,C1,QUANTIFY,verb,Q,STARTS,It is hard to quantify the damage.,bir şeyi sayısal olarak ölçmek
+c1-quell,C1,QUELL,verb,Q,STARTS,Police acted to quell the riot.,isyanı veya duyguyu bastırmak
+c1-uniquely,C1,UNIQUELY,adv,Q,CONTAINS,The island is uniquely suited to studying how species adapt in isolation.,"başka hiçbir şeye benzemeyecek biçimde, kendine özgü olarak"
+c1-rationale,C1,RATIONALE,noun,R,STARTS,The rationale behind the plan is simple.,bir kararın mantıklı gerekçesi
+c1-realm,C1,REALM,noun,R,STARTS,Magic belongs to the realm of fantasy.,belli bir etkinlik veya bilgi alanı
+c1-reinforce,C1,REINFORCE,verb,R,STARTS,Steel will reinforce the old wall.,bir şeyi daha sağlam hâle getirmek
+c1-reside,C1,RESIDE,verb,R,STARTS,Many students reside in the city center.,bir yerde resmen ikamet etmek
+c1-scrutinize,C1,SCRUTINIZE,verb,S,STARTS,Auditors scrutinize every page of the accounts.,çok dikkatle ve ayrıntılı incelemek
+c1-solidarity,C1,SOLIDARITY,noun,S,STARTS,Workers marched in solidarity with the strikers.,ortak çıkar için dayanışma
+c1-subordinate,C1,SUBORDINATE,noun,S,STARTS,A good boss listens to every subordinate.,rütbece daha aşağıdaki kişi
+c1-surpass,C1,SURPASS,verb,S,STARTS,Sales may surpass last year's record.,bir şeyi geride bırakıp aşmak
+c1-surveillance,C1,SURVEILLANCE,noun,S,STARTS,The shop uses video surveillance.,bir kişi veya yerin gizlice izlenmesi
+c1-swift,C1,SWIFT,adj,S,STARTS,The government promised swift action.,hızlı ve çabuk
+c1-tempo,C1,TEMPO,noun,T,STARTS,The song has a fast tempo.,müziğin veya işin ilerleme hızı
+c1-timely,C1,TIMELY,adj,T,STARTS,Thanks for your timely help.,tam zamanında olan
+c1-transmit,C1,TRANSMIT,verb,T,STARTS,Mosquitoes can transmit the virus.,iletmek veya yaymak
+c1-unify,C1,UNIFY,verb,U,STARTS,The new leader tried to unify the country.,parçaları tek bütün hâline getirmek
+c1-utmost,C1,UTMOST,adj,U,STARTS,This matter is of the utmost importance.,"en yüksek, azami"
+c1-vendor,C1,VENDOR,noun,V,STARTS,A street vendor sold hot corn.,sokakta veya pazarda satış yapan kişi
+c1-vibrant,C1,VIBRANT,adj,V,STARTS,The city has a vibrant nightlife.,"canlı, enerjik ve renkli"
+c1-vigilant,C1,VIGILANT,adj,V,STARTS,Drivers must stay vigilant at night.,tehlikeye karşı tetikte
+c1-wellbeing,C1,WELLBEING,noun,W,STARTS,The school cares about pupils' wellbeing.,sağlık ve mutluluk hâli
+c1-contextual,C1,CONTEXTUAL,adj,X,CONTAINS,Contextual clues help you guess meaning.,bağlama ait
+c1-proxy,C1,PROXY,noun,X,CONTAINS,He voted by proxy.,başkası adına hareket eden vekil
+c1-analytical,C1,ANALYTICAL,adj,Y,CONTAINS,She has an analytical mind.,çözümlemeye dayalı
+c1-dynasty,C1,DYNASTY,noun,Y,CONTAINS,The dynasty ruled for two centuries.,aynı aileden gelen hükümdarlar zinciri
+c1-hazardous,C1,HAZARDOUS,adj,Z,CONTAINS,The road is hazardous in winter.,tehlikeli ve riskli
+c1-zest,C1,ZEST,noun,Z,STARTS,She has a real zest for life.,(hayata karşı) heves ve yaşama sevinci
