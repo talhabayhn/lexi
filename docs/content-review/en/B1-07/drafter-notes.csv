@@ -1,0 +1,11 @@
+id,flag,note
+b1-recognise,SENSE,"PRODUCT DECISION: id b1-recognise but answer RELY (example 'rely on me'); clue follows RELY; id/answer mismatch needs owner check"
+b1-revise,SPELLING,"PRODUCT DECISION: example_en uses UK sense 'revise for an exam'; US says REVIEW (R, 6), which fits the clue equally; change example to the US 'edit and improve a text' sense or swap the card"
+b1-violet,SPELLING,"example_en uses UK 'colour'; US example should say 'color'"
+b1-nursery,SPELLING,"example_en 'goes to nursery' is UK usage; US would say 'preschool' or 'day care'; clue stays neutral"
+b1-employ,HARD,"ENGAGE (E, 6) is a near rival; 'and pay them' favors EMPLOY"
+b1-involve,HARD,"INCLUDE (I, 7) is a near rival; 'a part that comes with it, like travel in a job' favors INVOLVE but stays close"
+b1-stress,HARD,"STRAIN (S, 6) is a near rival; 'worried feeling from too much work' favors STRESS"
+b1-suppose,HARD,"SUSPECT (S, 7) is a near rival; 'said to agree a little' (I suppose so) rules it out"
+b1-religion,SENSE,"neutral clue via exempt 'pray'; 'god', 'faith', 'belief' are above level"
+b1-update,HARD,"UPLOAD (U, 6) is a near rival; 'add the new changes to an app' favors UPDATE"

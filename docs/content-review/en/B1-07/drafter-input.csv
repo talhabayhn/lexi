@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b1-accent,B1,ACCENT,noun,A,STARTS,She speaks with a strong French accent.,"bir kişinin kendine özgü konuşma biçimi, şive"
+b1-account,B1,ACCOUNT,noun,A,STARTS,I opened a new bank account yesterday.,bankada paranın tutulduğu kayıtlı hesap
+b1-atmosphere,B1,ATMOSPHERE,noun,A,STARTS,The cafe has a friendly atmosphere.,bir yerin havası; yeryüzünü saran gaz tabakası
+b1-attack,B1,ATTACK,verb,A,STARTS,Dogs may attack when they are afraid.,şiddetle saldırmak
+b1-balance,B1,BALANCE,noun,B,STARTS,It is hard to keep your balance on ice.,dengede durabilme hali
+b1-belief,B1,BELIEF,noun,B,STARTS,It is my belief that honesty matters.,doğru olduğuna inanılan düşünce
+b1-brief,B1,BRIEF,adj,B,STARTS,He gave a brief answer.,"kısa süren, kısa sürede anlatılan"
+b1-brochure,B1,BROCHURE,noun,B,STARTS,I picked up a brochure at the hotel.,bir ürün veya yeri tanıtan kısa kitapçık
+b1-cause,B1,CAUSE,noun,C,STARTS,Nobody knows the cause of the fire.,bir olayın nedeni
+b1-cheat,B1,CHEAT,verb,C,STARTS,He tried to cheat in the exam.,oyunda veya sınavda hile yapmak
+b1-climate,B1,CLIMATE,noun,C,STARTS,Turkey has a warm climate.,bir bölgenin uzun süreli hava koşulları
+b1-concentrate,B1,CONCENTRATE,verb,C,STARTS,I cannot concentrate with that noise.,bütün dikkatini bir şeye vermek
+b1-condition,B1,CONDITION,noun,C,STARTS,The car is in good condition.,bir şeyin o andaki genel hâli
+b1-criticise,B1,CRITICIZE,verb,C,STARTS,Don't criticize her; she is trying.,"bir şeyin kusurlarını söylemek, eleştirmek"
+b1-dare,B1,DARE,verb,D,STARTS,He didn't dare to speak.,cesaret edip bir şeye girişmek
+b1-destination,B1,DESTINATION,noun,D,STARTS,Our destination is a small island.,gidilecek varış yeri
+b1-develop,B1,DEVELOP,verb,D,STARTS,The company wants to develop a new app.,geliştirmek veya gelişmek
+b1-district,B1,DISTRICT,noun,D,STARTS,They live in a quiet district of Istanbul.,şehrin belirli bir bölgesi
+b1-effect,B1,EFFECT,noun,E,STARTS,The medicine had no effect.,bir şeyin yarattığı etki
+b1-eggplant,B1,EGGPLANT,noun,E,STARTS,My mother cooks eggplant with tomatoes.,"mor renkli, uzun sebze"
+b1-employ,B1,EMPLOY,verb,E,STARTS,The company will employ fifty new workers.,birini işe almak
+b1-encourage,B1,ENCOURAGE,verb,E,STARTS,Teachers should encourage students to read.,birine cesaret ve destek vermek
+b1-finance,B1,FINANCE,noun,F,STARTS,She works in finance.,paranın yönetimi ve parayla ilgili işler
+b1-focus,B1,FOCUS,verb,F,STARTS,You must focus on your homework.,dikkatini tek bir şeye yöneltmek
+b1-fortune,B1,FORTUNE,noun,F,STARTS,He made a fortune in the oil business.,büyük miktarda para; şans
+b1-frequently,B1,FREQUENTLY,adv,F,STARTS,He frequently visits his grandmother.,"çok sık, sıklıkla"
+b1-global,B1,GLOBAL,adj,G,STARTS,Global warming is a serious problem.,bütün dünyayı ilgilendiren
+b1-grateful,B1,GRATEFUL,adj,G,STARTS,I am grateful for your help.,yardım için minnettar olan
+b1-greeting,B1,GREETING,noun,G,STARTS,He answered with a friendly greeting.,selamlaşma sözü
+b1-guilty,B1,GUILTY,adj,G,STARTS,He felt guilty about the lie.,suç işlemiş veya suçluluk duyan
+b1-harvest,B1,HARVEST,noun,H,STARTS,The harvest was good this year.,"olgunlaşan ürünün toplanması, hasat"
+b1-hood,B1,HOOD,noun,H,STARTS,"It was raining, so she put up her hood.",montun başı örten kısmı
+b1-hopeless,B1,HOPELESS,adj,H,STARTS,The case looks hopeless.,umudu kalmamış
+b1-host,B1,HOST,noun,H,STARTS,The host welcomed everyone at the door.,konuk ağırlayan ev sahibi
+b1-immigrant,B1,IMMIGRANT,noun,I,STARTS,My grandfather was an immigrant from Greece.,başka ülkeden gelip yerleşen kişi
+b1-incident,B1,INCIDENT,noun,I,STARTS,The police are looking into the incident.,dikkat çeken olay
+b1-ingredient,B1,INGREDIENT,noun,I,STARTS,Eggs are the main ingredient of this cake.,yemeğin yapıldığı malzemelerden biri
+b1-involve,B1,INVOLVE,verb,I,STARTS,The job will involve a lot of travel.,bir işin içine katmak veya gerektirmek
+b1-joker,B1,JOKER,noun,J,STARTS,Our uncle is a real joker at parties.,esprili şaka yapmayı seven kişi
+b1-majority,B1,MAJORITY,noun,J,CONTAINS,The majority of students passed the test.,bir grubun büyük çoğunluğu
+b1-freckle,B1,FRECKLE,noun,K,CONTAINS,He has a small freckle under his left eye.,yüzde bulunan küçük kahverengi benek
+b1-socket,B1,SOCKET,noun,K,CONTAINS,There is only one socket in this room.,duvardaki elektrik prizi
+b1-weakness,B1,WEAKNESS,noun,K,CONTAINS,Shyness is her only weakness.,zayıf olan yön
+b1-lantern,B1,LANTERN,noun,L,STARTS,They lit a lantern in the tent.,"kamp yaparken taşınan, mum ya da ampullü fener"
+b1-leisure,B1,LEISURE,noun,L,STARTS,What do you do in your leisure time?,boş zaman
+b1-licence,B1,LICENSE,noun,L,STARTS,You need a license to drive a car.,bir şeyi yapmaya izin veren resmî belge
+b1-location,B1,LOCATION,noun,L,STARTS,The hotel is in a great location.,"bir şeyin bulunduğu yer, konum"
+b1-logical,B1,LOGICAL,adj,L,STARTS,That is a logical answer.,mantığa uygun
+b1-meanwhile,B1,MEANWHILE,adv,M,STARTS,"Cook the rice. Meanwhile, I will make the salad.","o sırada, bu arada"
+b1-media,B1,MEDIA,noun,M,STARTS,The media reported the news quickly.,"gazete, televizyon ve internet gibi haber araçları"
+b1-mermaid,B1,MERMAID,noun,M,STARTS,The film is about a young mermaid.,masallarda yarı insan yarı balık deniz kızı
+b1-monthly,B1,MONTHLY,adj,M,STARTS,I pay a monthly fee for the gym.,ayda bir yapılan veya ödenen
+b1-newborn,B1,NEWBORN,noun,N,STARTS,The newborn slept all afternoon.,yeni doğmuş bebek
+b1-nowadays,B1,NOWADAYS,adv,N,STARTS,Nowadays most people have a smartphone.,"günümüzde, bu günlerde"
+b1-nursery,B1,NURSERY,noun,N,STARTS,Her son goes to nursery in the morning.,küçük çocukların bakıldığı kreş
+b1-tension,B1,TENSION,noun,N,CONTAINS,There was tension in the room.,insanlar arasındaki gergin hava
+a2-otherwise,B1,OTHERWISE,adv,O,STARTS,"Go now, otherwise the bus will leave.","yoksa, aksi halde"
+b1-oar,B1,OAR,noun,O,STARTS,He lost an oar in the river.,kayıkta suyu itip ilerlemeyi sağlayan uzun tahta
+b1-obedient,B1,OBEDIENT,adj,O,STARTS,The dog is very obedient.,söz dinleyen
+b1-outer,B1,OUTER,adj,O,STARTS,The outer door was painted green.,en dışta bulunan (sıfat; isimden önce gelir)
+a2-personal,B1,PERSONAL,adj,P,STARTS,Please do not ask me personal questions.,kişiye özel olan
+b1-payment,B1,PAYMENT,noun,P,STARTS,We accept payment by card.,bir şey için yapılan ödeme
+b1-predict,B1,PREDICT,verb,P,STARTS,No one can predict the weather exactly.,gelecekte olacakları önceden söylemek
+b1-private,B1,PRIVATE,adj,P,STARTS,This is a private beach.,"herkese açık olmayan, yalnızca belli kişilerin kullandığı"
+b1-sequence,B1,SEQUENCE,noun,Q,CONTAINS,Put the pictures in the correct sequence.,birbirini izleyen olaylar veya sayılar dizisi
+b1-squash,B1,SQUASH,noun,Q,CONTAINS,She plays squash twice a week.,raket ve topla kapalı odada oynanan spor
+b1-recognise,B1,RELY,verb,R,STARTS,You can rely on me.,güvenip bel bağlamak
+b1-religion,B1,RELIGION,noun,R,STARTS,Religion is important to many people.,"inanç sistemi, din"
+b1-remain,B1,REMAIN,verb,R,STARTS,Please remain in your seats.,aynı yerde ya da durumda kalmak
+b1-responsible,B1,RESPONSIBLE,adj,R,STARTS,Who is responsible for this mess?,bir işten sorumlu olan; güvenilir
+b1-revise,B1,REVISE,verb,R,STARTS,I need to revise for tomorrow's exam.,sınava çalışırken konuyu tekrar etmek
+b1-sense,B1,SENSE,noun,S,STARTS,Dogs have a good sense of smell.,"görme, duyma gibi duyu; mantık"
+b1-skilled,B1,SKILLED,adj,S,STARTS,He is a skilled carpenter.,"eğitim görmüş, işinde usta"
+b1-solid,B1,SOLID,adj,S,STARTS,Ice is solid water.,"katı, sağlam"
+b1-stress,B1,STRESS,noun,S,STARTS,Exams give me a lot of stress.,aşırı baskıdan doğan gerginlik
+b1-suggestion,B1,SUGGESTION,noun,S,STARTS,That is a good suggestion.,önerilen fikir
+b1-suppose,B1,SUPPOSE,verb,S,STARTS,I suppose you are right.,"doğru olduğunu tahmin etmek, sanmak"
+b1-talent,B1,TALENT,noun,T,STARTS,She has a talent for music.,doğuştan gelen özel yetenek
+b1-throat,B1,THROAT,noun,T,STARTS,I have a sore throat.,ağzın arkasındaki boğaz
+b1-tire,B1,TIRE,noun,T,STARTS,We need to change the front tire.,araç tekerleğinin dışındaki lastik
+b1-trap,B1,TRAP,noun,T,STARTS,The mouse is in the trap.,hayvan yakalamak için kurulan tuzak
+b1-cactus,B1,CACTUS,noun,U,CONTAINS,The cactus needs very little water.,çölde yetişen dikenli bitki
+b1-unable,B1,UNABLE,adj,U,STARTS,He was unable to come to the meeting.,"bir şeyi yapamayan, yapabilecek durumda olmayan"
+b1-unexpected,B1,UNEXPECTED,adj,U,STARTS,We had an unexpected visitor.,önceden hiç tahmin edilmeyen
+b1-update,B1,UPDATE,verb,U,STARTS,You should update your phone.,en yeni bilgilerle güncellemek; yeni bilgi eklemek
+b1-useless,B1,USELESS,adj,U,STARTS,This old phone is useless.,hiçbir işe yaramayan
+b1-convenient,B1,CONVENIENT,adj,V,CONTAINS,The hotel is in a convenient place.,işe yarar ve kolaylık sağlayan
+b1-violence,B1,VIOLENCE,noun,V,STARTS,The film shows too much violence.,başkalarına zarar veren şiddet
+b1-violet,B1,VIOLET,adj,V,STARTS,The wall was painted a soft violet colour.,"mora yakın, açık mor renk"
+b1-waist,B1,WAIST,noun,W,STARTS,The belt fits tightly around my waist.,vücudun kaburgalarla kalça arasındaki ince kısmı
+b1-wasp,B1,WASP,noun,W,STARTS,A wasp stung my arm.,"sarı siyah çizgili, acı sokan böcek"
+b1-whatever,B1,WHATEVER,phrase,W,STARTS,Do whatever you like.,"ne olursa olsun, her ne"
+b1-wireless,B1,WIRELESS,adj,W,STARTS,We use a wireless keyboard.,kablo gerektirmeden çalışan
+a2-oxygen,B1,OXYGEN,noun,X,CONTAINS,We need oxygen to live.,"solunan havadaki gaz, oksijen"
+b1-excitement,B1,EXCITEMENT,noun,X,CONTAINS,The children jumped with excitement.,"heyecan, coşku"
+b1-keyhole,B1,KEYHOLE,noun,Y,CONTAINS,He looked through the keyhole and saw nothing.,kilide anahtarın girdiği küçük delik
+b1-policy,B1,POLICY,noun,Y,CONTAINS,The school has a clear policy on phones.,bir kurumun belirlediği kural ve ilkeler
+b1-amazement,B1,AMAZEMENT,noun,Z,CONTAINS,She looked at it in amazement.,büyük şaşkınlık
+b1-ozone,B1,OZONE,noun,Z,CONTAINS,Ozone gas protects the earth.,dünyayı güneş ışınlarından koruyan gaz
+b1-puzzled,B1,PUZZLED,adj,Z,CONTAINS,He looked puzzled by the question.,"ne olduğunu anlayamayıp şaşıran, kafası karışmış"
