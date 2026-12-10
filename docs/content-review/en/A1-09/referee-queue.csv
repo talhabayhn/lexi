@@ -1,0 +1,9 @@
+id,reasons
+a1-ask,editor:fix
+a1-candy,solver:also_fits
+a1-england,editor:fix
+a1-hello,editor:fix|solver:also_fits
+a1-kilometre,editor:reject|flag:vocabulary
+a1-sleep,editor:fix
+a1-sweet,editor:fix
+a1-tall,editor:fix
