@@ -1,0 +1,12 @@
+id,reasons
+b2-back-off,editor:fix|solver:wrong
+b2-clear-up,solver:wrong
+b2-crop-up,editor:fix
+b2-cut-back,editor:fix|solver:wrong
+b2-cut-down,editor:fix|solver:wrong
+b2-humid,editor:fix
+b2-overtake,editor:reject
+b2-seize,editor:fix
+b2-stylish,editor:fix
+b2-uncover,editor:fix
+b2-wrapper,editor:reject|solver:wrong
