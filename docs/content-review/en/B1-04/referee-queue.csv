@@ -1,0 +1,9 @@
+id,reasons
+b1-affect,solver:wrong|solver:also_fits
+b1-appear,editor:fix
+b1-booking,editor:fix
+b1-earphones,editor:fix
+b1-further,editor:reject|solver:also_fits
+b1-necktie,editor:fix
+b1-release,editor:fix
+b1-unnecessary,editor:fix
