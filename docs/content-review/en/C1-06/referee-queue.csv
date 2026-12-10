@@ -1,0 +1,10 @@
+id,reasons
+c1-artefact,solver:also_fits
+c1-descent,editor:fix
+c1-deter,editor:fix
+c1-enrol,editor:fix
+c1-envisage,editor:reject
+c1-fusion,editor:fix
+c1-optimum,solver:wrong
+c1-preliminary,editor:fix
+c1-punitive,editor:fix
