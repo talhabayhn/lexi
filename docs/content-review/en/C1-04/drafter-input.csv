@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+c1-absurd,C1,ABSURD,adj,A,STARTS,It is absurd to pay so much for a small cup of tea.,saçma ve mantıksız
+c1-accountable,C1,ACCOUNTABLE,adj,A,STARTS,Managers must be accountable for their decisions.,yaptıklarından sorumlu tutulabilir
+c1-adolescent,C1,ADOLESCENT,noun,A,STARTS,Every adolescent needs plenty of sleep.,çocukluk ile yetişkinlik arasındaki genç
+c1-alienate,C1,ALIENATE,verb,A,STARTS,Harsh words may alienate your friends.,birini kendinden soğutup uzaklaştırmak
+c1-anecdote,C1,ANECDOTE,noun,A,STARTS,He opened the speech with a funny anecdote.,kısa ve eğlenceli kişisel anı
+c1-arbitrary,C1,ARBITRARY,adj,A,STARTS,The rules seemed arbitrary and unfair.,"nedensiz, keyfi olarak yapılan"
+c1-attain,C1,ATTAIN,verb,A,STARTS,She worked hard to attain her goal.,çabayla bir hedefe ya da düzeye ulaşmak
+c1-beneficiary,C1,BENEFICIARY,noun,B,STARTS,She is the sole beneficiary of the will.,bir paradan veya yardımdan yararlanan kişi
+c1-betray,C1,BETRAY,verb,B,STARTS,He would never betray a friend.,güvenen birine ihanet etmek
+c1-blatant,C1,BLATANT,adj,B,STARTS,It was a blatant lie.,"göz göre göre, utanmadan açıkça yapılan"
+c1-breach,C1,BREACH,noun,B,STARTS,Sharing the files was a breach of the contract.,kuralın ya da anlaşmanın çiğnenmesi
+c1-cherish,C1,CHERISH,verb,C,STARTS,I will always cherish these memories.,çok değer verip sevgiyle korumak
+c1-chronological,C1,CHRONOLOGICAL,adj,C,STARTS,Put the events in chronological order.,olayların zaman sırasına göre dizilmiş
+c1-cognitive,C1,COGNITIVE,adj,C,STARTS,Reading helps children's cognitive development.,düşünme ve öğrenme süreçleriyle ilgili
+c1-coincide,C1,COINCIDE,verb,C,STARTS,The holiday will coincide with my birthday.,aynı zamana denk gelmek
+c1-commence,C1,COMMENCE,verb,C,STARTS,The ceremony will commence at noon.,resmî olarak başlamak
+c1-concise,C1,CONCISE,adj,C,STARTS,Please write a concise summary of the article.,kısa ama gereken her şeyi içeren
+c1-convene,C1,CONVENE,verb,C,STARTS,The board will convene on Monday.,toplantı için bir araya gelmek veya toplamak
+c1-crave,C1,CRAVE,verb,C,STARTS,I always crave something sweet after dinner.,bir şeyi aşırı derecede canı çekmek
+c1-decree,C1,DECREE,noun,D,STARTS,The king issued a decree against hunting.,yetkili birinin çıkardığı resmî emir
+c1-deduce,C1,DEDUCE,verb,D,STARTS,From the footprints we can deduce who was here.,ipuçlarından mantık yürüterek sonuç çıkarmak
+c1-deplete,C1,DEPLETE,verb,D,STARTS,Overfishing may deplete the stock of fish.,kaynakları azaltıp tüketmek
+c1-detach,C1,DETACH,verb,D,STARTS,Detach the form and send it back.,bir parçayı bütünden ayırmak
+c1-diminish,C1,DIMINISH,verb,D,STARTS,Our hopes began to diminish with each hour.,giderek azalmak veya azaltmak
+c1-disrupt,C1,DISRUPT,verb,D,STARTS,Snow will disrupt flights across the country.,bir sürecin düzenini bozmak
+c1-distort,C1,DISTORT,verb,D,STARTS,The news can distort the truth.,gerçeği ya da görüntüyü çarpıtmak
+c1-ecosystem,C1,ECOSYSTEM,noun,E,STARTS,Pollution can harm the whole ecosystem of a lake.,canlıların ve çevrenin oluşturduğu doğal bütün
+c1-elusive,C1,ELUSIVE,adj,E,STARTS,The snow leopard is an elusive animal.,yakalanması veya bulunması zor
+c1-entail,C1,ENTAIL,verb,E,STARTS,The job will entail a lot of travel.,bir şeyin gereği olarak getirmek
+c1-excerpt,C1,EXCERPT,noun,E,STARTS,The magazine printed an excerpt from the novel.,kitap veya filmden alınan kısa bölüm
+c1-exempt,C1,EXEMPT,adj,E,STARTS,Students are exempt from this fee.,bir yükümlülükten muaf tutulan
+c1-extravagant,C1,EXTRAVAGANT,adj,E,STARTS,The wedding was far too extravagant.,gereğinden fazla savurgan veya abartılı
+c1-famine,C1,FAMINE,noun,F,STARTS,The famine forced thousands to leave the region.,yaygın kıtlık ve açlık
+c1-feasible,C1,FEASIBLE,adj,F,STARTS,The plan is feasible if we have more funds.,"uygulanabilir, yapılması mümkün"
+c1-fertile,C1,FERTILE,adj,F,STARTS,The river valley has fertile soil.,"toprak verimli, bol ürün veren"
+c1-frantic,C1,FRANTIC,adj,F,STARTS,She made a frantic search for the keys.,korku veya telaştan çılgına dönmüş
+c1-govern,C1,GOVERN,verb,G,STARTS,The party will govern for four years.,bir ülkeyi veya kurumu yönetmek
+c1-grievance,C1,GRIEVANCE,noun,G,STARTS,Workers raised a grievance about the long hours.,haksızlık hissinden doğan şikâyet
+c1-grudge,C1,GRUDGE,noun,G,STARTS,"Years later, he still bore a grudge against the rival firm that had taken his clients.",eski bir olay yüzünden beslenen kin
+c1-hamper,C1,HAMPER,verb,H,STARTS,Bad roads hamper the delivery of aid.,ilerlemeyi zorlaştırıp engellemek
+c1-hurdle,C1,HURDLE,noun,H,STARTS,The first hurdle is to raise enough money.,aşılması gereken engel
+c1-hybrid,C1,HYBRID,noun,H,STARTS,The car is a hybrid of petrol and electric power.,iki farklı türün karışımı
+c1-imminent,C1,IMMINENT,adj,I,STARTS,A storm is imminent.,çok yakında olacak
+c1-indulge,C1,INDULGE,verb,I,STARTS,Let yourself indulge in a bit of chocolate.,bir zevke kendini kaptırıp şımartmak
+c1-inequality,C1,INEQUALITY,noun,I,STARTS,Income inequality is growing.,gelir veya haklar arasındaki eşitsizlik
+c1-infrastructure,C1,INFRASTRUCTURE,noun,I,STARTS,The country needs better infrastructure.,"yol, enerji ve iletişim gibi temel yapılar"
+c1-insufficient,C1,INSUFFICIENT,adj,I,STARTS,The evidence was insufficient.,ihtiyacı karşılamayacak kadar az
+c1-intermittent,C1,INTERMITTENT,adj,I,STARTS,There was intermittent rain all day.,aralıklarla gelip giden
+c1-intricate,C1,INTRICATE,adj,I,STARTS,The song has an intricate melody.,çok ayrıntılı ve karmaşık
+c1-itinerary,C1,ITINERARY,noun,I,STARTS,The travel agent sent us a detailed itinerary.,seyahatin gün gün planı
+c1-juvenile,C1,JUVENILE,adj,J,STARTS,Juvenile crime has fallen this year.,gençlerle ilgili
+c1-trajectory,C1,TRAJECTORY,noun,J,CONTAINS,The ball followed a high trajectory.,bir cismin veya sürecin izlediği yol
+c1-keystone,C1,KEYSTONE,noun,K,STARTS,The new stadium is the keystone of the city's plan.,bir yapıyı bir arada tutan temel öğe
+c1-knowledgeable,C1,KNOWLEDGEABLE,adj,K,STARTS,The guide was friendly and knowledgeable.,bilgisi geniş
+c1-leverage,C1,LEVERAGE,noun,L,STARTS,His fame gave him leverage in the talks.,bir kişiye üstünlük sağlayan güç
+c1-liability,C1,LIABILITY,noun,L,STARTS,The company accepts no liability for lost items.,yasal olarak üstlenilen sorumluluk
+c1-liberal,C1,LIBERAL,adj,L,STARTS,The city has a liberal culture.,özgürlükçü; hoşgörülü
+c1-lucrative,C1,LUCRATIVE,adj,L,STARTS,He left for a more lucrative job abroad.,çok kazanç getiren
+c1-mainstream,C1,MAINSTREAM,noun,M,STARTS,The band finally moved into the mainstream.,çoğunluğun kabul ettiği genel akım
+c1-metaphor,C1,METAPHOR,noun,M,STARTS,Life is often described through the metaphor of a journey.,bir şeyi başka bir şeyle anlatan mecaz
+c1-mischief,C1,MISCHIEF,noun,M,STARTS,The kids were up to mischief again.,çocukça yaramazlık
+c1-negligible,C1,NEGLIGIBLE,adj,N,STARTS,The difference in price is negligible.,yok denecek kadar az
+c1-newcomer,C1,NEWCOMER,noun,N,STARTS,"As a newcomer, she felt lost.",bir yere yeni gelen kişi
+c1-niche,C1,NICHE,noun,N,STARTS,They found a niche in the market.,küçük ve özel bir pazar veya uzmanlık alanı
+c1-obstruct,C1,OBSTRUCT,verb,O,STARTS,Parked cars obstruct the narrow street.,yolu veya ilerlemeyi engellemek
+c1-offside,C1,OFFSIDE,adj,O,STARTS,The goal was disallowed because he was offside.,futbolda kural dışı ileri konumda olan
+c1-offspring,C1,OFFSPRING,noun,O,STARTS,The bird protects its offspring.,bir canlının yavruları veya çocukları
+c1-outlet,C1,OUTLET,noun,O,STARTS,The brand opened a new outlet in the mall.,ürün satış noktası; boşalma yolu
+c1-oversight,C1,OVERSIGHT,noun,O,STARTS,It was an oversight on my part.,gözden kaçan hata
+c1-pledge,C1,PLEDGE,verb,P,STARTS,The mayor will pledge more money for parks.,söz verip taahhüt etmek
+c1-precede,C1,PRECEDE,verb,P,STARTS,A short film will precede the main feature.,zaman olarak öncesinde gelmek
+c1-proclaim,C1,PROCLAIM,verb,P,STARTS,The king will proclaim a holiday.,resmen ve açıkça duyurmak
+c1-prominent,C1,PROMINENT,adj,P,STARTS,She is a prominent lawyer in the city.,dikkat çeken veya tanınmış
+c1-provisional,C1,PROVISIONAL,adj,P,STARTS,They signed a provisional agreement.,geçici ve değişebilir
+c1-quarterly,C1,QUARTERLY,adj,Q,STARTS,The firm publishes a quarterly report.,üç ayda bir yapılan
+c1-quintet,C1,QUINTET,noun,Q,STARTS,A jazz quintet played in the hotel lobby every night.,beş çalgıcı ya da şarkıcıdan oluşan topluluk
+c1-ratify,C1,RATIFY,verb,R,STARTS,Parliament must ratify the treaty.,anlaşmayı resmen onaylamak
+c1-readily,C1,READILY,adv,R,STARTS,The information is readily available online.,"kolaylıkla, isteyerek"
+c1-restraint,C1,RESTRAINT,noun,R,STARTS,The police showed great restraint.,duygu veya davranışı kontrol etme
+c1-retrospect,C1,RETROSPECT,noun,R,STARTS,"In retrospect, it was a mistake.",geçmişe dönüp bakış: in ___
+c1-ritual,C1,RITUAL,noun,R,STARTS,Tea is part of their morning ritual.,belirli bir düzenle yapılan tören veya alışkanlık
+c1-sibling,C1,SIBLING,noun,S,STARTS,"She has one sibling, an older brother.",kız ya da erkek kardeş
+c1-soar,C1,SOAR,verb,S,STARTS,Prices began to soar last winter.,hızla yükselmek veya havada süzülmek
+c1-stagger,C1,STAGGER,verb,S,STARTS,The man began to stagger down the road.,sarhoş gibi yalpalayarak yürümek
+c1-staple,C1,STAPLE,noun,S,STARTS,Rice is a staple in many countries.,günlük temel gıda; temel ürün
+c1-summon,C1,SUMMON,verb,S,STARTS,The teacher will summon the parents.,birini resmen çağırmak
+c1-suspend,C1,SUSPEND,verb,S,STARTS,The school may suspend the pupil for a week.,geçici olarak durdurmak veya askıya almak
+c1-threshold,C1,THRESHOLD,noun,T,STARTS,Sales passed the million threshold.,eşik veya bir sınır noktası
+c1-timescale,C1,TIMESCALE,noun,T,STARTS,We need a clear timescale for the work.,bir işin planlanan süresi
+c1-unfold,C1,UNFOLD,verb,U,STARTS,The story will unfold over three episodes.,yavaş yavaş gelişip ortaya çıkmak
+c1-uphold,C1,UPHOLD,verb,U,STARTS,The court will uphold the original decision.,bir kararı veya ilkeyi desteklemek
+c1-virtuoso,C1,VIRTUOSO,noun,V,STARTS,She became a famous violin virtuoso at the age of twenty.,çalgısını olağanüstü ustalıkla çalan sanatçı
+c1-void,C1,VOID,noun,V,STARTS,His death left a void in her life.,"boşluk, dolmamış alan"
+c1-warrant,C1,WARRANT,noun,W,STARTS,Police need a warrant to search the house.,polisin arama veya tutuklama izni
+c1-reflex,C1,REFLEX,noun,X,CONTAINS,The study measured how quickly the blink reflex responds to sudden light.,uyarana karşı istemsiz ve ani sinirsel tepki
+c1-sexism,C1,SEXISM,noun,X,CONTAINS,The campaign fights sexism at work.,cinsiyete dayalı ayrımcılık
+c1-physician,C1,PHYSICIAN,noun,Y,CONTAINS,The physician examined the patient.,hastaları muayene edip tedavi eden doktor
+c1-skyline,C1,SKYLINE,noun,Y,CONTAINS,The skyline looks beautiful at night.,şehrin gökyüzüne karşı silueti
+c1-capitalize,C1,CAPITALIZE,verb,Z,CONTAINS,They hope to capitalize on the success.,fırsattan yararlanmak
+c1-craze,C1,CRAZE,noun,Z,CONTAINS,The dance became a craze.,kısa süreli moda furyası
