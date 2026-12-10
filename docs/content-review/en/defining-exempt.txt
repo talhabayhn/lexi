@@ -3,3 +3,4 @@
 # (a word above the card's level that no simpler wording can replace), each reviewed by the referee.
 string  # b1-guitarist: "six-string" is the only plain way to name the guitar without the leak; not an answer at any level
 cloth  # b1-velvet: everyday word for woven material; FABRIC/MATERIAL are B1 answers, so no simpler option
+pray  # b1-temple: the plain verb for what people do in a temple; RELIGION is a B1 answer and worship/holy/god are above level or name a faith; not an answer at any level

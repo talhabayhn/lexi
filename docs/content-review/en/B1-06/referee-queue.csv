@@ -1,0 +1,8 @@
+id,reasons
+b1-disturb,solver:also_fits
+b1-feature,editor:fix
+b1-native,editor:fix
+b1-network,editor:fix
+b1-prejudice,editor:fix
+b1-temple,editor:fix|flag:vocabulary
+b1-uphill,solver:wrong
