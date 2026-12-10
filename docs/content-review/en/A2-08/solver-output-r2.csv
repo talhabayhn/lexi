@@ -1,0 +1,5 @@
+n,guess1,guess2,guess3,confidence,also_fits
+1,SCREAM,SHOUT,,high,
+2,GENTLEMEN,GENTLEMAN,,medium,GENTLEMAN
+3,SEASON,,,high,
+4,JAZZ,,,high,
