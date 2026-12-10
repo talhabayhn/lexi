@@ -1,0 +1,14 @@
+id,reasons
+b2-cabinet,solver:also_fits
+b2-carry-out,editor:fix
+b2-exhaust,editor:fix
+b2-expose,editor:fix
+b2-furious,solver:also_fits
+b2-gang,editor:fix
+b2-increasingly,editor:reject
+b2-no-matter,editor:fix
+b2-out-of-date,editor:fix
+b2-retain,editor:fix
+b2-take-on,editor:fix
+b2-uncommon,solver:wrong
+b2-vast,editor:fix
