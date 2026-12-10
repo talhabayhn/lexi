@@ -1,0 +1,41 @@
+id,verdict,suggested_clue,reason,note
+a2-although,fix,"this is so, but the other thing is too",UNNATURAL,"""but; while it is so that"" is not natural English and reads like a list of glosses"
+a2-among,approve,,,
+a2-boil,approve,,,
+a2-bracelet,approve,,,
+a2-clear,approve,,,
+a2-curly,approve,,,
+a2-describe,approve,,,
+a2-helmet,approve,,,
+a2-final,approve,,,
+a2-fold,approve,,,
+a2-gallery,approve,,,
+a2-goose,approve,,,
+a2-gorilla,approve,,,
+a2-hope,approve,,,
+a2-instead,approve,,,
+a2-adjective,approve,,,
+a2-jewellery,approve,,,
+a2-parking,approve,,,
+a2-truck,approve,,,
+a2-balcony,fix,a small open place outside an upstairs window,UNNATURAL,"""a small floor outside"" is an odd description"
+a2-pillow,approve,,,
+a2-mean,approve,,,
+a2-moment,approve,,,
+a2-national,approve,,,
+a2-goal,fix,"in soccer, getting the ball into the right place",UNNATURAL,"""the ball going in for your team"" is clumsy"
+a2-pick,approve,,,
+a2-proud,approve,,,
+a2-quietly,approve,,,
+a2-rocket,fix,a very fast flying thing that goes up to the moon,UNNATURAL,"""a long thing that flies to the moon"" is vague and childish"
+a2-serve,approve,,,
+a2-silly,approve,,,
+a2-hostel,approve,,,
+a2-waitress,approve,,,
+a2-mug,approve,,,"CUP (3, contains U) ruled out because the clue itself says cup"
+a2-unwell,approve,,,"example_en uses UK ""Mum""; should be ""Mom"" (US usage)"
+a2-adventure,fix,an interesting time or story with many new things in it,SENSE,"an adventure is exciting/risky, not just travel to new places"
+a2-vest,approve,,,
+a2-without,approve,,,
+a2-saxophone,fix,"a music thing you play with your mouth, often in a band",UNNATURAL,"""long yellow thing"" is unnatural; ""mouth"" rules out XYLOPHONE (9, contains X)"
+a2-yourself,fix,"the word for ""you"" when you do something to you",UNNATURAL,"""the person I am talking to and no other"" does not show the reflexive use"
