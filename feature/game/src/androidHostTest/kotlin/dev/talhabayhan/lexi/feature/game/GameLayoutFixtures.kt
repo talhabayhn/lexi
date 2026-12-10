@@ -54,6 +54,17 @@ internal object GameLayoutFixtures {
         "a list at the back of a book giving the page of each subject",
         "to keep people interested and happy, for example with a show",
         "a small room on a ship, or a small wooden house in the woods",
+        // A2 (all 60 characters)
+        "a person who travels in a bus or plane but is not the driver",
+        "a piece of writing like the words you sing, often about love",
+        "a very big gray animal that lives in rivers in hot countries",
+        "a very small black or red insect that lives with many others",
+        "a word like \"red\" or \"happy\" that tells what a thing is like",
+        "someone long ago in iron clothes who rode a horse for a king",
+        "something in the kitchen that gets hot so you can cook on it",
+        "something small and flat with many thin teeth, for your hair",
+        "something that comes into a home and makes lamps and TV work",
+        "something you play music on with your mouth, often in a band",
     )
 
     fun withClue(clue: String, example: String? = null): GameUiState =
