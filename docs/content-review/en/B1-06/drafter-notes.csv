@@ -1,0 +1,8 @@
+id,flag,note
+b1-confident,HARD,"CONVINCED (C, 9) is a near rival; 'that you can do something well' favors CONFIDENT"
+b1-effort,HARD,"ENERGY (E, 6) is a near rival; 'hard work you put into' favors EFFORT"
+b1-review,SENSE,"REPORT (R, 6) is a near rival; 'says how good a new movie or book is' favors REVIEW"
+b1-version,SENSE,"VARIANT (V, 7) is a rare rival above level; 'app or book, often newer' favors VERSION"
+b1-acquire,SENSE,"REQUIRE (Q at pos 3, 7) shares the pattern; 'to get or learn' rules it out"
+b1-temple,SENSE,"religious word by nature; clue stays neutral ('like a church'), since 'pray' and 'faith' are above level"
+b1-biological,SPELLING,"example_en uses UK 'at university'; US example would say 'in college'"

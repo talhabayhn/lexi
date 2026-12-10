@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b1-admire,B1,ADMIRE,verb,A,STARTS,I admire your bravery.,"birine veya bir şeye hayran olmak, takdir etmek"
+b1-assume,B1,ASSUME,verb,A,STARTS,I assume you have eaten already.,doğru olduğunu varsaymak
+b1-attempt,B1,ATTEMPT,noun,A,STARTS,It was his first attempt to swim across the lake.,bir şeyi başarmak için yapılan deneme
+b1-attractive,B1,ATTRACTIVE,adj,A,STARTS,The old town is very attractive.,"göze hoş gelen, çekici"
+b1-award,B1,AWARD,noun,A,STARTS,She won an award for her film.,başarı için verilen ödül
+b1-biological,B1,BIOLOGICAL,adj,B,STARTS,He studies biological sciences at university.,canlıların bilimiyle ilgili
+b1-breath,B1,BREATH,noun,B,STARTS,Take a deep breath and relax.,ciğerlere çekilen veya dışarı verilen hava
+b1-breathe,B1,BREATHE,verb,B,STARTS,It is hard to breathe in the smoke.,havayı içine çekip dışarı vermek
+b1-bunch,B1,BUNCH,noun,B,STARTS,He bought a bunch of grapes.,bir arada duran şeylerin demeti veya grubu
+b1-challenge,B1,CHALLENGE,noun,C,STARTS,Learning Chinese is a big challenge.,güç ve cesaret gerektiren zor görev
+b1-claim,B1,CLAIM,verb,C,STARTS,They claim that the story is true.,kanıtı olmadan bir şeyin doğru olduğunu söylemek
+b1-colleague,B1,COLLEAGUE,noun,C,STARTS,I had lunch with my colleague.,aynı işyerinde çalışan arkadaş
+b1-college,B1,COLLEGE,noun,C,STARTS,She studied art at college.,lise sonrası eğitim veren okul
+b1-conclusion,B1,CONCLUSION,noun,C,STARTS,What is your conclusion after reading the report?,bir düşünce sürecinin vardığı sonuç
+b1-confident,B1,CONFIDENT,adj,C,STARTS,I feel confident about the test.,kendine güvenen
+b1-delay,B1,DELAY,noun,D,STARTS,There was a long delay at the airport.,bir şeyin planlanandan geç gerçekleşmesi
+b1-difficulty,B1,DIFFICULTY,noun,D,STARTS,She had difficulty finding the street.,bir işin zorluğu veya sorun
+b1-disappointed,B1,DISAPPOINTED,adj,D,STARTS,I was disappointed with the film.,beklediği olmayınca hayal kırıklığına uğrayan
+b1-disturb,B1,DISTURB,verb,D,STARTS,Please do not disturb the baby.,çalışan veya dinlenen birini rahatsız etmek
+b1-divorce,B1,DIVORCE,noun,D,STARTS,Their divorce was a sad time for the children.,"evliliğin mahkemede sona ermesi, boşanma"
+b1-edition,B1,EDITION,noun,E,STARTS,This is the second edition of the book.,bir kitabın belirli basımı
+b1-effort,B1,EFFORT,noun,E,STARTS,He made a big effort to learn English.,bir şeyi başarmak için harcanan çaba
+b1-element,B1,ELEMENT,noun,E,STARTS,Water is an important element of life.,bir şeyi oluşturan temel ögelerden biri
+b1-employee,B1,EMPLOYEE,noun,E,STARTS,Every employee gets a free lunch.,bir işyerinde maaşla çalışan kişi
+b1-fail,B1,FAIL,verb,F,STARTS,He did not want to fail the test.,bir sınavı ya da denemeyi başaramamak
+b1-failure,B1,FAILURE,noun,F,STARTS,The project ended in failure.,bir şeyi başaramama durumu
+b1-feature,B1,FEATURE,noun,F,STARTS,This phone has a new camera feature.,bir şeyin belirgin özelliği
+b1-garbage,B1,GARBAGE,noun,G,STARTS,Please take the garbage out.,"çöp, atık"
+b1-gentle,B1,GENTLE,adj,G,STARTS,She has a gentle voice.,"yumuşak huylu, nazik"
+b1-goldfish,B1,GOLDFISH,noun,G,STARTS,Our goldfish lives in a small bowl.,akvaryumda beslenen turuncu küçük balık
+b1-greedy,B1,GREEDY,adj,G,STARTS,Don't be greedy; leave some cake for me.,"hep daha fazlasını isteyen, açgözlü"
+b1-habitat,B1,HABITAT,noun,H,STARTS,Forests are the habitat of many animals.,bir hayvanın doğal yaşam alanı
+b1-handle,B1,HANDLE,verb,H,STARTS,Can you handle this problem alone?,"bir işi veya sorunu yönetmek, ele almak"
+b1-headline,B1,HEADLINE,noun,H,STARTS,I only read the headline every morning.,gazetede haberin üstündeki büyük başlık
+b1-honestly,B1,HONESTLY,adv,H,STARTS,"Honestly, I did not like the film.","dürüstçe, açıkçası"
+b1-impatient,B1,IMPATIENT,adj,I,STARTS,Don't be so impatient; the food is nearly ready.,"beklemekten hoşlanmayan, sabırsız"
+b1-impress,B1,IMPRESS,verb,I,STARTS,She wanted to impress her new boss.,birinde güçlü bir izlenim bırakmak
+b1-impressed,B1,IMPRESSED,adj,I,STARTS,I was impressed by her singing.,"etkilenmiş, hayran kalmış"
+b1-industry,B1,INDUSTRY,noun,I,STARTS,The car industry employs many people.,bir ülkedeki üretim ve fabrika sektörü
+b1-javelin,B1,JAVELIN,noun,J,STARTS,The athlete threw the javelin farther than ever.,atletizmde uzağa atılan ince mızrak
+b1-jet,B1,JET,noun,J,STARTS,The jet landed in Ankara at noon.,çok hızlı giden büyük yolcu uçağı
+b1-prejudice,B1,PREJUDICE,noun,J,CONTAINS,Prejudice against foreigners is wrong.,tanımadan beslenen önyargı
+b1-cheek,B1,CHEEK,noun,K,CONTAINS,She kissed him on the cheek.,yüzün göz ile çene arasındaki yumuşak yanı
+b1-network,B1,NETWORK,noun,K,CONTAINS,The school has a fast computer network.,birbirine bağlı bilgisayar veya yol sistemi
+b1-ladybug,B1,LADYBUG,noun,L,STARTS,A ladybug landed on the leaf.,kırmızı üzerine siyah benekli küçük böcek
+b1-lead,B1,LEAD,verb,L,STARTS,He will lead the team next year.,"bir grubu yönetmek, öne geçmek"
+b1-leak,B1,LEAK,noun,L,STARTS,There is a leak under the kitchen sink.,borudan ya da çatıdan sıvının sızması
+b1-length,B1,LENGTH,noun,L,STARTS,What is the length of this room?,bir şeyin uzunluğu
+b1-macaroni,B1,MACARONI,noun,M,STARTS,We had macaroni and cheese for lunch.,"kısa, içi boş kıvrık makarna"
+b1-manage,B1,MANAGE,verb,M,STARTS,She can manage a small shop alone.,"bir işi yürütmek, idare etmek"
+b1-midnight,B1,MIDNIGHT,noun,M,STARTS,We watched the fireworks at midnight.,gece saat on iki
+b1-muscle,B1,MUSCLE,noun,M,STARTS,He has a strong arm muscle.,vücut hareketini sağlayan kas
+b1-native,B1,NATIVE,adj,N,STARTS,Her native language is Spanish.,"bir yerde doğmuş ve büyümüş, yerli"
+b1-nosebleed,B1,NOSEBLEED,noun,N,STARTS,He had a nosebleed in the hot classroom.,burundan kan gelmesi
+b1-nuclear,B1,NUCLEAR,adj,N,STARTS,The country has a nuclear power station.,atom çekirdeğiyle ilgili
+b1-pension,B1,PENSION,noun,N,CONTAINS,My grandfather lives on his pension.,emeklilikte alınan aylık maaş
+b1-occasionally,B1,OCCASIONALLY,adv,O,STARTS,We occasionally eat out on Sundays.,"düzensiz aralıklarla, arada bir (zarf)"
+b1-odd,B1,ODD,adj,O,STARTS,That is an odd thing to say.,tuhaf; tek sayı
+b1-opponent,B1,OPPONENT,noun,O,STARTS,Our opponent was very strong.,bir yarışta karşı taraftaki rakip
+b1-overcoat,B1,OVERCOAT,noun,O,STARTS,He wore an overcoat in the snow.,kışın giyilen uzun kalın palto
+b1-particular,B1,PARTICULAR,adj,P,STARTS,Is there a particular dish you like?,"belirli, özel olan"
+b1-pattern,B1,PATTERN,noun,P,STARTS,I like the pattern on that dress.,kumaştaki ya da duvardaki tekrarlayan desen
+b1-position,B1,POSITION,noun,P,STARTS,What position does he play in the team?,"takımda oyuncunun oynadığı yer, mevki"
+b1-practical,B1,PRACTICAL,adj,P,STARTS,A backpack is more practical than a suitcase.,"işe yarar, pratik"
+b1-acquire,B1,ACQUIRE,verb,Q,CONTAINS,Children acquire language quickly.,çabayla bir beceri veya mal edinmek
+b1-qualification,B1,QUALIFICATION,noun,Q,STARTS,She has a qualification in teaching.,eğitimle kazanılan belge veya yeterlilik
+b1-realistic,B1,REALISTIC,adj,R,STARTS,Be realistic; you cannot finish by tomorrow.,"gerçeğe uygun, gerçekçi"
+b1-refuse,B1,REFUSE,verb,R,STARTS,He will refuse to answer the question.,"isteneni yapmamak, reddetmek"
+b1-regret,B1,REGRET,verb,R,STARTS,I regret saying that.,yaptığına veya yapmadığına üzülmek
+b1-review,B1,REVIEW,noun,R,STARTS,I read a good review of the film.,bir film veya kitap hakkındaki eleştiri yazısı
+b1-safety,B1,SAFETY,noun,S,STARTS,Safety comes first on the road.,"kaza ve tehlikelerden korunmuş olma, emniyet"
+b1-spare,B1,SPARE,adj,S,STARTS,Do you have a spare key?,"yedekte tutulan, fazla"
+b1-spirit,B1,SPIRIT,noun,S,STARTS,The team showed great spirit.,ruh; canlılık ve cesaret
+b1-statement,B1,STATEMENT,noun,S,STARTS,The police asked him to make a statement.,bir kişinin resmî olarak söylediği açıklama
+b1-succeed,B1,SUCCEED,verb,S,STARTS,Hard work will help you succeed.,"hedefe ulaşmak, başarılı olmak"
+b1-sudden,B1,SUDDEN,adj,S,STARTS,A sudden noise woke me up.,beklenmedik ve çok çabuk olan
+b1-technical,B1,TECHNICAL,adj,T,STARTS,The plane returned because of a technical problem.,makine ve teknolojiyle ilgili
+b1-temple,B1,TEMPLE,noun,T,STARTS,We visited an old temple.,tapınılan büyük ibadet yapısı
+b1-theft,B1,THEFT,noun,T,STARTS,The theft happened at night.,başkasının malını çalma suçu
+b1-thumb,B1,THUMB,noun,T,STARTS,He hit his thumb with a hammer.,"elin kalın ve kısa parmağı, başparmak"
+b1-understanding,B1,UNDERSTANDING,adj,U,STARTS,My teacher was very understanding.,"başkasının durumunu anlayan, anlayışlı"
+b1-unsafe,B1,UNSAFE,adj,U,STARTS,The old bridge is unsafe to cross.,"insanı tehlikeye atabilecek, güvenli olmayan"
+b1-uphill,B1,UPHILL,adv,U,STARTS,We walked uphill for an hour.,yokuş yukarı
+b1-urgent,B1,URGENT,adj,U,STARTS,I have an urgent message for you.,"hemen yapılması gereken, acil"
+b1-convince,B1,CONVINCE,verb,V,CONTAINS,She could not convince her father.,birini bir şeyin doğru olduğuna inandırmak
+b1-value,B1,VALUE,noun,V,STARTS,The value of the house has doubled.,bir şeyin değeri
+b1-version,B1,VERSION,noun,V,STARTS,Which version of the app do you use?,bir şeyin farklı bir hali veya sürümü
+b1-wagon,B1,WAGON,noun,W,STARTS,The farmer filled the wagon with hay.,atın ya da traktörün çektiği yük arabası
+b1-wealth,B1,WEALTH,noun,W,STARTS,Wealth does not always make people kind.,çok miktarda para ve mal varlığı
+b1-wheelchair,B1,WHEELCHAIR,noun,W,STARTS,He moves around in a wheelchair.,yürüyemeyen insanların kullandığı tekerlekli sandalye
+b1-whether,B1,WHETHER,phrase,W,STARTS,I don't know whether he is at home.,-ip -mediğini; -se de -mese de
+a2-expense,B1,EXPENSE,noun,X,CONTAINS,Travel is a big expense.,"bir şey için harcanan para, masraf"
+b1-experience,B1,EXPERIENCE,noun,X,CONTAINS,She has ten years of experience.,bir işte zamanla kazanılan bilgi ve beceri
+b1-pixel,B1,PIXEL,noun,X,CONTAINS,On a very large screen you can see every pixel.,ekrandaki resmi oluşturan en küçük nokta
+b1-babysitter,B1,BABYSITTER,noun,Y,CONTAINS,The babysitter put the children to bed.,ebeveynler yokken çocuğa bakan kişi
+b1-enjoyment,B1,ENJOYMENT,noun,Y,CONTAINS,Reading gives me great enjoyment.,bir şeyden alınan zevk
+b1-layer,B1,LAYER,noun,Y,CONTAINS,Put a layer of cheese on the bread.,bir şeyin üst üste gelen tabakalarından biri
+a2-citizen,B1,CITIZEN,noun,Z,CONTAINS,She is a citizen of Spain.,bir ülkenin vatandaşı
+b1-gaze,B1,GAZE,verb,Z,CONTAINS,They gaze at the stars at night.,bir şeye uzun uzun hayranlıkla bakmak
+b1-summarize,B1,SUMMARIZE,verb,Z,CONTAINS,Please summarize the story in one sentence.,bir metni kısaca özetlemek
