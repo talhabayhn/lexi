@@ -1,0 +1,5 @@
+n,guess1,guess2,guess3,confidence,also_fits
+1,MONSTER,,,high,
+2,ALIEN,,,high,
+3,LOSE,MISLAY,,high,MISPLACE
+4,FISHING,,,high,

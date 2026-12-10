@@ -1,0 +1,4 @@
+id,reasons
+a2-fishing,editor:fix
+a2-lose,solver:also_fits
+a2-monster,editor:fix
