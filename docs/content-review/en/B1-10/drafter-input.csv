@@ -1,0 +1,51 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+b1-appearance,B1,APPEARANCE,noun,A,STARTS,She cares a lot about her appearance.,bir kişinin dışarıdan görünüşü
+b1-awkward,B1,AWKWARD,adj,A,STARTS,There was an awkward moment after his joke.,rahatsız edici ve utandırıcı; beceriksiz
+b1-debate,B1,DEBATE,noun,B,CONTAINS,There was a long debate about school uniforms.,bir konu üzerinde yapılan tartışma
+b1-calm,B1,CALM,adj,C,STARTS,Stay calm and listen to me.,"sakin, heyecanlanmayan"
+b1-consider,B1,CONSIDER,verb,C,STARTS,Please consider my offer.,karar vermeden önce uzun uzun düşünmek
+b1-control,B1,CONTROL,verb,C,STARTS,Can you control the speed of this machine?,bir şeyi yönetmek veya denetim altında tutmak
+b1-definitely,B1,DEFINITELY,adv,D,STARTS,I will definitely come to your party.,"kesinlikle, hiç şüphesiz"
+b1-directly,B1,DIRECTLY,adv,D,STARTS,Go directly to the office.,"doğrudan, dolambaçsız"
+b1-eastern,B1,EASTERN,adj,E,STARTS,They live in the eastern part of the city.,"doğuda olan, doğuya ait"
+b1-eventually,B1,EVENTUALLY,adv,E,STARTS,"Eventually, we found the right house.","uzun bir sürenin sonunda, nihayet"
+b1-formal,B1,FORMAL,adj,F,STARTS,He wore a formal suit to the interview.,"resmî, ciddi ortamlara uygun"
+b1-friendship,B1,FRIENDSHIP,noun,F,STARTS,Their friendship began at school.,arkadaşlar arasındaki bağ
+b1-ginger,B1,GINGER,noun,G,STARTS,She puts ginger in her tea.,çayına eklenen sarı baharat kökü
+b1-gravy,B1,GRAVY,noun,G,STARTS,Pour the gravy over the meat.,etin suyundan yapılan koyu sos
+b1-guarantee,B1,GUARANTEE,noun,G,STARTS,The watch has a two-year guarantee.,bir ürünün bozulmasına karşı verilen güvence
+a2-hurricane,B1,HURRICANE,noun,H,STARTS,The hurricane came to the island.,"çok şiddetli tropik fırtına, kasırga"
+b1-headlight,B1,HEADLIGHT,noun,H,STARTS,One headlight of the car is broken.,"arabanın önündeki, geceyi aydınlatan lamba"
+b1-horseshoe,B1,HORSESHOE,noun,H,STARTS,The farmer found an old horseshoe.,atın toynağına çakılan demir
+a2-immediately,B1,IMMEDIATELY,adv,I,STARTS,"When the teacher called my name, I answered immediately.","hiç beklemeden, hemen"
+b1-intelligent,B1,INTELLIGENT,adj,I,STARTS,She is an intelligent girl.,"zeki, öğrenme yeteneği yüksek"
+b1-objective,B1,OBJECTIVE,noun,J,CONTAINS,Our objective is to finish by Friday.,ulaşılmak istenen hedef
+a2-sketch,B1,SKETCH,noun,K,CONTAINS,He made a sketch of the old bridge.,"hızlıca çizilen kaba resim, taslak"
+a2-law,B1,LAW,noun,L,STARTS,Everyone must follow the law.,bir ülkede uyulması zorunlu kurallar
+b1-loan,B1,LOAN,noun,L,STARTS,He took out a loan to buy a house.,bankadan alınan borç
+b1-loss,B1,LOSS,noun,L,STARTS,The company reported a loss this year.,"kaybetme; bir işte para kaybı, zarar"
+b1-master,B1,MASTER,verb,M,STARTS,It takes years to master a language.,bir şeyi çok iyi öğrenmek
+b1-range,B1,RANGE,noun,N,CONTAINS,The shop sells a wide range of shoes.,bir ürün grubu veya çeşit yelpazesi
+b1-operate,B1,OPERATE,verb,O,STARTS,Do you know how to operate this machine?,bir makineyi çalıştırmak veya ameliyat etmek
+b1-overweight,B1,OVERWEIGHT,adj,O,STARTS,The doctor said he was overweight.,olması gerekenden fazla kilolu
+b1-perform,B1,PERFORM,verb,P,STARTS,The band will perform tonight.,sahnede gösteri yapmak
+b1-physical,B1,PHYSICAL,adj,P,STARTS,Swimming is good physical exercise.,bedenle ilgili
+b1-protest,B1,PROTEST,noun,P,STARTS,There was a large protest in the city center.,bir şeye karşı yapılan gösteri
+a2-antique,B1,ANTIQUE,noun,Q,CONTAINS,This old clock is an antique.,çok eski olduğu için değerli koleksiyon parçası
+b1-remind,B1,REMIND,verb,R,STARTS,Please remind me to call Dad.,birine hatırlatmak
+b1-romantic,B1,ROMANTIC,adj,R,STARTS,We had a romantic dinner by the sea.,aşk ve duygularla ilgili
+b1-struggle,B1,STRUGGLE,verb,S,STARTS,Many families struggle to pay the rent.,büyük zorlukla uğraşmak
+b1-suffer,B1,SUFFER,verb,S,STARTS,Many people suffer from headaches.,acı veya zorluk çekmek
+b1-support,B1,SUPPORT,verb,S,STARTS,Which football team do you support?,desteklemek veya taraftar olmak
+b1-throughout,B1,THROUGHOUT,phrase,T,STARTS,It rained throughout the night.,baştan sona boyunca; her yerinde
+b1-thunderstorm,B1,THUNDERSTORM,noun,T,STARTS,We stayed inside during the thunderstorm.,"şimşek, gök gürültüsü ve yağmurlu fırtına"
+b1-tower,B1,TOWER,noun,T,STARTS,We climbed to the top of the tower.,yüksek ve dar kule
+a2-unless,B1,UNLESS,phrase,U,STARTS,We will go unless it rains.,"eğer ... olmazsa, -medikçe"
+b1-united,B1,UNITED,adj,U,STARTS,The team was united after the match.,"birleşmiş, bir araya gelmiş"
+b1-traveler,B1,TRAVELER,noun,V,CONTAINS,The traveler carried a small backpack.,bir yerden başka yere yolculuk eden kişi
+b1-victim,B1,VICTIM,noun,V,STARTS,The victim was taken to hospital.,kaza veya suçtan zarar gören kişi
+b1-whenever,B1,WHENEVER,phrase,W,STARTS,Call me whenever you need help.,"her ne zaman, ne zaman olursa olsun"
+b1-within,B1,WITHIN,phrase,W,STARTS,I will be back within an hour.,belirli bir süre veya sınır içinde
+b1-prefix,B1,PREFIX,noun,X,CONTAINS,"The prefix ""un"" changes the meaning of a word.",sözcüğün başına eklenen ek
+b1-suffix,B1,SUFFIX,noun,X,CONTAINS,"The suffix ""ful"" means full of something.",sözcüğün sonuna eklenen ek
+b1-cycle,B1,CYCLE,noun,Y,CONTAINS,The water cycle starts with rain.,tekrar eden olaylar dizisi; döngü
