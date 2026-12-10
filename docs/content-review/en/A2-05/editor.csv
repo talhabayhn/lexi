@@ -1,0 +1,101 @@
+id,verdict,suggested_clue,reason,note
+a2-active,approve,,,
+a2-already,approve,,,
+a2-ant,approve,,,
+a2-article,approve,,,
+a2-astronaut,fix,"a person whose job is to fly up past the sky, to the moon",SENSE,astronauts do not travel to the stars
+a2-bakery,approve,,,
+a2-ballet,approve,,,
+a2-bench,fix,"a long hard chair for two or more people, often in a park",UNNATURAL,a bench is not for 'many people'
+a2-blow,approve,,,
+a2-build,approve,,,
+a2-century,approve,,,
+a2-chance,approve,,,
+a2-chef,approve,,,"COOK (C, 4) ruled out by 'head cook'"
+a2-chess,approve,,,
+a2-coach,approve,,,
+a2-conversation,approve,,,
+a2-correct,approve,,,
+a2-design,approve,,,
+a2-dessert,approve,,,
+a2-dig,fix,"to move mud away to go down, like a dog in a garden",SENSE,a dog has no hands; the core sense is going down into the ground
+a2-engineer,approve,,,
+a2-euro,approve,,,
+a2-teenager,approve,,,
+a2-finally,approve,,,
+a2-firefighter,approve,,,'big red car' is vague (US: fire truck) but A1 vocab leaves no better option without 'fire'
+a2-flu,approve,,,
+a2-life,approve,,,
+a2-giant,approve,,,
+a2-goalkeeper,approve,,,
+a2-sign,approve,,,
+a2-height,fix,how tall a person or thing is,UNNATURAL,'size from foot to head' is not natural English
+a2-horrible,approve,,,
+a2-horror,approve,,,
+a2-whole,approve,,,
+a2-impossible,approve,,,
+a2-include,fix,"to have something as one part, like breakfast in a price",AMBIG,"old clue also fits INVOLVE (I, 7)"
+a2-iron,approve,,,
+a2-jellyfish,approve,,,
+a2-jog,approve,,,example uses UK 'Mum' (US: Mom)
+a2-pyjamas,approve,,,answer is UK spelling (US: PAJAMAS); product decision whether to keep the UK answer
+a2-ketchup,approve,,,example 'chips' is UK (US: fries)
+a2-kill,approve,,,
+a2-knot,approve,,,
+a2-sneakers,approve,,,
+a2-leader,approve,,,
+a2-level,fix,"how good you are at something, like a language",UNNATURAL,'one of the parts from easy to difficult' is hard to parse; example sense is skill level
+a2-loud,approve,,,
+a2-shell,approve,,,
+a2-mechanic,approve,,,
+a2-microwave,approve,,,
+a2-miss,approve,,,
+a2-modern,approve,,,example 'flat' is UK (US: apartment)
+a2-brain,approve,,,
+a2-nest,approve,,,
+a2-note,approve,,,
+a2-broken,approve,,,
+a2-coconut,approve,,,
+a2-omelette,approve,,,"answer is UK spelling (US: OMELET, 6 letters); product decision"
+a2-pianist,approve,,,
+a2-pineapple,approve,,,
+a2-princess,approve,,,
+a2-pyramid,approve,,,
+a2-simple,approve,,,
+a2-queue,approve,,,answer is UK (US: line); clue says so
+a2-reception,approve,,,
+a2-return,approve,,,
+a2-rude,approve,,,
+a2-safe,fix,with nothing bad that can come to you,POS,"adjective must describe a quality, not 'where ...'"
+a2-seat,approve,,,
+a2-shine,approve,,,
+a2-sink,approve,,,
+a2-smoke,approve,,,
+a2-soldier,approve,,,"green uniform is not universal; 'army'/'fight' not A1. SHERIFF (S, 7) a weak rival"
+a2-someone,approve,,,
+a2-thief,approve,,,
+a2-through,approve,,,
+a2-throw,approve,,,
+a2-transport,approve,,,
+a2-trumpet,approve,,,
+a2-tube,approve,,,
+a2-plural,approve,,,
+a2-sound,approve,,,
+a2-sunburn,approve,,,
+a2-sunshine,approve,,,
+a2-turtle,approve,,,
+a2-save,approve,,,
+a2-shave,approve,,,
+a2-verb,approve,,,
+a2-volcano,approve,,,
+a2-wardrobe,approve,,,UK word (US: closet); clue itself is fine
+a2-worst,approve,,,
+a2-extra,approve,,,
+a2-relaxed,fix,"feeling easy and happy, not thinking about problems",UNNATURAL,'quiet' misses the sense; 'with no problems' is vague
+a2-anything,fix,"a thing, no matter which, in questions and after 'not'",SENSE,'no matter what' is not the meaning of the word itself
+a2-anywhere,approve,,,
+a2-doorway,approve,,,
+a2-guy,approve,,,
+a2-dozen,approve,,,
+a2-zebra-crossing,fix,British name: a black and white place to walk over a road,LEAK,'across' shares the stem of CROSSING
+a2-zip,approve,,,
