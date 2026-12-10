@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a1-age,A1,AGE,noun,A,STARTS,Her age is a secret.,kişinin kaç yaşında olduğu
+a1-around,A1,AROUND,phrase,A,STARTS,We walked around the pond.,"bir şeyi çevreleyecek biçimde, çevresinde"
+a1-art,A1,ART,noun,A,STARTS,He is interested in modern art.,resim ve heykel gibi güzel sanatlar
+a1-august,A1,AUGUST,noun,A,STARTS,Grandpa comes in August.,yılın sekizinci ayı
+a1-autumn,A1,AUTUMN,noun,A,STARTS,Leaves drop in autumn.,yazdan sonra gelen mevsim
+a1-baby,A1,BABY,noun,B,STARTS,The newborn baby sleeps in a cradle.,yeni doğmuş bebek
+a1-banana,A1,BANANA,noun,B,STARTS,Selin peeled a banana and ate it.,sarı kabuklu uzun tropikal meyve
+a1-bird,A1,BIRD,noun,B,STARTS,A tiny bird is singing nearby.,"kanatları olan, uçan küçük hayvan"
+a1-blue,A1,BLUE,adj,B,STARTS,Ali painted the fence a bright blue.,mavi
+a1-body,A1,BODY,noun,B,STARTS,She has a strong body.,baştan ayağa insan vücudu
+a1-breakfast,A1,BREAKFAST,noun,B,STARTS,Pancakes and cereal are popular for breakfast.,sabah yemeği
+a1-british,A1,BRITISH,adj,B,STARTS,Lucy is British and lives in London.,İngiltere'den olan
+a1-carpet,A1,CARPET,noun,C,STARTS,Mert vacuums the carpet on Saturdays.,yer döşemesini kaplayan kalın örtü
+a1-carrot,A1,CARROT,noun,C,STARTS,Ayşe sliced a carrot carefully.,turuncu renkli kök sebze
+a1-carry,A1,CARRY,verb,C,STARTS,"Can you carry the books, Ali?",bir şeyi elde ya da sırtta taşımak
+a1-centre,A1,CENTER,noun,C,STARTS,Ali works in the center of Ankara.,bir yerin tam orta kısmı
+a1-chicken,A1,CHICKEN,noun,C,STARTS,Ayşe roasted a chicken with potatoes.,"yumurtlayan, tüylü çiftlik kuşu"
+a1-coffee,A1,COFFEE,noun,C,STARTS,The barista made a strong coffee with foam.,çekirdeğinden yapılan koyu sıcak içecek
+a1-count,A1,COUNT,verb,C,STARTS,Let us count the chairs.,sayıları sırayla söyleyerek miktarı bulmak
+a1-country,A1,COUNTRY,noun,C,STARTS,This country has lovely beaches.,sınırları ve hükûmeti olan toprak parçası
+a1-dad,A1,DAD,noun,D,STARTS,My dad is strong.,babaya samimi hitap
+a1-dance,A1,DANCE,verb,D,STARTS,They dance at the festival.,dans etmek
+a1-dear,A1,DEAR,adj,D,STARTS,"Dear Ali, we arrived safely.",mektupta hitap başında kullanılan sevgili
+a1-doctor,A1,DOCTOR,noun,D,STARTS,She wants to be a doctor.,hastaları tedavi eden kişi
+a1-downstairs,A1,DOWNSTAIRS,adv,D,STARTS,"Mr. Demir sleeps downstairs, since the steps are steep.",alt katta
+a1-eat,A1,EAT,verb,E,STARTS,"Let us eat, Ayşe.",yemek yemek
+a1-eighty,A1,EIGHTY,adj,E,STARTS,"Grandpa Ali just turned eighty, and he still gardens.",seksen sayısı
+a1-evening,A1,EVENING,noun,E,STARTS,Bats emerge in the evening to hunt.,gün batarken başlayan zaman
+a1-example,A1,EXAMPLE,noun,E,STARTS,Her poem is a lovely example.,"kuralı göstermek için verilen model, misal"
+a1-farm,A1,FARM,noun,F,STARTS,The tractor is parked beside the barn on the farm.,hayvan ve ekin yetiştirilen arazi
+a1-father,A1,FATHER,noun,F,STARTS,My father likes fishing.,çocuğu olan erkek ebeveyn
+a1-fifth,A1,FIFTH,adj,F,STARTS,The fifth bulb is broken.,beşinci
+a1-follow,A1,FOLLOW,verb,F,STARTS,Ducklings follow the leader in a line.,birinin ardından gitmek
+a1-forest,A1,FOREST,noun,F,STARTS,We walked in the forest.,ağaçlarla kaplı geniş alan
+a1-forget,A1,FORGET,verb,F,STARTS,"Selin, do not forget to lock the gate.",aklından çıkarmak
+a1-get,A1,GET,verb,G,STARTS,Did you get my parcel?,"elde etmek, almak"
+a1-goat,A1,GOAT,noun,G,STARTS,A goat is eating the leaves.,sakallı ve boynuzlu çiftlik hayvanı
+a1-green,A1,GREEN,adj,G,STARTS,Frogs and cucumbers are mostly green.,yeşil
+a1-high,A1,HIGH,adj,H,STARTS,The eagle flew high above the cliffs.,yerden çok yukarıda olan
+a1-hill,A1,HILL,noun,H,STARTS,A tower stands on the hill.,dağdan küçük yükselti
+a1-hospital,A1,HOSPITAL,noun,H,STARTS,The hospital is beside the bakery.,hastaların tedavi edildiği yer
+a1-hungry,A1,HUNGRY,adj,H,STARTS,The hikers were so hungry that they ate quickly.,"aç, yemek isteyen"
+a1-italian,A1,ITALIAN,noun,I,STARTS,Ali speaks Italian with Selin.,İtalya'da konuşulan dil
+a1-rich,A1,RICH,adj,I,CONTAINS,Mr Aksoy is rich.,çok parası olan
+a1-sign,A1,SIGN,noun,I,CONTAINS,Ali reads the sign.,yolda uyarı veya bilgi veren levha
+a1-jacket,A1,JACKET,noun,J,STARTS,Mert's jacket is thick.,"ceket, mont"
+a1-june,A1,JUNE,noun,J,STARTS,Schools shut in June.,yılın altıncı ayı
+a1-keyboard,A1,KEYBOARD,noun,K,STARTS,The keyboard is broken.,bilgisayarda harf yazdığın tuşlar
+a1-later,A1,LATER,adv,L,STARTS,See you later!,biraz sonra
+a1-leaf,A1,LEAF,noun,L,STARTS,A leaf fell on Ali.,ağacın yeşil yaprağı
+a1-library,A1,LIBRARY,noun,L,STARTS,I prepare for tests in the library.,ödünç kitap alınan sessiz bina
+a1-little,A1,LITTLE,adj,L,STARTS,The little lamb is sleeping.,"ufak, minik"
+a1-map,A1,MAP,noun,M,STARTS,This is a map of Greece.,yerleri gösteren çizili kâğıt
+a1-married,A1,MARRIED,adj,M,STARTS,Ali and Selin got married in a lovely church.,evlenmiş olan
+a1-may,A1,MAY,noun,M,STARTS,We have a trip in May.,yılın beşinci ayı
+a1-mother,A1,MOTHER,noun,M,STARTS,My mother works in a bakery.,"anne, valide"
+a1-much,A1,MUCH,adj,M,STARTS,Ayşe does not have much luck.,"miktarı çok olan, çok"
+a1-name,A1,NAME,noun,N,STARTS,Selin glued a name tag to her lunchbox.,"ad, isim"
+a1-newspaper,A1,NEWSPAPER,noun,N,STARTS,The newspaper is on the shelf.,her gün çıkan haber gazetesi
+a1-often,A1,OFTEN,adv,O,STARTS,She often calls me.,sık sık
+a1-olive,A1,OLIVE,noun,O,STARTS,Ali eats an olive.,zeytinyağı da çıkan küçük yeşil ya da siyah meyve
+a1-orange,A1,ORANGE,noun,O,STARTS,An orange has a lot of vitamin C.,kabuğu soyulup yenen turuncu narenciye
+a1-park,A1,PARK,noun,P,STARTS,The park is lovely.,şehirdeki yeşil alan
+a1-plate,A1,PLATE,noun,P,STARTS,The plate is in the sink.,yemeğin üstüne konduğu yassı kap
+a1-potato,A1,POTATO,noun,P,STARTS,She peeled the potato.,topraktan çıkan nişastalı yumru sebze
+a1-pretty,A1,PRETTY,adj,P,STARTS,The cottage is pretty.,"hoş görünüşlü, şirin"
+a1-purple,A1,PURPLE,adj,P,STARTS,These purple flowers are lovely.,mor
+a1-push,A1,PUSH,verb,P,STARTS,"Push the cart, Ali.",bir şeyi kendinden uzağa doğru itmek
+a1-quarter,A1,QUARTER,noun,Q,STARTS,A quarter of the pupils are absent.,bütünün dörtte biri
+a1-rat,A1,RAT,noun,R,STARTS,The rat has a long tail.,"fareden büyük, uzun kuyruklu kemirgen"
+a1-rooster,A1,ROOSTER,noun,R,STARTS,The rooster crows at dawn.,sabahları ötmesiyle bilinen erkek kuş
+a1-russian,A1,RUSSIAN,noun,R,STARTS,Ali's neighbor speaks Russian.,Rusya'da konuşulan dil
+a1-scissors,A1,SCISSORS,noun,S,STARTS,The scissors are sharp.,kâğıt kesen iki bıçaklı alet
+a1-short,A1,SHORT,adj,S,STARTS,The poem is short.,boyu veya süresi az
+a1-sing,A1,SING,verb,S,STARTS,She can sing in a choir.,şarkı söylemek
+a1-skirt,A1,SKIRT,noun,S,STARTS,She wore a pleated skirt and a blouse.,belden aşağı giyilen kumaş giysi
+a1-snake,A1,SNAKE,noun,S,STARTS,I see a snake!,bacaksız ve uzun sürüngen
+a1-sock,A1,SOCK,noun,S,STARTS,There is a hole in my sock.,ayağa ayakkabıdan önce giyilen yumuşak kumaş
+a1-sport,A1,SPORT,noun,S,STARTS,Rugby is a popular sport.,beden gücüyle yapılan yarışma oyunu
+a1-stamp,A1,STAMP,noun,S,STARTS,This stamp is rare.,mektubun üstüne yapıştırılan küçük kâğıt
+a1-start,A1,START,verb,S,STARTS,The fireworks will start at midnight.,bir işe girişmek
+a1-student,A1,STUDENT,noun,S,STARTS,I am a student.,okulda ders gören kişi
+a1-table,A1,TABLE,noun,T,STARTS,The keys are on the table.,üstüne eşya koyduğumuz ayaklı mobilya
+a1-take,A1,TAKE,verb,T,STARTS,I will take these flowers to Ayşe.,bir şeyi alıp başka yere götürmek
+a1-telephone,A1,TELEPHONE,noun,T,STARTS,The telephone is ringing.,uzaktaki biriyle konuşmaya yarayan aygıt
+a1-toilet,A1,TOILET,noun,T,STARTS,Is there a toilet in this mall?,klozet ve lavabo olan küçük yer
+a1-tooth,A1,TOOTH,noun,T,STARTS,The wobbly tooth finally came out.,tek bir diş
+a1-toothache,A1,TOOTHACHE,noun,T,STARTS,Ali has a toothache.,dişte hissedilen ağrı
+a1-turn,A1,TURN,verb,T,STARTS,"Turn the handle, Ali.",bir şeyi çevirmek ya da yön değiştirmek
+a1-hug,A1,HUG,noun,U,CONTAINS,Ali wants a hug.,sevgiyle sarılma
+a1-museum,A1,MUSEUM,noun,U,CONTAINS,Selin goes to the museum with Mert.,eski ve değerli eserlerin sergilendiği yer
+a1-nut,A1,NUT,noun,U,CONTAINS,Selin eats a nut.,kabuğu sert yağlı yemiş
+a1-voice,A1,VOICE,noun,V,STARTS,Selin has a soft voice.,konuşurken ya da şarkı söylerken çıkan ses
+a1-website,A1,WEBSITE,noun,W,STARTS,Ali made a website.,internette bir kuruluşun sayfaları
+a1-weekend,A1,WEEKEND,noun,W,STARTS,Ali plays chess at the weekend.,cumartesi ve pazar günleri
+a1-welcome,A1,WELCOME,phrase,W,STARTS,Welcome to İzmir!,gelen birini karşılarken söylenen söz
+a1-well,A1,WELL,adv,W,STARTS,Selin sings well.,"iyi bir biçimde, güzelce"
+a1-wind,A1,WIND,noun,W,STARTS,The wind is strong.,"esen, yön değiştiren hava akımı"
+a1-sixteen,A1,SIXTEEN,noun,X,CONTAINS,The minibus has sixteen seats.,on altı
+a1-yard,A1,YARD,noun,Y,STARTS,Ali plays in the yard.,evin önündeki ya da arkasındaki açık alan

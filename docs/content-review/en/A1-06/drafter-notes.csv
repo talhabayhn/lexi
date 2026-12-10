@@ -1,0 +1,10 @@
+id,flag,note
+a1-weekend,SPELLING,"example 'at the weekend' is UK usage (US: 'on the weekend'); clue 'Saturday and Sunday' is neutral"
+a1-toilet,SPELLING,"example 'a toilet in this mall' mixes UK 'toilet' (room) with US 'mall'; US would say 'restroom'; clue describes the room neutrally"
+a1-centre,SPELLING,"id is the UK form, answer is CENTER; 'middle' is not A1 defining vocabulary so the clue uses 'the part of a town or city with the most shops' (fits the example 'center of Ankara')"
+a1-british,HARD,"clue must force the adjective, not BRITAIN (also B7): 'said of people and things from ...'; 'UK', 'Scotland', 'Wales' fail the vocabulary check, so 'the island England is on' slightly simplifies (leaves out Northern Ireland)"
+a1-much,HARD,"M4 rivals MANY/MOST; fill-in 'not ___ time' only fits MUCH (uncountable)"
+a1-around,HARD,"A6 rival ACROSS fits 'walk ___ a lake'; 'in a ring' rules it out"
+a1-dear,HARD,"adjective used as a letter greeting; a quality-style definition would not point to DEAR, so the clue names the use"
+a1-tooth,HARD,"T5 rival TEETH; 'one of the' forces the singular"
+a1-rooster,HARD,"'male' is not A1 defining vocabulary; 'wakes people up in the morning' rules out HEN/CHICKEN (and R7 only fits ROOSTER)"
