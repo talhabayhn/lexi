@@ -101,6 +101,13 @@ class Checks(unittest.TestCase):
         self.assertIn(("pos", "flag"), self.check(card("b1-job", "JOB"), "to work"))
         self.assertIn(("spelling", "flag"), self.check(card("b1-arrange", "ARRANGE", pos="verb"), "to organise"))
 
+    def test_verb_with_to_in_the_answer_may_skip_the_to_head(self):
+        # Regression (B2-06): a leading "to " leaks the particle of STICK TO, so the pos rule cannot ask for it.
+        c = card("b2-stick-to", "STICK TO", pos="phrasal")
+        self.assertNotIn(("pos", "flag"), self.check(c, "keep following a plan", vocab=("keep", "follow", "plan")))
+        self.assertIn(("pos", "flag"), self.check(card("b2-give-up", "GIVE UP", pos="phrasal"), "stop trying",
+                                                  vocab=("stop", "try")))
+
     def test_uk_spelling(self):
         for w in ("colour", "favourite", "organised", "analyse", "centre", "catalogue", "realisation"):
             self.assertTrue(p.uk_spelling(w), w)

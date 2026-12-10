@@ -590,7 +590,9 @@ def check_card(card, clue, *, vocab, function_words, exempt, duplicates):
         allowed = "|".join(DEFINING_LEVELS[card["level"]])
         out.append(("vocabulary", "flag", f"not in {allowed} answers or core: " + " ".join(unknown)))
     starts_to = clue.lower().startswith("to ")
-    if card["pos"] in VERB_POS and not starts_to:
+    # A leading "to " would leak the particle of an answer like STICK TO or LIVE UP TO, so those may start bare.
+    to_in_answer = "to" in card["answer"].lower().split()
+    if card["pos"] in VERB_POS and not starts_to and not to_in_answer:
         out.append(("pos", "flag", "verb clue must start with 'to '"))
     if card["pos"] == "noun" and starts_to:
         out.append(("pos", "flag", "noun clue must not start with 'to '"))
