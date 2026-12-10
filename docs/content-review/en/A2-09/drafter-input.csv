@@ -1,0 +1,101 @@
+id,level,answer,pos,letter,rule,example_en,clue_tr
+a2-above,A2,ABOVE,phrase,A,STARTS,The picture is above the sofa.,"bir şeyin üstünde, daha yukarıda"
+a2-actually,A2,ACTUALLY,adv,A,STARTS,"Actually, I do not like fish.","gerçekte, aslında"
+a2-almost,A2,ALMOST,adv,A,STARTS,We are almost at the top of the hill.,"hemen hemen, çok yakın"
+a2-asleep,A2,ASLEEP,adj,A,STARTS,The baby fell asleep in the car.,uyuyor durumda olan
+a2-awake,A2,AWAKE,adj,A,STARTS,The coffee kept me awake all night.,"uyumayan, gözleri açık olan"
+a2-beginning,A2,BEGINNING,noun,B,STARTS,The film has a good beginning.,"bir şeyin ilk kısmı, başlangıç"
+a2-beside,A2,BESIDE,phrase,B,STARTS,Mert sat beside his grandfather at the table.,bir şeyin hemen yanında
+a2-blanket,A2,BLANKET,noun,B,STARTS,She pulled a warm blanket over her legs.,yatağı örten kalın yünlü örtü
+a2-blood,A2,BLOOD,noun,B,STARTS,The doctor took some blood.,damarlarda dolaşan kırmızı sıvı
+a2-branch,A2,BRANCH,noun,B,STARTS,A bird sat on the branch.,ağacın gövdesinden çıkan dal
+a2-camping,A2,CAMPING,noun,C,STARTS,Camping is cheap and fun.,çadırda kalarak yapılan tatil
+a2-celebrate,A2,CELEBRATE,verb,C,STARTS,We celebrate her birthday in May.,özel bir günü kutlamak
+a2-check,A2,CHECK,verb,C,STARTS,Please check the time of the next train.,doğru olup olmadığına bakmak
+a2-cheerful,A2,CHEERFUL,adj,C,STARTS,The cheerful waiter smiled at everyone in the cafe.,"neşeli, keyfi yerinde"
+a2-choose,A2,CHOOSE,verb,C,STARTS,You can choose one gift from the table.,seçeneklerden birini seçmek
+a2-collect,A2,COLLECT,verb,C,STARTS,He likes to collect stamps.,bir şeyleri biriktirmek ya da toplamak
+a2-comfortable,A2,COMFORTABLE,adj,C,STARTS,These new shoes are very comfortable to wear.,"rahat, sıkıntı vermeyen"
+a2-continue,A2,CONTINUE,verb,C,STARTS,"After a short break, we will continue the lesson.",bir işi durmadan sürdürmek
+a2-dinosaur,A2,DINOSAUR,noun,D,STARTS,The film has a big dinosaur.,milyonlarca yıl önce yaşamış dev sürüngen
+a2-direction,A2,DIRECTION,noun,D,STARTS,The wind changed direction during the night.,bir şeyin gittiği yön
+a2-distance,A2,DISTANCE,noun,D,STARTS,The distance to the airport is ten kilometers.,iki yer arasındaki uzaklık
+a2-shoulder,A2,SHOULDER,noun,D,CONTAINS,My shoulder hurts.,boyunla kolu birleştiren üst vücut kısmı
+a2-earth,A2,EARTH,noun,E,STARTS,The earth moves around the sun.,Güneş'in çevresinde dönen gezegenimiz
+a2-earthquake,A2,EARTHQUAKE,noun,E,STARTS,The earthquake woke everyone up.,"yerin sallanması, deprem"
+a2-electric,A2,ELECTRIC,adj,E,STARTS,My brother has an electric guitar.,elektrikle çalışan
+a2-ending,A2,ENDING,noun,E,STARTS,The film has a sad ending.,bir hikâyenin ya da filmin sonu
+a2-fair,A2,FAIR,adj,F,STARTS,The teacher is always fair.,"herkese eşit davranan, adil"
+a2-flute,A2,FLUTE,noun,F,STARTS,She plays the flute in the school band.,ağızdan üflenerek çalınan ince müzik aleti
+a2-furniture,A2,FURNITURE,noun,F,STARTS,They bought new furniture for the house.,masa ve sandalye gibi ev eşyaları
+a2-gold,A2,GOLD,noun,G,STARTS,The ring is made of gold.,"parlak sarı, değerli maden"
+a2-golf,A2,GOLF,noun,G,STARTS,My father plays golf on Sundays.,küçük topun deliklere sokulduğu spor
+a2-ground,A2,GROUND,noun,G,STARTS,The apples fell to the ground in the wind.,üzerinde yürüdüğümüz toprak yüzey
+a2-hamster,A2,HAMSTER,noun,H,STARTS,Her hamster sleeps all day and plays at night.,kafeste beslenen küçük kemirgen
+a2-happen,A2,HAPPEN,verb,H,STARTS,Nothing will happen to you if you stay calm.,"olmak, gerçekleşmek"
+a2-hate,A2,HATE,verb,H,STARTS,I hate waiting in long lines at the bank.,hiç sevmemek ve nefret etmek
+a2-hit,A2,HIT,verb,H,STARTS,He hit the ball very hard.,bir şeye vurmak
+a2-hold,A2,HOLD,verb,H,STARTS,Please hold my bag so I can tie my shoes.,elinde tutmak
+a2-indoors,A2,INDOORS,adv,I,STARTS,"It is raining, so the kids stay indoors.",binanın içinde
+a2-spice,A2,SPICE,noun,I,CONTAINS,Dad puts spice in the soup.,yemeğe tat veren baharat
+a2-stripe,A2,STRIPE,noun,I,CONTAINS,The shirt has a white stripe.,zebranın sırtındaki gibi uzun çizgi
+a2-swing,A2,SWING,noun,I,CONTAINS,The child plays on the swing.,çocuk parkında iki ipten sarkan salıncak
+a2-jeep,A2,JEEP,noun,J,STARTS,They drive a jeep in the mountains.,bozuk yollarda giden dört çeker araç
+a2-jumpsuit,A2,JUMPSUIT,noun,J,STARTS,Selin wears a blue jumpsuit.,tek parça pantolonlu giysi
+a2-jungle,A2,JUNGLE,noun,J,STARTS,Monkeys live in the jungle.,sıcak ülkelerdeki sık ve yoğun orman
+a2-backpack,A2,BACKPACK,noun,K,CONTAINS,My backpack is full of books.,"omuza takılan, içine kitap konan çanta"
+a2-milkshake,A2,MILKSHAKE,noun,K,CONTAINS,Mert orders a banana milkshake.,dondurma ve sütle yapılan soğuk içecek
+a2-bubble,A2,BUBBLE,noun,L,CONTAINS,The child blew a big bubble.,sıvı içinde veya havada oluşan küçük hava topu
+a2-lonely,A2,LONELY,adj,L,STARTS,The old man feels lonely.,yalnız olduğu için üzgün hisseden
+a2-plastic,A2,PLASTIC,noun,L,CONTAINS,This bottle is made of plastic.,şişe ve poşetlerin yapıldığı hafif malzeme
+a2-metal,A2,METAL,noun,M,STARTS,The key is made of metal.,"demir ve bakır gibi sert, parlak malzeme"
+a2-moustache,A2,MUSTACHE,noun,M,STARTS,My grandfather has a white mustache.,üst dudağın üzerindeki bıyık
+a2-mud,A2,MUD,noun,M,STARTS,The boots are full of mud.,"toprak ve suyun karışımı, çamur"
+a2-timetable,A2,TIMETABLE,noun,M,CONTAINS,Look at the bus timetable.,derslerin ya da seferlerin zaman çizelgesi
+a2-bone,A2,BONE,noun,N,CONTAINS,The dog has a bone.,iskeleti oluşturan sert doku
+a2-narrow,A2,NARROW,adj,N,STARTS,The street is too narrow for two cars.,"geniş olmayan, dar"
+a2-nation,A2,NATION,noun,N,STARTS,The nation loves its team.,aynı topraklarda yaşayan büyük halk
+a2-niece,A2,NIECE,noun,N,STARTS,My niece is two years old.,kardeşin ya da eşin kardeşinin kız çocuğu
+a2-offer,A2,OFFER,verb,O,STARTS,He will offer me a better job.,birine bir şey vermeyi önermek
+a2-outdoor,A2,OUTDOOR,adj,O,STARTS,We bought a new outdoor table for the garden.,"binanın dışında, açık havada yapılan"
+a2-outdoors,A2,OUTDOORS,adv,O,STARTS,"On sunny days, we love to eat outdoors.","açık havada, binanın dışında"
+a2-palace,A2,PALACE,noun,P,STARTS,The king lives in a palace.,kral ve kraliçenin yaşadığı büyük ve süslü yapı
+a2-pharmacy,A2,PHARMACY,noun,P,STARTS,The pharmacy is next to the bank.,"ilaç satılan dükkân, eczane"
+a2-pigeon,A2,PIGEON,noun,P,STARTS,A pigeon eats bread in the park.,"şehirlerde yaşayan gri kuş, güvercin"
+a2-poor,A2,POOR,adj,P,STARTS,The poor man had no shoes.,parası az olan
+a2-print,A2,PRINT,verb,P,STARTS,Can you print this page?,yazıyı kâğıda basmak
+a2-liquid,A2,LIQUID,noun,Q,CONTAINS,Water is a liquid.,"su gibi akan madde, sıvı"
+a2-quite,A2,QUITE,adv,Q,STARTS,The story is quite good.,fazla olmasa da epeyce
+a2-railway,A2,RAILWAY,noun,R,STARTS,The railway is near our house.,trenlerin üzerinde gittiği demir yol
+a2-raincoat,A2,RAINCOAT,noun,R,STARTS,Take your raincoat today.,yağmurdan korumak için giyilen su geçirmez mont
+a2-relative,A2,RELATIVE,noun,R,STARTS,A relative of mine lives in Ankara.,aile bağıyla bağlı olunan akraba
+a2-writer,A2,WRITER,noun,R,CONTAINS,My favorite writer lives in London.,"yazmayı meslek edinen kişi (gazete, dizi vb.)"
+a2-sale,A2,SALE,noun,S,STARTS,There is a sale at the shoe shop.,"ucuz fiyatla yapılan satış, indirim"
+a2-sandals,A2,SANDALS,noun,S,STARTS,I wear sandals in the summer.,"yazın giyilen açık ayakkabı, sandalet"
+a2-search,A2,SEARCH,verb,S,STARTS,I search for my keys everywhere.,bir şeyi bulmak için dikkatle aramak
+a2-smart,A2,SMART,adj,S,STARTS,Your sister is very smart.,"akıllı, çabuk kavrayan"
+a2-solve,A2,SOLVE,verb,S,STARTS,Can you solve this problem?,bir sorunun cevabını bulmak
+a2-steal,A2,STEAL,verb,S,STARTS,A man tried to steal my bike.,başkasına ait bir şeyi izinsiz almak
+a2-sunset,A2,SUNSET,noun,S,STARTS,We watched the sunset from the roof.,güneşin batma anı
+a2-lettuce,A2,LETTUCE,noun,T,CONTAINS,Put some lettuce in the sandwich.,"salatada kullanılan yeşil yapraklı sebze, marul"
+a2-thick,A2,THICK,adj,T,STARTS,The book is very thick.,kalınlığı çok olan
+a2-traditional,A2,TRADITIONAL,adj,T,STARTS,We cooked a traditional dish.,eski zamanlardan beri süren geleneksel
+a2-traveller,A2,TRAVELER,noun,T,STARTS,The traveler carries a big bag.,uzak yerlere sık sık yolculuk eden kişi
+a2-watermelon,A2,WATERMELON,noun,T,CONTAINS,We ate watermelon on the beach.,"içi kırmızı, çekirdekli büyük yazlık meyve, karpuz"
+a2-cushion,A2,CUSHION,noun,U,CONTAINS,The cat sleeps on the cushion.,koltuğa konan yumuşak yastık
+a2-plug,A2,PLUG,noun,U,CONTAINS,Put the plug into the wall.,elektrik kablosunun prize takılan ucu
+a2-pudding,A2,PUDDING,noun,U,CONTAINS,Mum makes chocolate pudding.,sütle yapılan yumuşak tatlı
+a2-unkind,A2,UNKIND,adj,U,STARTS,That was an unkind thing to say.,başkalarına karşı nazik olmayan
+a2-vacation,A2,VACATION,noun,V,STARTS,We are going on vacation to Italy next week.,işten ya da okuldan izinli geçirilen günler
+a2-visa,A2,VISA,noun,V,STARTS,You need a visa for this trip.,başka bir ülkeye girmek için alınan izin
+a2-visitor,A2,VISITOR,noun,V,STARTS,Every visitor must buy a ticket.,bir yeri ziyarete gelen kişi
+a2-bowling,A2,BOWLING,noun,W,CONTAINS,We went bowling on Friday.,topla labutları devirmeye çalışılan oyun
+a2-snowboard,A2,SNOWBOARD,noun,W,CONTAINS,He wants a new snowboard.,karda kaymak için kullanılan geniş tek tahta
+a2-whose,A2,WHOSE,phrase,W,STARTS,Whose umbrella is this on the table?,kime ait olduğunu soran sözcük
+a2-axe,A2,AXE,noun,X,CONTAINS,He cuts a tree with an axe.,odun kesmek için kullanılan aletin adı
+a2-boxing,A2,BOXING,noun,X,CONTAINS,My brother loves boxing.,iki kişinin eldivenle dövüştüğü spor
+a2-candy,A2,CANDY,noun,Y,CONTAINS,The boy ate too much candy.,şekerden yapılan küçük tatlı
+a2-dairy,A2,DAIRY,noun,Y,CONTAINS,Cheese is a dairy product.,süt ve peynir gibi süt ürünleri
+a2-yet,A2,YET,adv,Y,STARTS,I have not finished my homework yet.,"şimdiye kadar, henüz"
+a2-bronze,A2,BRONZE,noun,Z,CONTAINS,Ali gets a bronze prize.,"madalyada üçüncülük rengi, kırmızımsı kahverengi metal"
+a2-buzz,A2,BUZZ,noun,Z,CONTAINS,I hear the buzz of a bee.,arıların çıkardığı uğultu

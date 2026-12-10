@@ -1,0 +1,12 @@
+id,flag,note
+a2-axe,SPELLING,"US spelling is AX; AXE is the UK form kept by the card. Clue fits both; owner may switch the answer to AX for US consistency"
+a2-candy,SENSE,"PRODUCT DECISION: same answer as A1 CANDY"
+a2-jungle,SENSE,"PRODUCT DECISION: same answer as A1 JUNGLE"
+a2-mud,SENSE,"PRODUCT DECISION: same answer as A1 MUD"
+a2-jeep,SENSE,"Started as a brand name; now a common noun for an off-road car. Owner to confirm it is OK under the no-brand rule"
+a2-dairy,SENSE,"example_en uses DAIRY attributively ('dairy product'); clue defines the noun (milk and milk foods), which matches clue_tr"
+a2-backpack,HARD,"KNAPSACK and RUCKSACK (both 8 letters, contain K) also fit; 'back' and 'pack' are banned parts and 'strap'/'shoulder' are not A1, so 'school bag' is the only steer"
+a2-writer,HARD,"AUTHOR (6, contains R) is a near-synonym; 'for TV or newspapers' (from clue_tr) tilts away from book authors but cannot rule it out"
+a2-smart,HARD,"SHARP (S, 5) can mean quick-minded; 'good at learning and doing well at school' favors SMART"
+a2-electric,HARD,"'power', 'battery', 'plug' are not A1, so the clue uses 'like a lamp or a TV, not with oil or by hand'"
+a2-spice,HARD,"CHILI (5, contains I) is a weak rival; 'one of the dry things, like pepper' points to the general word"
