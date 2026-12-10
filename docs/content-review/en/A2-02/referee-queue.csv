@@ -1,0 +1,9 @@
+id,reasons
+a2-along,solver:wrong
+a2-battery,editor:fix
+a2-block,editor:fix
+a2-corridor,editor:fix
+a2-decide,editor:fix
+a2-field,solver:also_fits
+a2-nervous,editor:fix
+a2-silver,editor:fix
