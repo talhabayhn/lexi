@@ -1,0 +1,51 @@
+id,verdict,suggested_clue,reason,note
+b1-appearance,approve,,,
+b1-awkward,approve,,,
+b1-debate,approve,,,
+b1-calm,approve,,,
+b1-consider,approve,,,
+b1-control,approve,,,
+b1-definitely,approve,,,
+b1-directly,approve,,,
+b1-eastern,approve,,,
+b1-eventually,approve,,,
+b1-formal,approve,,,
+b1-friendship,fix,a close tie between people who like and trust each other,SENSE,"friendship is a relationship, not a feeling; ""good feeling"" also fits FONDNESS-type words"
+b1-ginger,fix,a hot-tasting yellow plant part added to food and tea,SENSE,"the part used in food and tea is the root, not the whole plant"
+b1-gravy,approve,,,
+b1-guarantee,approve,,,"US product usage usually says ""warranty""; clue fine, example acceptable."
+a2-hurricane,approve,,,
+b1-headlight,approve,,,
+b1-horseshoe,approve,,,
+a2-immediately,approve,,,
+b1-intelligent,approve,,,
+b1-objective,approve,,,
+a2-sketch,approve,,,
+a2-law,approve,,,
+b1-loan,approve,,,
+b1-loss,fix,the result when a business spends more than it earns,UNNATURAL,"""money gone"" is not natural English"
+b1-master,approve,,,
+b1-range,fix,a number of different kinds of one thing sold in a store,UNNATURAL,"""of the same thing to buy"" reads oddly; US ""store"""
+b1-operate,approve,,,
+b1-overweight,approve,,,
+b1-perform,approve,,,
+b1-physical,approve,,,
+b1-protest,approve,,,
+a2-antique,fix,an old object that costs a lot because of its age,UNNATURAL,"""has a high price"" is stiff; antiques are valuable"
+b1-remind,approve,,,
+b1-romantic,approve,,,
+b1-struggle,approve,,,
+b1-suffer,approve,,,
+b1-support,approve,,,"product decision: example ""support a football team"" is UK usage; US would be ""root for"" / soccer. Clue OK."
+b1-throughout,approve,,,
+b1-thunderstorm,approve,,,
+b1-tower,approve,,,
+a2-unless,approve,,,
+b1-united,approve,,,
+b1-traveler,approve,,,
+b1-victim,approve,,,"example ""taken to hospital"" is UK; US says ""to the hospital"" (product decision on example)."
+b1-whenever,approve,,,
+b1-within,fix,before an amount of time is over,UNNATURAL,brackets in a definition are not learner-dictionary style
+b1-prefix,fix,a few letters added at the start of a word to change it,POS,"noun clue started with bare plural ""letters"", no head"
+b1-suffix,fix,a few letters added at the end of a word to make a new word,POS,"noun clue started with bare plural ""letters"", no head"
+b1-cycle,approve,,,
