@@ -382,21 +382,26 @@ Reviewer check 2026-12-11: no label for a2-footballer and a2-primary either
 - **Cross-level duplicates:** a1-jelly/a2-jelly and b1-judgement/b2-judgment (JUDGMENT) stay; PAJAMAS stays (decision 6).
 - **ROADMAP Phase 4** "neutralise the 162 examples with Turkish names/places": won't-do (decision 6).
 
-## Still open (not covered by decisions 5–8)
+## Closed by owner decisions 9 (2026-12-11)
 
-- **Spelling variants:** a2-axe, a2-omelette, c1-sizeable (see "Other UK spelling variants").
+The former "Still open" list is closed; nothing is open.
+
+- **Spelling variants:** a2-axe (AXE), a2-omelette (OMELETTE), c1-sizeable (SIZEABLE) stay: valid US spellings.
 - **Alternative answers:** a1-great (GRAND), a2-terrible (HORRIBLE), a2-anyway (ANYHOW), b1-mainly (MOSTLY), b2-hold-on
   (HANG ON), b2-head-off (HEAD OUT), b2-stand-out (STICK OUT), b2-uncover (UNEARTH), b2-unite (UNIFY), b2-crop-up
-  (COME UP), b2-shareholder (STOCKHOLDER).
-- **A1/A2 overlap answers** (other than JELLY): INSECT, UNHAPPY, PLUS, OIL, OWN, VIOLIN, LUCKY, FIX, SUIT, and the A2 ids
-  in EN-A2-03 … EN-A2-09 (adult, skin, lazy, van, yard, owner, dust, important, stone, olive, popcorn, rose, mix, spicy,
-  yoga, life, sign, iron, sound, extra, dozen, comb, museum, nut, piece, crazy, invite, wood, snowman, view, fox, copy,
-  size, button, exit, voice, yummy, candy, jungle, mud).
-- **Owner confirmations / other:** religion cards a1-christmas, a2-mosque, a2-church, b1-temple; brand a2-jeep;
-  a2-sailor (wider sense); c1-hinder/c1-hamper overlap; c1-excerpt, c1-compel (watch); nat-illicit (clue names
-  marriage); b2-no-brainer spelling; b1-recognise (answer RELY; is a RECOGNIZE card missing?); b1-wallpaper category;
-  b1-cigarette tag; legacy/UK-spelled ids (a1-rubber, a2-fireman, a1-kilometre and c1-mobilise renames, other
-  UK-spelled ids are internal keys, no action).
+  (COME UP), b2-shareholder (STOCKHOLDER) stay: the letter keys force the answer.
+- **A1/A2 overlap answers** (INSECT, UNHAPPY, PLUS, OIL, OWN, VIOLIN, LUCKY, FIX, SUIT and the A2 ids of EN-A2-03 …
+  EN-A2-09) stay.
+- **Religion cards** a1-christmas, a2-mosque, a2-church, b1-temple and the brand card a2-jeep stay with neutral clues.
+- **nat-illicit:** EN clue no longer names marriage ("not allowed by law or by social rules, and often kept secret";
+  `en_pilot.py check`: no findings, exit 0). `contentVersion` 44 → 45.
+- **b1-recognise (answer RELY):** deliberate legacy id reuse, no card missing. Commit 4204be73 (2026-10-17, second
+  pass) changed RECOGNISE to RELY because the US spelling RECOGNIZE duplicated b2-recognize; the id stayed because user
+  progress is keyed by card id (same as a1-rubber → RING, a2-fireman → FLAG, a2-cheque → QUILT;
+  `SPELLING-changes.md`). RECOGNIZE is played as b2-recognize.
+- **No action:** a2-sailor (wider sense), c1-hinder/c1-hamper overlap, c1-excerpt, c1-compel, b2-no-brainer spelling,
+  b1-wallpaper category, b1-cigarette tag, legacy/UK-spelled ids (a1-rubber, a2-fireman, a1-kilometre and
+  c1-mobilise renames; other UK-spelled ids are internal keys).
 
 ## Checks
 
