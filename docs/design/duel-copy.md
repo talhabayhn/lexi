@@ -21,7 +21,7 @@ Length class: EN ≤ TR + 10 %. **DECISION** = needs the owner.
 | `duel_start` | BAŞLA | START | 17 CTA | 8 | reuse the level-select BAŞLA/START if same |
 | `duel_handover_eyebrow` | DÜELLO | DUEL | 18 top | 10 | reuse `result_mode_duel` |
 | `duel_handover_turn` | SIRA | UP NEXT | 18 label over name | 10 | |
-| `duel_handover_body` | Telefonu sıradaki oyuncuya ver. Hazır olunca dokun, süre o zaman başlar. | Pass the phone to the next player. Tap when ready: the clock starts then. | 18 | 80 | |
+| `duel_handover_body` | Telefonu sıradaki oyuncuya ver. Hazır olunca dokun, süre o zaman başlar. | Pass the phone to the next player. Tap when you're ready: the clock starts then. | 18 | 80 | |
 | `duel_handover_time` | KALAN SÜRE | TIME LEFT | 18 stat box | 12 | |
 | `duel_handover_letters` | KALAN HARF | LETTERS LEFT | 18 stat box | 12 | |
 | `duel_handover_previous` | Önceki oyuncu: {name} · {c} doğru · {w} yanlış | Last player: {name} · {c} correct · {w} wrong | 18 | 44 | plurals not needed (unit follows number) |

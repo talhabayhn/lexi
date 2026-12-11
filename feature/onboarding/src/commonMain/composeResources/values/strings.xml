@@ -36,12 +36,12 @@
     <string name="leveltest_result_body">We suggest starting here. You can change it any time.</string>
     <string name="leveltest_result_cta">Start at %1$s</string>
     <string name="leveltest_result_change">Change level</string>
-    <string name="leveltest_result_a1">We start from the basics, a good road ahead.</string>
+    <string name="leveltest_result_a1">We'll start with the basics. A good road ahead.</string>
     <string name="leveltest_result_high">A strong start! Tougher words await.</string>
 
     <!-- Level picker of the level test result (DESIGN-DEBT built from 16-components) -->
     <string name="leveltest_picker_title">Choose your level</string>
-    <string name="leveltest_picker_back">Go back</string>
+    <string name="leveltest_picker_back">Back</string>
     <string name="onboarding_level_a1">Beginner</string>
     <string name="onboarding_level_a2">Elementary</string>
     <string name="onboarding_level_b1">Intermediate</string>

@@ -34,7 +34,7 @@ string resource (UI language).
 | `notif_streak_1_title/_body` | Streak ≥ 2, today not played, evening | {n} günlük serin sürüyor | Bugünkü çarkı oynarsan seri devam eder. | Your {n}-day streak is on | Play today's wheel to keep it going. | 40 / 70 |
 | `notif_streak_2_title/_body` | Streak ≥ 2, evening, last reminder window | Seriyi korumak için bir tur | Gece yarısına kadar bir çark yeter. | One lap keeps your streak | Any wheel before midnight counts. | 40 / 70 |
 | `notif_streak_3_title/_body` | Streak is a multiple of 7 minus 1 | Yarın {n}. gün | Bir çark daha, bonus jokerin yolda. | Day {n} is tomorrow | One more wheel and a bonus joker is yours. | 40 / 70 |
-| `notif_review_1_title/_body` | ≥ 5 notebook cards due | {n} kelime tekrar bekliyor | Defterindeki kelimeler tazelenmeye hazır. | {n} words ready to review | Your notebook words are due a refresher. | 40 / 70 |
+| `notif_review_1_title/_body` | ≥ 5 notebook cards due | {n} kelime tekrar bekliyor | Defterindeki kelimeler tazelenmeye hazır. | {n} words ready to review | Your notebook words are due for a refresher. | 40 / 70 |
 | `notif_review_2_title/_body` | ≥ 10 cards due | Tekrar Çarkı hazır | Unutmadan pekiştir: {n} kelime sırada. | Review wheel is ready | Lock them in before they fade: {n} words. | 40 / 70 |
 | `notif_comeback_3d_title/_body` | 3 days without play | Küçük bir mola mı? | Hazır olduğunda 5 dakikalık bir çark seni bekliyor. | Taking a short break? | A 5-minute wheel is here when you are. | 40 / 70 |
 | `notif_comeback_7d_title/_body` | 7 days without play | Çark yerinde duruyor | Yeni bir Günün Çarkı var. Kaldığın yerden devam et. | The wheel is still here | There's a fresh daily wheel. Pick up where you left off. | 40 / 70 |
@@ -134,7 +134,7 @@ closing it) allows **one more** ask 7 days later, only while the OS dialog can s
 | `leveltest_result_body` | Bu seviyeden başlamanı öneriyoruz. İstediğin zaman değiştirebilirsin. | We suggest starting here. You can change it any time. | 76 |
 | `leveltest_result_cta` | {level} ile başla | Start at {level} | 24 |
 | `leveltest_result_change` | Seviyeyi değiştir | Change level | 22 |
-| `leveltest_result_a1` | Temelden başlıyoruz; güzel bir yol seni bekliyor. | We start from the basics — a good road ahead. | 60 |
+| `leveltest_result_a1` | Temelden başlıyoruz; güzel bir yol seni bekliyor. | We'll start with the basics. A good road ahead. | 60 |
 | `leveltest_result_high` | Güçlü bir başlangıç! Zorlu kelimeler seni bekliyor. | A strong start! Tougher words await. | 60 |
 | `leveltest_error` | Test başlatılamadı. Seviyeni elle seçebilirsin. | The test couldn't start. You can pick a level manually. | 64 |
 | `leveltest_badge` | TEST | TEST | 4 |

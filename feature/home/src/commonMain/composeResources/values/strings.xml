@@ -18,7 +18,7 @@
     <string name="home_daily_done_hours_minutes">%1$d points · new wheel in %2$d h %3$d min</string>
     <string name="home_daily_done_minutes">%1$d points · new wheel in %2$d min</string>
     <string name="home_daily_unavailable">Not available right now</string>
-    <string name="home_daily_desc_solve">Daily wheel, everyone solves the same wheel, not solved</string>
+    <string name="home_daily_desc_solve">Daily wheel, everyone solves the same wheel, not solved yet</string>
     <string name="home_daily_desc_done">Daily wheel, completed, %1$d points</string>
     <string name="home_daily_desc_unavailable">Daily wheel, not available right now</string>
 

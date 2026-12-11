@@ -38,7 +38,7 @@
     <string name="game_announce_join">%1$s. %2$s</string>
 
     <!-- Load errors (design debt: EmptyState with actions) -->
-    <string name="game_error_unreadable">The words could not be loaded. Try again; if it keeps happening, restart the app.</string>
+    <string name="game_error_unreadable">Couldn't load the words. Try again, and if it keeps happening, restart the app.</string>
     <string name="game_error_no_cards">There are no words for this choice yet. Pick another level or category.</string>
     <string name="game_error_retry">Try again</string>
     <string name="game_error_back">Go back</string>
@@ -63,17 +63,17 @@
 
     <!-- Pause dialog (design debt): pause step, then the give-up or restart confirmation -->
     <string name="game_pause_title">Game paused</string>
-    <string name="game_pause_message">The clock is stopped. Continue when you are ready.</string>
+    <string name="game_pause_message">The clock is stopped. Continue when you're ready.</string>
     <string name="game_pause_resume">RESUME</string>
     <string name="game_pause_restart">RESTART</string>
     <string name="game_pause_settings">SETTINGS</string>
     <string name="game_pause_quit">GIVE UP</string>
     <string name="game_restart_title">Restart this wheel?</string>
-    <string name="game_restart_message">This wheel is not recorded and used jokers are not refunded. A new wheel starts with the same settings.</string>
+    <string name="game_restart_message">This wheel won't be saved and used jokers aren't refunded. A new wheel starts with the same settings.</string>
     <string name="game_restart_confirm">Restart</string>
     <string name="game_restart_cancel">Cancel</string>
     <string name="game_quit_title">Give up this wheel?</string>
-    <string name="game_quit_message">The remaining letters count as wrong and go into your word notebook.</string>
+    <string name="game_quit_message">The remaining letters count as wrong and go into your notebook.</string>
     <string name="game_quit_confirm">Give up</string>
     <string name="game_quit_cancel">Cancel</string>
 
@@ -104,10 +104,10 @@
     <string name="game_joker_reason_level">Off at C1 and above</string>
     <string name="game_joker_reason_unavailable">Not available right now</string>
     <string name="game_joker_help_link">How do jokers work?</string>
-    <string name="game_joker_help_cost">Cost: Reveal a letter −%1$d s, Clear distractors −%2$d s, Example sentence −%3$d pts, Hear it −%4$d pts. Untimed modes: points are free.</string>
+    <string name="game_joker_help_cost">Cost: Reveal a letter −%1$d s, Clear distractors −%2$d s, Example sentence −%3$d pts, Hear it −%4$d pts. Untimed modes cost no points.</string>
     <string name="game_joker_help_limit">One joker per letter, of any type.</string>
-    <string name="game_joker_help_earn">Earn them: start pack, a daily gift, +1 for every 7-day streak. Gifts stop at 5 of each type.</string>
-    <string name="game_joker_help_none">No jokers in Daily and the level test.</string>
+    <string name="game_joker_help_earn">How to earn them: a starter pack, a daily gift and +1 for every 7-day streak. Gifts stop at 5 of each type.</string>
+    <string name="game_joker_help_none">No jokers in the daily wheel or the level test.</string>
 
     <!-- Result (06-result) -->
     <string name="result_header">%1$s · %2$s · %3$s</string>
@@ -151,7 +151,7 @@
     <string name="result_added_to_notebook">Added</string>
     <string name="result_speak">Listen to %1$s</string>
     <string name="result_empty">All correct! Nothing to review from this wheel.</string>
-    <string name="result_review_error">The words to review could not be loaded.</string>
+    <string name="result_review_error">Couldn't load the words to review.</string>
     <string name="result_retry">Try again</string>
     <string name="result_play_again">PLAY AGAIN</string>
     <string name="result_share">Share</string>
@@ -216,7 +216,7 @@
     <string name="duel_name_cancel">Cancel</string>
     <string name="duel_handover_eyebrow">DUEL</string>
     <string name="duel_handover_turn">UP NEXT</string>
-    <string name="duel_handover_body">Pass the phone to the next player. Tap when ready: the clock starts then.</string>
+    <string name="duel_handover_body">Pass the phone to the next player. Tap when you're ready: the clock starts then.</string>
     <string name="duel_handover_time">TIME LEFT</string>
     <string name="duel_handover_letters">LETTERS LEFT</string>
     <string name="duel_handover_previous">Last player: %1$s · %2$d correct · %3$d wrong</string>
