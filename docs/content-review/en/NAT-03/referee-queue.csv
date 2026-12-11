@@ -1,0 +1,16 @@
+id,reasons
+nat-acerbic,editor:fix
+nat-disconcerting,editor:fix
+nat-dour,editor:fix
+nat-enamoured,editor:fix
+nat-extol,editor:fix|solver:also_fits
+nat-grovel,editor:fix
+nat-incumbent,editor:fix
+nat-maudlin,solver:also_fits
+nat-reticent,editor:fix
+nat-revel,solver:wrong
+nat-skulk,editor:fix
+nat-snide,editor:fix
+nat-tenet,solver:wrong
+nat-vagaries,solver:wrong
+nat-woo,editor:fix
