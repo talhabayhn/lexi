@@ -142,6 +142,35 @@ class ClueLanguageRepositoryTest {
     }
 
     @Test
+    fun `with English shipping a release build offers both and a fresh install follows the device language`() =
+        runTest(io) {
+            val shipping = TestDatabases(
+                io = io,
+                cards = listOf(card("a1-kitchen", "KITCHEN")),
+                clueLanguages = mapOf("tr" to true, "en" to true),
+            )
+            fun release(device: String) = ClueLanguageRepositoryImpl(
+                shipping.databases,
+                io,
+                settings,
+                FeatureFlags(devClueLanguages = false),
+                DeviceLanguage { device },
+            )
+            store(null)
+
+            assertEquals(setOf(tr, en), release("tr-TR").available().toSet())
+            assertEquals(tr, release("tr-TR").current())
+            assertEquals(en, release("en-US").current())
+            assertEquals(en, release("en-GB").current())
+            // No clues in the device language: the target language (English), not Turkish.
+            assertEquals(en, release("fr-FR").current())
+            // A stored Turkish (every pre-1.2 install, 2.17) is kept on an English device.
+            store(tr)
+            assertEquals(tr, release("en-US").current())
+            shipping.close()
+        }
+
+    @Test
     fun `a stored language is used as stored`() = runTest(io) {
         settings.update { Settings(clueLanguage = tr) }
 

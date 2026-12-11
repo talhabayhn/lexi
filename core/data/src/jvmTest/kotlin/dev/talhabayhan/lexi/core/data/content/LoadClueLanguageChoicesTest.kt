@@ -120,6 +120,47 @@ class LoadClueLanguageChoicesTest {
     }
 
     @Test
+    fun `the 1_2 release build ships English too, so it offers the choice and picks by device language`() =
+        runTest(io) {
+            val shipping = TestDatabases(
+                io = io,
+                cards = listOf(
+                    FixtureCard(
+                        "a1-kitchen",
+                        "KITCHEN",
+                        otherClues = mapOf("en" to ("the room where you cook food" to null)),
+                    ),
+                ),
+                clueLanguages = mapOf("tr" to true, "en" to true),
+            )
+            fun release(device: String): LoadClueLanguageChoices {
+                val flags = FeatureFlags(devClueLanguages = false, proEnabled = false)
+                val deviceLanguage = DeviceLanguage { device }
+                val languages =
+                    ClueLanguageRepositoryImpl(shipping.databases, io, FakeSettingsRepository(), flags, deviceLanguage)
+                return LoadClueLanguageChoices(
+                    clueLanguages = languages,
+                    cards = CardRepositoryImpl(shipping.databases, io, languages),
+                    examPacks = ExamPackRepositoryImpl(shipping.databases, io, languages),
+                    deviceLanguage = deviceLanguage,
+                    flags = flags,
+                )
+            }
+
+            val turkish = release("tr-TR")()
+            // The picker shows in onboarding and Settings (no flag: two languages offered).
+            assertTrue(turkish.offersChoice)
+            assertEquals(listOf(tr, en), turkish.relevant)
+            assertEquals(tr, turkish.fallback)
+            assertEquals("the room where you cook food", turkish.choice(en)?.sample)
+            val english = release("en-US")()
+            assertEquals(listOf(en), english.relevant)
+            assertEquals(en, english.fallback)
+            assertEquals(en, release("de-DE")().fallback)
+            shipping.close()
+        }
+
+    @Test
     fun `only a pack tied to exactly one clue language is listed for the pack note`() = runTest(io) {
         val choices = load()()
 

@@ -182,6 +182,21 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun `a pre-1_2 player's Turkish stays in a build that offers English too and no sheet opens over Home`() =
+        runHomeTest {
+            // What the data layer reads for every 1.1.5 install (2.17).
+            settings.update { it.copy(clueLanguage = ClueLanguage.TR) }
+            val viewModel = unavailableViewModel(listOf(ClueLanguage.TR, ClueLanguage.EN))
+
+            assertNull(viewModel.state.value.unavailableClueLanguage)
+            assertEquals(ClueLanguage.TR, settings.settings.value.clueLanguage)
+            assertEquals(
+                CourseClueLanguage(ClueLanguage.TR, isTarget = false),
+                viewModel.state.value.courseClueLanguage,
+            )
+        }
+
+    @Test
     fun `a stored clue language this build lacks opens the sheet and a choice stores it and closes the sheet`() =
         runHomeTest {
             settings.update { it.copy(clueLanguage = de) }

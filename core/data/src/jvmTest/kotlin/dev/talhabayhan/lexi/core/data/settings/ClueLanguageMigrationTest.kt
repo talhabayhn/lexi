@@ -4,9 +4,15 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import dev.talhabayhan.lexi.core.data.content.ClueLanguageRepositoryImpl
+import dev.talhabayhan.lexi.core.data.testing.ContentFixture.FixtureCard
+import dev.talhabayhan.lexi.core.data.testing.TestDatabases
+import dev.talhabayhan.lexi.core.domain.config.FeatureFlags
 import dev.talhabayhan.lexi.core.domain.game.GameConfig
+import dev.talhabayhan.lexi.core.domain.platform.DeviceLanguage
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import java.io.File
@@ -48,6 +54,35 @@ class ClueLanguageMigrationTest {
         assertEquals(ClueLanguage.TR, settings.settings.first().clueLanguage)
         assertTrue(onboarding.onboardingCompleted.first(), "the onboarding must not run again")
         assertEquals(2, settings.settings.first().dailyGoalWheels)
+    }
+
+    @Test
+    fun `a 1_1_5 player on an English phone keeps Turkish clues in the 1_2 release that ships English`() = runTest {
+        val dataStore = createSettingsDataStore(path, backgroundScope)
+        dataStore.edit {
+            it[booleanPreferencesKey("onboarding_completed")] = true
+            it[stringPreferencesKey("selected_level")] = "B1"
+        }
+        val settings = SettingsRepositoryImpl(dataStore, GameConfig(), backgroundScope)
+        val io = StandardTestDispatcher(testScheduler)
+        val content = TestDatabases(
+            io = io,
+            cards = listOf(FixtureCard("a1-kitchen", "KITCHEN", otherClues = mapOf("en" to ("a room" to null)))),
+            clueLanguages = mapOf("tr" to true, "en" to true),
+        )
+        val release = ClueLanguageRepositoryImpl(
+            content.databases,
+            io,
+            settings,
+            FeatureFlags(devClueLanguages = false),
+            DeviceLanguage { "en-US" },
+        )
+
+        // English is offered, yet the old install keeps Turkish: no onboarding and no forced sheet (stored is offered).
+        assertEquals(listOf(ClueLanguage.EN, ClueLanguage.TR).toSet(), release.available().toSet())
+        assertEquals(ClueLanguage.TR, release.current())
+        assertTrue(OnboardingRepositoryImpl(dataStore).onboardingCompleted.first())
+        content.close()
     }
 
     @Test

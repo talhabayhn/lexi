@@ -16,7 +16,7 @@ content/blocklist.txt                   │                                  (bu
   (`ARCHITECTURE.md` §6).
 - `content/meta.json`: `contentVersion` (integer, bump on every content change, or installed apps keep their old
   copy), `shippedLevels` (levels whose content is release-ready; only these get the hard coverage check of §3 —
-  all six before v1.0 release) and `clueLanguages` (`{ "tr": "shipping", "en": "dev" }`, ADR 0029). A `shipping`
+  all six before v1.0 release) and `clueLanguages` (`{ "tr": "shipping", "en": "shipping" }` since 1.2, ADR 0029). A `shipping`
   language needs a clue for every card of every shipped level, for every pack-only card of a pack offered in it and
   for `a1-kitchen` (the picker preview), or the build fails; a `dev` (or unlisted) language only warns per level.
   Shipped levels need at least one shipping language. `content.db` `clue_language` lists every language with clues

@@ -1,6 +1,6 @@
 # Clue language picker: onboarding step 1 + settings sheet
 
-Status: **DESIGN rev 3 (2026-12-09), owner delegated the design; not implemented (Phase 2C-2).** Part of the "English clues"
+Status: **DESIGN rev 3 (2026-12-09), owner delegated the design; implemented in Phase 2C-2, shipping in 1.2.** Part of the "English clues"
 milestone (`docs/plans/GLOBAL-PLAN-tr.md`, ADR to follow).
 
 | File | What |
@@ -116,4 +116,5 @@ every "-ca/-ce" name; check each new language).
 ## 6. Release gating
 Until a second clue language passes coverage for every shipped level, release builds keep today's settings row and
 onboarding step 1; the new UI shows only when the build offers at least two clue languages (no flag; dev languages come from
-`FeatureFlags.devClueLanguages`).
+`FeatureFlags.devClueLanguages`). From 1.2 Turkish and English both ship (`content/meta.json`), so release builds show
+the picker; `ShippedClueLanguagesTest` pins that to the content.
