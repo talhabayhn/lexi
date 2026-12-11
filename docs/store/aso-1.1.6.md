@@ -219,6 +219,8 @@ Use the current 1.1 screens (new Home and picker); the old v1.0 screenshots show
 
 Submit only when EN→EN ships (Phase 6). Turkish disappears from the EN page; TR page keeps its texts.
 
+**Superseded by `docs/store/listing-1.2-en.md`** (final 1.2 EN texts; the name stays "Lexi: English Alphabet Quiz").
+
 | Field | Draft | len |
 |---|---|---|
 | Name | Lexi: English Word Quiz A–Z | 27 |

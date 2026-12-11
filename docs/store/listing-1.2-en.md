@@ -1,0 +1,121 @@
+# Store listing 1.2 — English (global page)
+
+> DRAFT for Phase 4 (`docs/plans/GLOBAL-PLAN-tr.md`). Submit with 1.2, when EN→EN ships. Counts are verified by
+> `check-limits.py` (it reads `listing-*.md`). Replaces the "1.2 preview" table of `aso-1.1.6.md`.
+> Facts on main 2026-12-11: 5,033 cards with English clues in all six levels, nearly 5,000 unique words; modes, Daily
+> Wheel, review, duel, notebook, placement test unchanged; no ads, no Pro. The TR page keeps `aso-1.1.6.md`.
+> The EN page never mentions Turkish: a global reader gets the course in their own terms. The picker offers Turkish to
+> Turkish devices by itself.
+
+## Decisions
+
+- **The name stays "Lexi: English Alphabet Quiz".** It already ranks for "alphabet quiz" abroad; a new name would
+  reset that. The subtitle carries the new promise.
+- Clue wording: "short English definitions", "American spelling". No "coming soon" language promises.
+- Exam packs: none in the EN text (LGS is Turkish-only and hidden for English clues).
+
+## App Store — English (en-US; copy to en-GB)
+
+**Name (≤30)**
+```
+Lexi: English Alphabet Quiz
+```
+
+**Subtitle (≤30)**
+```
+Vocabulary game, A1 to native
+```
+
+**Keywords (≤100 incl. commas)**
+```
+word,learn,esl,spelling,definition,cefr,b1,b2,c1,flashcards,offline,puzzle,wheel,idioms,practice
+```
+
+**Promotional text (≤170)**
+```
+Read a short definition, find the English word, clear the A–Z wheel. Nearly 5,000 words from A1 to native level and a new Daily Wheel every day.
+```
+
+## Google Play — English (en-US)
+
+**Title (≤30)**
+```
+Lexi: English Alphabet Quiz
+```
+
+**Short description (≤80)**
+```
+Learn English words: read the definition, find the word, clear the A–Z wheel.
+```
+
+**Full description (≤4000)**
+```
+Lexi turns English vocabulary into a word game you will want to open every day.
+
+HOW IT WORKS
+Every letter of the alphabet is a question. Read a short English definition, think of the word that starts with (or contains) the current letter, and type it with the letter keys. Not sure? Pass and come back on the next lap. Clear the whole A–Z wheel before time runs out!
+
+CHOOSE YOUR LEVEL: A1 TO NATIVE
+• A1, A2, B1, B2, C1 and Native (idioms, phrasal verbs): nearly 5,000 English words
+• Definitions written for learners: simple words at the low levels, richer ones as you climb
+• Illustrated category cards inside each level plus a mixed wheel, with your progress on every card
+• A short level test finds your starting level
+
+GAME MODES
+• Classic – race the clock (3, 5 or 7 minutes)
+• Practice – no timer, no pressure
+• Hardcore – one mistake ends the game
+• Daily Wheel – a new wheel every day, the same for everyone
+• Review Wheel – replay the words you found hard
+• Same-device duel – take turns with a friend on one phone
+
+LEARN, NOT JUST PLAY
+• Review list at the end of every game
+• Personal word notebook with spaced repetition
+• Hear each word with your device's speech voice
+• Example sentences when you need a hint
+• Stats: learned words, accuracy, streaks, weekly progress, hardest letters
+• Daily goal, optional reminders that show a word and its meaning, and a share card for your results
+
+JOKERS
+Stuck? Use a joker: reveal a letter, remove distractor keys, see an example sentence or listen to the word. Earn jokers daily and with streaks.
+
+WORKS OFFLINE
+All word content is on your device. No account or internet connection needed to play.
+
+FREE, NO ADS
+Lexi is completely free, with no ads and no in-app purchases.
+
+PRIVACY
+Your progress stays on your device. No account needed. Anonymous usage statistics are sent only if you agree (change it in Settings); crash reports help us fix bugs. Details in our privacy policy.
+
+American spelling.
+
+Questions or feedback: talhabayhan.aps@gmail.com
+https://talhabayhn.github.io/lexi
+```
+App Store description = the same text, with the last two lines replaced by the privacy/terms URL lines of
+`listing-en.md` (App Store section).
+
+**What's new 1.2 (≤500)**
+```
+Play in English only: every word now has a short English definition, so you need no other language. Choose your clue language in Settings. Long clues fit better on small phones, and many example sentences were improved.
+```
+
+## Screenshots (EN set, English clues on screen)
+
+Store images show real app states (owner decision 2026-10-17); for 1.2 the EN set is captured with the clue language
+English. `tools/store-graphics/build.py` SCREENS["en"] / FEATURE["en"]:
+
+| # | Screen | Caption |
+|---|---|---|
+| 1 | Game board, English clue | Read the clue.\nFind the word. |
+| 2 | Combo burst | Build streaks,\nscore more |
+| 3 | Home, Daily Wheel | A new Daily Wheel\nevery day |
+| 4 | Category picker | Six levels,\nA1 to native |
+| 5 | Result | Review every\nword you missed |
+| 6 | Notebook (English definitions) | A notebook with\nspaced repetition |
+| 7 | Stats | Watch your\nprogress grow |
+| 8 | Joker sheet | Stuck?\nUse a joker |
+
+Feature graphic (Play): "From A to Z in English" / "Short definitions. A1 to native."

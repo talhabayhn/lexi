@@ -6,7 +6,7 @@ LIM = {"Title": 30, "Short description": 80, "Full description": 4000, "Name": 3
        "Ad": 30, "Alt başlık": 30, "Tanıtım metni": 170, "Anahtar kelimeler": 100}
 bad = 0
 here = pathlib.Path(__file__).parent
-for f in ["listing-en.md", "listing-tr.md"] + sorted(p.name for p in here.glob("aso-*.md")):
+for f in sorted(p.name for p in here.glob("listing-*.md")) + sorted(p.name for p in here.glob("aso-*.md")):
     t = (here / f).read_text()
     for m in re.finditer(r"\*\*([^*(]+?) \(≤(\d+)[^)]*\)\*\*\n```\n(.*?)\n```", t, re.S):
         name, lim, body = m.group(1), int(m.group(2)), m.group(3)
