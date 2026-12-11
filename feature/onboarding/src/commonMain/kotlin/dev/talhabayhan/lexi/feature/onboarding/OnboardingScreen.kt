@@ -24,6 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -82,6 +83,7 @@ internal fun OnboardingScreen(
     modifier: Modifier = Modifier,
     saveErrorVisible: Boolean = false,
     onSaveErrorDismissed: () -> Unit = {},
+    saveErrorKey: Int = 0,
 ) {
     val dimens = LexiTheme.dimens
     val step = state.currentStep
@@ -108,15 +110,18 @@ internal fun OnboardingScreen(
         if (saveErrorVisible) {
             // DESIGN-DEBT: no design for a failed save; the component library's info toast at the top, as on the
             // result screen's share error.
-            SlidingToast(
-                message = stringResource(Res.string.onboarding_save_error),
-                onDismissed = onSaveErrorDismissed,
-                modifier = Modifier
-                    .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .lexiContentWidth()
-                    .padding(horizontal = dimens.screenPaddingHorizontal, vertical = dimens.screenPaddingTop)
-                    .fillMaxWidth(),
-            )
+            // A new failure while the toast shows restarts it, so a failed retry is never hidden by the first timer.
+            key(saveErrorKey) {
+                SlidingToast(
+                    message = stringResource(Res.string.onboarding_save_error),
+                    onDismissed = onSaveErrorDismissed,
+                    modifier = Modifier
+                        .windowInsetsPadding(WindowInsets.safeDrawing)
+                        .lexiContentWidth()
+                        .padding(horizontal = dimens.screenPaddingHorizontal, vertical = dimens.screenPaddingTop)
+                        .fillMaxWidth(),
+                )
+            }
         }
     }
 }
