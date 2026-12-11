@@ -11,6 +11,7 @@ import dev.talhabayhan.lexi.core.domain.repository.CardRepository
 import dev.talhabayhan.lexi.core.domain.repository.CategoryRepository
 import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.ProgressRepository
+import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.CourseClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.courseClueLanguage
@@ -30,6 +31,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
@@ -45,6 +47,7 @@ internal class NotebookViewModel(
     private val cards: CardRepository,
     private val categories: CategoryRepository,
     private val clueLanguages: ClueLanguageRepository,
+    private val settings: SettingsRepository,
     private val appClock: AppClock,
     private val speaker: Speaker,
     private val crashReporter: CrashReporter,
@@ -84,8 +87,11 @@ internal class NotebookViewModel(
 
     private fun observe() {
         observing = viewModelScope.launch {
+            // A clue language changed in Settings re-reads the cards while the notebook stays open (no progress change
+            // would): the rows and the open word then show the new language's clues.
+            val clueLanguage = settings.settings.map { it.clueLanguage }.distinctUntilChanged()
             combine(
-                progress.observeAll().map { all -> entriesOf(all) },
+                combine(progress.observeAll(), clueLanguage) { all, _ -> all }.map { all -> entriesOf(all) },
                 tab,
                 query,
                 openId,

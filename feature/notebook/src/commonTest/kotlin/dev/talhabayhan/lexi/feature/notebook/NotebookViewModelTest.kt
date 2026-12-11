@@ -20,6 +20,7 @@ import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import dev.talhabayhan.lexi.core.testing.FakeCrashReporter
 import dev.talhabayhan.lexi.core.testing.FakeProgressRepository
 import dev.talhabayhan.lexi.core.testing.FakeSessionRepository
+import dev.talhabayhan.lexi.core.testing.FakeSettingsRepository
 import dev.talhabayhan.lexi.core.testing.FakeSpeaker
 import dev.talhabayhan.lexi.core.testing.testCard
 import dev.talhabayhan.lexi.core.testing.testCategory
@@ -55,6 +56,7 @@ class NotebookViewModelTest {
         ),
     )
     private val clueLanguages = FakeClueLanguageRepository()
+    private val settings = FakeSettingsRepository()
     private val categories = FakeCategoryRepository(listOf(testCategory("food-drink", "Yiyecek", "Food")))
     private val progress = FakeProgressRepository(
         listOf(
@@ -83,7 +85,7 @@ class NotebookViewModelTest {
     }
 
     private fun viewModel() =
-        NotebookViewModel(progress, cards, categories, clueLanguages, clock, speaker, crashReporter)
+        NotebookViewModel(progress, cards, categories, clueLanguages, settings, clock, speaker, crashReporter)
 
     private val NotebookViewModel.ids: List<String> get() = state.value.words.map { it.id.value }
 
@@ -197,6 +199,23 @@ class NotebookViewModelTest {
     }
 
     @Test
+    fun `a clue language changed in settings refreshes the open notebook and its detail`() = runTest {
+        clueLanguages.available = listOf(ClueLanguage.TR, ClueLanguage.EN)
+        cards.cluesByLanguage[ClueLanguage.EN to CardId("a1-egg")] = "a food that a hen lays"
+        val vm = viewModel()
+        vm.onIntent(NotebookIntent.OpenWord(CardId("a1-egg")))
+        assertEquals("yumurta", vm.state.value.detail?.word?.clue)
+
+        // Settings stores the new language; the notebook stays open in the back stack (no progress change).
+        clueLanguages.current = ClueLanguage.EN
+        settings.update { it.copy(clueLanguage = ClueLanguage.EN) }
+
+        assertEquals("a food that a hen lays", vm.state.value.words.first { it.id.value == "a1-egg" }.clue)
+        assertEquals("a food that a hen lays", vm.state.value.detail?.word?.clue)
+        assertEquals(CourseClueLanguage(ClueLanguage.EN, isTarget = true), vm.state.value.courseClueLanguage)
+    }
+
+    @Test
     fun `the search hint names the clue language only when the build offers a choice`() {
         assertNull(viewModel().state.value.courseClueLanguage)
 
@@ -244,7 +263,16 @@ class NotebookViewModelTest {
         }
 
         val none =
-            NotebookViewModel(FakeProgressRepository(), cards, categories, clueLanguages, clock, speaker, crashReporter)
+            NotebookViewModel(
+                FakeProgressRepository(),
+                cards,
+                categories,
+                clueLanguages,
+                settings,
+                clock,
+                speaker,
+                crashReporter,
+            )
         none.effects.test {
             none.onIntent(NotebookIntent.StartReview)
             expectNoEvents()
@@ -301,7 +329,16 @@ class NotebookViewModelTest {
     @Test
     fun `an empty notebook is loaded and empty`() {
         val vm =
-            NotebookViewModel(FakeProgressRepository(), cards, categories, clueLanguages, clock, speaker, crashReporter)
+            NotebookViewModel(
+                FakeProgressRepository(),
+                cards,
+                categories,
+                clueLanguages,
+                settings,
+                clock,
+                speaker,
+                crashReporter,
+            )
 
         assertTrue(vm.state.value.isLoaded)
         assertTrue(vm.state.value.words.isEmpty())
@@ -400,6 +437,7 @@ class NotebookViewModelTest {
                 FakeCardRepository(listOf(testCard("BREAD"))),
                 categories,
                 clueLanguages,
+                settings,
                 clock,
                 speaker,
                 crashReporter,
