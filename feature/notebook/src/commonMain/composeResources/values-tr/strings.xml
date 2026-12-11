@@ -6,6 +6,8 @@
     <string name="notebook_tab_all">Tümü · %1$d</string>
     <string name="notebook_tab_hard">Zor · %1$d</string>
     <string name="notebook_search_placeholder">Kelime ara (İngilizce veya Türkçe)</string>
+    <string name="notebook_search_placeholder_same">Kelime ara</string>
+    <string name="notebook_search_placeholder_other">Kelime ara (İngilizce veya %1$s)</string>
 
     <!-- Tekrar çarkı düğmesi ve sayı etiketi -->
     <string name="notebook_review_start">Tekrar çarkını başlat</string>

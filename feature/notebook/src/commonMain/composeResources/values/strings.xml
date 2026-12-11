@@ -6,6 +6,8 @@
     <string name="notebook_tab_all">All · %1$d</string>
     <string name="notebook_tab_hard">Hard · %1$d</string>
     <string name="notebook_search_placeholder">Search words (English or Turkish)</string>
+    <string name="notebook_search_placeholder_same">Search words</string>
+    <string name="notebook_search_placeholder_other">Search words (English or %1$s)</string>
 
     <!-- Review wheel button and its count chip -->
     <string name="notebook_review_start">Start review wheel</string>

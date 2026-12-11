@@ -49,10 +49,12 @@ import dev.talhabayhan.lexi.core.designsystem.icon.LexiIcons
 import dev.talhabayhan.lexi.core.designsystem.modifier.lexiHeading
 import dev.talhabayhan.lexi.core.designsystem.modifier.lexiSurface
 import dev.talhabayhan.lexi.core.designsystem.text.currentUiLanguage
+import dev.talhabayhan.lexi.core.designsystem.text.languageName
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.designsystem.theme.lexiContentWidth
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.CourseClueLanguage
 import dev.talhabayhan.lexi.core.domain.srs.Srs
 import dev.talhabayhan.lexi.feature.notebook.generated.resources.Res
 import dev.talhabayhan.lexi.feature.notebook.generated.resources.notebook_back
@@ -70,6 +72,8 @@ import dev.talhabayhan.lexi.feature.notebook.generated.resources.notebook_retry
 import dev.talhabayhan.lexi.feature.notebook.generated.resources.notebook_review_count
 import dev.talhabayhan.lexi.feature.notebook.generated.resources.notebook_review_start
 import dev.talhabayhan.lexi.feature.notebook.generated.resources.notebook_search_placeholder
+import dev.talhabayhan.lexi.feature.notebook.generated.resources.notebook_search_placeholder_other
+import dev.talhabayhan.lexi.feature.notebook.generated.resources.notebook_search_placeholder_same
 import dev.talhabayhan.lexi.feature.notebook.generated.resources.notebook_sheet_box
 import dev.talhabayhan.lexi.feature.notebook.generated.resources.notebook_sheet_box_mastered
 import dev.talhabayhan.lexi.feature.notebook.generated.resources.notebook_sheet_close
@@ -127,7 +131,7 @@ internal fun NotebookScreen(
                     .distinctUntilChanged()
                     .collect { onIntent(NotebookIntent.QueryChanged(it)) }
             }
-            SearchField(search, stringResource(Res.string.notebook_search_placeholder))
+            SearchField(search, searchPlaceholder(state.courseClueLanguage))
             if (state.dueCount > 0) ReviewButton(state.dueCount) { onIntent(NotebookIntent.StartReview) }
             if (state.isLoaded) {
                 if (state.hasError) {
@@ -392,4 +396,12 @@ private fun NotebookScreenPreview() {
     LexiTheme {
         NotebookScreen(state = NotebookSampleState, onIntent = {})
     }
+}
+
+/** The search hint: names the clue language in use; the legacy hint in a single-language build. */
+@Composable
+private fun searchPlaceholder(course: CourseClueLanguage?): String = when {
+    course == null -> stringResource(Res.string.notebook_search_placeholder)
+    course.isTarget -> stringResource(Res.string.notebook_search_placeholder_same)
+    else -> stringResource(Res.string.notebook_search_placeholder_other, languageName(course.language))
 }

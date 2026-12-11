@@ -39,6 +39,8 @@
     <string name="home_bar_invite">Invite</string>
     <string name="home_bar_invite_description">Invite a friend</string>
     <string name="home_invite_message">I'm learning English words with Lexi: read the Turkish clue and find the English word on an A–Z wheel. Try it: %1$s</string>
+    <string name="home_invite_message_same">I'm learning English words with Lexi: read a short English definition and find the word on an A–Z wheel. Try it: %1$s</string>
+    <string name="home_invite_message_other">I'm learning English words with Lexi: read the %1$s clue and find the English word on an A–Z wheel. Try it: %2$s</string>
 
     <!-- Daily joker gift notice (D10, DESIGN-DEBT) -->
     <string name="home_joker_gift_daily">Daily gift: +%1$d joker</string>

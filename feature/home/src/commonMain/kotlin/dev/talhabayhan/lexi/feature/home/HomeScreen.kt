@@ -73,11 +73,13 @@ import dev.talhabayhan.lexi.core.designsystem.component.studyTileMinWidth
 import dev.talhabayhan.lexi.core.designsystem.icon.LexiIcons
 import dev.talhabayhan.lexi.core.designsystem.modifier.lexiHeading
 import dev.talhabayhan.lexi.core.designsystem.text.currentUiLanguage
+import dev.talhabayhan.lexi.core.designsystem.text.languageName
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.designsystem.theme.lexiContentWidth
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.model.forLanguage
 import dev.talhabayhan.lexi.core.domain.platform.AppLinks
+import dev.talhabayhan.lexi.core.domain.settings.CourseClueLanguage
 import dev.talhabayhan.lexi.feature.home.generated.resources.Res
 import dev.talhabayhan.lexi.feature.home.generated.resources.home_bar_invite
 import dev.talhabayhan.lexi.feature.home.generated.resources.home_bar_invite_description
@@ -93,6 +95,8 @@ import dev.talhabayhan.lexi.feature.home.generated.resources.home_daily_done_min
 import dev.talhabayhan.lexi.feature.home.generated.resources.home_daily_title
 import dev.talhabayhan.lexi.feature.home.generated.resources.home_daily_unavailable
 import dev.talhabayhan.lexi.feature.home.generated.resources.home_invite_message
+import dev.talhabayhan.lexi.feature.home.generated.resources.home_invite_message_other
+import dev.talhabayhan.lexi.feature.home.generated.resources.home_invite_message_same
 import dev.talhabayhan.lexi.feature.home.generated.resources.home_joker_gift_combined
 import dev.talhabayhan.lexi.feature.home.generated.resources.home_joker_gift_daily
 import dev.talhabayhan.lexi.feature.home.generated.resources.home_joker_gift_streak
@@ -136,7 +140,7 @@ internal fun HomeScreen(
 ) {
     val colors = LexiTheme.colors
     val dimens = LexiTheme.dimens
-    val inviteMessage = stringResource(Res.string.home_invite_message, AppLinks.landing(currentUiLanguage()))
+    val inviteMessage = inviteText(state.courseClueLanguage, AppLinks.landing(currentUiLanguage()))
     val clueOffer = state.unavailableClueLanguage
     Box(modifier.fillMaxSize().background(colors.cream)) {
         // The clue language sheet is modal: screen readers can't reach Home behind it.
@@ -607,4 +611,12 @@ private fun UnavailableClueSheet(offer: UnavailableClueLanguage?, onIntent: (Hom
             unavailableNote = true,
         )
     }
+}
+
+/** The invite text: names the clue language in use; the legacy text in a single-language build. */
+@Composable
+private fun inviteText(course: CourseClueLanguage?, link: String): String = when {
+    course == null -> stringResource(Res.string.home_invite_message, link)
+    course.isTarget -> stringResource(Res.string.home_invite_message_same, link)
+    else -> stringResource(Res.string.home_invite_message_other, languageName(course.language), link)
 }

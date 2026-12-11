@@ -11,6 +11,7 @@ import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.session.FinishGame
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.CourseClueLanguage
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.testing.FakeAppClock
 import dev.talhabayhan.lexi.core.testing.FakeCardRepository
@@ -23,12 +24,6 @@ import dev.talhabayhan.lexi.core.testing.FakeSpeaker
 import dev.talhabayhan.lexi.core.testing.testCard
 import dev.talhabayhan.lexi.core.testing.testCategory
 import dev.talhabayhan.lexi.core.testing.testWheel
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.setMain
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -37,6 +32,12 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class NotebookViewModelTest {
@@ -193,6 +194,17 @@ class NotebookViewModelTest {
 
         assertTrue(cards.languagesRead.isNotEmpty())
         assertTrue(cards.languagesRead.all { it == ClueLanguage.EN })
+    }
+
+    @Test
+    fun `the search hint names the clue language only when the build offers a choice`() {
+        assertNull(viewModel().state.value.courseClueLanguage)
+
+        clueLanguages.available = listOf(ClueLanguage.TR, ClueLanguage.EN)
+        assertEquals(CourseClueLanguage(ClueLanguage.TR, isTarget = false), viewModel().state.value.courseClueLanguage)
+
+        clueLanguages.current = ClueLanguage.EN
+        assertEquals(CourseClueLanguage(ClueLanguage.EN, isTarget = true), viewModel().state.value.courseClueLanguage)
     }
 
     @Test

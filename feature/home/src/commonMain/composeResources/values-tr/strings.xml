@@ -39,6 +39,8 @@
     <string name="home_bar_invite">Davet et</string>
     <string name="home_bar_invite_description">Arkadaşını davet et</string>
     <string name="home_invite_message">Lexi ile İngilizce kelime çalışıyorum: harf çarkında Türkçe ipucundan İngilizce kelimeyi buluyorsun. Sen de dene: %1$s</string>
+    <string name="home_invite_message_same">Lexi ile İngilizce kelime çalışıyorum: harf çarkında kısa İngilizce tanımdan kelimeyi buluyorsun. Sen de dene: %1$s</string>
+    <string name="home_invite_message_other">Lexi ile İngilizce kelime çalışıyorum: harf çarkında %1$s ipucundan İngilizce kelimeyi buluyorsun. Sen de dene: %2$s</string>
 
     <!-- Günlük joker hediye bildirimi (D10, DESIGN-DEBT) -->
     <string name="home_joker_gift_daily">Günün hediyesi: +%1$d joker</string>

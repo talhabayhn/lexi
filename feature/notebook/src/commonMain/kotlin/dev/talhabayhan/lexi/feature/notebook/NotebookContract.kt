@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.model.forLanguage
+import dev.talhabayhan.lexi.core.domain.settings.CourseClueLanguage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -71,6 +72,8 @@ internal data class NotebookUiState(
     val isLoaded: Boolean = false,
     /** The notebook or its words could not be read; the list shows an empty state with "Tekrar dene". */
     val hasError: Boolean = false,
+    /** The clue language the search hint names; null in a single-language build (the legacy hint). */
+    val courseClueLanguage: CourseClueLanguage? = null,
 )
 
 internal sealed interface NotebookIntent {

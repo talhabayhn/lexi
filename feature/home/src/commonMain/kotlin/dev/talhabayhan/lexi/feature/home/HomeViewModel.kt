@@ -19,6 +19,7 @@ import dev.talhabayhan.lexi.core.domain.repository.SettingsRepository
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageUnavailableException
 import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
+import dev.talhabayhan.lexi.core.domain.settings.courseClueLanguage
 import dev.talhabayhan.lexi.core.domain.stats.Stats
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
@@ -130,6 +131,13 @@ internal class HomeViewModel(
         viewModelScope.launch { loadExamPackTitles() }
 
         viewModelScope.launch {
+            settings.settings
+                .map { it.clueLanguage }
+                .distinctUntilChanged()
+                .collect { loadCourseClueLanguage() }
+        }
+
+        viewModelScope.launch {
             checkDailyGift()
         }
     }
@@ -156,6 +164,18 @@ internal class HomeViewModel(
             emptyList()
         }
         mutableState.update { it.copy(examPackTitles = titles) }
+    }
+
+    /** The clue language the invite message names; a failed read (or a language gone) keeps the legacy message. */
+    private suspend fun loadCourseClueLanguage() {
+        val course = try {
+            clueLanguages.courseClueLanguage()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            null
+        }
+        mutableState.update { it.copy(courseClueLanguage = course) }
     }
 
     /**

@@ -21,6 +21,7 @@ import dev.talhabayhan.lexi.core.domain.session.DailyResult
 import dev.talhabayhan.lexi.core.domain.session.SessionResult
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageUnavailableException
+import dev.talhabayhan.lexi.core.domain.settings.CourseClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.settings.Settings
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
@@ -151,6 +152,23 @@ class HomeViewModelTest {
     }
 
     private val de = ClueLanguage("de")
+
+    @Test
+    fun `a single-language build keeps the legacy invite message`() = runHomeTest {
+        assertNull(viewModel().state.value.courseClueLanguage)
+    }
+
+    @Test
+    fun `the invite message follows the clue language the settings store`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = ClueLanguage.EN) }
+        val viewModel = viewModel(storedLanguageRepository(listOf(ClueLanguage.TR, ClueLanguage.EN)))
+
+        assertEquals(CourseClueLanguage(ClueLanguage.EN, isTarget = true), viewModel.state.value.courseClueLanguage)
+
+        settings.update { it.copy(clueLanguage = ClueLanguage.TR) }
+
+        assertEquals(CourseClueLanguage(ClueLanguage.TR, isTarget = false), viewModel.state.value.courseClueLanguage)
+    }
 
     @Test
     fun `a stored clue language this build lacks opens the sheet and a choice stores it and closes the sheet`() =

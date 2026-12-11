@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoices
+import dev.talhabayhan.lexi.core.domain.settings.CourseClueLanguage
 
 /**
  * State of the daily wheel card on the home screen.
@@ -60,6 +61,8 @@ internal data class HomeUiState(
      * the clue language sheet with the note until the player picks one or closes it.
      */
     val unavailableClueLanguage: UnavailableClueLanguage? = null,
+    /** The clue language the invite message names; null in a single-language build (the legacy message). */
+    val courseClueLanguage: CourseClueLanguage? = null,
 )
 
 /** The sheet over Home for a stored clue language this build doesn't offer: the [choices] and the one it falls back to. */

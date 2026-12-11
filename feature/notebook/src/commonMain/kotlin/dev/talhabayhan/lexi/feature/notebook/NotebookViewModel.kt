@@ -12,6 +12,8 @@ import dev.talhabayhan.lexi.core.domain.repository.CategoryRepository
 import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.ProgressRepository
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.CourseClueLanguage
+import dev.talhabayhan.lexi.core.domain.settings.courseClueLanguage
 import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.domain.srs.Srs
 import dev.talhabayhan.lexi.core.domain.telemetry.CrashReporter
@@ -68,6 +70,9 @@ internal class NotebookViewModel(
     /** The clue language of the cached cards: the search folds by it. */
     private var searchLanguage: ClueLanguage = ClueLanguage.TR
 
+    /** The clue language the search hint names (null: a single-language build). */
+    private var courseLanguage: CourseClueLanguage? = null
+
     private class Entry(val progress: CardProgress, val card: Card)
 
     /** The running read of the notebook; restarted by "Tekrar dene". */
@@ -107,6 +112,7 @@ internal class NotebookViewModel(
                             detail = derived.detail,
                             isLoaded = true,
                             hasError = false,
+                            courseClueLanguage = derived.courseClueLanguage,
                         )
                     }
                 }
@@ -116,7 +122,9 @@ internal class NotebookViewModel(
     private suspend fun entriesOf(all: List<CardProgress>): List<Entry> {
         val inNotebook = all.filter { it.inNotebook }
         // An unreadable content or clue language throws: the flow ends in the error state.
-        val language = clueLanguages.current()
+        val course = clueLanguages.courseClueLanguage()
+        val language = course?.language ?: clueLanguages.current()
+        courseLanguage = course
         if (language != cacheLanguage) {
             cardCache.clear()
             cacheLanguage = language
@@ -175,6 +183,7 @@ internal class NotebookViewModel(
             allCount = entries.size,
             hardCount = hard.size,
             detail = detail,
+            courseClueLanguage = courseLanguage,
         )
     }
 
