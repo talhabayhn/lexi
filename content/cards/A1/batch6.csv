@@ -17,7 +17,7 @@ a1-card,CARD,C,STARTS,noun,üzerinde yazı olan küçük karton parça,He sent a
 a1-cool,COOL,C,STARTS,adj,"hafif soğuk, serin",It is cool in the shade.,Gölgede serin.,2,,time-weather
 a1-classroom,CLASSROOM,C,STARTS,noun,derslerin işlendiği oda,The pupils are in the classroom.,Öğrenciler sınıfta.,1,,school-work
 a1-chips,CHIPS,C,STARTS,noun,kızartılmış patates çubukları,Ayşe is eating chips.,Ayşe patates kızartması yiyor.,2,,food-drink
-a1-centre,CENTER,C,STARTS,noun,bir yerin tam orta kısmı,Ali works in the center of Ankara.,"Ali, Ankara'nın merkezinde çalışır.",2,,city-transport
+a1-centre,CENTER,C,STARTS,noun,şehrin en kalabalık orta bölgesi,Ali works in the center of Ankara.,"Ali, Ankara'nın merkezinde çalışır.",2,,city-transport
 a1-classmate,CLASSMATE,C,STARTS,noun,aynı sınıfta okuyan kişi,Ali borrowed a calculator from his classmate during the test.,Ali sınav sırasında sınıf arkadaşından hesap makinesi ödünç aldı.,1,,school-work
 a1-cap,CAP,C,STARTS,noun,siperlikli yumuşak başlık,This cap is too tight.,Bu şapka çok dar.,2,,clothes-shopping
 a1-china,CHINA,C,STARTS,noun,başkenti Pekin olan ülke,This silk is made in China.,Bu ipek Çin'de yapılmış.,2,,city-transport

@@ -16,7 +16,7 @@ b1-refuse,REFUSE,R,STARTS,verb,"isteneni yapmamak, reddetmek",He will refuse to 
 b1-region,REGION,R,STARTS,noun,bir ülkenin belirli bir bölgesi,This region is famous for its tea.,Bu bölge çayıyla ünlü.,3,,travel
 b1-regular,REGULAR,R,STARTS,adj,düzenli aralıklarla olan,He gets regular exercise.,Düzenli egzersiz yapar.,3,,body-health
 b1-relationship,RELATIONSHIP,R,STARTS,noun,iki kişi veya grup arasındaki ilişki,They have a close relationship.,Yakın bir ilişkileri var.,3,,family-people
-b1-release,RELEASE,R,STARTS,verb,serbest bırakmak veya yayımlamak,They will release the movie in June.,Filmi haziranda gösterime sokacaklar.,4,,hobbies
+b1-release,RELEASE,R,STARTS,verb,yeni film ya da şarkıyı yayımlamak,They will release the movie in June.,Filmi haziranda gösterime sokacaklar.,4,,hobbies
 b1-religion,RELIGION,R,STARTS,noun,"inanç sistemi, din",Religion is important to many people.,Din birçok insan için önemlidir.,4,,society-law
 b1-remind,REMIND,R,STARTS,verb,birine hatırlatmak,Please remind me to call Dad.,Lütfen bana babamı aramamı hatırlat.,3,,verbs
 b1-remove,REMOVE,R,STARTS,verb,bir şeyi bulunduğu yerden almak veya çıkarmak,Remove your shoes at the door.,Ayakkabılarını kapıda çıkar.,3,,verbs

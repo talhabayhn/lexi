@@ -17,5 +17,5 @@ a1-face,FACE,F,STARTS,noun,gözleri ve ağzı olan ön kısım,He has a round fa
 a1-back,BACK,B,STARTS,noun,omurganın olduğu arka kısım,The backpack straps hurt her back.,Sırt çantasının askıları sırtını acıtıyor.,1,,body-health
 a1-knee,KNEE,K,STARTS,noun,bacağı büken eklem,Ali fell from his skateboard and hurt his knee.,Ali kaykayından düştü ve dizini yaraladı.,1,,body-health
 a1-body,BODY,B,STARTS,noun,baştan ayağa insan vücudu,She has a strong body.,Güçlü bir vücudu var.,1,,body-health
-a1-healthy,HEALTHY,H,STARTS,adj,"hasta olmayan, sağlığı yerinde",Salmon and spinach are healthy choices.,Somon ve ıspanak sağlıklı seçimlerdir.,1,,body-health
+a1-healthy,HEALTHY,H,STARTS,adj,"sağlığa yararlı, vücuda iyi gelen",Salmon and spinach are healthy choices.,Somon ve ıspanak sağlıklı seçimlerdir.,1,,body-health
 a1-pain,PAIN,P,STARTS,noun,vücutta hissedilen ağrı,Do you have any pain?,Hiç ağrın var mı?,2,,body-health

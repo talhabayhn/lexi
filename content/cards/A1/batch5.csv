@@ -59,7 +59,7 @@ a1-windy,WINDY,W,STARTS,adj,rüzgârın çok estiği,The summit is windy.,Zirve 
 a1-cloudy,CLOUDY,C,STARTS,adj,gökyüzünün bulutlarla kaplı olduğu,It is cloudy in Bursa.,Bursa'da hava bulutlu.,1,,time-weather
 a1-sugar,SUGAR,S,STARTS,noun,çayı tatlandırmak için kullanılan beyaz toz,Do we have sugar?,Şekerimiz var mı?,1,,food-drink
 a1-honey,HONEY,H,STARTS,noun,arıların yaptığı tatlı besin,Bees collect honey.,Arılar bal toplar.,1,,food-drink
-a1-pasta,PASTA,P,STARTS,noun,İtalyan usulü haşlanan hamur yemeği,She makes pasta on Fridays.,Cuma günleri makarna yapar.,1,,food-drink
+a1-pasta,PASTA,P,STARTS,noun,suda haşlanan hamur yemeği,She makes pasta on Fridays.,Cuma günleri makarna yapar.,1,,food-drink
 a1-biscuit,BISCUIT,B,STARTS,noun,çayın yanında yenen kuru ve küçük tatlı,She dunked a biscuit in her cocoa.,Kakaosuna bir bisküvi batırdı.,2,,food-drink
 a1-strawberry,STRAWBERRY,S,STARTS,noun,kırmızı ve küçük yaz meyvesi,This strawberry is sour.,Bu çilek ekşi.,2,,food-drink
 a1-boat,BOAT,B,STARTS,noun,su üstünde giden küçük araç,The fishermen are in the boat.,Balıkçılar teknede.,1,,city-transport

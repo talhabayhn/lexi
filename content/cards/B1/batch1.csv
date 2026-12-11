@@ -54,7 +54,7 @@ b1-blame,BLAME,B,STARTS,verb,kötü bir şeyin suçunu birine yüklemek,Don't bl
 b1-blank,BLANK,B,STARTS,adj,"üzerinde hiçbir şey yazılı olmayan, boş",Please leave the last page blank.,Lütfen son sayfayı boş bırakın.,3,,school-work
 b1-blind,BLIND,B,STARTS,adj,gözleri görmeyen,The blind man crossed the road with a stick.,Görme engelli adam bastonla karşıdan karşıya geçti.,3,,body-health
 b1-border,BORDER,B,STARTS,noun,iki ülkenin sınırı,We crossed the border at night.,Sınırı geceleyin geçtik.,3,,travel
-b1-bother,BOTHER,B,STARTS,verb,rahatsız etmek veya zahmete girmek,Sorry to bother you so late.,Seni bu kadar geç rahatsız ettiğim için üzgünüm.,3,,verbs
+b1-bother,BOTHER,B,STARTS,verb,birini rahatsız etmek,Sorry to bother you so late.,Seni bu kadar geç rahatsız ettiğim için üzgünüm.,3,,verbs
 b1-brand,BRAND,B,STARTS,noun,bir ürünün ticari markası,What brand of shoes do you wear?,Hangi marka ayakkabı giyiyorsun?,3,,economy
 b1-breathe,BREATHE,B,STARTS,verb,havayı içine çekip dışarı vermek,It is hard to breathe in the smoke.,Dumanda nefes almak zor.,3,,body-health
 b1-broadcast,BROADCAST,B,STARTS,verb,radyo veya televizyonda yayın yapmak,The match will be broadcast live.,Maç canlı yayınlanacak.,4,,hobbies

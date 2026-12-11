@@ -51,7 +51,7 @@ b1-response,RESPONSE,R,STARTS,noun,"bir talebe, habere ya da duruma gösterilen 
 b1-revise,REVISE,R,STARTS,verb,sınava çalışırken konuyu tekrar etmek,I need to revise for tomorrow's exam.,Yarınki sınav için konuları tekrar etmem gerekiyor.,3,,school-work
 b1-scream,SCREAM,S,STARTS,verb,korku ya da acıyla çığlık atmak,The children scream on the roller coaster.,Çocuklar hız trenine bindiğinde çığlık atar.,3,,feelings
 b1-select,SELECT,S,STARTS,verb,birçok şey arasından seçmek,Please select your favorite color.,Lütfen en sevdiğiniz rengi seçin.,3,,business
-b1-shame,SHAME,S,STARTS,noun,utanç; yazık,It is a shame that you cannot come.,Gelememen yazık.,3,,feelings
+b1-shame,SHAME,S,STARTS,noun,yazık denecek üzücü durum,It is a shame that you cannot come.,Gelememen yazık.,3,,feelings
 b1-sight,SIGHT,S,STARTS,noun,gözlerin görme yeteneği,He lost his sight in the accident.,Kazada görme yetisini kaybetti.,3,,body-health
 b1-slightly,SLIGHTLY,S,STARTS,adv,"biraz, hafifçe",I am slightly tired today.,Bugün biraz yorgunum.,3,,adjectives
 b1-smooth,SMOOTH,S,STARTS,adj,"pürüzsüz, düz",The road is smooth.,Yol pürüzsüz.,3,,city-transport

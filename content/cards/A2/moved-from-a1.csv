@@ -4,7 +4,7 @@ a2-uniform,UNIFORM,U,STARTS,noun,aynı işi yapanların giydiği kıyafet,The pi
 a2-van,VAN,V,STARTS,noun,yük taşıyan küçük kapalı araç,A van is waiting at the door.,Kapıda bir kamyonet bekliyor.,2,,city-transport
 a2-vacation,VACATION,V,STARTS,noun,işten ya da okuldan izinli geçirilen günler,We are going on vacation to Italy next week.,Gelecek hafta İtalya'ya tatile gidiyoruz.,3,,travel
 a2-view,VIEW,V,STARTS,noun,pencereden görünen doğa ya da şehir,The view from the window is great.,Pencereden manzara çok güzel.,3,,daily-life
-a2-yard,YARD,Y,STARTS,noun,evin yanındaki taş döşeli açık alan,Our yard is very small.,Avlumuz çok küçük.,3,,home
+a2-yard,YARD,Y,STARTS,noun,"evin yanındaki, çoğu zaman çimenli açık alan",Our yard is very small.,Bahçemiz çok küçük.,3,,home
 a2-size,SIZE,Z,CONTAINS,noun,giysinin numarası,Do you have this in a bigger size?,Bunun daha büyük bedeni var mı?,2,,clothes-shopping
 a2-zip,ZIP,Z,STARTS,verb,fermuarı çekip kapatmak,"Can you zip it, Ali?","Fermuarı çeker misin, Ali?",3,,clothes-shopping
 a2-keep,KEEP,K,STARTS,verb,"tutmak, saklamak",You can keep the book for a week.,Kitabı bir hafta boyunca tutabilirsin.,2,,verbs
