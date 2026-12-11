@@ -1,0 +1,74 @@
+# Release notes 1.2.0
+
+Consolidated store release notes covering everything since **1.1.5** (the last version published to the stores).
+Limits: App Store What's New ≤ 4000, Promotional Text ≤ 170, Play release notes ≤ 500 characters per language
+(`python docs/store/check-limits.py` checks every block below).
+EN blocks follow `listing-1.2-en.md` "What's new 1.2" and never mention Turkish; TR blocks lead with the new clue language.
+
+## What changed since 1.1.5
+- English clues (ADR 0029): every card of all six levels (5,033 cards) has a short English definition, so the game can be
+  played in English only. The clue language is chosen on onboarding step 1 (new installs: device language if it has
+  clues, else English) and changed any time in Settings > Clue language. Existing players keep Turkish clues, their
+  progress, notebook and saved game, and see no onboarding again.
+- Long clues fit on small screens instead of being cut.
+- Content: Turkish clue senses tidied, example sentences in US usage with neutral content, British-only senses labelled.
+- English UI wording smoothed; the invite message and notebook search name the clue language in use.
+- Small fixes: the open notebook follows a clue language change at once; onboarding shows an error instead of stopping
+  silently when a choice can't be saved.
+
+## App Store: Promotional Text (≤ 170)
+
+### TR
+```
+Artık İngilizce ipuçlarıyla da oynayabilirsin: her kelimenin kısa bir İngilizce tanımı var. İpucu dilini Ayarlar'dan seç, A'dan Z'ye çarkı bitir.
+```
+
+### EN
+```
+Play in English only: every word now has a short English definition. Read the clue, find the word, clear the A–Z wheel from A1 to native level.
+```
+
+## App Store: What's New (≤ 4000)
+
+### TR
+```
+Lexi 1.2 ile İngilizce ipuçları geldi.
+
+• Artık İngilizce ipuçlarıyla da oynayabilirsin (Ayarlar > İpucu dili). Altı seviyenin tamamında her kelimenin kısa bir İngilizce tanımı var; istersen yalnızca İngilizce oyna, istersen Türkçe ipuçlarıyla devam et.
+• Uzun ipuçları küçük ekranlarda artık kesilmeden sığıyor.
+• Daha net ipuçları ve örnek cümleler: Türkçe ipuçlarının anlamları toparlandı, birçok örnek cümle iyileştirildi.
+• Arkadaşını davet et mesajı ve defterdeki arama, kullandığın ipucu dilini söylüyor.
+• Küçük düzeltmeler: ipucu dilini değiştirdiğinde açık defter hemen güncelleniyor; ilk açılışta bir seçim kaydedilemezse uyarı görüyorsun.
+
+İpucu dilin Türkçe kalır; ilerlemen, defterin, istatistiklerin ve kayıtlı oyunun aynen duruyor.
+```
+
+### EN
+```
+Lexi 1.2 lets you play in English only.
+
+• Every word in all six levels, from A1 to native, now has a short English definition, so you need no other language. Choose your clue language in Settings.
+• Long clues fit better on small phones instead of being cut off.
+• Clearer clues and example sentences: many example sentences were improved.
+• The invite message and the notebook search name your clue language.
+• Small fixes: the notebook updates right away when you change the clue language, and first-run setup tells you when a choice could not be saved.
+
+Your clue language, progress, notebook, stats and saved games stay as they are.
+```
+
+## Play Console release notes (≤ 500)
+
+### tr-TR
+```
+Lexi 1.2 ile İngilizce ipuçları geldi:
+• Artık İngilizce ipuçlarıyla da oynayabilirsin (Ayarlar > İpucu dili): altı seviyede her kelimenin kısa bir İngilizce tanımı var.
+• Uzun ipuçları küçük ekranlarda kesilmeden sığıyor.
+• Daha net ipuçları ve örnek cümleler.
+• Küçük düzeltmeler.
+İpucu dilin Türkçe kalır; ilerlemen ve defterin aynen duruyor.
+```
+
+### en-US
+```
+Play in English only: every word now has a short English definition, so you need no other language. Choose your clue language in Settings. Long clues fit better on small phones, and many example sentences were improved.
+```
