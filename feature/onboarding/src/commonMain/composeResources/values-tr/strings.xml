@@ -56,4 +56,5 @@
     <string name="onboarding_clue_body_single">Kelimeyi bu ipucundan bulacaksın. İstediğin zaman değiştirebilirsin.</string>
     <string name="onboarding_clue_other">Başka bir dil seç</string>
     <string name="onboarding_clue_continue">Devam</string>
+    <string name="onboarding_save_error">Seçimin kaydedilemedi. Lütfen tekrar dene.</string>
 </resources>

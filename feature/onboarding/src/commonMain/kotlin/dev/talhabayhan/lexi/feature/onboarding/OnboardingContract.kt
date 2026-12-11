@@ -87,4 +87,7 @@ internal sealed interface OnboardingEffect {
 
     /** Open the level test run (`GAME_RULES.md` §9); nothing is saved before its result. */
     data object StartLevelTest : OnboardingEffect
+
+    /** Skip or a level chip could not store the choice (clue language, level, completion): the screen shows an error. */
+    data object SaveFailed : OnboardingEffect
 }

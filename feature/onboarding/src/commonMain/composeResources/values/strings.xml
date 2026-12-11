@@ -56,4 +56,5 @@
     <string name="onboarding_clue_body_single">You'll find each English word from a short definition. You can change this any time.</string>
     <string name="onboarding_clue_other">Choose another clue language</string>
     <string name="onboarding_clue_continue">Continue</string>
+    <string name="onboarding_save_error">Couldn't save your choice. Please try again.</string>
 </resources>

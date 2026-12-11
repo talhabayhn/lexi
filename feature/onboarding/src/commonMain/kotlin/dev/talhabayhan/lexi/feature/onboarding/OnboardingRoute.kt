@@ -3,7 +3,10 @@ package dev.talhabayhan.lexi.feature.onboarding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -50,6 +53,7 @@ internal fun OnboardingRoute(
     val currentOnStartLevelTest by rememberUpdatedState(onStartLevelTest)
     val currentOnOpenUrl by rememberUpdatedState(onOpenUrl)
     val lifecycleOwner = LocalLifecycleOwner.current
+    var saveErrorVisible by remember { mutableStateOf(false) }
 
     LaunchedEffect(viewModel, lifecycleOwner) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -62,6 +66,8 @@ internal fun OnboardingRoute(
                     OnboardingEffect.StartLevelTest -> if (currentOnStartLevelTest()) {
                         viewModel.onIntent(OnboardingIntent.LevelTestOpened)
                     }
+
+                    OnboardingEffect.SaveFailed -> saveErrorVisible = true
                 }
             }
         }
@@ -74,6 +80,8 @@ internal fun OnboardingRoute(
     OnboardingScreen(
         state = state,
         onIntent = viewModel::onIntent,
+        saveErrorVisible = saveErrorVisible,
+        onSaveErrorDismissed = { saveErrorVisible = false },
     )
 }
 

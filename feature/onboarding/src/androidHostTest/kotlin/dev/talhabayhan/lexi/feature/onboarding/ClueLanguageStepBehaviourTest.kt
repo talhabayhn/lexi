@@ -8,6 +8,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
@@ -49,6 +50,18 @@ class ClueLanguageStepBehaviourTest {
 
     private fun state(selected: ClueLanguage = tr, choices: ClueLanguageChoices = this.choices) =
         OnboardingUiState(clueStep = ClueStepState.Picker(choices, selected))
+
+    @Test
+    fun `a failed save shows the error toast`() = runComposeUiTest {
+        setContent {
+            LexiTheme(reducedMotion = true) {
+                OnboardingScreen(OnboardingUiState(currentStep = OnboardingStep.LevelChoice), {
+                }, saveErrorVisible = true)
+            }
+        }
+
+        onNodeWithText("Seçimin kaydedilemedi. Lütfen tekrar dene.").assertIsDisplayed()
+    }
 
     @Test
     fun `two cards are radio buttons that say their language and description, the chosen one selected`() =

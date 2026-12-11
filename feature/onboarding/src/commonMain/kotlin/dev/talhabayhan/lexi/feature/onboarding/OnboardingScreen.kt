@@ -11,12 +11,15 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -38,9 +41,11 @@ import dev.talhabayhan.lexi.core.designsystem.component.LexiButtonVariant
 import dev.talhabayhan.lexi.core.designsystem.component.LexiCheckbox
 import dev.talhabayhan.lexi.core.designsystem.component.LexiTextLink
 import dev.talhabayhan.lexi.core.designsystem.component.NavSquareButton
+import dev.talhabayhan.lexi.core.designsystem.component.SlidingToast
 import dev.talhabayhan.lexi.core.designsystem.icon.LexiIcons
 import dev.talhabayhan.lexi.core.designsystem.modifier.lexiHeading
 import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
+import dev.talhabayhan.lexi.core.designsystem.theme.lexiContentWidth
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.feature.onboarding.generated.resources.Res
 import dev.talhabayhan.lexi.feature.onboarding.generated.resources.leveltest_choice_body
@@ -64,6 +69,7 @@ import dev.talhabayhan.lexi.feature.onboarding.generated.resources.onboarding_an
 import dev.talhabayhan.lexi.feature.onboarding.generated.resources.onboarding_analytics_privacy
 import dev.talhabayhan.lexi.feature.onboarding.generated.resources.onboarding_analytics_privacy_description
 import dev.talhabayhan.lexi.feature.onboarding.generated.resources.onboarding_next
+import dev.talhabayhan.lexi.feature.onboarding.generated.resources.onboarding_save_error
 import dev.talhabayhan.lexi.feature.onboarding.generated.resources.onboarding_skip
 import dev.talhabayhan.lexi.feature.onboarding.generated.resources.onboarding_start
 import dev.talhabayhan.lexi.feature.onboarding.generated.resources.onboarding_step_counter
@@ -74,6 +80,8 @@ internal fun OnboardingScreen(
     state: OnboardingUiState,
     onIntent: (OnboardingIntent) -> Unit,
     modifier: Modifier = Modifier,
+    saveErrorVisible: Boolean = false,
+    onSaveErrorDismissed: () -> Unit = {},
 ) {
     val dimens = LexiTheme.dimens
     val step = state.currentStep
@@ -95,6 +103,19 @@ internal fun OnboardingScreen(
                 selected = clueStep.selected,
                 onSelect = { onIntent(OnboardingIntent.SelectClueLanguage(it)) },
                 onDismiss = { onIntent(OnboardingIntent.CloseClueSheet) },
+            )
+        }
+        if (saveErrorVisible) {
+            // DESIGN-DEBT: no design for a failed save; the component library's info toast at the top, as on the
+            // result screen's share error.
+            SlidingToast(
+                message = stringResource(Res.string.onboarding_save_error),
+                onDismissed = onSaveErrorDismissed,
+                modifier = Modifier
+                    .windowInsetsPadding(WindowInsets.safeDrawing)
+                    .lexiContentWidth()
+                    .padding(horizontal = dimens.screenPaddingHorizontal, vertical = dimens.screenPaddingTop)
+                    .fillMaxWidth(),
             )
         }
     }

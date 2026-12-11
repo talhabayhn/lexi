@@ -407,6 +407,8 @@ class OnboardingViewModelTest {
             onboarding.failingWrites = true
             vm.onIntent(OnboardingIntent.PickLevel(Level.B1))
 
+            // Not silent: the screen shows its save error.
+            assertEquals(OnboardingEffect.SaveFailed, awaitItem())
             expectNoEvents()
             assertEquals(OnboardingStep.LevelChoice, vm.state.value.currentStep)
             assertFalse(onboarding.onboardingCompleted.first())
@@ -711,15 +713,39 @@ class OnboardingViewModelTest {
     }
 
     @Test
-    fun `a language that cannot be stored keeps the player on the step and reports it`() = runTest {
+    fun `a language that cannot be stored keeps the player on the step and reports it and shows the error`() = runTest {
         twoLanguages()
         val vm = viewModel()
         settings.failingWrites = true
 
-        vm.onIntent(OnboardingIntent.Skip)
+        vm.effects.test {
+            vm.onIntent(OnboardingIntent.Skip)
 
-        assertFalse(onboarding.onboardingCompleted.first())
-        assertEquals(1, crashReporter.recorded.size)
+            assertEquals(OnboardingEffect.SaveFailed, awaitItem())
+            assertFalse(onboarding.onboardingCompleted.first())
+            assertEquals(1, crashReporter.recorded.size)
+        }
+    }
+
+    @Test
+    fun `a level chip whose clue language cannot be stored shows the error and a retry finishes`() = runTest {
+        twoLanguages()
+        val vm = levelChoice()
+
+        vm.effects.test {
+            settings.failingWrites = true
+            vm.onIntent(OnboardingIntent.PickLevel(Level.A2))
+
+            assertEquals(OnboardingEffect.SaveFailed, awaitItem())
+            assertEquals(OnboardingStep.LevelChoice, vm.state.value.currentStep)
+            assertFalse(onboarding.onboardingCompleted.first())
+
+            settings.failingWrites = false
+            vm.onIntent(OnboardingIntent.PickLevel(Level.A2))
+
+            assertEquals(OnboardingEffect.NavigateToHome, awaitItem())
+            assertEquals(ClueLanguage.TR, settings.settings.value.clueLanguage)
+        }
     }
 
     @Test

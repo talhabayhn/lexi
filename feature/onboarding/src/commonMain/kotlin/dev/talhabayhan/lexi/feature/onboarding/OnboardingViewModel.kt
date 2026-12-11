@@ -271,9 +271,10 @@ internal class OnboardingViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                // Not stored (e.g. a full disk): stay on this step so the player can try again.
+                // Not stored (e.g. a full disk): stay on this step, say so, and let the player try again.
                 crashReporter.recordException(e, "onboarding not saved")
                 finishing = false
+                effectChannel.trySend(OnboardingEffect.SaveFailed)
                 return@launch
             }
             analytics.track(AnalyticsEvent.OnboardingComplete(clueLanguages.currentOrNull()))
