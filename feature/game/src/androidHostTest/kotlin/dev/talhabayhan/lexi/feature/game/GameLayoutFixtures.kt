@@ -98,6 +98,17 @@ internal object GameLayoutFixtures {
         "increasing over time as each new amount is added to the rest",
         "private and warm, as between people who know each other well",
         "the right to stay in a new country after running from danger",
+        // NAT (all 60 characters)
+        "a speech by one actor alone on stage, sharing their thoughts",
+        "brave and determined, especially when facing a stronger side",
+        "having mistakes and so not correct, as with facts or figures",
+        "long and complex, never taking the short route, as a process",
+        "loud and unpleasantly harsh, like rough shouting or laughter",
+        "said to stress that something really is like the thing named",
+        "to feel that someone does not deserve a good thing they have",
+        "to keep moving in your seat because you are bored or nervous",
+        "to make someone's wish for something, such as food, stronger",
+        "to respect and admire someone deeply, often for their wisdom",
     )
 
     fun withClue(clue: String, example: String? = null): GameUiState =
