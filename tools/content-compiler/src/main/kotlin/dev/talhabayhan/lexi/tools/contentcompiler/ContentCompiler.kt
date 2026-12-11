@@ -211,7 +211,7 @@ object ContentCompiler {
         return Meta(version ?: 0, shipped, smoke, shippedPacks, readClueLanguages(root, file, diagnostics))
     }
 
-    /** `"clueLanguages": { "tr": "shipping", "en": "dev" }` (`CONTENT.md` §1, `docs/plans/PHASE2-PLAN.md`). */
+    /** `"clueLanguages": { "tr": "shipping", "en": "shipping" }`, or `"dev"` (`CONTENT.md` §1, `docs/plans/PHASE2-PLAN.md`). */
     private fun readClueLanguages(root: JsonObject, file: Path, diagnostics: Diagnostics): Map<String, Boolean> =
         when (val languages = root["clueLanguages"]) {
             null -> emptyMap()
