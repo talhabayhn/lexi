@@ -1,0 +1,4 @@
+id,reasons
+nat-capricious,editor:fix
+nat-mesmerize,editor:fix|solver:also_fits
+nat-prodigious,solver:also_fits

@@ -1,0 +1,6 @@
+n,guess1,guess2,guess3,confidence,also_fits
+1,LIONIZE,,,high,
+2,MESMERIZE,HYPNOTIZE,,medium,HYPNOTIZE
+3,PRODIGIOUS,PHENOMENAL,,medium,PHENOMENAL
+4,AUSTERE,,,high,
+5,CAPRICIOUS,,,high,
