@@ -159,9 +159,12 @@ Local preview: `python docs/site/build.py --out _site` and open `_site/index.htm
 **Regenerate (after any UI or colour change):** GitHub → **Actions → store-graphics → Run workflow** (~20 min).
 It re-records every Roborazzi screenshot with the current `LexiTheme`, records real gameplay footage
 (`StoreFootageCapture`), builds all images and videos, and uploads the **`store-graphics`** artifact
-(run page → Summary → Artifacts → download zip). The same files are committed under `docs/store/graphics/`.
-Locally (needs footage from CI for the videos): `pip install pillow numpy`, then
-`python tools/store-graphics/build.py` and `python tools/store-graphics/video.py` (ffmpeg on PATH).
+(run page → Summary → Artifacts → download zip). The images are committed under `docs/store/graphics-1.2/` (the 1.2
+set: EN screenshots in an English course, `docs/store/listing-1.2-en.md`); `docs/store/graphics/` keeps the live
+1.1.5 images and the videos. Locally (needs footage from CI for the videos): `pip install pillow numpy`, record the
+store sources with `LEXI_STORE_FOOTAGE=1 ./gradlew recordRoborazziAndroidHostTest`, then
+`python tools/store-graphics/build.py --out docs/store/graphics-1.2` and `python tools/store-graphics/video.py`
+(ffmpeg on PATH). The file names below are the same in both folders.
 Required sizes are listed in the `build.py` header.
 
 | File | Store | Where to upload |

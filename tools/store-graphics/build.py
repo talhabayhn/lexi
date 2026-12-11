@@ -5,6 +5,7 @@
     python3 tools/store-graphics/build.py                    # images -> docs/store/graphics/**
     python3 tools/store-graphics/video.py                    # videos (needs ffmpeg + footage, see video.py)
     python3 tools/store-graphics/build.py --screens-dir DIR  # prefer PNGs from DIR (e.g. `gh run download`)
+    python3 tools/store-graphics/build.py --out docs/store/graphics-1.2  # the 1.2 set; docs/store/graphics is 1.1.5
 
 The normal way is CI: Actions -> store-graphics -> Run workflow. It re-records every Roborazzi screenshot with the
 current theme, captures the gameplay footage (StoreFootageCapture), runs both scripts and uploads everything as the
@@ -19,8 +20,8 @@ Sources (never invented UI):
   * Roborazzi screenshots under feature/*/src/androidHostTest/screenshots, rendered from the app's Compose code at
     390x844 dp @2x with LexiTheme (so they carry the current palette once re-recorded).
   * build/store-footage/<lang>/frame_*.png from StoreFootageCapture, and feature/*/build/store-screens/en/*.png from
-    the StoreScreensCapture tests: the English set shows the English UI with the real Turkish clues and meanings
-    (owner's decision 2026-10-17: store images show real app states; only captions are translated).
+    the StoreScreensCapture tests (owner's decision 2026-10-17: store images show real app states). Since 1.2 the
+    English set is an English course: English UI and English clues (docs/store/listing-1.2-en.md "Screenshots").
   * The launcher icon geometry (androidApp/src/main/res/drawable/ic_launcher_*.xml, design 13-logo-and-icon
     option 1) in the current LexiColors, drawn here so the store icon always matches the app.
 
@@ -82,8 +83,8 @@ SCREENS = {
         ("feature/game/JokerSheet.png", INK, "Takıldın mı?\nJoker kullan"),
     ],
     "en": [
-        # English UI, real app states: clues and meanings stay Turkish as in the app; only the captions are English.
-        ("store:game/Game.png", RED, "A Turkish clue.\nAn English answer."),
+        # English UI and clue language English (1.2, docs/store/listing-1.2-en.md "Screenshots").
+        ("store:game/Game.png", RED, "Read the clue.\nFind the word."),
         ("footage:combo", BLUE, "Build streaks,\nscore more"),
         ("store:home/Home.png", YELLOW, "A new Daily Wheel\nevery day"),
         ("feature/levels/CategoryPickerEn.png", INK, "Six levels,\nA1 to native"),
@@ -96,7 +97,7 @@ SCREENS = {
 
 FEATURE = {
     "tr": ("A'dan Z'ye İngilizce", "Türkçe ipucu, İngilizce kelime. A1'den ana dile."),
-    "en": ("From A to Z in English", "Turkish clues, English words. A1 to native."),
+    "en": ("From A to Z in English", "Short definitions. A1 to native."),
 }
 
 
@@ -316,18 +317,22 @@ def save(img: Image.Image, path: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Generate store images into docs/store/graphics")
     ap.add_argument("--screens-dir", type=Path, help="folder with fresher Roborazzi PNGs (same file names)")
+    ap.add_argument("--out", type=Path, default=OUT, help="output folder (default docs/store/graphics)")
     args = ap.parse_args()
+    out = args.out.resolve()
 
-    save(app_icon(512), OUT / "play" / "icon-512.png")
-    save(app_icon(1024), OUT / "appstore" / "app-icon-1024.png")
-    # The iOS app icon is the same art, so iOS and Android show the same icon in the current palette.
-    save(app_icon(1024), ROOT / "iosApp" / "iosApp" / "Assets.xcassets" / "AppIcon.appiconset" / "app-icon-1024.png")
+    save(app_icon(512), out / "play" / "icon-512.png")
+    save(app_icon(1024), out / "appstore" / "app-icon-1024.png")
+    # The iOS app icon is the same art, so iOS and Android show the same icon in the current palette (default run only).
+    if out == OUT:
+        ios_icon = ROOT / "iosApp" / "iosApp" / "Assets.xcassets" / "AppIcon.appiconset" / "app-icon-1024.png"
+        save(app_icon(1024), ios_icon)
     for lang in ("tr", "en"):
-        save(feature_graphic(lang), OUT / "play" / f"feature-graphic-{lang}.png")
+        save(feature_graphic(lang), out / "play" / f"feature-graphic-{lang}.png")
         for i, (name, band, headline) in enumerate(SCREENS[lang], start=1):
             src = source(name, args.screens_dir, lang)
             for folder, size in SIZES.items():
-                save(screenshot(src, size, band, headline), OUT / folder / f"{lang}-{i:02d}.png")
+                save(screenshot(src, size, band, headline), out / folder / f"{lang}-{i:02d}.png")
 
 
 if __name__ == "__main__":
