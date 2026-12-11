@@ -159,6 +159,17 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun `a stored clue language the build lacks keeps the legacy invite until one is chosen`() = runHomeTest {
+        settings.update { it.copy(clueLanguage = de) }
+        val viewModel = unavailableViewModel(listOf(ClueLanguage.TR, ClueLanguage.EN))
+        assertNull(viewModel.state.value.courseClueLanguage)
+
+        viewModel.onIntent(HomeIntent.ChooseClueLanguage(ClueLanguage.EN))
+
+        assertEquals(CourseClueLanguage(ClueLanguage.EN, isTarget = true), viewModel.state.value.courseClueLanguage)
+    }
+
+    @Test
     fun `the invite message follows the clue language the settings store`() = runHomeTest {
         settings.update { it.copy(clueLanguage = ClueLanguage.EN) }
         val viewModel = viewModel(storedLanguageRepository(listOf(ClueLanguage.TR, ClueLanguage.EN)))

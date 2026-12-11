@@ -134,6 +134,7 @@ internal class HomeViewModel(
             settings.settings
                 .map { it.clueLanguage }
                 .distinctUntilChanged()
+                .catch { }
                 .collect { loadCourseClueLanguage() }
         }
 
