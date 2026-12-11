@@ -218,10 +218,12 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
 - [ ] Playtest every level in EN mode on a debug build: long-clue wrapping, 320×568 and 200 % font (Roborazzi)
 
 ### Phase 4 — global UX and store (Normal)
-- [ ] Separate review pass over the English UI strings (naturalness, tone)
-- [ ] Onboarding: level test with EN clues for EN users
-- [ ] EN store listing without "Turkish clues", with "English definitions" and "American spelling"; new screenshots
-  in EN mode; ASO keywords (vocabulary, word game, spelling, ESL, English practice, alphabet quiz, word wheel),
+- [x] Separate review pass over the English UI strings (naturalness, tone); invite and notebook search name the clue
+  language (`CourseClueLanguage`)
+- [x] Onboarding: level test with EN clues for EN users (end-to-end Roborazzi check `EnglishCourse*`, {tr, en})
+- [x] EN store listing without "Turkish clues", with "English definitions" and "American spelling"
+  (`docs/store/listing-1.2-en.md`); new screenshots in EN mode (`docs/store/graphics-1.2/`)
+- [ ] ASO keywords (vocabulary, word game, spelling, ESL, English practice, alphabet quiz, word wheel):
   `docs/research/ASO.md` extended
 - [x] ~~Optional: neutralise the 162 examples with Turkish names/places~~ won't do (owner decision 2026-12-11: names and places are allowed; brands, politics and real famous people are not)
 
