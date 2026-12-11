@@ -78,6 +78,57 @@ internal object ResultSamples {
         ),
     )
 
+    /** [design] in an English course: the review rows show the cards' English clues (`content/clues/en`). */
+    val english: ResultUiState = sampleState(
+        level = Level.A1,
+        mode = GameMode.CLASSIC,
+        reason = GameOverReason.ALL_ANSWERED,
+        score = 340,
+        longestStreak = 1,
+        remainingSeconds = 12,
+        groups = persistentListOf(
+            ReviewGroupUi(
+                outcome = ReviewOutcome.Correct,
+                rows = persistentListOf(
+                    ReviewRowUi(
+                        'A',
+                        "apple",
+                        "a hard, sweet red or green fruit",
+                        "An apple a day.",
+                        ReviewOutcome.Correct,
+                        Level.A1,
+                    ),
+                ),
+            ),
+            ReviewGroupUi(
+                outcome = ReviewOutcome.Wrong,
+                rows = persistentListOf(
+                    ReviewRowUi(
+                        'E',
+                        "egg",
+                        "a white or brown thing from a chicken that you eat",
+                        "I eat an egg.",
+                        ReviewOutcome.Wrong,
+                        Level.A1,
+                    ),
+                ),
+            ),
+            ReviewGroupUi(
+                outcome = ReviewOutcome.Passed,
+                rows = persistentListOf(
+                    ReviewRowUi(
+                        'C',
+                        "chair",
+                        "a thing with a back that one person sits on",
+                        "Sit on the chair.",
+                        ReviewOutcome.Passed,
+                        Level.A1,
+                    ),
+                ),
+            ),
+        ),
+    )
+
     /** A long Doğru group (8 rows): the first 5 and "+3 kelime daha · Daha fazla göster →" while collapsed. */
     val longGroup: ResultUiState = sampleState(
         level = Level.A1,

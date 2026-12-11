@@ -30,6 +30,7 @@ import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoice
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageChoices
+import dev.talhabayhan.lexi.core.domain.settings.CourseClueLanguage
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -82,6 +83,32 @@ class HomeScreenBehaviourTest {
         assertTrue(invite.message.startsWith("Lexi ile İngilizce kelime çalışıyorum"), invite.message)
         assertTrue(invite.message.endsWith("https://talhabayhn.github.io/lexi/tr/"), invite.message)
         assertEquals(HomeIntent.OpenSettings, intents[2])
+    }
+
+    private fun inviteMessage(state: HomeUiState): String = (
+        clicking(state) {
+            onNodeWithContentDescription("Invite a friend").performClick()
+        }.single() as HomeIntent.Invite
+        )
+        .message
+
+    @Test
+    @Config(qualifiers = "en-w390dp-h844dp-xhdpi")
+    fun `the invite names English definitions in an English course`() {
+        val message =
+            inviteMessage(HomeSampleState.copy(courseClueLanguage = CourseClueLanguage(ClueLanguage.EN, true)))
+
+        assertTrue(message.contains("read a short English definition and find the word"), message)
+        assertTrue(message.endsWith("https://talhabayhn.github.io/lexi/"), message)
+    }
+
+    @Test
+    @Config(qualifiers = "en-w390dp-h844dp-xhdpi")
+    fun `the invite names another clue language in the UI language`() {
+        val message =
+            inviteMessage(HomeSampleState.copy(courseClueLanguage = CourseClueLanguage(ClueLanguage.TR, false)))
+
+        assertTrue(message.contains("read the Turkish clue and find the English word"), message)
     }
 
     @Test

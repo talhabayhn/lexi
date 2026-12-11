@@ -24,15 +24,16 @@ class StoreHiResCapture {
     fun onlyForStore() = assumeTrue(System.getenv("LEXI_STORE_FOOTAGE") == "1")
 
     @Test
-    fun notebookTr() = capture("tr/Notebook")
+    fun notebookTr() = capture("tr/Notebook", NotebookSampleState)
 
+    /** 1.2: the English set is an English course (English definitions). */
     @Test
     @Config(qualifiers = "en-w390dp-h844dp-xxxhdpi")
-    fun notebookEn() = capture("en/Notebook")
+    fun notebookEn() = capture("en/Notebook", NotebookSampleEnglishState)
 
-    private fun capture(name: String) {
+    private fun capture(name: String, state: NotebookUiState) {
         captureRoboImage("build/store-hires/$name.png") {
-            LexiTheme(reducedMotion = false) { NotebookScreen(state = NotebookSampleState, onIntent = {}) }
+            LexiTheme(reducedMotion = false) { NotebookScreen(state = state, onIntent = {}) }
         }
     }
 }

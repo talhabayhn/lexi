@@ -39,6 +39,9 @@ internal object LevelTestSamples {
         isLevelTest = true,
     )
 
+    /** [midTest] in an English course: the card's English clue. */
+    val midTestEnglish: GameUiState = midTest.copy(turn = turn.copy(clue = GameSamples.ENGLISH_CLUE))
+
     val midTestClock: GameClockUi =
         GameClockUi(isTimed = true, remainingMs = 74_000L, fraction = 0.62f, wholeSeconds = 74, isWarning = false)
 

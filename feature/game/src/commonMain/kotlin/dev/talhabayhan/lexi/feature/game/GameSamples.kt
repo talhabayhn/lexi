@@ -15,6 +15,9 @@ import kotlinx.collections.immutable.toImmutableList
 internal object GameSamples {
     // design sample, not user-facing
     private const val CLUE = "mutfak"
+
+    /** The English clue of the same card (`content/clues/en`, a1-kitchen), for the English-course screens. */
+    const val ENGLISH_CLUE = "the room in a house where you cook food"
     private const val ANSWER = "KITCHEN"
     private const val TYPED = 3
     private const val KEYS = "CHENSAYORU"
@@ -71,6 +74,9 @@ internal object GameSamples {
         inputEnabled = true,
     )
 
+    /** [design] in an English course: the same board with the English clue. */
+    val english: GameUiState = design.copy(turn = typingTurn.copy(clue = ENGLISH_CLUE))
+
     val designClock: GameClockUi =
         GameClockUi(isTimed = true, remainingMs = 107_000L, fraction = 0.62f, wholeSeconds = 107, isWarning = false)
 
@@ -105,6 +111,9 @@ internal object GameSamples {
         jokerAdReward = 1,
         isJokerSheetOpen = true,
     )
+
+    /** [jokerSheet] in an English course. */
+    val englishJokerSheet: GameUiState = jokerSheet.copy(turn = english.turn)
 
     val jokerSheetClock: GameClockUi =
         GameClockUi(isTimed = true, remainingMs = 91_000L, fraction = 0.51f, wholeSeconds = 91, isWarning = false)

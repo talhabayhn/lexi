@@ -54,6 +54,7 @@ import dev.talhabayhan.lexi.core.designsystem.theme.LexiTheme
 import dev.talhabayhan.lexi.core.designsystem.theme.lexiContentWidth
 import dev.talhabayhan.lexi.core.domain.model.CardId
 import dev.talhabayhan.lexi.core.domain.model.Level
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.CourseClueLanguage
 import dev.talhabayhan.lexi.core.domain.srs.Srs
 import dev.talhabayhan.lexi.feature.notebook.generated.resources.Res
@@ -388,6 +389,39 @@ internal val NotebookSampleDetail = WordDetailUi(
     seen = 4,
     correct = 2,
     wrong = 2,
+)
+
+/** The same notebook in an English course: English definitions (`content/clues/en`), the plain search hint. */
+internal val NotebookSampleEnglishState = NotebookSampleState.copy(
+    words = persistentListOf(
+        sampleWord(
+            "a1-egg",
+            "egg",
+            "a white or brown thing from a chicken that you eat",
+            Level.A1,
+            1,
+            NextReview.Today,
+        ),
+        sampleWord("a1-mirror", "mirror", "a glass in which you can see your face", Level.A1, 1, NextReview.Today),
+        sampleWord("a1-chair", "chair", "a thing with a back that one person sits on", Level.A1, 2, NextReview.Today),
+        sampleWord("a1-horse", "horse", "a big animal that people ride", Level.A1, 2, NextReview.Today),
+        sampleWord("a1-yesterday", "yesterday", "the day before today", Level.A1, 3, NextReview.Tomorrow),
+        sampleWord(
+            "a2-neighbour",
+            "neighbor",
+            "a person who lives in the house next to yours",
+            Level.A2,
+            3,
+            NextReview.InDays(3),
+        ),
+    ),
+    courseClueLanguage = CourseClueLanguage(ClueLanguage.EN, isTarget = true),
+)
+
+/** [NotebookSampleDetail] in an English course: an English-clue card has no example translation. */
+internal val NotebookSampleEnglishDetail = NotebookSampleDetail.copy(
+    word = NotebookSampleEnglishState.words[2],
+    exampleTranslation = null,
 )
 
 @Preview(widthDp = 390, heightDp = 844)

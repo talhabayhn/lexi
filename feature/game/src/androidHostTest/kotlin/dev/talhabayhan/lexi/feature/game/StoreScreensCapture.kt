@@ -13,8 +13,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * English store stills, not regression tests: the real screens and sample cards in the English UI, Turkish clues and
- * meanings exactly as the app shows them. Written to `build/store-screens/en/` for `tools/store-graphics`; runs only
+ * English store stills (1.2), not regression tests: the real screens and sample cards in the English UI and an
+ * English course (English clues). Written to `build/store-screens/en/` for `tools/store-graphics`; runs only
  * with `LEXI_STORE_FOOTAGE=1`.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -29,7 +29,7 @@ class StoreScreensCapture {
     fun game() {
         captureRoboImage("$DIR/Game.png") {
             LexiTheme(reducedMotion = false) {
-                GameScreen(state = GameSamples.design, clock = { GameSamples.designClock }, onIntent = {})
+                GameScreen(state = GameSamples.english, clock = { GameSamples.designClock }, onIntent = {})
             }
         }
     }
@@ -37,7 +37,7 @@ class StoreScreensCapture {
     @Test
     fun result() {
         captureRoboImage("$DIR/Result.png") {
-            LexiTheme(reducedMotion = false) { ResultScreen(state = ResultSamples.design, onIntent = {}) }
+            LexiTheme(reducedMotion = false) { ResultScreen(state = ResultSamples.english, onIntent = {}) }
         }
     }
 
