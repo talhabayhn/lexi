@@ -228,6 +228,8 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
 - [x] ~~Optional: neutralise the 162 examples with Turkish names/places~~ won't do (owner decision 2026-12-11: names and places are allowed; brands, politics and real famous people are not)
 
 ### Phase 5 — beta
+- [x] 1.2.0 release candidate: `e6bbd0ae` (EN clues shipping, contentVersion 46; CI green; code-reviewer APPROVE).
+  Notes `docs/store/release-notes-1.2.0.md`, owner checklist `docs/release/1.2-test-checklist.md`; waiting for "GO RELEASE"
 - [ ] TestFlight external + Play closed test (non-Turkish volunteers, ESL communities)
 - [ ] Firebase (`clue_lang = en`): wheel completion, accuracy vs TR, D1/D7 retention, level-test placement vs TR
   (ADR 0029, level-test calibration)
