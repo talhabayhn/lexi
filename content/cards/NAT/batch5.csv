@@ -1,7 +1,7 @@
 id,answer,letter,rule,pos,clue_tr,example_en,example_tr,difficulty,tags,category
 nat-quaint,QUAINT,Q,STARTS,adj,"(dükkân, gelenek) eski usul ve sevimli",We found a quaint little shop.,"Eski usul, sevimli küçük bir dükkân bulduk.",4,,general
 nat-quash,QUASH,Q,STARTS,verb,"(mahkeme kararını, söylentiyi) geçersiz kılıp bastırmak",The court decided to quash the verdict.,Mahkeme hükmü bozmaya karar verdi.,5,,general
-nat-quibble,QUIBBLE,Q,STARTS,verb,önemsiz ayrıntılar için itiraz edip tartışmak,Let's not quibble over a few pounds.,Birkaç sterlin için tartışmayalım.,5,,general
+nat-quibble,QUIBBLE,Q,STARTS,verb,önemsiz ayrıntılar için itiraz edip tartışmak,Let's not quibble over a few dollars.,Birkaç dolar için tartışmayalım.,5,,general
 nat-quintessential,QUINTESSENTIAL,Q,STARTS,adj,"bir şeyin en tipik, en saf örneği olan",Fish and chips is the quintessential British meal.,Balık ve patates kızartması en tipik İngiliz yemeğidir.,5,,general
 nat-quixotic,QUIXOTIC,Q,STARTS,adj,"hayalperest, gerçek dışı derecede idealist",It was a quixotic attempt to end all wars.,Tüm savaşları bitirmeye yönelik hayalperest bir girişimdi.,5,,general
 nat-quagmire,QUAGMIRE,Q,STARTS,noun,"içinden çıkılması zor, bataklık gibi sorun",The war became a political quagmire.,Savaş siyasi bir bataklığa dönüştü.,5,,general
@@ -9,7 +9,7 @@ nat-squander,SQUANDER,Q,CONTAINS,verb,"(para, fırsat) çarçur etmek, heba etme
 nat-squalid,SQUALID,Q,CONTAINS,adj,"(konut) pis, bakımsız ve sefil",They lived in squalid conditions.,Pis ve sefil koşullarda yaşıyorlardı.,5,,general
 nat-antiquated,ANTIQUATED,Q,CONTAINS,adj,"(yöntem, yasa) çağ dışı, köhne",The office uses antiquated computers.,Ofis köhne bilgisayarlar kullanıyor.,4,,general
 nat-chequered,CHECKERED,K,CONTAINS,adj,"(geçmiş, kariyer) iniş çıkışlı ve lekeli",He has a checkered past.,"İnişli çıkışlı, lekeli bir geçmişi var.",5,,general
-nat-soliloquy,SOLILOQUY,Q,CONTAINS,noun,oyuncunun sahnede kendi kendine konuşması,Hamlet's soliloquy is famous.,Hamlet'in sahnede kendi kendine konuşması ünlüdür.,5,,general
+nat-soliloquy,SOLILOQUY,Q,CONTAINS,noun,oyuncunun sahnede kendi kendine konuşması,The actor's soliloquy lasted ten minutes.,Oyuncunun sahnede kendi kendine konuşması on dakika sürdü.,5,,general
 nat-ubiquitous,UBIQUITOUS,Q,CONTAINS,adj,"her yerde karşına çıkan, her yerde bulunan",Smartphones are now ubiquitous.,Akıllı telefonlar artık her yerde.,4,,general
 nat-equanimity,EQUANIMITY,Q,CONTAINS,noun,"zor anda bile bozulmayan soğukkanlılık, ruh dengesi",She accepted the bad news with equanimity.,Kötü haberi sükûnetle karşıladı.,5,,general
 nat-obsequious,OBSEQUIOUS,Q,CONTAINS,adj,"aşırı itaatkâr, dalkavukça",The obsequious waiter bowed again and again.,Dalkavuk garson tekrar tekrar eğildi.,5,,general
@@ -44,7 +44,7 @@ nat-recoil,RECOIL,R,STARTS,verb,dehşet ya da tiksintiyle irkilip geri sıçrama
 nat-remiss,REMISS,R,STARTS,adj,"görevini ihmal etmiş, kusurlu",It would be remiss of me not to thank you.,Size teşekkür etmesem kusur etmiş olurum.,5,,general
 nat-riveting,RIVETING,R,STARTS,adj,"(dizi, kitap) insanı ekrana çivileyen, sürükleyici",The final episode was riveting.,Son bölüm insanı ekrana çiviledi.,4,,general
 nat-rowdy,ROWDY,R,STARTS,adj,(kalabalık) gürültücü ve kavgacı,Rowdy fans were thrown out of the stadium.,Gürültücü ve kavgacı taraftarlar stattan atıldı.,4,,general
-nat-sacrosanct,SACROSANCT,S,STARTS,adj,"(kural, alışkanlık) asla el sürülemez, dokunulmaz",My Sunday lie-in is sacrosanct.,Pazar sabahı geç kalkmam dokunulmaz.,5,,general
+nat-sacrosanct,SACROSANCT,S,STARTS,adj,"(kural, alışkanlık) asla el sürülemez, dokunulmaz",Sleeping in on Sunday is sacrosanct to me.,Pazar sabahı geç kalkmak benim için dokunulmazdır.,5,,general
 nat-salient,SALIENT,S,STARTS,adj,"(rapordaki nokta) en can alıcı, esas",Here are the salient points of the report.,İşte raporun öne çıkan noktaları.,5,,general
 nat-sanctimonious,SANCTIMONIOUS,S,STARTS,adj,kendini ahlakça üstün görüp vaaz veren,I'm tired of his sanctimonious lectures.,Onun ahlak hocası tavırlı nutuklarından bıktım.,5,,general
 nat-sanguine,SANGUINE,S,STARTS,adj,zor durumda bile iyimser,She remains sanguine about the future.,Gelecek konusunda iyimserliğini koruyor.,5,,general
@@ -60,7 +60,7 @@ nat-solace,SOLACE,S,STARTS,noun,"acı anlarda teselli, avuntu",He found solace i
 nat-sombre,SOMBER,S,STARTS,adj,"(renk, hava) koyu, kasvetli ve hüzünlü",The funeral was a somber occasion.,Cenaze kasvetli ve hüzünlü bir ortamdı.,4,,general
 nat-soporific,SOPORIFIC,S,STARTS,adj,"insana uyku getiren, uyutucu",The lecture had a soporific effect.,Ders insanı uyutacak cinstendi.,5,,general
 nat-staid,STAID,S,STARTS,adj,"(kurum, imaj) ağırbaşlı ve yeniliğe kapalı",The bank has a staid image.,Bankanın tutucu ve sıkıcı bir imajı var.,5,,general
-nat-staunch,STAUNCH,S,STARTS,adj,(destekçi) sadık ve sarsılmaz,He is a staunch supporter of the party.,Partinin sadık ve sarsılmaz bir destekçisi.,5,,general
+nat-staunch,STAUNCH,S,STARTS,adj,(destekçi) sadık ve sarsılmaz,He is a staunch supporter of the local team.,Yerel takımın sadık ve sarsılmaz bir destekçisi.,5,,general
 nat-stoic,STOIC,S,STARTS,adj,acıya ve zorluğa ses çıkarmadan katlanan,She remained stoic throughout her illness.,Hastalığı boyunca acısına ses çıkarmadan katlandı.,4,,general
 nat-strident,STRIDENT,S,STARTS,adj,"(ses, eleştiri) yüksek, sert ve ısrarlı",Strident voices called for change.,Yüksek ve ısrarlı sesler değişim çağrısında bulundu.,5,,general
 nat-stymie,STYMIE,S,STARTS,verb,(ilerlemeyi) önünü kesip tıkamak,Red tape can stymie new businesses.,Bürokrasi yeni işletmelerin önünü tıkayabilir.,5,,general
@@ -92,4 +92,4 @@ nat-trite,TRITE,T,STARTS,adj,"(söz) bayat, basmakalıp",His advice sounded trit
 nat-tumultuous,TUMULTUOUS,T,STARTS,adj,"(alkış, karşılama) coşkun ve gürültülü",The band received tumultuous applause.,Grup coşkun alkışlarla karşılandı.,5,,general
 nat-travesty,TRAVESTY,T,STARTS,noun,"(adaletin) gülünç bir taklidi, rezaleti",The trial was a travesty of justice.,Duruşma adaletin gülünç bir taklidiydi.,5,,general
 nat-truant,TRUANT,T,STARTS,noun,okulu kıran öğrenci,The police found the truant at the arcade.,Polis okulu kıran öğrenciyi oyun salonunda buldu.,5,,general
-nat-tryst,TRYST,T,STARTS,noun,âşıkların gizli buluşması,They arranged a secret tryst in Paris.,Paris'te gizli bir buluşma ayarladılar.,5,,general
+nat-tryst,TRYST,T,STARTS,noun,âşıkların gizli buluşması,They arranged a secret tryst by the lake.,Göl kenarında gizli bir buluşma ayarladılar.,5,,general

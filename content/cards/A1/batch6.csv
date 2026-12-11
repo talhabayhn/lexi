@@ -3,11 +3,11 @@ a1-away,AWAY,A,STARTS,adv,"uzağa, başka bir yere",The thief ran away.,Hırsız
 a1-apartment,APARTMENT,A,STARTS,noun,çok katlı binadaki daire,Our apartment has a wide balcony.,Dairemizde geniş bir balkon var.,1,,home
 a1-art,ART,A,STARTS,noun,resim ve heykel gibi güzel sanatlar,He is interested in modern art.,"O, modern sanatla ilgileniyor.",2,,school-work
 a1-alphabet,ALPHABET,A,STARTS,noun,harflerin belirli sırayla dizildiği takım,The alphabet starts with A.,Alfabe A ile başlar.,2,,school-work
-a1-america,AMERICA,A,STARTS,noun,başkenti Washington olan ülke,Hollywood films are made in America.,Hollywood filmleri Amerika'da çekilir.,2,,city-transport
+a1-america,AMERICA,A,STARTS,noun,başkenti Washington olan ülke,Mert lives in America.,Mert Amerika'da yaşıyor.,2,,city-transport
 a1-american,AMERICAN,A,STARTS,adj,Amerika'dan olan,"Grace is American, but she lives in Paris.",Grace Amerikalı ama Paris'te yaşıyor.,2,,adjectives
 a1-asia,ASIA,A,STARTS,noun,Çin ve Japonya'nın bulunduğu en büyük kıta,Asia has the highest mountains.,Asya'da en yüksek dağlar var.,2,,city-transport
 a1-africa,AFRICA,A,STARTS,noun,Mısır ve Nijerya'nın bulunduğu kıta,Lions hunt in Africa.,Aslanlar Afrika'da avlanır.,2,,city-transport
-a1-beer,BEER,B,STARTS,noun,"arpadan yapılan köpüklü, alkollü içki",Brewers brew beer from barley and hops.,Bira üreticileri birayı arpa ve şerbetçiotundan yapar.,2,,food-drink
+a1-beer,BEER,B,STARTS,noun,"arpadan yapılan köpüklü, alkollü içki",Mert drinks a beer.,Mert bir bira içiyor.,2,,food-drink
 a1-basketball,BASKETBALL,B,STARTS,noun,potaya top atılan takım sporu,Ayşe plays basketball with Ali.,Ayşe Ali'yle basketbol oynuyor.,2,,hobbies
 a1-before,BEFORE,B,STARTS,adv,"daha önce, geçmişte",I have seen this before.,Bunu daha önce gördüm.,2,,time-weather
 a1-boots,BOOTS,B,STARTS,noun,bilekten yukarı çıkan sağlam ayakkabılar,Farmers trudge through the puddles in rubber boots.,Çiftçiler lastik çizmelerle su birikintilerinde yürüyor.,2,,clothes-shopping
@@ -55,7 +55,7 @@ a1-language,LANGUAGE,L,STARTS,noun,bir milletin konuştuğu dil,Mert is learning
 a1-magazine,MAGAZINE,M,STARTS,noun,"düzenli çıkan resimli yayın, dergi",This magazine has colorful pictures.,Bu dergide renkli resimler var.,2,,hobbies
 a1-motorbike,MOTORBIKE,M,STARTS,noun,iki tekerlekli motorlu araç,Ali rides a motorbike.,Ali motosiklet sürüyor.,2,,city-transport
 a1-nineteen,NINETEEN,N,STARTS,adj,on dokuz sayısı,The team has nineteen players.,Takımda on dokuz oyuncu var.,1,,colors-numbers
-a1-ninety,NINETY,N,STARTS,adj,doksan sayısı,Mr Aksoy is ninety.,Bay Aksoy doksan yaşında.,2,,colors-numbers
+a1-ninety,NINETY,N,STARTS,adj,doksan sayısı,Mr. Aksoy is ninety.,Bay Aksoy doksan yaşında.,2,,colors-numbers
 a1-page,PAGE,P,STARTS,noun,kitabın bir yaprağı,A page is missing.,Bir sayfa eksik.,1,,school-work
 a1-pear,PEAR,P,STARTS,noun,"sulu, aşağıya doğru sivrilen meyve",She ate a pear.,O bir armut yedi.,1,,food-drink
 a1-plant,PLANT,P,STARTS,noun,"toprakta yetişen, yeşil bitki",My neighbor gave me a plant.,Komşum bana bir bitki verdi.,2,,home

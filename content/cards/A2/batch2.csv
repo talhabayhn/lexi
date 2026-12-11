@@ -117,6 +117,6 @@ a2-golf,GOLF,G,STARTS,noun,küçük topun deliklere sokulduğu spor,My father pl
 a2-gymnastics,GYMNASTICS,G,STARTS,noun,beden esnekliğine dayanan jimnastik sporu,She does gymnastics after school.,Okuldan sonra jimnastik yapıyor.,3,,hobbies
 a2-foreign,FOREIGN,G,CONTAINS,adj,"başka bir ülkeden olan, yabancı",She speaks three foreign languages.,Üç yabancı dil konuşuyor.,3,,school-work
 a2-strong,STRONG,G,CONTAINS,adj,"gücü çok olan, kuvvetli",He is very strong.,O çok güçlü.,2,,body-health
-a2-single,SINGLE,G,CONTAINS,adj,bir tane olan ya da evli olmayan,I did not eat a single biscuit.,Tek bir bisküvi bile yemedim.,3,,adjectives
+a2-single,SINGLE,G,CONTAINS,adj,bir tane olan ya da evli olmayan,I did not eat a single grape.,Tek bir üzüm bile yemedim.,3,,adjectives
 a2-magic,MAGIC,G,CONTAINS,noun,"olağanüstü şeyler yapan gizemli güç, sihir",The story is full of magic.,Hikâye sihirle dolu.,3,,hobbies
 a2-sign,SIGN,G,CONTAINS,noun,bir şey bildiren işaret ya da tabela,Read the sign on the door.,Kapıdaki tabelayı oku.,2,,city-transport

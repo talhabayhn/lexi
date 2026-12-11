@@ -67,12 +67,12 @@ a1-bridge,BRIDGE,B,STARTS,noun,iki yakayı birbirine bağlayan yapı,Ships sail 
 a1-supermarket,SUPERMARKET,S,STARTS,noun,her türlü gıdanın satıldığı büyük mağaza,The supermarket is closed on Sundays.,Süpermarket pazar günleri kapalı.,2,,city-transport
 a1-lesson,LESSON,L,STARTS,noun,öğretmenin verdiği ders saati,The lesson is finished.,Ders bitti.,2,,school-work
 a1-maths,MATH,M,STARTS,noun,sayılarla ilgilenen okul dersi,We have math on Tuesdays.,Salı günleri matematiğimiz var.,2,,school-work
-a1-grandparents,GRANDPARENTS,G,STARTS,noun,anne ve babanın anne babası,We spend Eid with my grandparents.,Bayramı büyükanne ve büyükbabamla geçiriyoruz.,2,,family-people
+a1-grandparents,GRANDPARENTS,G,STARTS,noun,anne ve babanın anne babası,Ali calls his grandparents on Sundays.,Ali pazar günleri büyükanne ve büyükbabasını arar.,2,,family-people
 a1-boyfriend,BOYFRIEND,B,STARTS,noun,bir kızın erkek sevgilisi,Her boyfriend is a chef.,Onun erkek arkadaşı aşçı.,2,,family-people
 a1-girlfriend,GIRLFRIEND,G,STARTS,noun,bir erkeğin kız sevgilisi,His girlfriend lives in Rome.,Onun kız arkadaşı Roma'da yaşıyor.,2,,family-people
 a1-find,FIND,F,STARTS,verb,aranan şeye rastlamak,I cannot find my keys.,Anahtarlarımı bulamıyorum.,1,,verbs
 a1-forget,FORGET,F,STARTS,verb,aklından çıkarmak,"Selin, do not forget to lock the gate.","Selin, kapıyı kilitlemeyi aklından çıkarma.",2,,verbs
-a1-make,MAKE,M,STARTS,verb,bir şeyi yapıp ortaya çıkarmak,Let us make a poster.,Bir poster yapalım.,1,,verbs
+a1-make,MAKE,M,STARTS,verb,bir şeyi yapıp ortaya çıkarmak,Let's make a poster.,Bir poster yapalım.,1,,verbs
 a1-pay,PAY,P,STARTS,verb,karşılığında para vermek,I pay in cash.,Nakit ödüyorum.,1,,clothes-shopping
 a1-start,START,S,STARTS,verb,bir işe girişmek,The fireworks will start at midnight.,Havai fişekler gece yarısı başlayacak.,1,,verbs
 a1-teach,TEACH,T,STARTS,verb,birine bilgi öğretmek,Can you teach me?,Bana öğretir misin?,2,,school-work
@@ -93,5 +93,5 @@ a1-farmer,FARMER,F,STARTS,noun,tarlada ürün yetiştiren kişi,The farmer is in
 a1-waiter,WAITER,W,STARTS,noun,restoranda yemek servisi yapan kişi,The waiter is polite.,Garson kibar.,1,,school-work
 a1-tourist,TOURIST,T,STARTS,noun,gezmek için başka bir yere gelen kişi,The tourist is lost.,Turist yolunu kaybetmiş.,2,,city-transport
 a1-singer,SINGER,S,STARTS,noun,şarkı söylemeyi meslek edinmiş kişi,That singer is excellent.,O şarkıcı mükemmel.,2,,school-work
-a1-cafe,CAFE,C,STARTS,noun,kahve ve hafif yiyecek satılan küçük mekân,Selin met Ali at the cafe for an espresso.,Selin espresso için Ali ile kafede buluştu.,2,,city-transport
-a1-glove,GLOVE,G,STARTS,noun,parmakları saran ve eli koruyan giysi,The goalkeeper wore a padded glove to save penalties.,Kaleci penaltıları kurtarmak için dolgulu bir eldiven taktı.,1,,clothes-shopping
+a1-cafe,CAFE,C,STARTS,noun,kahve ve hafif yiyecek satılan küçük mekân,Selin met Ali at the cafe.,"Selin, Ali ile kafede buluştu.",2,,city-transport
+a1-glove,GLOVE,G,STARTS,noun,parmakları saran ve eli koruyan giysi,Ali lost his glove.,Ali eldivenini kaybetti.,1,,clothes-shopping

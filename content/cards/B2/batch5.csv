@@ -10,7 +10,7 @@ b2-notable,NOTABLE,N,STARTS,adj,dikkat çekecek ölçüde önemli,She is a notab
 b2-notion,NOTION,N,STARTS,noun,bir konudaki kabaca fikir,The notion of free time is new to him.,Boş zaman kavramı onun için yeni.,4,,ideas
 b2-numerous,NUMEROUS,N,STARTS,adj,sayısı çok olan,I have called him on numerous occasions.,Onu defalarca aradım.,4,,adjectives
 b2-nutrient,NUTRIENT,N,STARTS,noun,vücudun beslenmek için ihtiyaç duyduğu besin öğesi,This food has an important nutrient.,Bu yiyecekte önemli bir besin maddesi var.,4,,food-drink
-b2-nod-off,NOD OFF,N,STARTS,phrasal,istemeden uyuyakalmak,I might nod off during the film.,Film sırasında uyuyakalabilirim.,4,,phrasal-verbs
+b2-nod-off,NOD OFF,N,STARTS,phrasal,istemeden uyuyakalmak,I might nod off during the movie.,Film sırasında uyuyakalabilirim.,4,,phrasal-verbs
 b2-no-doubt,NO DOUBT,N,STARTS,idiom,"şüphesiz, kesinlikle",He is no doubt the best player.,O şüphesiz en iyi oyuncu.,3,,idioms
 b2-no-matter,NO MATTER,N,STARTS,idiom,ne olursa olsun,"No matter what happens, call me.","Ne olursa olsun, beni ara.",3,,idioms
 b2-obligation,OBLIGATION,O,STARTS,noun,yapmak zorunda olunan görev,You have no obligation to buy anything.,Hiçbir şey satın alma zorunluluğun yok.,4,,business
@@ -42,7 +42,7 @@ b2-perspective,PERSPECTIVE,P,STARTS,noun,bir olaya bakışı belirleyen genel ç
 b2-phenomenon,PHENOMENON,P,STARTS,noun,doğada ya da toplumda gözlenen olgu,Rainbows are a natural phenomenon.,Gökkuşağı doğal bir olaydır.,4,,ideas
 b2-philosophy,PHILOSOPHY,P,STARTS,noun,yaşamın anlamını inceleyen bilim dalı,He studies philosophy at university.,Üniversitede felsefe okuyor.,4,,ideas
 b2-pollute,POLLUTE,P,STARTS,verb,çevreyi kirletmek,Factories pollute the river.,Fabrikalar nehri kirletiyor.,3,,verbs
-b2-portray,PORTRAY,P,STARTS,verb,bir kişiyi ya da olayı canlandırmak veya betimlemek,The film will portray life in the 1920s.,Film 1920'lerdeki yaşamı betimleyecek.,4,,hobbies
+b2-portray,PORTRAY,P,STARTS,verb,bir kişiyi ya da olayı canlandırmak veya betimlemek,The movie will portray life in the 1920s.,Film 1920'lerdeki yaşamı betimleyecek.,4,,hobbies
 b2-postpone,POSTPONE,P,STARTS,verb,bir işi ileri bir tarihe ertelemek,They decided to postpone the match.,Maçı ertelemeye karar verdiler.,3,,verbs
 b2-potential,POTENTIAL,P,STARTS,noun,gelişme ihtimali olan yetenek,She has great potential.,Büyük bir potansiyeli var.,4,,ideas
 b2-precise,PRECISE,P,STARTS,adj,tam ve kesin,Give me precise directions.,Bana tam tarif ver.,4,,adjectives

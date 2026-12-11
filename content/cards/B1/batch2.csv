@@ -5,7 +5,7 @@ b1-cancel,CANCEL,C,STARTS,verb,planlanan bir şeyi iptal etmek,They had to cance
 b1-candidate,CANDIDATE,C,STARTS,noun,bir iş veya seçim için aday olan kişi,Each candidate must send a short letter.,Her aday kısa bir mektup göndermeli.,3,,business
 b1-cardboard,CARDBOARD,C,STARTS,noun,kutu yapımında kullanılan kalın karton,The box is made of cardboard.,Kutu kartondan yapılmış.,3,,daily-life
 b1-careless,CARELESS,C,STARTS,adj,"dikkatsiz, özensiz",A careless driver can have an accident.,Dikkatsiz bir sürücü kaza yapabilir.,3,,feelings
-b1-casual,CASUAL,C,STARTS,adj,"resmî olmayan, rahat",I wear casual clothes at weekends.,Hafta sonları rahat kıyafetler giyerim.,3,,adjectives
+b1-casual,CASUAL,C,STARTS,adj,"resmî olmayan, rahat",I wear casual clothes on weekends.,Hafta sonları rahat kıyafetler giyerim.,3,,adjectives
 b1-cause,CAUSE,C,STARTS,noun,bir olayın nedeni,Nobody knows the cause of the fire.,Yangının nedenini kimse bilmiyor.,3,,daily-life
 b1-ceiling,CEILING,C,STARTS,noun,"bir odanın üst yüzeyi, tavan",There is a spider on the ceiling.,Tavanda bir örümcek var.,3,,daily-life
 b1-certain,CERTAIN,C,STARTS,adj,"bir konuda hiç şüphesi olmayan, emin",I am certain that he is at home.,Evde olduğundan eminim.,3,,adjectives
@@ -13,7 +13,7 @@ b1-certainly,CERTAINLY,C,STARTS,adv,"kuşkusuz, elbette",You can certainly borro
 b1-certificate,CERTIFICATE,C,STARTS,noun,bir başarıyı belgeleyen resmî kâğıt,She received a certificate after the course.,Kurstan sonra bir sertifika aldı.,3,,school-work
 b1-challenge,CHALLENGE,C,STARTS,noun,güç ve cesaret gerektiren zor görev,Learning Chinese is a big challenge.,Çince öğrenmek büyük bir zorluk.,3,,school-work
 b1-character,CHARACTER,C,STARTS,noun,bir kitaptaki ya da filmdeki kişi; kişinin huyu,My favorite character in the film is the old man.,Filmdeki en sevdiğim karakter yaşlı adam.,3,,hobbies
-b1-charge,CHARGE,C,STARTS,verb,bir hizmet için belli bir ücret istemek,The hotel will charge you fifty euros a night.,Otel senden gecelik elli avro isteyecek.,4,,economy
+b1-charge,CHARGE,C,STARTS,verb,bir hizmet için belli bir ücret istemek,The hotel will charge you fifty dollars a night.,Otel senden gecelik elli dolar isteyecek.,4,,economy
 b1-charity,CHARITY,C,STARTS,noun,yoksullara yardım eden kuruluş,They gave the money to charity.,Parayı hayır kurumuna verdiler.,3,,society-law
 b1-cheat,CHEAT,C,STARTS,verb,oyunda veya sınavda hile yapmak,He tried to cheat in the exam.,Sınavda kopya çekmeye çalıştı.,3,,school-work
 b1-cheer,CHEER,C,STARTS,verb,bir takıma bağırarak destek vermek,The fans cheer when their team scores.,Takımları gol atınca taraftarlar tezahürat yapar.,3,,hobbies
@@ -71,7 +71,7 @@ b1-deliver,DELIVER,D,STARTS,verb,bir şeyi istenen yere ulaştırmak,They delive
 b1-demand,DEMAND,D,STARTS,noun,bir şeye duyulan güçlü talep,There is a big demand for new houses.,Yeni evlere büyük bir talep var.,4,,economy
 b1-depend,DEPEND,D,STARTS,verb,bir başkasına veya şeye bağlı olmak,Prices depend on the season.,Fiyatlar mevsime bağlıdır.,3,,verbs
 b1-depressed,DEPRESSED,D,STARTS,adj,çok üzgün ve umutsuz,He felt depressed after losing his job.,İşini kaybettikten sonra bunalıma girdi.,3,,body-health
-b1-deserve,DESERVE,D,STARTS,verb,bir şeyi hak etmek,You deserve a long holiday.,Uzun bir tatili hak ediyorsun.,3,,verbs
+b1-deserve,DESERVE,D,STARTS,verb,bir şeyi hak etmek,You deserve a long vacation.,Uzun bir tatili hak ediyorsun.,3,,verbs
 b1-despite,DESPITE,D,STARTS,phrase,-e rağmen,"Despite the rain, we played football.",Yağmura rağmen futbol oynadık.,3,,daily-life
 b1-destroy,DESTROY,D,STARTS,verb,tamamen yıkıp yok etmek,A fire can destroy a whole forest.,Bir yangın koca bir ormanı yok edebilir.,3,,verbs
 b1-detail,DETAIL,D,STARTS,noun,bir şeyin küçük ayrıntısı,Please tell me every detail.,Lütfen bana her ayrıntıyı anlat.,3,,daily-life
@@ -79,7 +79,7 @@ b1-determined,DETERMINED,D,STARTS,adj,"kararlı, vazgeçmeyen",She is determined
 b1-develop,DEVELOP,D,STARTS,verb,geliştirmek veya gelişmek,The company wants to develop a new app.,Şirket yeni bir uygulama geliştirmek istiyor.,3,,business
 b1-development,DEVELOPMENT,D,STARTS,noun,bir şeyin gelişme süreci,The development of the town was very fast.,Kasabanın gelişimi çok hızlıydı.,3,,business
 b1-dialogue,DIALOGUE,D,STARTS,noun,iki kişi arasındaki konuşma,Read the dialogue and answer the questions.,Diyaloğu okuyun ve soruları cevaplayın.,3,,school-work
-b1-director,DIRECTOR,D,STARTS,noun,film çeken veya bir şirketi yöneten kişi,The director of the film is Spanish.,Filmin yönetmeni İspanyol.,3,,hobbies
+b1-director,DIRECTOR,D,STARTS,noun,film çeken veya bir şirketi yöneten kişi,The director of the movie is Spanish.,Filmin yönetmeni İspanyol.,3,,hobbies
 b1-disappear,DISAPPEAR,D,STARTS,verb,gözden kaybolmak,Some animals may disappear soon.,Bazı hayvanlar yakında yok olabilir.,3,,verbs
 b1-disappointed,DISAPPOINTED,D,STARTS,adj,beklediği olmayınca hayal kırıklığına uğrayan,I was disappointed with the film.,Filmden hayal kırıklığına uğradım.,3,,hobbies
 b1-discover,DISCOVER,D,STARTS,verb,daha önce bilinmeyen bir şeyi bulmak,Scientists discover new animals every year.,Bilim insanları her yıl yeni hayvanlar keşfeder.,3,,school-work
@@ -104,7 +104,7 @@ b1-emergency,EMERGENCY,E,STARTS,noun,hemen yardım gerektiren ani tehlike,Call 1
 b1-emotion,EMOTION,E,STARTS,noun,"sevinç, korku gibi duygu",She could not hide her emotion.,Duygusunu gizleyemedi.,3,,feelings
 b1-employ,EMPLOY,E,STARTS,verb,birini işe almak,The company will employ fifty new workers.,Şirket elli yeni işçi alacak.,3,,business
 b1-employee,EMPLOYEE,E,STARTS,noun,bir işyerinde maaşla çalışan kişi,Every employee gets a free lunch.,Her çalışan bedava öğle yemeği alır.,3,,business
-b1-employer,EMPLOYER,E,STARTS,noun,insanları çalıştıran kişi veya şirket,My employer gives us ten days of holiday.,İşverenim bize on gün izin veriyor.,3,,business
+b1-employer,EMPLOYER,E,STARTS,noun,insanları çalıştıran kişi veya şirket,My employer gives us ten days of vacation.,İşverenim bize on gün izin veriyor.,3,,business
 b1-encourage,ENCOURAGE,E,STARTS,verb,birine cesaret ve destek vermek,Teachers should encourage students to read.,Öğretmenler öğrencileri okumaya teşvik etmeli.,3,,feelings
 b1-entertain,ENTERTAIN,E,STARTS,verb,insanları eğlendirmek veya konuk ağırlamak,The clown will entertain the children.,Palyaço çocukları eğlendirecek.,4,,hobbies
 b1-entertainment,ENTERTAINMENT,E,STARTS,noun,insanları eğlendiren gösteri ve etkinlikler,There is live entertainment every night.,Her gece canlı eğlence var.,3,,hobbies

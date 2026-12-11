@@ -10,7 +10,7 @@ a2-knight,KNIGHT,K,STARTS,noun,"ortaçağda zırh giyen atlı savaşçı, şöva
 a2-kindergarten,KINDERGARTEN,K,STARTS,noun,okuldan önceki yaşlarda gidilen anaokulu,My little brother goes to kindergarten.,Küçük kardeşim anaokuluna gidiyor.,3,,school-work
 a2-parking,PARKING,K,CONTAINS,noun,araçların bırakılması için ayrılmış bölge,There is free parking behind the shop.,Dükkânın arkasında ücretsiz otopark var.,3,,city-transport
 a2-brick,BRICK,K,CONTAINS,noun,"duvar örmekte kullanılan pişmiş toprak blok, tuğla",The wall is made of red brick.,Duvar kırmızı tuğladan yapılmış.,3,,home
-a2-alien,ALIEN,A,STARTS,noun,başka gezegenden geldiği düşünülen yaratık,The film is about an alien.,Film bir uzaylı hakkında.,2,,hobbies
+a2-alien,ALIEN,A,STARTS,noun,başka gezegenden geldiği düşünülen yaratık,The movie is about an alien.,Film bir uzaylı hakkında.,2,,hobbies
 a2-astronaut,ASTRONAUT,A,STARTS,noun,uzaya giden kişi,The astronaut walked on the moon.,Astronot ayda yürüdü.,2,,school-work
 a2-ballet,BALLET,B,STARTS,noun,müzik eşliğinde yapılan klasik dans gösterisi,She learns ballet on Saturdays.,Cumartesi günleri bale öğreniyor.,3,,hobbies
 a2-beetle,BEETLE,B,STARTS,noun,sert kanatlı küçük böcek,A beetle crawled over the leaf.,Bir böcek yaprağın üstünde yürüdü.,3,,animals

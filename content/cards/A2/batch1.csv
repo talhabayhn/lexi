@@ -10,7 +10,7 @@ a2-equipment,EQUIPMENT,Q,CONTAINS,noun,bir iş için gereken araç gereç,The gy
 a2-mosque,MOSQUE,Q,CONTAINS,noun,Müslümanların ibadet ettiği yapı,The mosque is near the market.,Cami pazarın yakınında.,2,,city-transport
 a2-extra,EXTRA,X,CONTAINS,adj,"olması gerekenden fazla, ek",We need an extra chair.,Fazladan bir sandalyeye ihtiyacımız var.,2,,adjectives
 a2-exactly,EXACTLY,X,CONTAINS,adv,"tam olarak, hiç eksiksiz",It is exactly ten o'clock.,Saat tam olarak on.,3,,adjectives
-a2-exciting,EXCITING,X,CONTAINS,adj,"insanı heyecanlandıran, sürükleyici",The film was very exciting.,Film çok heyecan vericiydi.,2,,adjectives
+a2-exciting,EXCITING,X,CONTAINS,adj,"insanı heyecanlandıran, sürükleyici",The movie was very exciting.,Film çok heyecan vericiydi.,2,,adjectives
 a2-excited,EXCITED,X,CONTAINS,adj,güzel bir şey için heyecan duyan,The children are excited about the trip.,Çocuklar gezi için heyecanlı.,2,,adjectives
 a2-explain,EXPLAIN,X,CONTAINS,verb,bir şeyi anlaşılır biçimde anlatmak,Can you explain this word?,Bu sözcüğü açıklayabilir misin?,2,,school-work
 a2-expect,EXPECT,X,CONTAINS,verb,"bir şeyin olacağını düşünmek, ummak",I expect good news tomorrow.,Yarın iyi haber bekliyorum.,3,,verbs
@@ -50,7 +50,7 @@ a2-project,PROJECT,J,CONTAINS,noun,üzerinde bir süre çalışılan ödev ya da
 a2-object,OBJECT,J,CONTAINS,noun,"elle tutulan, gözle görülen cisim",What is this object?,Bu cisim ne?,3,,daily-life
 a2-knock,KNOCK,K,STARTS,verb,kapıya vurarak geldiğini haber vermek,Please knock before you come in.,Lütfen girmeden önce kapıyı çal.,2,,verbs
 a2-karate,KARATE,K,STARTS,noun,el ve ayakla yapılan Japon savunma sporu,She wears a white belt in karate class.,Karate dersinde beyaz kuşak takıyor.,2,,hobbies
-a2-ketchup,KETCHUP,K,STARTS,noun,domatesten yapılan kırmızı sos,Do you want ketchup on your chips?,Patateslerine ketçap ister misin?,2,,food-drink
+a2-ketchup,KETCHUP,K,STARTS,noun,domatesten yapılan kırmızı sos,Do you want ketchup on your fries?,Patates kızartmana ketçap ister misin?,2,,food-drink
 a2-kilo,KILO,K,STARTS,noun,bin gram ağırlığındaki ölçü birimi,I bought a kilo of apples.,Bir kilo elma aldım.,2,,food-drink
 a2-kebab,KEBAB,K,STARTS,noun,şişte ya da ızgarada pişirilen et yemeği,We ate kebab at the restaurant.,Lokantada kebap yedik.,2,,food-drink
 a2-knot,KNOT,K,STARTS,noun,ip ya da kumaşın bağlanmasıyla oluşan düğüm,He tied a knot in his shoelace.,Ayakkabı bağına bir düğüm attı.,3,,daily-life

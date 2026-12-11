@@ -62,7 +62,7 @@ nat-ethereal,ETHEREAL,E,STARTS,adj,"dünyadışı, narin ve uçucu güzellikte",
 nat-euphemism,EUPHEMISM,E,STARTS,noun,kaba gerçeği yumuşatan dolaylı söz,"""Let go"" is a euphemism for ""fired"".","""Yollarını ayırmak"", ""kovulmak"" için yumuşatılmış bir sözdür.",4,,general
 nat-euphoria,EUPHORIA,E,STARTS,noun,"(zafer sonrası) toplu, sarhoş eden coşku",The euphoria after the win lasted for days.,Galibiyetin ardından gelen coşku günlerce sürdü.,4,,general
 nat-entice,ENTICE,E,STARTS,verb,"cazip bir şey sunarak çekmek, ayartmak",Shops use free gifts to entice customers.,Mağazalar müşterileri çekmek için bedava hediyeler kullanır.,4,,general
-nat-eyesore,EYESORE,E,STARTS,noun,göz zevkini bozan çirkin yapı,That old car park is an eyesore.,O eski otopark göze batan bir çirkinlik.,4,,general
+nat-eyesore,EYESORE,E,STARTS,noun,göz zevkini bozan çirkin yapı,That old parking lot is an eyesore.,O eski otopark göze batan bir çirkinlik.,4,,general
 nat-facile,FACILE,F,STARTS,adj,"(fikir, cevap) yüzeysel, fazla basite indirgenmiş",That is a facile answer to a complex problem.,"Bu, karmaşık bir soruna yüzeysel bir cevap.",5,,general
 nat-fallacy,FALLACY,F,STARTS,noun,yaygın ama yanlış inanış; mantık hatası,It is a fallacy that money brings happiness.,Paranın mutluluk getirdiği yanlış bir inanıştır.,4,,general
 nat-fastidious,FASTIDIOUS,F,STARTS,adj,"her şeyin kusursuz olmasını isteyen, aşırı titiz",He is fastidious about cleanliness.,Temizlik konusunda son derece titizdir.,5,,general

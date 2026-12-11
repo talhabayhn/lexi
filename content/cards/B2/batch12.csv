@@ -1,7 +1,7 @@
 id,answer,letter,rule,pos,clue_tr,example_en,example_tr,difficulty,tags,category
 b2-hiccup,HICCUP,H,STARTS,noun,diyaframın kasılmasıyla gelen ani 'hık' sesi,Every hiccup made the baby jump in her sleep.,Her hıçkırık bebeği uykusunda sıçratıyordu.,3,,body-health
 b2-nightgown,NIGHTGOWN,N,STARTS,noun,kadınların geceleri giydiği uzun uyku elbisesi,She slipped on a cotton nightgown and turned off the lamp.,Pamuklu geceliğini giydi ve lambayı kapattı.,3,,ideas
-b2-optician,OPTICIAN,O,STARTS,noun,"gözlük reçetesine göre cam hazırlayan, gözlük satan kişi",The optician recommended thinner lenses because my eyesight had changed.,"Gözlükçü, görmem değiştiği için daha ince camlar önerdi.",3,,body-health
+b2-optician,OPTICIAN,O,STARTS,noun,"gözlük reçetesine göre cam hazırlayan, gözlük satan kişi",The optician fitted my new glasses.,Gözlükçü yeni gözlüğümü yüzüme göre ayarladı.,3,,body-health
 b2-orchid,ORCHID,O,STARTS,noun,"gösterişli çiçekleriyle bilinen, saksıda yetişen bitki",The orchid on the windowsill blooms once a year.,Pencere pervazındaki orkide yılda bir kez çiçek açar.,3,,ideas
 b2-ointment,OINTMENT,O,STARTS,noun,"cilde sürülen, yumuşak kıvamlı ilaç; merhem",The pharmacist suggested an ointment to reduce the swelling.,Eczacı şişliği azaltmak için bir merhem önerdi.,3,,body-health
 b2-twilight,TWILIGHT,T,STARTS,noun,güneş battıktan sonraki loş ışık; alacakaranlık,The mountains turned purple in the twilight.,Dağlar alacakaranlıkta mora döndü.,3,,ideas

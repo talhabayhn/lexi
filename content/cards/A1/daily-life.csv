@@ -26,11 +26,11 @@ a1-video,VIDEO,V,STARTS,noun,hareketli görüntü kaydı,Let's see the video.,Vi
 a1-music,MUSIC,M,STARTS,noun,şarkı ve melodi sanatı,Ali loves music.,Ali müziği çok sever.,1,,school-work
 a1-radio,RADIO,R,STARTS,noun,haber ve müzik dinlenen cihaz,The radio is noisy.,Radyo çok gürültülü.,1,,home
 a1-hello,HELLO,H,STARTS,phrase,biriyle karşılaşınca söylenen selam,Selin smiled and said hello to the neighbors.,Selin gülümsedi ve komşulara merhaba dedi.,1,,daily-life
-a1-into,INTO,I,STARTS,phrase,bir şeyin içine doğru,She stepped into the lift.,Asansöre bindi.,2,,daily-life
+a1-into,INTO,I,STARTS,phrase,bir şeyin içine doğru,She stepped into the elevator.,Asansöre bindi.,2,,daily-life
 a1-ocean,OCEAN,O,STARTS,noun,kıtaları birbirinden ayıran dev su kütlesi,The ocean is deep.,Okyanus derin.,1,,city-transport
 a1-inside,INSIDE,I,STARTS,adv,"dışarıda değil, bir yerin iç kısmında","Thunder is loud, so the hens hide inside.","Gök gürültüsü çok, tavuklar içeride saklanıyor.",1,,adjectives
 a1-under,UNDER,U,STARTS,phrase,bir şeyin alt tarafında,The coin is under the bench.,Bozuk para bankın altında.,1,,daily-life
-a1-up,UP,U,STARTS,adv,aşağının tersi olan yön,"Hurry up, Ali.","Çabuk ol, Ali.",1,,adjectives
+a1-up,UP,U,STARTS,adv,aşağının tersi olan yön,Mert climbed up slowly.,Mert yavaşça yukarı tırmandı.,1,,adjectives
 a1-usually,USUALLY,U,STARTS,adv,"çoğu zaman, sık sık",Usually I have porridge.,Genellikle yulaf lapası yerim.,2,,time-weather
 a1-only,ONLY,O,STARTS,adv,"yalnızca, bundan başkası değil",I only have a few coins.,Sadece birkaç madeni param var.,1,,adjectives
 a1-sit,SIT,S,STARTS,verb,ayakta durmayı bırakıp sandalyeye yerleşmek,"Sit with me, Ali.","Benimle otur, Ali.",1,,verbs
@@ -47,7 +47,7 @@ a1-coat,COAT,C,STARTS,noun,kalın dış giysi,My coat is in the hall.,Paltom kor
 a1-skirt,SKIRT,S,STARTS,noun,belden aşağı giyilen kumaş giysi,She wore a pleated skirt and a blouse.,Pliseli bir etek ve bluz giydi.,1,,clothes-shopping
 a1-phone,PHONE,P,STARTS,noun,uzaktakiyle konuşmaya yarayan cihaz,My phone rang.,Telefonum çaldı.,1,,daily-life
 a1-hobby,HOBBY,H,STARTS,noun,boş zamanda yapılan sevilen iş,Collecting stamps is Mert's hobby.,Pul biriktirmek Mert'in hobisi.,1,,hobbies
-a1-holiday,HOLIDAY,H,STARTS,noun,çalışmayıp dinlendiğimiz özel günler,We spent our Easter holiday at the seaside.,Paskalya tatilimizi deniz kenarında geçirdik.,1,,time-weather
+a1-holiday,HOLIDAY,H,STARTS,noun,çalışmayıp dinlendiğimiz özel günler,The banks are closed for the holiday.,Tatil nedeniyle bankalar kapalı.,1,,time-weather
 a1-bike,BIKE,B,STARTS,noun,iki tekerlekli pedallı taşıt,Tom rides his bike to the bakery.,Tom bisikletiyle fırına gider.,1,,city-transport
 a1-email,EMAIL,E,STARTS,noun,elektronik posta,Mert wrote an email to his boss.,Mert patronuna elektronik posta yazdı.,1,,daily-life
 a1-colour,COLOR,C,STARTS,noun,"gökkuşağında görülen kırmızı, mavi gibi özellik",A chameleon changes its color to hide.,Bukalemun saklanmak için renk değiştirir.,1,,colors-numbers

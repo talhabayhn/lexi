@@ -2,7 +2,7 @@ id,answer,letter,rule,pos,clue_tr,example_en,example_tr,difficulty,tags,category
 b2-capability,CAPABILITY,C,STARTS,noun,bir işi yapabilme gücü ve yeteneği,The team has the capability to finish on time.,Takım zamanında bitirme yeteneğine sahip.,4,,business
 b2-ceremony,CEREMONY,C,STARTS,noun,önemli bir olay için yapılan tören,The graduation ceremony starts at ten.,Mezuniyet töreni onda başlıyor.,3,,ideas
 b2-chaos,CHAOS,C,STARTS,noun,tam bir düzensizlik ve karışıklık,The storm caused chaos at the airport.,Fırtına havaalanında kaosa yol açtı.,4,,travel
-b2-circumstance,CIRCUMSTANCE,C,STARTS,noun,bir olayı çevreleyen koşul,Under no circumstance should you open the door.,Hiçbir koşulda kapıyı açmamalısın.,4,,ideas
+b2-circumstance,CIRCUMSTANCE,C,STARTS,noun,bir olayı çevreleyen koşul,"By a lucky circumstance, a doctor was on the train.",Şans eseri trende bir doktor vardı.,4,,ideas
 b2-cite,CITE,C,STARTS,verb,"kaynak olarak göstermek, alıntı yapmak",Always cite your sources in an essay.,Kompozisyonda kaynaklarını her zaman göster.,4,,verbs
 b2-clarify,CLARIFY,C,STARTS,verb,bir şeyi daha anlaşılır hale getirmek,Could you clarify what you mean?,Ne demek istediğini açıklayabilir misin?,4,,verbs
 b2-clash,CLASH,C,STARTS,noun,taraflar arasında ani ve sert çatışma,There was a clash between the fans.,Taraftarlar arasında bir çatışma çıktı.,4,,ideas
@@ -13,7 +13,7 @@ b2-commitment,COMMITMENT,C,STARTS,noun,bir işe veya kişiye bağlılık,The job
 b2-compensate,COMPENSATE,C,STARTS,verb,zararı karşılığını vererek telafi etmek,The airline will compensate passengers for the delay.,Havayolu yolculara gecikme için tazminat ödeyecek.,4,,travel
 b2-competent,COMPETENT,C,STARTS,adj,"işini iyi yapabilen, yetkin",She is a competent manager.,O yetkin bir yönetici.,4,,business
 b2-compliment,COMPLIMENT,C,STARTS,noun,"birine söylenen hoş söz, iltifat",He gave me a nice compliment.,Bana hoş bir iltifat etti.,3,,ideas
-b2-compose,COMPOSE,C,STARTS,verb,müzik ya da yazı oluşturmak,Mozart began to compose at the age of five.,Mozart beş yaşında beste yapmaya başladı.,4,,hobbies
+b2-compose,COMPOSE,C,STARTS,verb,müzik ya da yazı oluşturmak,She began to compose songs at the age of five.,Beş yaşında şarkı bestelemeye başladı.,4,,hobbies
 b2-comprehensive,COMPREHENSIVE,C,STARTS,adj,"her yönü kapsayan, geniş",The guide offers a comprehensive list of hotels.,Rehber kapsamlı bir otel listesi sunuyor.,4,,travel
 b2-compromise,COMPROMISE,C,STARTS,noun,iki tarafın karşılıklı ödün vermesi,We reached a compromise after a long talk.,Uzun bir konuşmadan sonra uzlaştık.,4,,business
 b2-concern,CONCERN,C,STARTS,noun,bir konuda duyulan endişe,Her main concern is her health.,Asıl endişesi sağlığı.,3,,body-health
@@ -34,7 +34,7 @@ b2-context,CONTEXT,C,STARTS,noun,bir sözcüğü çevreleyen metin ya da koşull
 b2-contradict,CONTRADICT,C,STARTS,verb,biriyle ya da kendisiyle çelişmek,His words contradict his actions.,Sözleri davranışlarıyla çelişiyor.,4,,verbs
 b2-contrast,CONTRAST,C,STARTS,noun,iki şey arasındaki belirgin zıtlık,There is a big contrast between summer and winter here.,Burada yaz ile kış arasında büyük bir zıtlık var.,4,,ideas
 b2-contribute,CONTRIBUTE,C,STARTS,verb,ortak bir amaca katkıda bulunmak,Everyone can contribute to the project.,Herkes projeye katkıda bulunabilir.,4,,business
-b2-controversial,CONTROVERSIAL,C,STARTS,adj,"tartışma yaratan, görüş ayrılığına yol açan",The film is very controversial.,Film çok tartışmalı.,4,,adjectives
+b2-controversial,CONTROVERSIAL,C,STARTS,adj,"tartışma yaratan, görüş ayrılığına yol açan",The movie is very controversial.,Film çok tartışmalı.,4,,adjectives
 b2-convention,CONVENTION,C,STARTS,noun,toplumun kabul ettiği gelenek; büyük toplantı,It is a social convention to shake hands.,El sıkışmak toplumsal bir gelenektir.,4,,ideas
 b2-convey,CONVEY,C,STARTS,verb,bir fikri veya duyguyu aktarmak,Music can convey strong feelings.,Müzik güçlü duyguları aktarabilir.,4,,verbs
 b2-cope,COPE,C,STARTS,verb,zor bir durumla başa çıkmak,How do you cope with stress?,Stresle nasıl başa çıkıyorsun?,4,,body-health

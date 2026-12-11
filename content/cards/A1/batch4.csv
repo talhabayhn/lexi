@@ -22,7 +22,7 @@ a1-delicious,DELICIOUS,D,STARTS,adj,tadı çok güzel,The baklava was crispy and
 a1-dictionary,DICTIONARY,D,STARTS,noun,kelimelerin anlamını bulduğun kitap,I checked the meaning in a dictionary.,Anlamına sözlükten baktım.,2,,school-work
 a1-downstairs,DOWNSTAIRS,D,STARTS,adv,alt katta,"Mr. Demir sleeps downstairs, since the steps are steep.",Bay Demir alt katta uyuyor çünkü merdivenler dik.,2,,home
 a1-enjoy,ENJOY,E,STARTS,verb,bir şeyden zevk almak,Kids enjoy riding roller coasters at the fair.,Çocuklar lunaparkta hız trenine binmekten keyif alır.,2,,verbs
-a1-exam,EXAM,E,STARTS,noun,okulda bilgiyi ölçen yazılı iş,Mert revised for the final exam with his notes.,Mert notlarıyla final sınavına çalıştı.,2,,school-work
+a1-exam,EXAM,E,STARTS,noun,okulda bilgiyi ölçen yazılı iş,Mert studied for the final exam with his notes.,Mert notlarıyla final sınavına çalıştı.,2,,school-work
 a1-exercise,EXERCISE,E,STARTS,noun,sağlık için yapılan spor hareketleri,Exercise makes you strong.,Egzersiz seni güçlendirir.,2,,body-health
 a1-expensive,EXPENSIVE,E,STARTS,adj,fiyatı çok yüksek,These shoes are too expensive.,Bu ayakkabılar çok pahalı.,2,,clothes-shopping
 a1-fast,FAST,F,STARTS,adj,yüksek hızla giden,He is a fast runner.,O hızlı bir koşucu.,2,,adjectives
@@ -78,9 +78,9 @@ a1-toilet,TOILET,T,STARTS,noun,klozet ve lavabo olan küçük yer,Is there a toi
 a1-ugly,UGLY,U,STARTS,adj,görünüşü hoş olmayan,The monster is ugly.,Canavar çirkin.,2,,adjectives
 a1-useful,USEFUL,U,STARTS,adj,işe yarayan,A calculator is useful for big numbers.,Hesap makinesi büyük sayılar için işe yarar.,2,,adjectives
 a1-upstairs,UPSTAIRS,U,STARTS,adv,üst katta,The bedrooms are upstairs.,Yatak odaları üst katta.,2,,home
-a1-warm,WARM,W,STARTS,adj,ne soğuk ne de çok sıcak,This jumper is warm.,Bu kazak sıcak tutuyor.,2,,time-weather
+a1-warm,WARM,W,STARTS,adj,ne soğuk ne de çok sıcak,This blanket is warm.,Bu battaniye sıcak tutuyor.,2,,time-weather
 a1-watch,WATCH,W,STARTS,verb,ilgiyle izlemek,They watch cartoons.,Çizgi film izlerler.,1,,verbs
-a1-weekend,WEEKEND,W,STARTS,noun,cumartesi ve pazar günleri,Ali plays chess at the weekend.,Ali hafta sonu satranç oynuyor.,2,,time-weather
+a1-weekend,WEEKEND,W,STARTS,noun,cumartesi ve pazar günleri,Ali plays chess on the weekend.,Ali hafta sonu satranç oynuyor.,2,,time-weather
 a1-melon,MELON,M,STARTS,noun,"yazın yenen büyük, sulu meyve",This melon is juicy.,Bu kavun sulu.,2,,food-drink
 a1-towel,TOWEL,T,STARTS,noun,yıkandıktan sonra kurulanmak için kullanılan bez,My towel is wet.,Havlum ıslak.,2,,home
 a1-sandwich,SANDWICH,S,STARTS,noun,iki dilim ekmek arasına konan yiyecek,He made a sandwich.,Bir sandviç yaptı.,2,,food-drink

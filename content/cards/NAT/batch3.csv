@@ -1,5 +1,5 @@
 id,answer,letter,rule,pos,clue_tr,example_en,example_tr,difficulty,tags,category
-nat-gaffe,GAFFE,G,STARTS,noun,toplum içinde kırılan utandırıcı pot,The minister made a terrible gaffe on live TV.,Bakan canlı yayında korkunç bir pot kırdı.,4,,general
+nat-gaffe,GAFFE,G,STARTS,noun,toplum içinde kırılan utandırıcı pot,The host made a terrible gaffe on live TV.,Sunucu canlı yayında korkunç bir pot kırdı.,4,,general
 nat-garrulous,GARRULOUS,G,STARTS,adj,"durmadan ve gereksiz yere konuşan, geveze",A garrulous taxi driver talked all the way.,Geveze bir taksici yol boyunca konuştu.,5,,general
 nat-gauche,GAUCHE,G,STARTS,adj,sosyal ortamda sakar ve görgüsüz,He felt gauche among the rich guests.,Zengin misafirlerin arasında kendini sakar ve görgüsüz hissetti.,5,,general
 nat-gaunt,GAUNT,G,STARTS,adj,"aşırı zayıflamış, çökük yüzlü",He looked gaunt after his long illness.,Uzun hastalığından sonra bir deri bir kemik kalmıştı.,5,,general
@@ -28,7 +28,7 @@ nat-haphazard,HAPHAZARD,H,STARTS,adj,"plansız, gelişigüzel",The files were st
 nat-harangue,HARANGUE,H,STARTS,verb,birine uzun ve öfkeli nutuk çekmek,He would harangue the crowd for hours.,Kalabalığa saatlerce öfkeli nutuklar çekerdi.,5,,general
 nat-harbinger,HARBINGER,H,STARTS,noun,(genelde kötü) bir şeyin yaklaştığının işareti,Dark clouds are a harbinger of the storm.,Kara bulutlar fırtınanın habercisidir.,5,,general
 nat-haughty,HAUGHTY,H,STARTS,adj,kendini üstün görüp herkese tepeden bakan,The haughty waiter ignored us.,Kendini beğenmiş garson bizi görmezden geldi.,4,,general
-nat-hedonism,HEDONISM,H,STARTS,noun,hayatı zevk ve keyif için yaşama anlayışı,Their holiday was pure hedonism.,Tatilleri tam bir zevk ve sefaydı.,4,,general
+nat-hedonism,HEDONISM,H,STARTS,noun,hayatı zevk ve keyif için yaşama anlayışı,Their vacation was pure hedonism.,Tatilleri tam bir zevk ve sefaydı.,4,,general
 nat-heinous,HEINOUS,H,STARTS,adj,"(suç) ahlaken son derece iğrenç, affedilmez",It was a heinous crime.,"Affedilmez, iğrenç bir suçtu.",5,,general
 nat-heresy,HERESY,H,STARTS,noun,yerleşik inanca ya da görüşe aykırı düşünce,"In this office, criticizing the boss is heresy.",Bu ofiste patronu eleştirmek dinden çıkmak gibi bir şey.,5,,general
 nat-hiatus,HIATUS,H,STARTS,noun,"(grup, dizi) çalışmalara verilen uzun ara",The band went on hiatus for five years.,Grup beş yıl ara verdi.,5,,general
@@ -36,7 +36,7 @@ nat-hubris,HUBRIS,H,STARTS,noun,insanı felakete sürükleyen aşırı kibir,His
 nat-humdrum,HUMDRUM,H,STARTS,adj,"tekdüze, renksiz ve sıkıcı",He was tired of his humdrum life.,Tekdüze hayatından bıkmıştı.,5,,general
 nat-hyperbole,HYPERBOLE,H,STARTS,noun,etki yaratmak için bilerek yapılan abartma,Saying it was the best film ever is hyperbole.,Gelmiş geçmiş en iyi film demek abartıdır.,4,,general
 nat-hapless,HAPLESS,H,STARTS,adj,"talihsiz, bahtsız",The hapless driver got stuck in the snow again.,Bahtsız sürücü yine kara saplandı.,5,,general
-nat-harrowing,HARROWING,H,STARTS,adj,(yaşantı) dehşet verici ve insanı sarsan,She told a harrowing story of the war.,Savaşla ilgili tüyler ürpertici bir hikâye anlattı.,5,,general
+nat-harrowing,HARROWING,H,STARTS,adj,(yaşantı) dehşet verici ve insanı sarsan,She told a harrowing story of the storm.,Fırtınayla ilgili tüyler ürpertici bir hikâye anlattı.,5,,general
 nat-headstrong,HEADSTRONG,H,STARTS,adj,"kafasına koyduğunu yapan, söz dinlemez",Their headstrong daughter left home at seventeen.,Söz dinlemez kızları on yedisinde evden ayrıldı.,4,,general
 nat-halcyon,HALCYON,H,STARTS,adj,"özlemle anılan, dertsiz tasasız (geçmiş günler)",He remembers the halcyon days of his youth.,Gençliğinin huzurlu ve mutlu günlerini hatırlıyor.,5,,general
 nat-heckle,HECKLE,H,STARTS,verb,(konuşmacıya) laf atıp sözünü kesmek,Some fans began to heckle the comedian.,Bazı izleyiciler komedyene laf atmaya başladı.,4,,general
@@ -52,7 +52,7 @@ nat-immaculate,IMMACULATE,I,STARTS,adj,"(ev, kıyafet) tek bir lekesi bile olmay
 nat-impeccable,IMPECCABLE,I,STARTS,adj,"(davranış, zevk, iş) hiç kusuru olmayan",He has impeccable manners.,Kusursuz bir görgüsü var.,4,,general
 nat-impasse,IMPASSE,I,STARTS,noun,iki tarafın da geri adım atmadığı çıkmaz,The talks have reached an impasse.,Görüşmeler çıkmaza girdi.,5,,general
 nat-implacable,IMPLACABLE,I,STARTS,adj,"(düşman, öfke) yatıştırılamaz, amansız",He faced an implacable enemy.,Amansız bir düşmanla karşı karşıyaydı.,5,,general
-nat-insolent,INSOLENT,I,STARTS,adj,"büyüğüne ya da amirine kafa tutan, küstah",The insolent pupil laughed at the teacher.,Küstah öğrenci öğretmene güldü.,5,,general
+nat-insolent,INSOLENT,I,STARTS,adj,"büyüğüne ya da amirine kafa tutan, küstah",The insolent student laughed at the teacher.,Küstah öğrenci öğretmene güldü.,5,,general
 nat-inane,INANE,I,STARTS,adj,son derece anlamsız ve aptalca,I am tired of their inane chatter.,Onların aptalca gevezeliğinden bıktım.,5,,general
 nat-incessant,INCESSANT,I,STARTS,adj,"(gürültü, yağmur) hiç durmayan, aralıksız",The incessant noise kept me awake.,Aralıksız gürültü beni uyutmadı.,4,,general
 nat-incorrigible,INCORRIGIBLE,I,STARTS,adj,"(kötü huyu) düzeltilemez, adam olmaz",He is an incorrigible liar.,Adam olmaz bir yalancıdır.,5,,general
@@ -85,7 +85,7 @@ nat-adjudicate,ADJUDICATE,J,CONTAINS,verb,bir davada ya da anlaşmazlıkta resme
 nat-pejorative,PEJORATIVE,J,CONTAINS,adj,(sözcük) aşağılayıcı anlam taşıyan,The word is often used in a pejorative sense.,Sözcük çoğu zaman aşağılayıcı anlamda kullanılır.,5,,general
 nat-subjugate,SUBJUGATE,J,CONTAINS,verb,bir halkı boyunduruk altına almak,The empire tried to subjugate its neighbors.,İmparatorluk komşularını boyunduruk altına almaya çalıştı.,5,,general
 nat-perjury,PERJURY,J,CONTAINS,noun,mahkemede yeminli yalan tanıklık,He was jailed for perjury.,Yalan yere yemin etmekten hapse girdi.,5,,general
-nat-dejected,DEJECTED,J,CONTAINS,adj,"keyfi kaçmış, morali bozuk ve yüzü asık",The dejected players left the pitch.,Morali bozuk oyuncular sahayı terk etti.,4,,general
+nat-dejected,DEJECTED,J,CONTAINS,adj,"keyfi kaçmış, morali bozuk ve yüzü asık",The dejected players left the field.,Morali bozuk oyuncular sahayı terk etti.,4,,general
 nat-disjointed,DISJOINTED,J,CONTAINS,adj,"(konuşma, film) kopuk kopuk, tutarsız",The film felt disjointed.,Film kopuk kopuk geldi.,5,,general
 nat-kowtow,KOWTOW,K,STARTS,verb,güçlü birine boyun eğip yaltaklanmak,I refuse to kowtow to anyone.,Kimseye boyun eğip yaltaklanmam.,5,,general
 nat-kindred,KINDRED,K,STARTS,adj,"(ruh) duyguları, zevkleri benzer, yakın",We are kindred spirits.,Biz ruh ikiziyiz.,5,,general

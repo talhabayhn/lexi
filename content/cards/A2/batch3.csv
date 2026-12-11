@@ -16,7 +16,7 @@ a2-album,ALBUM,A,STARTS,noun,fotoğraf ya da şarkıların toplandığı koleksi
 a2-alive,ALIVE,A,STARTS,adj,"yaşayan, ölmemiş",The doctor saw that the man was still alive.,Doktor adamın hâlâ yaşadığını gördü.,3,,animals
 a2-allow,ALLOW,A,STARTS,verb,birinin bir şeyi yapmasına izin vermek,My school does not allow phones in class.,Okulum sınıfta telefona izin vermiyor.,3,,verbs
 a2-almost,ALMOST,A,STARTS,adv,"hemen hemen, çok yakın",We are almost at the top of the hill.,Tepenin tepesine neredeyse ulaştık.,2,,adjectives
-a2-alone,ALONE,A,STARTS,adj,"yanında kimse olmayan, tek başına",She lives alone in a small flat.,Küçük bir dairede tek başına yaşıyor.,2,,adjectives
+a2-alone,ALONE,A,STARTS,adj,"yanında kimse olmayan, tek başına",She lives alone in a small apartment.,Küçük bir dairede tek başına yaşıyor.,2,,adjectives
 a2-along,ALONG,A,STARTS,phrase,bir yolun ya da hattın boyunca,We walked along the beach.,Plaj boyunca yürüdük.,3,,travel
 a2-although,ALTHOUGH,A,STARTS,phrase,"-e rağmen, olmasına karşın","Although it was cold, we went out.",Hava soğuk olmasına rağmen dışarı çıktık.,4,,daily-life
 a2-ambulance,AMBULANCE,A,STARTS,noun,hastaları hastaneye taşıyan araç,The ambulance arrived in five minutes.,Ambulans beş dakikada geldi.,2,,city-transport

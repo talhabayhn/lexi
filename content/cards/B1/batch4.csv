@@ -5,7 +5,7 @@ b1-jewel,JEWEL,J,STARTS,noun,"değerli, parlak taş",The queen wore a red jewel.
 b1-jet,JET,J,STARTS,noun,çok hızlı giden büyük yolcu uçağı,The jet landed in Ankara at noon.,Jet uçağı öğlen Ankara'ya indi.,3,,travel
 b1-joint,JOINT,J,STARTS,adj,birkaç kişinin birlikte yaptığı,It was a joint plan.,Bu ortak bir plandı.,4,,business
 b1-juicy,JUICY,J,STARTS,adj,"içinde bol su bulunan, sulu",This orange is very juicy.,Bu portakal çok sulu.,3,,food-drink
-b1-junior,JUNIOR,J,STARTS,adj,yaşça ya da kıdemce daha alt konumda olan,He is a junior doctor at the hospital.,Hastanede asistan doktor olarak çalışıyor.,4,,business
+b1-junior,JUNIOR,J,STARTS,adj,yaşça ya da kıdemce daha alt konumda olan,She is a junior designer at the company.,Şirkette kıdemsiz bir tasarımcı olarak çalışıyor.,4,,business
 b1-junk,JUNK,J,STARTS,noun,"işe yaramaz eski eşyalar, hurda",The garage is full of junk.,Garaj eski eşyalarla dolu.,3,,daily-life
 b1-justice,JUSTICE,J,STARTS,noun,herkese hak ettiğini veren adil sistem,Everyone wants justice for the victims.,Herkes mağdurlar için adalet ister.,4,,society-law
 b1-major,MAJOR,J,CONTAINS,adj,"çok önemli, büyük",Traffic is a major problem here.,Trafik burada büyük bir sorun.,3,,adjectives
@@ -16,7 +16,7 @@ b1-injection,INJECTION,J,CONTAINS,noun,"iğneyle vücuda ilaç verme, iğne",The
 b1-objective,OBJECTIVE,J,CONTAINS,noun,ulaşılmak istenen hedef,Our objective is to finish by Friday.,Hedefimiz cumaya kadar bitirmek.,4,,business
 b1-enjoyable,ENJOYABLE,J,CONTAINS,adj,"keyif veren, zevkli",It was an enjoyable evening.,Keyifli bir akşamdı.,3,,feelings
 b1-projector,PROJECTOR,J,CONTAINS,noun,görüntüyü perdeye yansıtan cihaz,The teacher turned on the projector.,Öğretmen projektörü açtı.,3,,business
-b1-prejudice,PREJUDICE,J,CONTAINS,noun,tanımadan beslenen önyargı,Prejudice against foreigners is wrong.,Yabancılara karşı önyargı yanlıştır.,4,,society-law
+b1-prejudice,PREJUDICE,J,CONTAINS,noun,tanımadan beslenen önyargı,We must fight prejudice in our schools.,Okullarımızda önyargıyla mücadele etmeliyiz.,4,,society-law
 b1-banjo,BANJO,J,CONTAINS,noun,dört ya da beş telli yuvarlak gövdeli çalgı,He plays the banjo in a country band.,Bir kantri grubunda banjo çalıyor.,4,,hobbies
 b1-kingdom,KINGDOM,K,STARTS,noun,kral veya kraliçenin yönettiği ülke,Spain is a kingdom in Europe.,İspanya Avrupa'da bir krallıktır.,3,,society-law
 b1-package,PACKAGE,K,CONTAINS,noun,postayla gönderilen kutu veya paket,A package arrived for you this morning.,Bu sabah sana bir paket geldi.,3,,daily-life

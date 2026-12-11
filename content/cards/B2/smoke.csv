@@ -9,7 +9,7 @@ b2-genuine,GENUINE,G,STARTS,adj,"sahte olmayan, gerçek",This is a genuine leath
 b2-hesitate,HESITATE,H,STARTS,verb,karar verirken duraksamak,Don't hesitate to call me.,Beni aramaktan çekinme.,3,,verbs
 b2-inevitable,INEVITABLE,I,STARTS,adj,kaçınılması mümkün olmayan,Change is inevitable.,Değişim kaçınılmazdır.,3,,adjectives
 b2-justify,JUSTIFY,J,STARTS,verb,bir davranışın haklı nedenini göstermek,How can you justify this price?,Bu fiyatı nasıl haklı gösterebilirsin?,3,,business
-b2-keen,KEEN,K,STARTS,adj,bir şeye çok istekli ve hevesli,She is keen on learning new languages.,Yeni diller öğrenmeye çok hevesli.,3,,adjectives
+b2-keen,KEEN,K,STARTS,adj,bir şeye çok istekli ve hevesli,She is keen to learn new languages.,Yeni diller öğrenmeye çok hevesli.,3,,adjectives
 b2-lenient,LENIENT,L,STARTS,adj,"cezada hoşgörülü, yumuşak davranan",The teacher was lenient with late students.,Öğretmen geç kalan öğrencilere hoşgörülüydü.,3,,adjectives
 b2-mediocre,MEDIOCRE,M,STARTS,adj,"ne iyi ne kötü, vasat",The food was mediocre at best.,Yemek olsa olsa vasattı.,3,,adjectives
 b2-neglect,NEGLECT,N,STARTS,verb,gereken ilgiyi ve bakımı göstermemek,Don't neglect your health.,Sağlığını ihmal etme.,3,,body-health

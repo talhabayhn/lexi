@@ -27,7 +27,7 @@ b1-stranger,STRANGER,N,CONTAINS,noun,"tanımadığımız kişi, yabancı",Never 
 b1-strength,STRENGTH,N,CONTAINS,noun,fiziksel güç,He lifted the box with great strength.,Kutuyu büyük bir güçle kaldırdı.,3,,body-health
 b1-translate,TRANSLATE,N,CONTAINS,verb,bir metni başka dile çevirmek,Can you translate this letter for me?,Bu mektubu benim için çevirebilir misin?,3,,school-work
 b1-pension,PENSION,N,CONTAINS,noun,emeklilikte alınan aylık maaş,My grandfather lives on his pension.,Dedem emekli maaşıyla geçiniyor.,4,,economy
-b1-range,RANGE,N,CONTAINS,noun,bir ürün grubu veya çeşit yelpazesi,The shop sells a wide range of shoes.,Mağaza geniş bir ayakkabı yelpazesi satıyor.,4,,business
+b1-range,RANGE,N,CONTAINS,noun,bir ürün grubu veya çeşit yelpazesi,The store sells a wide range of shoes.,Mağaza geniş bir ayakkabı yelpazesi satıyor.,4,,business
 b1-obey,OBEY,O,STARTS,verb,kurala veya emre uymak,Dogs must obey their owners.,Köpekler sahiplerine itaat etmeli.,3,,verbs
 b1-occasion,OCCASION,O,STARTS,noun,belirli bir özel zaman veya olay,The wedding was a happy occasion.,Düğün mutlu bir vesileydi.,4,,daily-life
 b1-occupation,OCCUPATION,O,STARTS,noun,"insanın yaptığı iş, meslek",Please write your name and occupation.,Lütfen adınızı ve mesleğinizi yazın.,4,,school-work
@@ -40,7 +40,7 @@ b1-ordinary,ORDINARY,O,STARTS,adj,"sıradan, özel olmayan",It was an ordinary d
 b1-organisation,ORGANIZATION,O,STARTS,noun,belli bir amaçla kurulmuş kuruluş,She works for a big organization.,Büyük bir kuruluşta çalışıyor.,3,,business
 b1-original,ORIGINAL,O,STARTS,adj,"ilk ve gerçek olan, özgün",This is the original painting.,"Bu, orijinal tablo.",3,,adjectives
 b1-overnight,OVERNIGHT,O,STARTS,adv,"bir geceyi geçirerek, gece boyunca",We stayed overnight in a small hotel.,Küçük bir otelde geceledik.,3,,travel
-b1-owe,OWE,O,STARTS,verb,birine borçlu olmak,I owe you ten pounds.,Sana on pound borcum var.,3,,economy
+b1-owe,OWE,O,STARTS,verb,birine borçlu olmak,I owe you ten dollars.,Sana on dolar borcum var.,3,,economy
 b1-painful,PAINFUL,P,STARTS,adj,acı veren,His knee is still painful.,Dizi hâlâ acıyor.,3,,body-health
 b1-palm,PALM,P,STARTS,noun,elin iç yüzü,She held the coin in her palm.,Parayı avucunda tuttu.,3,,body-health
 b1-particular,PARTICULAR,P,STARTS,adj,"belirli, özel olan",Is there a particular dish you like?,Sevdiğin belirli bir yemek var mı?,4,,adjectives
@@ -51,7 +51,7 @@ b1-perform,PERFORM,P,STARTS,verb,sahnede gösteri yapmak,The band will perform t
 b1-performance,PERFORMANCE,P,STARTS,noun,sahnede sunulan gösteri,The performance starts at eight.,Gösteri sekizde başlıyor.,3,,hobbies
 b1-period,PERIOD,P,STARTS,noun,belirli bir zaman dilimi,He lived abroad for a long period.,Uzun bir süre yurt dışında yaşadı.,3,,school-work
 b1-permission,PERMISSION,P,STARTS,noun,bir şeyi yapmak için alınan izin,You need permission to park here.,Buraya park etmek için izne ihtiyacın var.,3,,daily-life
-b1-permit,PERMIT,P,STARTS,verb,izin vermek,The school does not permit mobile phones.,Okul cep telefonlarına izin vermiyor.,4,,school-work
+b1-permit,PERMIT,P,STARTS,verb,izin vermek,The school does not permit phones in class.,Okul derslerde telefona izin vermiyor.,4,,school-work
 b1-personality,PERSONALITY,P,STARTS,noun,bir kişinin kendine özgü karakteri,She has a warm personality.,Sıcak bir kişiliği var.,3,,feelings
 b1-physical,PHYSICAL,P,STARTS,adj,bedenle ilgili,Swimming is good physical exercise.,Yüzmek iyi bir bedensel egzersizdir.,3,,body-health
 b1-poet,POET,P,STARTS,noun,şiir yazan kişi,The poet read her work aloud.,Şair eserini yüksek sesle okudu.,3,,school-work
@@ -75,7 +75,7 @@ b1-process,PROCESS,P,STARTS,noun,bir sonuca götüren işlem adımları,Making c
 b1-produce,PRODUCE,P,STARTS,verb,bir şeyi üretmek,The farm will produce more milk this year.,Çiftlik bu yıl daha çok süt üretecek.,3,,economy
 b1-product,PRODUCT,P,STARTS,noun,satılmak üzere üretilen mal,This product is made in Turkey.,Bu ürün Türkiye'de yapılmış.,3,,economy
 b1-production,PRODUCTION,P,STARTS,noun,bir şeyin üretilmesi,Car production has fallen this year.,Araba üretimi bu yıl düştü.,4,,economy
-b1-professional,PROFESSIONAL,P,STARTS,adj,işini para karşılığı ve uzmanca yapan,He is a professional footballer.,Profesyonel bir futbolcu.,3,,hobbies
+b1-professional,PROFESSIONAL,P,STARTS,adj,işini para karşılığı ve uzmanca yapan,He is a professional soccer player.,Profesyonel bir futbolcu.,3,,hobbies
 b1-profit,PROFIT,P,STARTS,noun,satıştan elde edilen kazanç,The shop made a small profit.,Dükkân küçük bir kâr elde etti.,4,,economy
 b1-progress,PROGRESS,P,STARTS,noun,"sürekli ilerleme, gelişme",She is making good progress at school.,Okulda iyi ilerleme kaydediyor.,3,,school-work
 b1-properly,PROPERLY,P,STARTS,adv,doğru ve uygun biçimde,The machine is not working properly.,Makine düzgün çalışmıyor.,3,,business

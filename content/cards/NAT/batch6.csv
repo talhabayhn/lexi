@@ -22,7 +22,7 @@ nat-unsung,UNSUNG,U,STARTS,adj,"(kahraman) değeri bilinmemiş, adı duyulmamı�
 nat-vacillate,VACILLATE,V,STARTS,verb,iki seçenek arasında gidip gelmek,He continues to vacillate between the two offers.,İki teklif arasında gidip gelmeye devam ediyor.,5,,general
 nat-vapid,VAPID,V,STARTS,adj,"(sohbet, şarkı) yavan ve ruhsuz",The lyrics are vapid.,Şarkı sözleri yavan ve ruhsuz.,5,,general
 nat-vehement,VEHEMENT,V,STARTS,adj,"(itiraz, inkâr) çok sert ve tutkulu",She was vehement in her denial.,İnkârında çok sert ve tutkuluydu.,5,,general
-nat-venerate,VENERATE,V,STARTS,verb,"(bilge, aziz) büyük saygıyla yüceltmek",Villagers still venerate the old saint.,Köylüler yaşlı azizi hâlâ büyük saygıyla yüceltiyor.,5,,general
+nat-venerate,VENERATE,V,STARTS,verb,(bilge kişi) büyük saygıyla yüceltmek,Villagers still venerate the old healer.,Köylüler yaşlı şifacıya hâlâ derin saygı duyuyor.,5,,general
 nat-verbose,VERBOSE,V,STARTS,adj,"gereğinden çok sözcük kullanan, lafı uzatan",The report is too verbose.,Rapor fazla uzun ve laf kalabalığıyla dolu.,5,,general
 nat-veritable,VERITABLE,V,STARTS,adj,"(vurgu) tam anlamıyla, adeta",The garden is a veritable paradise.,Bahçe adeta bir cennet.,5,,general
 nat-vicarious,VICARIOUS,V,STARTS,adj,başkasının yaşadığını izleyerek duyulan,Parents often feel vicarious pride in their children.,Ana babalar çocuklarının başarısıyla sanki kendileri başarmış gibi gurur duyar.,5,,general
@@ -31,7 +31,7 @@ nat-vindicate,VINDICATE,V,STARTS,verb,(birinin) haklı olduğunu kanıtlamak,The
 nat-veracity,VERACITY,V,STARTS,noun,"(ifade, haber) gerçeğe uygunluk, doğruluk payı",Police questioned the veracity of his story.,Polis anlattıklarının doğruluğunu sorguladı.,5,,general
 nat-virulent,VIRULENT,V,STARTS,adj,"(mikrop, hastalık) son derece öldürücü",It is a virulent strain of flu.,"Bu, son derece öldürücü bir grip türü.",5,,general
 nat-visceral,VISCERAL,V,STARTS,adj,"(tepki) akıldan değil içten gelen, içgüdüsel",I had a visceral dislike of the man.,O adama karşı içgüdüsel bir hoşnutsuzluk duydum.,5,,general
-nat-vitriolic,VITRIOLIC,V,STARTS,adj,"(eleştiri) zehir zemberek, iğneleyici",He wrote a vitriolic attack on the government.,Hükümete karşı zehir zemberek bir yazı yazdı.,5,,general
+nat-vitriolic,VITRIOLIC,V,STARTS,adj,"(eleştiri) zehir zemberek, iğneleyici",He wrote a vitriolic review of the novel.,Roman hakkında zehir zemberek bir eleştiri yazdı.,5,,general
 nat-vivacious,VIVACIOUS,V,STARTS,adj,"(kişi) neşe saçan, hayat dolu ve sevimli",Our vivacious hostess kept the party going.,Neşe saçan ev sahibemiz partiyi canlı tuttu.,5,,general
 nat-vociferous,VOCIFEROUS,V,STARTS,adj,"(itiraz, kalabalık) gürültülü, bağırış çağırışlı",There was vociferous opposition to the plan.,Plana bağırış çağırışlı bir muhalefet vardı.,5,,general
 nat-voracious,VORACIOUS,V,STARTS,adj,"(okur, iştah) doymak bilmez",She is a voracious reader.,Doymak bilmez bir okur.,5,,general
@@ -67,7 +67,7 @@ nat-exhort,EXHORT,X,CONTAINS,verb,(bir şey yapmaya) ısrarla çağırmak,The co
 nat-extricate,EXTRICATE,X,CONTAINS,verb,"(zor durumdan, kapandan) güçlükle kurtarmak",It took hours to extricate the driver from the car.,Sürücüyü arabadan güçlükle çıkarmak saatler sürdü.,5,,general
 nat-obnoxious,OBNOXIOUS,X,CONTAINS,adj,son derece itici ve sinir bozucu (kişi),An obnoxious man shouted at the waiter.,Son derece itici bir adam garsona bağırdı.,4,,general
 nat-lax,LAX,X,CONTAINS,adj,"(kural, güvenlik) gevşek, özensiz",Security at the airport was lax.,Havalimanındaki güvenlik gevşekti.,5,,general
-nat-vexed,VEXED,X,CONTAINS,adj,(sorun) yıllardır tartışılıp bir türlü çözülemeyen,Immigration is a vexed issue.,"Göç, yıllardır tartışılıp çözülemeyen bir konu.",5,,general
+nat-vexed,VEXED,X,CONTAINS,adj,(sorun) yıllardır tartışılıp bir türlü çözülemeyen,Parking is a vexed issue in our town.,"Park yeri, kasabamızda yıllardır çözülemeyen tartışmalı bir konu.",5,,general
 nat-inexorable,INEXORABLE,X,CONTAINS,adj,"durdurulamaz, kaçınılmaz (ilerleyiş)",We watched the inexorable rise of prices.,Fiyatların durdurulamaz yükselişini izledik.,5,,general
 nat-crux,CRUX,X,CONTAINS,noun,"meselenin özü, can alıcı noktası",The crux of the problem is money.,Sorunun özü para.,5,,general
 nat-maxim,MAXIM,X,CONTAINS,noun,"davranış kuralı olarak benimsenen özdeyiş, düstur",My maxim is: never borrow money.,Düsturum şu: asla borç para alma.,5,,general
@@ -98,8 +98,8 @@ nat-brazen,BRAZEN,Z,CONTAINS,adj,"utanmaz, yüzsüzce cüretkâr",It was a braze
 nat-frazzled,FRAZZLED,Z,CONTAINS,adj,yorgunluk ve stresten bitap düşmüş,"By Friday, the teachers were frazzled.",Cumaya kadar öğretmenler bitap düşmüştü.,5,,general
 nat-fizzle,FIZZLE,Z,CONTAINS,verb,"(heyecan, plan) yavaş yavaş sönüp başarısız olmak",The protest began to fizzle out.,Protesto yavaş yavaş sönmeye başladı.,5,,general
 nat-galvanize,GALVANIZE,Z,CONTAINS,verb,(insanları) harekete geçirip şevklendirmek,The speech will galvanize the voters.,Konuşma seçmenleri harekete geçirecek.,5,,general
-nat-guzzle,GUZZLE,Z,CONTAINS,verb,"(içki, yakıt) açgözlülükle ve çok tüketmek",Big cars guzzle petrol.,Büyük arabalar çok benzin yakar.,5,,general
-nat-muzzle,MUZZLE,Z,CONTAINS,verb,"(basını, eleştiriyi) susturmak",The regime tried to muzzle the press.,Rejim basını susturmaya çalıştı.,5,,general
+nat-guzzle,GUZZLE,Z,CONTAINS,verb,"(içki, yakıt) açgözlülükle ve çok tüketmek",Big cars guzzle gas.,Büyük arabalar çok benzin yakar.,5,,general
+nat-muzzle,MUZZLE,Z,CONTAINS,verb,"(basını, eleştiriyi) susturmak",The company tried to muzzle its critics.,Şirket eleştirmenlerini susturmaya çalıştı.,5,,general
 nat-raze,RAZE,Z,CONTAINS,verb,"(binayı, şehri) yerle bir etmek",The army threatened to raze the village.,Ordu köyü yerle bir etmekle tehdit etti.,5,,general
 nat-bamboozle,BAMBOOZLE,Z,CONTAINS,verb,kafasını karıştırarak kandırmak,Don't let the salesman bamboozle you.,Satıcının kafanı karıştırıp seni kandırmasına izin verme.,5,,general
 nat-daze,DAZE,Z,CONTAINS,noun,"(şok haberden sonra) afallama, kendinde olmama",She walked around in a daze after the news.,Haberden sonra afallamış halde dolaşıp durdu.,4,,general

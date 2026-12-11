@@ -28,7 +28,7 @@ c1-suppress,SUPPRESS,S,STARTS,verb,bastırmak veya yayılmasını önlemek,The p
 c1-surge,SURGE,S,STARTS,noun,talep veya fiyatta ani sıçrama,There was a surge in demand for masks.,Maske talebinde ani bir artış oldu.,5,,economy
 c1-surpass,SURPASS,S,STARTS,verb,bir şeyi geride bırakıp aşmak,Sales may surpass last year's record.,Satışlar geçen yılın rekorunu aşabilir.,5,,business
 c1-surveillance,SURVEILLANCE,S,STARTS,noun,bir kişi veya yerin gizlice izlenmesi,The shop uses video surveillance.,Mağaza video gözetimi kullanıyor.,5,,business
-c1-suspend,SUSPEND,S,STARTS,verb,geçici olarak durdurmak veya askıya almak,The school may suspend the pupil for a week.,Okul öğrenciyi bir hafta uzaklaştırabilir.,5,,verbs
+c1-suspend,SUSPEND,S,STARTS,verb,geçici olarak durdurmak veya askıya almak,The school may suspend the student for a week.,Okul öğrenciyi bir hafta uzaklaştırabilir.,5,,verbs
 c1-swift,SWIFT,S,STARTS,adj,hızlı ve çabuk,The government promised swift action.,Hükümet hızlı bir adım atacağına söz verdi.,5,,adjectives
 c1-synthesis,SYNTHESIS,S,STARTS,noun,farklı unsurların birleşimi,The song is a synthesis of jazz and rock.,Şarkı cazla rock'ın bir sentezi.,5,,ideas
 c1-sheer,SHEER,S,STARTS,adj,"saf, tam anlamıyla",The sheer size of the building amazed us.,Binanın devasa büyüklüğü bizi şaşırttı.,5,,adjectives

@@ -23,7 +23,7 @@ c1-vibrant,VIBRANT,V,STARTS,adj,"canlı, enerjik ve renkli",The city has a vibra
 c1-vicinity,VICINITY,V,STARTS,noun,yakın çevre,There are no shops in the vicinity.,Yakın çevrede hiç dükkân yok.,5,,travel
 c1-vigilant,VIGILANT,V,STARTS,adj,tehlikeye karşı tetikte,Drivers must stay vigilant at night.,Sürücüler geceleri tetikte kalmalı.,5,,adjectives
 c1-vigorous,VIGOROUS,V,STARTS,adj,güçlü ve enerjik,He took a vigorous walk every morning.,Her sabah tempolu bir yürüyüş yapardı.,5,,adjectives
-c1-violate,VIOLATE,V,STARTS,verb,kural veya yasayı çiğnemek,The firm will violate no safety laws.,Firma hiçbir güvenlik yasasını ihlal etmeyecek.,5,,business
+c1-violate,VIOLATE,V,STARTS,verb,kural veya yasayı çiğnemek,The firm did not violate any safety laws.,Firma hiçbir güvenlik yasasını ihlal etmedi.,5,,business
 c1-virtue,VIRTUE,V,STARTS,noun,ahlaki iyilik; bir şeyin artı yanı,Patience is a virtue.,Sabır bir erdemdir.,5,,feelings
 c1-void,VOID,V,STARTS,noun,"boşluk, dolmamış alan",His death left a void in her life.,Ölümü hayatında bir boşluk bıraktı.,5,,ideas
 c1-warrant,WARRANT,W,STARTS,noun,polisin arama veya tutuklama izni,Police need a warrant to search the house.,Polisin evi aramak için arama izni gerekir.,5,,society-law
@@ -32,7 +32,7 @@ c1-wilderness,WILDERNESS,W,STARTS,noun,insan eli değmemiş vahşi doğa,They hi
 c1-withhold,WITHHOLD,W,STARTS,verb,bilgiyi veya parayı vermemek,The bank may withhold the money until he signs.,Banka imzalayana kadar parayı vermeyebilir.,5,,business
 c1-withstand,WITHSTAND,W,STARTS,verb,baskıya veya zorluğa dayanmak,The bridge can withstand strong winds.,Köprü kuvvetli rüzgârlara dayanabilir.,5,,business
 c1-witty,WITTY,W,STARTS,adj,zekice ve eğlenceli konuşan,He is a witty speaker.,Esprili bir konuşmacıdır.,5,,feelings
-c1-wellbeing,WELLBEING,W,STARTS,noun,sağlık ve mutluluk hâli,The school cares about pupils' wellbeing.,Okul öğrencilerin esenliğine önem veriyor.,5,,ideas
+c1-wellbeing,WELLBEING,W,STARTS,noun,sağlık ve mutluluk hâli,The school cares about students' wellbeing.,Okul öğrencilerin esenliğine önem veriyor.,5,,ideas
 c1-taxation,TAXATION,X,CONTAINS,noun,vergi uygulama sistemi,Taxation affects every worker.,Vergilendirme her çalışanı etkiler.,5,,economy
 c1-sexism,SEXISM,X,CONTAINS,noun,cinsiyete dayalı ayrımcılık,The campaign fights sexism at work.,Kampanya işyerinde cinsiyetçilikle mücadele ediyor.,5,,society-law
 c1-syntax,SYNTAX,X,CONTAINS,noun,cümlede sözcük dizilişi kuralları,The syntax of the sentence is wrong.,Cümlenin söz dizimi yanlış.,5,,ideas

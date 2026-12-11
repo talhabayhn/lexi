@@ -17,7 +17,7 @@ b2-anticipate,ANTICIPATE,A,STARTS,verb,bir şeyin olacağını önceden tahmin e
 b2-apparent,APPARENT,A,STARTS,adj,"açıkça görülen, belli olan",It was apparent that she was upset.,Üzgün olduğu belliydi.,4,,adjectives
 b2-appeal,APPEAL,A,STARTS,noun,bir şeyin çekiciliği; yardım çağrısı,The film has a wide appeal for young people.,Filmin gençler için geniş bir çekiciliği var.,4,,ideas
 b2-appropriate,APPROPRIATE,A,STARTS,adj,"duruma uygun, yerinde",Jeans are not appropriate for a wedding.,Kot pantolon düğün için uygun değil.,3,,adjectives
-b2-approximate,APPROXIMATE,A,STARTS,adj,"yaklaşık, tam olmayan",The approximate cost is fifty pounds.,Yaklaşık maliyet elli pound.,4,,business
+b2-approximate,APPROXIMATE,A,STARTS,adj,"yaklaşık, tam olmayan",The approximate cost is fifty dollars.,Yaklaşık maliyet elli dolar.,4,,business
 b2-arise,ARISE,A,STARTS,verb,sorun ya da fırsatın baş göstermesi,Problems may arise during the trip.,Gezi sırasında sorunlar çıkabilir.,4,,verbs
 b2-artificial,ARTIFICIAL,A,STARTS,adj,"doğal olmayan, insan yapımı",The cake has no artificial colors.,Kekte yapay renklendirici yok.,3,,adjectives
 b2-aspect,ASPECT,A,STARTS,noun,bir konunun belirli bir yönü,Which aspect of the job do you like most?,İşin hangi yönünü en çok seviyorsun?,4,,business
@@ -26,11 +26,11 @@ b2-associate,ASSOCIATE,A,STARTS,verb,iki şeyi zihinde birbirine bağlamak,Many 
 b2-assure,ASSURE,A,STARTS,verb,birine bir şeyin doğruluğundan emin olduğunu söylemek,I can assure you that he is safe.,Sizi temin ederim ki o güvende.,4,,verbs
 b2-attribute,ATTRIBUTE,A,STARTS,verb,bir sonucu bir nedene bağlamak,She likes to attribute her success to hard work.,Başarısını çok çalışmasına bağlamayı sever.,4,,verbs
 b2-authentic,AUTHENTIC,A,STARTS,adj,"gerçek, orijinal",We ate authentic Italian pizza.,Otantik bir İtalyan pizzası yedik.,4,,adjectives
-b2-authority,AUTHORITY,A,STARTS,noun,karar verme yetkisi veya yetkili kurum,Only the local authority can give permission.,Sadece yerel yönetim izin verebilir.,4,,business
+b2-authority,AUTHORITY,A,STARTS,noun,karar verme yetkisi veya yetkili kurum,Only the port authority can give permission.,Sadece liman idaresi izin verebilir.,4,,business
 b2-awareness,AWARENESS,A,STARTS,noun,"bir konudan haberdar olma, farkındalık",The campaign raises awareness about recycling.,Kampanya geri dönüşüm konusunda farkındalık yaratıyor.,4,,ideas
 b2-abuse,ABUSE,A,STARTS,noun,birine kötü davranma veya bir şeyi kötüye kullanma,Animal abuse is a crime.,Hayvanlara kötü muamele bir suçtur.,4,,society-law
 b2-abstract,ABSTRACT,A,STARTS,adj,"somut olmayan, soyut",Love is an abstract idea.,Aşk soyut bir fikirdir.,4,,adjectives
-b2-ask-around,ASK AROUND,A,STARTS,phrasal,çevredeki insanlara sorup araştırmak,I will ask around for a cheap flat.,Ucuz bir daire için etrafa sorarım.,3,,phrasal-verbs
+b2-ask-around,ASK AROUND,A,STARTS,phrasal,çevredeki insanlara sorup araştırmak,I will ask around for a cheap apartment.,Ucuz bir daire için etrafa sorarım.,3,,phrasal-verbs
 b2-ask-out,ASK OUT,A,STARTS,phrasal,birine çıkma teklif etmek,He wants to ask out his classmate.,Sınıf arkadaşına çıkma teklif etmek istiyor.,3,,phrasal-verbs
 b2-back-up,BACK UP,B,STARTS,phrasal,dosyanın yedeğini almak veya desteklemek,You should back up your photos.,Fotoğraflarının yedeğini almalısın.,3,,phrasal-verbs
 b2-back-off,BACK OFF,B,STARTS,phrasal,geri çekilip yaklaşmamak,Please back off and give me some space.,Lütfen geri çekil ve bana biraz yer bırak.,4,,phrasal-verbs

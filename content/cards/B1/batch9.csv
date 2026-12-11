@@ -20,10 +20,10 @@ b1-directly,DIRECTLY,D,STARTS,adv,"doğrudan, dolambaçsız",Go directly to the 
 b1-disagree,DISAGREE,D,STARTS,verb,aynı fikirde olmamak,I disagree with you on this point.,Bu konuda seninle aynı fikirde değilim.,3,,verbs
 b1-discount,DISCOUNT,D,STARTS,noun,fiyattan yapılan indirim,Students get a ten percent discount.,Öğrenciler yüzde on indirim alır.,3,,economy
 b1-district,DISTRICT,D,STARTS,noun,şehrin belirli bir bölgesi,They live in a quiet district of Istanbul.,İstanbul'un sakin bir semtinde yaşıyorlar.,3,,city-transport
-b1-downtown,DOWNTOWN,D,STARTS,adv,şehrin merkez kısmına doğru,We usually go downtown at weekends.,Genellikle hafta sonları şehir merkezine gideriz.,3,,city-transport
+b1-downtown,DOWNTOWN,D,STARTS,adv,şehrin merkez kısmına doğru,We usually go downtown on weekends.,Genellikle hafta sonları şehir merkezine gideriz.,3,,city-transport
 b1-galaxy,GALAXY,G,STARTS,noun,milyarlarca yıldızdan oluşan gök topluluğu,Our galaxy is called the Milky Way.,Galaksimizin adı Samanyolu.,4,,school-work
 b1-generation,GENERATION,G,STARTS,noun,aynı yaş grubundaki insanlar,My generation grew up with computers.,Benim kuşağım bilgisayarlarla büyüdü.,4,,family-people
-b1-goods,GOODS,G,STARTS,noun,"satılan mallar, eşyalar",The shop sells sports goods.,Mağaza spor malzemeleri satıyor.,4,,economy
+b1-goods,GOODS,G,STARTS,noun,"satılan mallar, eşyalar",The store sells sporting goods.,Mağaza spor malzemeleri satıyor.,4,,economy
 b1-greedy,GREEDY,G,STARTS,adj,"hep daha fazlasını isteyen, açgözlü",Don't be greedy; leave some cake for me.,Açgözlü olma; bana da biraz kek bırak.,3,,feelings
 b1-judgement,JUDGMENT,J,STARTS,noun,"doğru karar verebilme yeteneği, sağduyu",Trust your own judgment.,Kendi sağduyuna güven.,4,,daily-life
 b1-legend,LEGEND,L,STARTS,noun,"geçmişten kalan, doğruluğu kesin olmayan efsane",The legend says a dragon lived here.,Efsaneye göre burada bir ejderha yaşardı.,3,,hobbies

@@ -9,7 +9,7 @@ a2-guest,GUEST,G,STARTS,noun,evimize davet edilen kişi,Our guest arrives at sev
 a2-hurry,HURRY,H,STARTS,verb,bir işi çabucak yapmaya çalışmak,Hurry up or we will be late.,Acele et yoksa geç kalacağız.,2,,verbs
 a2-injury,INJURY,I,STARTS,noun,kaza sonucu vücutta oluşan yara,The player missed the game because of an injury.,Oyuncu bir sakatlık yüzünden maçı kaçırdı.,2,,body-health
 a2-journalist,JOURNALIST,J,STARTS,noun,gazete veya televizyon için haber yazan kişi,The journalist asked many questions.,Gazeteci çok soru sordu.,2,,school-work
-a2-kettle,KETTLE,K,STARTS,noun,çay veya kahve için su kaynatan kap,Put the kettle on for tea.,Çay için su ısıt.,2,,home
+a2-kettle,KETTLE,K,STARTS,noun,çay veya kahve için su kaynatan kap,The kettle is boiling.,Çaydanlık kaynıyor.,2,,home
 a2-luggage,LUGGAGE,L,STARTS,noun,yolculukta yanımızda taşıdığımız bavullar,Our luggage was very heavy at the airport.,Havalimanında bagajımız çok ağırdı.,2,,travel
 a2-manager,MANAGER,M,STARTS,noun,bir işyerini yöneten kişi,The store manager thanked all the workers.,Mağaza müdürü tüm çalışanlara teşekkür etti.,2,,school-work
 a2-neighbour,NEIGHBOR,N,STARTS,noun,bitişik evde oturan kişi,Our neighbor waters the flowers every day.,Komşumuz her gün çiçekleri suluyor.,2,,family-people

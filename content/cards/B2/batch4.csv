@@ -1,5 +1,5 @@
 id,answer,letter,rule,pos,clue_tr,example_en,example_tr,difficulty,tags,category
-b2-junction,JUNCTION,J,STARTS,noun,iki yolun kesiştiği kavşak,Turn left at the next junction.,Bir sonraki kavşakta sola dön.,3,,ideas
+b2-junction,JUNCTION,J,STARTS,noun,iki yolun kesiştiği kavşak,There is a gas station at the highway junction.,Otoyol kavşağında bir benzin istasyonu var.,3,,ideas
 b2-journalism,JOURNALISM,J,STARTS,noun,haber toplayıp yayımlama mesleği,She studied journalism at university.,Üniversitede gazetecilik okudu.,3,,ideas
 b2-jump-at,JUMP AT,J,STARTS,phrasal,fırsatı hemen değerlendirmek,He will jump at the chance to travel.,Seyahat fırsatını hemen değerlendirecek.,4,,phrasal-verbs
 b2-juggle,JUGGLE,J,STARTS,verb,birkaç işi aynı anda yetiştirmeye çalışmak,She has to juggle work and school.,İş ve okulu bir arada yürütmek zorunda.,4,,verbs

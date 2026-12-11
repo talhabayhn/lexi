@@ -11,7 +11,7 @@ b2-oasis,OASIS,O,STARTS,noun,çölün ortasında su ve ağaç bulunan bölge,"Af
 b2-orphan,ORPHAN,O,STARTS,noun,anne babasını yitirmiş çocuk,The charity helps every orphan find a safe home.,Hayır kurumu her yetimin güvenli bir yuva bulmasına yardım ediyor.,3,,society-law
 b2-otter,OTTER,O,STARTS,noun,suda yüzen kahverengi kürklü hayvan,An otter carried a fish up onto the river bank.,Bir su samuru nehir kıyısına bir balık taşıdı.,3,,daily-life
 b2-oyster,OYSTER,O,STARTS,noun,kabuğunun içinde inci yapabilen deniz hayvanı,The pearl was hidden inside a single oyster.,İnci tek bir istiridyenin içinde saklıydı.,3,,food-drink
-b2-gallon,GALLON,G,STARTS,noun,yaklaşık dört litre ölçü birimi,The old car uses a gallon of fuel every thirty miles.,Eski araba her otuz milde bir galon yakıt harcıyor.,3,,food-drink
+b2-gallon,GALLON,G,STARTS,noun,yaklaşık dört litre ölçü birimi,The old car gets thirty miles to the gallon.,Eski araba galon başına otuz mil gidiyor.,3,,food-drink
 b2-hedge,HEDGE,H,STARTS,noun,"bahçeyi çeviren, düzenli kesilen sık çalı sırası",A tall hedge separates our garden from the road.,Yüksek bir çit bahçemizi yoldan ayırıyor.,3,,ideas
 b2-nibble,NIBBLE,N,STARTS,verb,ufak ufak ısırarak yemek,Guests like to nibble on olives while they wait for dinner.,Konuklar akşam yemeğini beklerken zeytin atıştırmayı sever.,3,,food-drink
 b2-tortoise,TORTOISE,T,STARTS,noun,sırtında kabuğu olan yavaş hayvan,A tortoise can live for more than a hundred years.,Bir kaplumbağa yüz yıldan fazla yaşayabilir.,3,,daily-life

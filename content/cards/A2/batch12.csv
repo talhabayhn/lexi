@@ -6,7 +6,7 @@ a2-squid,SQUID,Q,CONTAINS,noun,"kalamar, denizde yaşayan yumuşakça hayvan",We
 a2-aquarium,AQUARIUM,Q,CONTAINS,noun,balıkların yaşadığı cam fanus,The fish swim in the aquarium.,Balıklar akvaryumda yüzüyor.,3,,home
 a2-extremely,EXTREMELY,X,CONTAINS,adv,"aşırı derecede, çok çok",The soup is extremely hot.,Çorba aşırı sıcak.,3,,adjectives
 a2-explode,EXPLODE,X,CONTAINS,verb,büyük bir sesle patlamak,The balloon can explode.,Balon patlayabilir.,3,,verbs
-a2-zombie,ZOMBIE,Z,STARTS,noun,filmlerde ölüden dirilen korkunç yaratık,The zombie in the film is ugly.,Filmdeki zombi çirkin.,3,,hobbies
+a2-zombie,ZOMBIE,Z,STARTS,noun,filmlerde ölüden dirilen korkunç yaratık,The zombie in the movie is ugly.,Filmdeki zombi çirkin.,3,,hobbies
 a2-bronze,BRONZE,Z,CONTAINS,noun,"madalyada üçüncülük rengi, kırmızımsı kahverengi metal",Ali gets a bronze prize.,Ali bronz bir ödül alıyor.,3,,hobbies
 a2-sneakers,SNEAKERS,K,CONTAINS,noun,spor yapmak için giyilen rahat ayakkabılar,Mert wears white sneakers.,Mert beyaz spor ayakkabı giyiyor.,3,,clothes-shopping
 a2-milkshake,MILKSHAKE,K,CONTAINS,noun,dondurma ve sütle yapılan soğuk içecek,Mert orders a banana milkshake.,Mert muzlu bir milkshake sipariş ediyor.,3,,food-drink
@@ -16,7 +16,7 @@ a2-driving,DRIVING,I,CONTAINS,noun,araba kullanma işi,Driving at night is hard 
 a2-lipstick,LIPSTICK,I,CONTAINS,noun,dudaklara sürülen renkli makyaj ürünü,Her lipstick is red.,Rujunun rengi kırmızı.,3,,clothes-shopping
 a2-shrimp,SHRIMP,I,CONTAINS,noun,kabuklu küçük pembe deniz ürünü,Mert does not like shrimp.,Mert karidesi sevmez.,3,,food-drink
 a2-bikini,BIKINI,I,CONTAINS,noun,plajda giyilen iki parçalı kadın mayosu,She has a new bikini for the beach.,Plaj için yeni bir bikinisi var.,3,,clothes-shopping
-a2-pin,PIN,I,CONTAINS,noun,"kumaşları tutturan ince, sivri uçlu metal",Mum puts a pin in the cloth.,Annem kumaşa bir toplu iğne takıyor.,3,,daily-life
+a2-pin,PIN,I,CONTAINS,noun,"kumaşları tutturan ince, sivri uçlu metal",Ayşe puts a pin in the cloth.,Ayşe kumaşa bir toplu iğne takıyor.,3,,daily-life
 a2-lid,LID,I,CONTAINS,noun,tencerenin üstünü kapatan kapak,Put the lid on the pan.,Kapağı tavanın üstüne koy.,3,,home
 a2-skinny,SKINNY,I,CONTAINS,adj,çok zayıf ve ince,The cat is small and skinny.,Kedi küçük ve sıska.,3,,body-health
 a2-shiny,SHINY,I,CONTAINS,adj,ışıkta parlayan,She wears shiny shoes.,Parlak ayakkabılar giyiyor.,3,,adjectives
@@ -34,7 +34,7 @@ a2-sunshine,SUNSHINE,U,CONTAINS,noun,güneşin verdiği ışık ve sıcaklık,We
 a2-sunburn,SUNBURN,U,CONTAINS,noun,güneşte kalınca derinin kızarması,Selin has sunburn on her nose.,Selin'in burnunda güneş yanığı var.,3,,body-health
 a2-trunk,TRUNK,U,CONTAINS,noun,filin uzun burnu,The elephant lifts its trunk.,Fil hortumunu kaldırıyor.,3,,animals
 a2-puddle,PUDDLE,U,CONTAINS,noun,yağmurdan sonra yerde biriken küçük su,The boy jumps in a puddle.,Çocuk su birikintisine atlıyor.,3,,time-weather
-a2-pump,PUMP,U,CONTAINS,noun,su veya havayı basan makine,Ali uses a pump for the bike tyre.,Ali bisiklet lastiği için pompa kullanıyor.,3,,city-transport
+a2-pump,PUMP,U,CONTAINS,noun,su veya havayı basan makine,Ali uses a pump for his bike.,Ali bisikleti için pompa kullanıyor.,3,,city-transport
 a2-weekday,WEEKDAY,Y,CONTAINS,noun,cumartesi ve pazar dışındaki herhangi bir gün,I work every weekday.,Her hafta içi günü çalışıyorum.,3,,time-weather
 a2-subway,SUBWAY,Y,CONTAINS,noun,yerin altında giden şehir treni,Mert takes the subway to work.,Mert işe metroyla gidiyor.,3,,city-transport
 a2-doorway,DOORWAY,Y,CONTAINS,noun,kapının bulunduğu açıklık,A cat sits in the doorway.,Bir kedi kapı aralığında oturuyor.,3,,home
@@ -46,8 +46,8 @@ a2-vanilla,VANILLA,V,STARTS,noun,dondurmaya tat veren beyaz aromalı bitki,Ali l
 a2-vine,VINE,V,STARTS,noun,üzüm yetiştiren sarmaşık bitki,Grapes hang from a vine.,Üzümler asmadan sarkıyor.,3,,daily-life
 a2-shovel,SHOVEL,V,CONTAINS,noun,toprağı kazmak için kullanılan geniş uçlu alet,Dad digs with a shovel.,Babam kürekle kazıyor.,3,,home
 a2-curve,CURVE,V,CONTAINS,noun,dümdüz olmayan yay biçimli yol,The car slows down at the curve.,Araba virajda yavaşlıyor.,3,,city-transport
-a2-relaxed,RELAXED,X,CONTAINS,adj,"stresi olmayan, rahatlamış",Dad feels relaxed on holiday.,Babam tatilde kendini rahat hissediyor.,3,,adjectives
-a2-zucchini,ZUCCHINI,Z,STARTS,noun,yeşil uzun yazlık sebze,Mum cooks zucchini for dinner.,Annem akşam yemeği için kabak pişiriyor.,3,,food-drink
+a2-relaxed,RELAXED,X,CONTAINS,adj,"stresi olmayan, rahatlamış",Ali feels relaxed after a warm bath.,Ali ılık bir banyodan sonra kendini rahat hissediyor.,3,,adjectives
+a2-zucchini,ZUCCHINI,Z,STARTS,noun,yeşil uzun yazlık sebze,We cook zucchini for dinner.,Akşam yemeği için kabak pişiriyoruz.,3,,food-drink
 a2-buzz,BUZZ,Z,CONTAINS,noun,arıların çıkardığı uğultu,I hear the buzz of a bee.,Bir arının vızıltısını duyuyorum.,3,,animals
 a2-jaguar,JAGUAR,J,STARTS,noun,Güney Amerika'da yaşayan benekli büyük kedi,The jaguar hides in the forest.,Jaguar ormanda saklanıyor.,3,,animals
 a2-jersey,JERSEY,J,STARTS,noun,sporcuların giydiği forma,Ali wears a red jersey.,Ali kırmızı bir forma giyiyor.,3,,hobbies
@@ -67,16 +67,16 @@ a2-goose,GOOSE,G,STARTS,noun,çiftlikte yaşayan büyük beyaz su kuşu,A goose 
 a2-indoor,INDOOR,I,STARTS,adj,binanın içinde yapılan veya bulunan,Selin likes indoor games on rainy days.,Selin yağmurlu günlerde kapalı alan oyunlarını sever.,3,,hobbies
 a2-bride,BRIDE,I,CONTAINS,noun,düğünde evlenen kadın,The bride wears a white dress.,Gelin beyaz bir elbise giyiyor.,3,,family-people
 a2-unkind,UNKIND,U,STARTS,adj,başkalarına karşı nazik olmayan,That was an unkind thing to say.,Bu söylenecek nazik olmayan bir şeydi.,3,,family-people
-a2-unwell,UNWELL,U,STARTS,adj,"biraz hasta, kendini iyi hissetmeyen",Mum feels unwell today.,Annem bugün kendini iyi hissetmiyor.,3,,body-health
+a2-unwell,UNWELL,U,STARTS,adj,"biraz hasta, kendini iyi hissetmeyen",Ali feels unwell today.,Ali bugün kendini iyi hissetmiyor.,3,,body-health
 a2-unpack,UNPACK,U,STARTS,verb,bavuldaki eşyaları çıkarıp yerleştirmek,We unpack our bags at the hotel.,Otelde çantalarımızı açıp eşyaları yerleştiriyoruz.,3,,travel
-a2-pudding,PUDDING,U,CONTAINS,noun,sütle yapılan yumuşak tatlı,Mum makes chocolate pudding.,Annem çikolatalı puding yapıyor.,3,,food-drink
+a2-pudding,PUDDING,U,CONTAINS,noun,sütle yapılan yumuşak tatlı,Ali makes chocolate pudding.,Ali çikolatalı puding yapıyor.,3,,food-drink
 a2-burger,BURGER,U,CONTAINS,noun,iki ekmek arasında köfteli yemek,Mert eats a burger for lunch.,Mert öğle yemeğinde bir burger yiyor.,2,,food-drink
 a2-cushion,CUSHION,U,CONTAINS,noun,koltuğa konan yumuşak yastık,The cat sleeps on the cushion.,Kedi minderin üstünde uyuyor.,3,,home
 a2-vitamin,VITAMIN,V,STARTS,noun,meyve ve sebzelerdeki sağlıklı besin maddesi,Oranges have a lot of vitamin C.,Portakallarda çok C vitamini var.,3,,body-health
 a2-axe,AXE,X,CONTAINS,noun,odun kesmek için kullanılan aletin adı,He cuts a tree with an axe.,Bir ağacı baltayla kesiyor.,3,,home
 a2-wax,WAX,X,CONTAINS,noun,mumun yapıldığı yumuşak madde,Wax is soft when it is warm.,Balmumu ısınınca yumuşar.,3,,home
 a2-jeep,JEEP,J,STARTS,noun,bozuk yollarda giden dört çeker araç,They drive a jeep in the mountains.,Dağlarda bir cip kullanıyorlar.,3,,city-transport
-a2-jog,JOG,J,STARTS,verb,yavaş tempoda koşmak,Mum likes to jog in the park.,Annem parkta hafif tempoyla koşmayı seviyor.,3,,hobbies
+a2-jog,JOG,J,STARTS,verb,yavaş tempoda koşmak,Ayşe likes to jog in the park.,Ayşe parkta hafif tempoyla koşmayı seviyor.,3,,hobbies
 a2-koala,KOALA,K,STARTS,noun,okaliptüs yaprağı yiyen Avustralya hayvanı,The koala sleeps all day.,Koala bütün gün uyuyor.,2,,animals
 a2-kneel,KNEEL,K,STARTS,verb,dizlerinin üstüne çökmek,Ali has to kneel to find his pen.,Ali kalemini bulmak için diz çökmek zorunda.,3,,verbs
 a2-goalkeeper,GOALKEEPER,G,STARTS,noun,futbolda kaleyi koruyan oyuncu,The goalkeeper catches the ball.,Kaleci topu yakalıyor.,3,,hobbies

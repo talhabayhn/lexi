@@ -12,7 +12,7 @@ c1-friction,FRICTION,F,STARTS,noun,sürtünme; taraflar arası gerginlik,There i
 c1-frontier,FRONTIER,F,STARTS,noun,iki ülke arasındaki sınır,They crossed the frontier at night.,Geceleyin sınırı geçtiler.,4,,travel
 c1-fury,FURY,F,STARTS,noun,kontrolsüz büyük öfke,She shouted in fury.,Öfkeyle bağırdı.,5,,feelings
 c1-fusion,FUSION,F,STARTS,noun,farklı şeylerin birleşimi,The band plays a fusion of jazz and rock.,Grup caz ve rock karışımı çalıyor.,4,,hobbies
-c1-generic,GENERIC,G,STARTS,adj,"marka değil, genel nitelikte",He bought a generic brand of aspirin.,Markasız bir aspirin aldı.,5,,adjectives
+c1-generic,GENERIC,G,STARTS,adj,"marka değil, genel nitelikte",He bought a generic brand of pain medicine.,Markasız bir ağrı kesici aldı.,5,,adjectives
 c1-graffiti,GRAFFITI,G,STARTS,noun,duvara yazılmış veya çizilmiş yazı,The wall was covered in graffiti.,Duvar grafitiyle kaplıydı.,4,,travel
 c1-grassroots,GRASSROOTS,G,STARTS,noun,"halkın tabanı, sıradan insanlar",Support for the plan came from the grassroots.,Plana destek tabandan geldi.,5,,society-law
 c1-greed,GREED,G,STARTS,noun,daha fazlasına duyulan aşırı hırs,Greed ruined the company.,Açgözlülük şirketi mahvetti.,4,,business

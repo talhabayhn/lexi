@@ -2,7 +2,7 @@ id,answer,letter,rule,pos,clue_tr,example_en,example_tr,difficulty,tags,category
 c1-magnitude,MAGNITUDE,M,STARTS,noun,bir şeyin büyüklüğü veya önemi,Nobody understood the magnitude of the problem.,Kimse sorunun büyüklüğünü anlamamıştı.,5,,ideas
 c1-mainstream,MAINSTREAM,M,STARTS,noun,çoğunluğun kabul ettiği genel akım,The band finally moved into the mainstream.,Grup sonunda genel akıma girdi.,5,,hobbies
 c1-manifest,MANIFEST,M,STARTS,verb,bir duyguyu veya belirtiyi açıkça göstermek,The illness may manifest in different ways.,Hastalık farklı şekillerde kendini gösterebilir.,5,,verbs
-c1-manipulate,MANIPULATE,M,STARTS,verb,birini kendi çıkarına yönlendirmek,Some adverts try to manipulate our feelings.,Bazı reklamlar duygularımızı yönlendirmeye çalışır.,5,,verbs
+c1-manipulate,MANIPULATE,M,STARTS,verb,birini kendi çıkarına yönlendirmek,Some ads try to manipulate our feelings.,Bazı reklamlar duygularımızı yönlendirmeye çalışır.,5,,verbs
 c1-marginal,MARGINAL,M,STARTS,adj,"çok küçük, önemsiz düzeyde olan",There was only a marginal improvement in sales.,Satışlarda yalnızca küçük bir iyileşme oldu.,5,,adjectives
 c1-mediate,MEDIATE,M,STARTS,verb,iki taraf arasında arabuluculuk yapmak,A neutral judge will mediate between the two sides.,Tarafsız bir yargıç iki taraf arasında arabuluculuk yapacak.,5,,business
 c1-merit,MERIT,M,STARTS,noun,"bir şeyin sahip olduğu değer, artı yön",The idea has real merit.,Fikrin gerçekten değerli bir yanı var.,5,,ideas

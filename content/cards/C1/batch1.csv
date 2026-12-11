@@ -15,7 +15,7 @@ c1-allege,ALLEGE,A,STARTS,verb,kanıt göstermeden bir şeyi iddia etmek,Neighbo
 c1-alleviate,ALLEVIATE,A,STARTS,verb,acıyı ya da sorunu hafifletmek,Some tea can alleviate a sore throat.,Biraz çay boğaz ağrısını hafifletebilir.,5,,verbs
 c1-allocate,ALLOCATE,A,STARTS,verb,kaynağı ya da parayı bir amaca ayırmak,The council will allocate more money to schools.,Belediye okullara daha fazla para ayıracak.,4,,economy
 c1-alliance,ALLIANCE,A,STARTS,noun,"ortak amaç için kurulan birlik, ittifak",The two parties formed an alliance before the vote.,İki parti oylamadan önce bir ittifak kurdu.,4,,business
-c1-amend,AMEND,A,STARTS,verb,metni ya da yasayı düzeltip değiştirmek,Parliament voted to amend the law.,Meclis yasada değişiklik yapılması yönünde oy verdi.,5,,society-law
+c1-amend,AMEND,A,STARTS,verb,metni ya da yasayı düzeltip değiştirmek,Lawmakers voted to amend the law.,Yasa koyucular yasayı değiştirmek için oy verdi.,5,,society-law
 c1-ample,AMPLE,A,STARTS,adj,"ihtiyaçtan bile fazla, yeterince bol",There is ample room for all the guests.,Tüm misafirler için fazlasıyla yer var.,4,,adjectives
 c1-analogy,ANALOGY,A,STARTS,noun,"iki şey arasındaki benzerlik, benzetme",He used an analogy to explain the idea.,Fikri açıklamak için bir benzetme kullandı.,4,,ideas
 c1-anecdote,ANECDOTE,A,STARTS,noun,kısa ve eğlenceli kişisel anı,He opened the speech with a funny anecdote.,Konuşmaya komik bir anekdotla başladı.,4,,ideas
@@ -43,7 +43,7 @@ c1-bleak,BLEAK,B,STARTS,adj,"umutsuz, kasvetli ve soğuk",The future looked blea
 c1-blunt,BLUNT,B,STARTS,adj,"açık sözlü, nezaketle yumuşatmayan",She gave a blunt answer to the question.,"Soruya doğrudan, yumuşatmayan bir cevap verdi.",4,,feelings
 c1-breach,BREACH,B,STARTS,noun,kuralın ya da anlaşmanın çiğnenmesi,Sharing the files was a breach of the contract.,Dosyaları paylaşmak sözleşmenin ihlaliydi.,5,,business
 c1-brutal,BRUTAL,B,STARTS,adj,acımasız ve çok sert,The winter was brutal for the animals.,Kış hayvanlar için çok acımasızdı.,4,,adjectives
-c1-bypass,BYPASS,B,STARTS,verb,bir engeli ya da sistemi atlayarak geçmek,Some drivers bypass the town by using the ring road.,Bazı sürücüler çevre yolunu kullanıp kasabaya girmeden geçiyor.,4,,travel
+c1-bypass,BYPASS,B,STARTS,verb,bir engeli ya da sistemi atlayarak geçmek,Some drivers bypass the town by using the highway around it.,Bazı sürücüler çevre yolunu kullanıp kasabaya girmeden geçiyor.,4,,travel
 c1-backdrop,BACKDROP,B,STARTS,noun,"bir olayın geçtiği fon, arka plan",The mountains made a perfect backdrop for the photo.,Dağlar fotoğraf için mükemmel bir fon oldu.,5,,hobbies
 c1-ballot,BALLOT,B,STARTS,noun,oy pusulası ya da gizli oylama,The result of the ballot will be known tonight.,Oylamanın sonucu bu gece belli olacak.,5,,society-law
 c1-benign,BENIGN,B,STARTS,adj,"zararsız, kötü huylu olmayan",The doctor said the lump was benign.,Doktor yumrunun iyi huylu olduğunu söyledi.,5,,adjectives

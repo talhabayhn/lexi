@@ -7,16 +7,16 @@ b1-rather,RATHER,R,STARTS,adv,"biraz, oldukça; tercihen",The exam was rather di
 b1-reaction,REACTION,R,STARTS,noun,bir olaya verilen tepki,What was her reaction to the news?,Habere tepkisi ne oldu?,3,,daily-life
 b1-realistic,REALISTIC,R,STARTS,adj,"gerçeğe uygun, gerçekçi",Be realistic; you cannot finish by tomorrow.,Gerçekçi ol; yarına kadar bitiremezsin.,4,,adjectives
 b1-recent,RECENT,R,STARTS,adj,"çok önce olmayan, yakın zamandaki",Have you seen his recent photos?,Son fotoğraflarını gördün mü?,3,,adjectives
-b1-recently,RECENTLY,R,STARTS,adv,"yakın zamanda, geçenlerde",I have recently moved to a new flat.,Geçenlerde yeni bir daireye taşındım.,3,,adjectives
+b1-recently,RECENTLY,R,STARTS,adv,"yakın zamanda, geçenlerde",I have recently moved to a new apartment.,Geçenlerde yeni bir daireye taşındım.,3,,adjectives
 b1-recognise,RELY,R,STARTS,verb,güvenip bel bağlamak,You can rely on me.,Bana güvenebilirsin.,3,,verbs
 b1-recommend,RECOMMEND,R,STARTS,verb,bir şeyin iyi olduğunu söyleyerek önermek,Can you recommend a good restaurant?,İyi bir restoran önerebilir misin?,3,,travel
 b1-recycle,RECYCLE,R,STARTS,verb,kullanılmış maddeleri yeniden kullanıma kazandırmak,We recycle paper and glass at home.,Evde kâğıt ve camı geri dönüştürüyoruz.,3,,animals
-b1-reduce,REDUCE,R,STARTS,verb,miktarı veya fiyatı azaltmak,The shop will reduce its prices in January.,Dükkân ocak ayında fiyatlarını düşürecek.,3,,business
+b1-reduce,REDUCE,R,STARTS,verb,miktarı veya fiyatı azaltmak,The store will reduce its prices in January.,Mağaza ocak ayında fiyatlarını düşürecek.,3,,business
 b1-refuse,REFUSE,R,STARTS,verb,"isteneni yapmamak, reddetmek",He will refuse to answer the question.,Soruyu cevaplamayı reddedecek.,3,,verbs
 b1-region,REGION,R,STARTS,noun,bir ülkenin belirli bir bölgesi,This region is famous for its tea.,Bu bölge çayıyla ünlü.,3,,travel
-b1-regular,REGULAR,R,STARTS,adj,düzenli aralıklarla olan,He takes regular exercise.,Düzenli egzersiz yapar.,3,,body-health
+b1-regular,REGULAR,R,STARTS,adj,düzenli aralıklarla olan,He gets regular exercise.,Düzenli egzersiz yapar.,3,,body-health
 b1-relationship,RELATIONSHIP,R,STARTS,noun,iki kişi veya grup arasındaki ilişki,They have a close relationship.,Yakın bir ilişkileri var.,3,,family-people
-b1-release,RELEASE,R,STARTS,verb,serbest bırakmak veya yayımlamak,They will release the film in June.,Filmi haziranda gösterime sokacaklar.,4,,hobbies
+b1-release,RELEASE,R,STARTS,verb,serbest bırakmak veya yayımlamak,They will release the movie in June.,Filmi haziranda gösterime sokacaklar.,4,,hobbies
 b1-religion,RELIGION,R,STARTS,noun,"inanç sistemi, din",Religion is important to many people.,Din birçok insan için önemlidir.,4,,society-law
 b1-remind,REMIND,R,STARTS,verb,birine hatırlatmak,Please remind me to call Dad.,Lütfen bana babamı aramamı hatırlat.,3,,verbs
 b1-remove,REMOVE,R,STARTS,verb,bir şeyi bulunduğu yerden almak veya çıkarmak,Remove your shoes at the door.,Ayakkabılarını kapıda çıkar.,3,,verbs
@@ -73,7 +73,7 @@ b1-suggestion,SUGGESTION,S,STARTS,noun,önerilen fikir,That is a good suggestion
 b1-suitable,SUITABLE,S,STARTS,adj,bir amaca veya kişiye uygun,This film is not suitable for young children.,Bu film küçük çocuklar için uygun değil.,3,,hobbies
 b1-summary,SUMMARY,S,STARTS,noun,bir konunun kısa özeti,Write a short summary of the story.,Hikâyenin kısa bir özetini yaz.,3,,school-work
 b1-supply,SUPPLY,S,STARTS,noun,ihtiyaç duyulan malzeme stoku,The shop has a large supply of fruit.,Dükkânda geniş bir meyve stoku var.,4,,economy
-b1-support,SUPPORT,S,STARTS,verb,desteklemek veya taraftar olmak,Which football team do you support?,Hangi futbol takımını tutuyorsun?,3,,hobbies
+b1-support,SUPPORT,S,STARTS,verb,desteklemek veya taraftar olmak,Which team do you support?,Hangi takımı tutuyorsun?,3,,hobbies
 b1-suppose,SUPPOSE,S,STARTS,verb,"doğru olduğunu tahmin etmek, sanmak",I suppose you are right.,Sanırım haklısın.,3,,verbs
 b1-surface,SURFACE,S,STARTS,noun,bir şeyin dış yüzü,The surface of the table is wet.,Masanın yüzeyi ıslak.,3,,daily-life
 b1-surgery,SURGERY,S,STARTS,noun,vücutta yapılan cerrahi ameliyat,He needs surgery on his knee.,Dizi için ameliyata ihtiyacı var.,4,,body-health

@@ -10,8 +10,8 @@ a2-mess,MESS,M,STARTS,noun,"karmakarışık, dağınık bir ortam",The kids left
 a2-metal,METAL,M,STARTS,noun,"demir ve bakır gibi sert, parlak malzeme",The key is made of metal.,Anahtar metalden yapılmış.,3,,home
 a2-mind,MIND,M,STARTS,verb,"bir şeyden rahatsız olmak, sakıncası olmak",Do you mind if I sit here?,Buraya oturmamın sakıncası var mı?,3,,verbs
 a2-mistake,MISTAKE,M,STARTS,noun,yanlışlıkla yapılan hata,There is a mistake in my homework.,Ödevimde bir hata var.,2,,school-work
-a2-mobile,MOBILE,M,STARTS,adj,"taşınabilir, her yere götürülebilir",I forgot my mobile phone.,Cep telefonumu unuttum.,3,,adjectives
-a2-modern,MODERN,M,STARTS,adj,"çağdaş, yeni tarzda",They live in a modern flat.,Modern bir dairede yaşıyorlar.,3,,home
+a2-mobile,MOBILE,M,STARTS,adj,"taşınabilir, her yere götürülebilir",Phones and tablets are mobile devices.,Telefonlar ve tabletler taşınabilir cihazlardır.,3,,adjectives
+a2-modern,MODERN,M,STARTS,adj,"çağdaş, yeni tarzda",They live in a modern apartment.,Modern bir dairede yaşıyorlar.,3,,home
 a2-moment,MOMENT,M,STARTS,noun,"çok kısa bir zaman dilimi, an","Please wait a moment, I will be right back.","Lütfen bir an bekle, hemen döneceğim.",2,,time-weather
 a2-mud,MUD,M,STARTS,noun,"toprak ve suyun karışımı, çamur",The boots are full of mud.,Botlar çamurla dolu.,2,,daily-life
 a2-musician,MUSICIAN,M,STARTS,noun,müzik çalan ya da besteleyen kişi,The musician plays the guitar well.,Müzisyen gitarı iyi çalıyor.,2,,hobbies
@@ -26,7 +26,7 @@ a2-promise,PROMISE,M,CONTAINS,verb,birine söz vermek,I promise to call you.,Sen
 a2-timetable,TIMETABLE,M,CONTAINS,noun,derslerin ya da seferlerin zaman çizelgesi,Look at the bus timetable.,Otobüs tarifesine bak.,3,,school-work
 a2-stomach,STOMACH,M,CONTAINS,noun,"yenen yiyeceklerin gittiği organ, mide",My stomach hurts.,Midem ağrıyor.,3,,body-health
 a2-pack,PACK,P,STARTS,verb,eşyaları valize ya da çantaya yerleştirmek,I need to pack my bag tonight.,Bu gece çantamı hazırlamam lazım.,2,,travel
-a2-packet,PACKET,P,STARTS,noun,"bisküvi, cips gibi şeylerin satıldığı küçük ambalaj",He bought a packet of biscuits.,Bir paket bisküvi aldı.,2,,food-drink
+a2-packet,PACKET,P,STARTS,noun,"bisküvi, cips gibi şeylerin satıldığı küçük ambalaj",He put a packet of sugar in his coffee.,Kahvesine bir paket şeker koydu.,2,,food-drink
 a2-pair,PAIR,P,STARTS,noun,birlikte kullanılan iki parçadan oluşan takım,I need a new pair of shoes.,Yeni bir çift ayakkabıya ihtiyacım var.,2,,daily-life
 a2-palace,PALACE,P,STARTS,noun,kral ve kraliçenin yaşadığı büyük ve süslü yapı,The king lives in a palace.,Kral bir sarayda yaşıyor.,2,,travel
 a2-parcel,PARCEL,P,STARTS,noun,kargoyla ya da postayla gönderilen koli,A parcel came for you today.,Bugün sana bir koli geldi.,3,,daily-life
@@ -40,8 +40,8 @@ a2-poem,POEM,P,STARTS,noun,"dizelerle yazılmış edebî eser, şiir",She wrote 
 a2-point,POINT,P,STARTS,noun,bir oyunda kazanılan puan,Our team won a point in the last minute.,Takımımız son dakikada bir puan kazandı.,3,,hobbies
 a2-popular,POPULAR,P,STARTS,adj,"çok sevilen, beğenilen",This game is very popular with young people.,Bu oyun gençler arasında çok seviliyor.,3,,hobbies
 a2-post,POST,P,STARTS,verb,mektubu göndermek üzere kutuya atmak,I will post this letter today.,Bu mektubu bugün postaya vereceğim.,3,,verbs
-a2-poster,POSTER,P,STARTS,noun,duvara asılan büyük resim ya da afiş,There is a film poster on my wall.,Duvarımda bir film afişi var.,2,,home
-a2-pot,POT,P,STARTS,noun,yemek pişirmek için kullanılan derin kap,Put the pot on the cooker.,Tencereyi ocağa koy.,2,,home
+a2-poster,POSTER,P,STARTS,noun,duvara asılan büyük resim ya da afiş,There is a movie poster on my wall.,Duvarımda bir film afişi var.,2,,home
+a2-pot,POT,P,STARTS,noun,yemek pişirmek için kullanılan derin kap,The soup is in a big pot.,Çorba büyük bir tencerede.,2,,home
 a2-power,POWER,P,STARTS,noun,"güç, yetki",The king had great power over the people.,Kralın halk üzerinde büyük bir gücü vardı.,3,,home
 a2-prefer,PREFER,P,STARTS,verb,iki şeyden birini daha çok sevmek,I prefer tea to coffee.,Çayı kahveye tercih ederim.,3,,verbs
 a2-prepare,PREPARE,P,STARTS,verb,bir şeyi önceden hazır hale getirmek,I prepare dinner at six.,Akşam yemeğini altıda hazırlıyorum.,3,,food-drink

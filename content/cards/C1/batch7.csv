@@ -7,7 +7,7 @@ c1-pending,PENDING,P,STARTS,adj,"henüz karara bağlanmamış, bekleyen",The dec
 c1-peripheral,PERIPHERAL,P,STARTS,adj,"ana konunun dışında, ikincil",These issues are peripheral to our main goal.,Bu konular ana hedefimizin dışında kalıyor.,5,,adjectives
 c1-persevere,PERSEVERE,P,STARTS,verb,zorluğa rağmen çabaya devam etmek,You must persevere if you want to win.,Kazanmak istiyorsan sebat etmelisin.,5,,verbs
 c1-persist,PERSIST,P,STARTS,verb,"ısrarla sürmek, geçmemek",The pain may persist for several days.,Ağrı birkaç gün devam edebilir.,4,,verbs
-c1-pioneer,PIONEER,P,STARTS,noun,bir alanda yolu ilk açan kişi,She was a pioneer of women's football.,Kadın futbolunun öncülerinden biriydi.,4,,ideas
+c1-pioneer,PIONEER,P,STARTS,noun,bir alanda yolu ilk açan kişi,She was a pioneer of women's soccer.,Kadın futbolunun öncülerinden biriydi.,4,,ideas
 c1-pivotal,PIVOTAL,P,STARTS,adj,belirleyici ve çok önemli,She played a pivotal role in the talks.,Görüşmelerde belirleyici bir rol oynadı.,5,,adjectives
 c1-plausible,PLAUSIBLE,P,STARTS,adj,"akla yatkın, inandırıcı",His excuse sounded plausible.,Mazereti akla yatkın geliyordu.,5,,adjectives
 c1-pledge,PLEDGE,P,STARTS,verb,söz verip taahhüt etmek,The mayor will pledge more money for parks.,Belediye başkanı parklar için daha fazla para sözü verecek.,5,,verbs
@@ -52,7 +52,7 @@ c1-realm,REALM,R,STARTS,noun,belli bir etkinlik veya bilgi alanı,Magic belongs 
 c1-recipient,RECIPIENT,R,STARTS,noun,bir şeyi alan kişi,The recipient of the award thanked the judges.,Ödülü alan kişi jüriye teşekkür etti.,5,,ideas
 c1-reconcile,RECONCILE,R,STARTS,verb,uzlaştırmak veya barıştırmak,They tried to reconcile their different views.,Farklı görüşlerini uzlaştırmaya çalıştılar.,5,,verbs
 c1-rectify,RECTIFY,R,STARTS,verb,hatayı düzeltmek,We will rectify the error immediately.,Hatayı hemen düzelteceğiz.,5,,business
-c1-redundant,REDUNDANT,R,STARTS,adj,artık gereksiz; işine son verilmiş,Hundreds of workers were made redundant.,Yüzlerce işçinin işine son verildi.,5,,adjectives
+c1-redundant,REDUNDANT,R,STARTS,adj,"artık gerek duyulmayan, fazlalık",The new system made the old reports redundant.,Yeni sistem eski raporları gereksiz kıldı.,5,,adjectives
 c1-refrain,REFRAIN,R,STARTS,verb,bir şeyi yapmaktan kendini alıkoymak,Please refrain from smoking here.,Lütfen burada sigara içmekten kaçının.,5,,verbs
 c1-refuge,REFUGE,R,STARTS,noun,tehlikeden korunacak sığınak,They took refuge in a cave.,Bir mağaraya sığındılar.,5,,travel
 c1-regime,REGIME,R,STARTS,noun,bir ülkeyi yöneten sistem,The old regime fell in 1990.,Eski rejim 1990'da çöktü.,5,,society-law

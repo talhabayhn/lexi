@@ -7,7 +7,7 @@ a2-captain,CAPTAIN,C,STARTS,noun,bir takımın ya da geminin lideri,The captain 
 a2-care,CARE,C,STARTS,noun,bir şeye gösterilen özen ve ilgi,The nurse takes care of the baby.,Hemşire bebeğe özenle bakıyor.,3,,daily-life
 a2-careful,CAREFUL,C,STARTS,adj,dikkatli davranan,Be careful with the hot water.,Sıcak suya dikkat et.,2,,adjectives
 a2-cabbage,CABBAGE,C,STARTS,noun,yaprakları sıkı sarılı yeşil sebze,We cooked cabbage for dinner.,Akşam yemeğinde lahana pişirdik.,2,,food-drink
-a2-cash,CASH,C,STARTS,noun,banknot ve bozuk para olarak elde bulunan para,Do you pay by card or by cash?,Kartla mı nakitle mi ödüyorsun?,2,,clothes-shopping
+a2-cash,CASH,C,STARTS,noun,banknot ve bozuk para olarak elde bulunan para,Do you pay with a card or in cash?,Kartla mı nakitle mi ödüyorsun?,2,,clothes-shopping
 a2-castle,CASTLE,C,STARTS,noun,kralların yaşadığı taştan büyük yapı,The castle is on a hill.,Şato bir tepenin üstünde.,2,,travel
 a2-celebrate,CELEBRATE,C,STARTS,verb,özel bir günü kutlamak,We celebrate her birthday in May.,Onun doğum gününü mayısta kutluyoruz.,3,,verbs
 a2-century,CENTURY,C,STARTS,noun,"yüz yıllık süre, yüzyıl",A hundred years is one century.,Yüz yıl bir asırdır.,3,,time-weather
@@ -18,7 +18,7 @@ a2-chat,CHAT,C,STARTS,verb,biriyle rahat ve kısa konuşmak,We chat on the phone
 a2-check,CHECK,C,STARTS,verb,doğru olup olmadığına bakmak,Please check the time of the next train.,Lütfen bir sonraki trenin saatini kontrol edin.,3,,school-work
 a2-chess,CHESS,C,STARTS,noun,iki kişinin satranç tahtasında oynadığı oyun,My grandfather teaches me chess.,Büyükbabam bana satranç öğretiyor.,2,,hobbies
 a2-choose,CHOOSE,C,STARTS,verb,seçeneklerden birini seçmek,You can choose one gift from the table.,Masadan bir hediye seçebilirsin.,2,,food-drink
-a2-chemistry,CHEMISTRY,C,STARTS,noun,maddeleri inceleyen okul dersi,Chemistry is my favorite lesson.,Kimya en sevdiğim ders.,3,,school-work
+a2-chemistry,CHEMISTRY,C,STARTS,noun,maddeleri inceleyen okul dersi,Chemistry is my favorite class.,Kimya en sevdiğim ders.,3,,school-work
 a2-circle,CIRCLE,C,STARTS,noun,"ortası boş yuvarlak şekil, daire",Draw a circle on the paper.,Kâğıda bir daire çiz.,2,,school-work
 a2-circus,CIRCUS,C,STARTS,noun,palyaço ve akrobatların gösteri yaptığı çadır,The children love the circus.,Çocuklar sirki seviyor.,2,,hobbies
 a2-clear,CLEAR,C,STARTS,adj,"bulutsuz, açık",The sky is clear tonight.,Gökyüzü bu gece açık.,3,,time-weather
@@ -40,7 +40,7 @@ a2-cost,COST,C,STARTS,verb,bir şeyin fiyatı kadar olmak,How much does this jac
 a2-cotton,COTTON,C,STARTS,noun,bitkiden elde edilen yumuşak kumaş malzemesi,This shirt is made of cotton.,Bu gömlek pamuktan yapılmış.,3,,clothes-shopping
 a2-cough,COUGH,C,STARTS,verb,"boğazdan sesli ve ani hava çıkarmak, öksürmek",I cough a lot at night.,Geceleri çok öksürüyorum.,3,,body-health
 a2-couple,COUPLE,C,STARTS,noun,birlikte olan iki kişi ya da iki tane,The old couple walk in the park.,Yaşlı çift parkta yürüyor.,3,,family-people
-a2-course,COURSE,C,STARTS,noun,belirli bir konuda verilen ders dizisi,I am on an English course.,Bir İngilizce kursuna gidiyorum.,3,,school-work
+a2-course,COURSE,C,STARTS,noun,belirli bir konuda verilen ders dizisi,I am taking an English course.,Bir İngilizce kursuna gidiyorum.,3,,school-work
 a2-cover,COVER,C,STARTS,verb,bir şeyin üstünü örtmek,Cover the bowl with a plate.,Kasenin üstünü bir tabakla kapat.,3,,home
 a2-crab,CRAB,C,STARTS,noun,"yana doğru yürüyen, kıskaçlı deniz canlısı",A crab walked on the beach.,Bir yengeç plajda yürüdü.,2,,animals
 a2-cross,CROSS,C,STARTS,verb,bir yolun öbür tarafına geçmek,Look left before you cross the road.,Yolu geçmeden önce sola bak.,3,,city-transport

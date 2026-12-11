@@ -7,7 +7,7 @@ nat-lethargic,LETHARGIC,L,STARTS,adj,"(hastalık, sıcak yüzünden) uyuşuk ve 
 nat-levity,LEVITY,L,STARTS,noun,"ciddi bir anda yersiz şakacılık, hafiflik",His levity at the funeral upset the family.,Cenazedeki yersiz şakacılığı aileyi üzdü.,5,,general
 nat-litany,LITANY,L,STARTS,noun,ard arda sıralanan bitmek bilmeyen şikâyetler,She gave me a litany of complaints.,Bana bitmek bilmeyen bir şikâyet listesi sıraladı.,5,,general
 nat-livid,LIVID,L,STARTS,adj,öfkeden küplere binmiş,Dad was livid when he saw the car.,Babam arabayı görünce küplere bindi.,4,,general
-nat-loathe,LOATHE,L,STARTS,verb,iğrenircesine nefret etmek,I loathe having to wait in queues.,Kuyrukta beklemeyi hiç çekemem.,4,,general
+nat-loathe,LOATHE,L,STARTS,verb,iğrenircesine nefret etmek,I loathe waiting in line.,Kuyrukta beklemeyi hiç çekemem.,4,,general
 nat-lucid,LUCID,L,STARTS,adj,(anlatım) berrak ve kolay anlaşılır,She gave a lucid account of the events.,Olayları berrak ve anlaşılır biçimde anlattı.,4,,general
 nat-ludicrous,LUDICROUS,L,STARTS,adj,"akla ziyan, saçmalığın daniskası",The idea is ludicrous.,Fikir gülünç derecede saçma.,4,,general
 nat-lurid,LURID,L,STARTS,adj,(haber ayrıntısı) şok edici ve sansasyonel,The papers printed lurid details of the crime.,Gazeteler suçun şok edici ayrıntılarını bastı.,5,,general
@@ -23,14 +23,14 @@ nat-malaise,MALAISE,M,STARTS,noun,"nedeni belirsiz genel keyifsizlik, durgunluk"
 nat-malign,MALIGN,M,STARTS,verb,"haksız yere kötülemek, karalamak",The press continues to malign him unfairly.,Basın onu haksız yere karalamaya devam ediyor.,5,,general
 nat-malleable,MALLEABLE,M,STARTS,adj,kolayca şekil verilebilen; kolay yönlendirilen,Young minds are malleable.,Genç zihinler kolayca şekillenir.,5,,general
 nat-maudlin,MAUDLIN,M,STARTS,adj,(içkiyle) ağlak ve aşırı duygusal,He gets maudlin after a few drinks.,Birkaç içkiden sonra ağlak ve duygusal olur.,5,,general
-nat-maverick,MAVERICK,M,STARTS,noun,kendi bildiğini yapan aykırı kişi,The new senator is a political maverick.,Yeni senatör siyasette kendi bildiğini yapan aykırı biri.,4,,general
+nat-maverick,MAVERICK,M,STARTS,noun,kendi bildiğini yapan aykırı kişi,She is a maverick in the fashion world.,Moda dünyasında kendi bildiğini yapan aykırı biri.,4,,general
 nat-meander,MEANDER,M,STARTS,verb,"(nehir, yol) kıvrıla kıvrıla ilerlemek",Small rivers meander through the valley.,Küçük nehirler vadide kıvrıla kıvrıla akar.,4,,general
 nat-meddle,MEDDLE,M,STARTS,verb,başkasının işine burnunu sokmak,Please don't meddle in my affairs.,Lütfen benim işlerime burnunu sokma.,4,,general
 nat-melancholy,MELANCHOLY,M,STARTS,noun,sebebi belirsiz derin ve sessiz hüzün,A feeling of melancholy came over him.,İçini sebebi belirsiz derin bir hüzün kapladı.,4,,general
 nat-misnomer,MISNOMER,M,STARTS,noun,"yanlış verilmiş, yanıltıcı ad","Calling it a ""holiday"" is a misnomer; we worked all week.","Ona ""tatil"" demek yanıltıcı; bütün hafta çalıştık.",5,,general
 nat-mollify,MOLLIFY,M,STARTS,verb,(öfkeli birini) yumuşatıp sakinleştirmek,Nothing could mollify the angry customer.,Hiçbir şey öfkeli müşteriyi yumuşatamadı.,5,,general
 nat-moribund,MORIBUND,M,STARTS,adj,"(sektör, gelenek) can çekişen, ölmek üzere",The town's moribund industry needs help.,Kasabanın can çekişen sanayisinin yardıma ihtiyacı var.,5,,general
-nat-morose,MOROSE,M,STARTS,adj,"içine kapanmış, kasvetli ve asık suratlı",He has been morose since his wife left.,Karısı gittiğinden beri suskun ve somurtkan.,5,,general
+nat-morose,MOROSE,M,STARTS,adj,"içine kapanmış, kasvetli ve asık suratlı",He has been morose since he lost his job.,İşini kaybettiğinden beri suskun ve somurtkan.,5,,general
 nat-motley,MOTLEY,M,STARTS,adj,"(grup) birbirine hiç benzemeyen, karmakarışık",A motley crew of artists lived in the house.,Evde birbirine hiç benzemeyen bir grup sanatçı yaşıyordu.,5,,general
 nat-muse,MUSE,M,STARTS,verb,dalgın dalgın derin düşüncelere dalmak,I like to sit by the sea and muse.,Deniz kenarında oturup dalgın dalgın düşünmeyi severim.,5,,general
 nat-meagre,MEAGER,M,STARTS,adj,"(gelir, porsiyon) yetersiz, cılız",He lives on a meager pension.,Cılız bir emekli maaşıyla geçiniyor.,4,,general
@@ -88,7 +88,7 @@ nat-pertinent,PERTINENT,P,STARTS,adj,"(soru, bilgi) tam yerinde, konuyla ilgili"
 nat-peruse,PERUSE,P,STARTS,verb,"(menü, belge) dikkatle gözden geçirmek",Take a moment to peruse the menu.,Menüyü gözden geçirmek için biraz zaman ayır.,5,,general
 nat-pervasive,PERVASIVE,P,STARTS,adj,"(koku, hava, fikir) her yere işlemiş, kaçınılmaz",The smell of smoke was pervasive.,Duman kokusu her köşeye sinmişti.,5,,general
 nat-petulant,PETULANT,P,STARTS,adj,çocuksu biçimde huysuz ve alıngan,He gave a petulant shrug.,Çocuksu bir huysuzlukla omuz silkti.,5,,general
-nat-pious,PIOUS,P,STARTS,adj,"dinine çok bağlı, ibadetlerini aksatmayan",Her grandmother was a pious woman.,Büyükannesi dinine çok bağlı bir kadındı.,4,,general
+nat-pious,PIOUS,P,STARTS,adj,"dinine çok bağlı, ibadetlerini aksatmayan",They led a quiet and pious life.,Sakin ve dindar bir hayat sürdüler.,4,,general
 nat-pithy,PITHY,P,STARTS,adj,"(söz, yorum) kısa ve özlü",He made a pithy comment.,Kısa ve özlü bir yorum yaptı.,5,,general
 nat-platitude,PLATITUDE,P,STARTS,noun,"basmakalıp, içi boş söz","""Everything happens for a reason"" is a platitude.","""Her şey bir sebeple olur"" basmakalıp bir sözdür.",5,,general
 nat-poignant,POIGNANT,P,STARTS,adj,"(an, anı) içe dokunan, hüzünlü",It was a poignant moment.,İçe dokunan bir andı.,4,,general
@@ -103,7 +103,7 @@ nat-prosaic,PROSAIC,P,STARTS,adj,"hayal gücünden yoksun, yavan ve tekdüze",Th
 nat-puerile,PUERILE,P,STARTS,adj,"(espri, davranış) çocukça, aptalca",His puerile jokes annoyed everyone.,Çocukça esprileri herkesi rahatsız etti.,5,,general
 nat-pugnacious,PUGNACIOUS,P,STARTS,adj,"kavgaya ve tartışmaya hazır, kavgacı",He was a pugnacious little boxer.,"Kavgacı, ufak tefek bir boksördü.",5,,general
 nat-pungent,PUNGENT,P,STARTS,adj,"(koku) keskin, genze vuran",The cheese has a pungent smell.,"Peynirin keskin, genze vuran bir kokusu var.",4,,general
-nat-pander,PANDER,P,STARTS,verb,(birinin zaafına) yaranmak için boyun eğmek,Politicians often pander to voters' fears.,Siyasetçiler çoğu zaman seçmenlerin korkularına yaranmaya çalışır.,5,,general
+nat-pander,PANDER,P,STARTS,verb,(birinin zaafına) yaranmak için boyun eğmek,The host tends to pander to the audience.,Sunucu seyirciye yaranmaya meyillidir.,5,,general
 nat-pittance,PITTANCE,P,STARTS,noun,"çok düşük ücret, üç kuruş",They work all day for a pittance.,Bütün gün üç kuruşa çalışıyorlar.,5,,general
 nat-plucky,PLUCKY,P,STARTS,adj,"küçük ama yürekli, cesur",The plucky team beat the champions.,Küçük ama yürekli takım şampiyonu yendi.,4,,general
 nat-pompous,POMPOUS,P,STARTS,adj,"kendini çok önemli gören, tumturaklı",He is a pompous old bore.,Kendini çok önemli gören sıkıcı bir adam.,4,,general

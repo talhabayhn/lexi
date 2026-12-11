@@ -20,7 +20,7 @@ b2-workaholic,WORKAHOLIC,W,STARTS,noun,sürekli çalışmadan duramayan kişi,My
 b2-wrestle,WRESTLE,W,STARTS,verb,güreşmek; zor bir sorunla uğraşmak,He had to wrestle with a difficult decision for weeks.,Haftalarca zor bir kararla boğuşmak zorunda kaldı.,4,,hobbies
 b2-wellness,WELLNESS,W,STARTS,noun,beden ve ruh sağlığının iyi olması,Many offices now offer yoga classes to improve staff wellness.,Birçok ofis artık çalışanların iyilik halini artırmak için yoga dersleri sunuyor.,4,,body-health
 b2-worsen,WORSEN,W,STARTS,verb,daha kötü hale gelmek ya da getirmek,Heavy rain could worsen the flooding in the valley.,Şiddetli yağmur vadideki taşkını daha da kötüleştirebilir.,3,,verbs
-b2-wrapper,WRAPPER,W,STARTS,noun,şeker ya da yiyecek paketinin dış kâğıdı,Please put the candy wrapper in the bin.,Lütfen şeker ambalajını çöp kutusuna at.,3,,food-drink
+b2-wrapper,WRAPPER,W,STARTS,noun,şeker ya da yiyecek paketinin dış kâğıdı,Please put the candy wrapper in the trash.,Lütfen şeker ambalajını çöpe at.,3,,food-drink
 b2-wasteful,WASTEFUL,W,STARTS,adj,"gereksiz yere harcayan, israf eden",It is wasteful to leave the lights on all night.,Bütün gece ışıkları açık bırakmak israftır.,3,,adjectives
 b2-lease,LEASE,L,STARTS,noun,uzun süreli yapılan kira sözleşmesi,"Our lease ends in June, so we must find a new apartment.","Kira sözleşmemiz haziranda bitiyor, bu yüzden yeni bir daire bulmalıyız.",4,,economy
 b2-linen,LINEN,L,STARTS,noun,ketenden dokunan hafif kumaş,A white linen shirt is perfect for hot summer days.,Beyaz keten gömlek sıcak yaz günleri için mükemmeldir.,4,,ideas
@@ -31,7 +31,7 @@ b2-loneliness,LONELINESS,L,STARTS,noun,yalnız olmanın verdiği hüzün,Many ol
 b2-loudspeaker,LOUDSPEAKER,L,STARTS,noun,"sesi yükselterek yayan cihaz, hoparlör",The announcement over the loudspeaker was hard to understand.,Hoparlörden yapılan anons anlaşılması zordu.,3,,business
 b2-literary,LITERARY,L,STARTS,adj,edebiyatla ilgili,She won a major literary prize for her first novel.,İlk romanıyla önemli bir edebiyat ödülü kazandı.,4,,adjectives
 b2-ultimate,ULTIMATE,U,STARTS,adj,"sıfat: en sonda gelen, bunun ötesi olmayan; nihai",Winning the title was her ultimate goal.,Şampiyonluğu kazanmak onun nihai hedefiydi.,4,,adjectives
-b2-urge,URGE,U,STARTS,verb,fiil: birine bir şey yapması için ısrarla yüklenmek,Doctors urge everyone to get a flu shot each autumn.,Doktorlar herkesi her sonbahar grip aşısı olmaya çağırıyor.,4,,body-health
+b2-urge,URGE,U,STARTS,verb,fiil: birine bir şey yapması için ısrarla yüklenmek,Doctors urge everyone to get a flu shot every fall.,Doktorlar herkesi her sonbahar grip aşısı olmaya çağırıyor.,4,,body-health
 b2-underneath,UNDERNEATH,U,STARTS,adv,"bir şeyin hemen altında, onun örttüğü yerde",She lifted the rug and found a coin underneath.,Halıyı kaldırdı ve altında bir bozuk para buldu.,3,,adjectives
 b2-unbearable,UNBEARABLE,U,STARTS,adj,katlanılamayacak kadar kötü,The heat in the tiny room was unbearable.,Küçücük odadaki sıcak dayanılmazdı.,3,,adjectives
 b2-uncommon,UNCOMMON,U,STARTS,adj,yaygın olmayan; seyrek rastlanan,It is uncommon to see snow in this part of the country.,Ülkenin bu bölgesinde kar görmek nadirdir.,3,,adjectives
@@ -44,7 +44,7 @@ b2-needy,NEEDY,N,STARTS,adj,maddi olarak yardıma muhtaç,The charity gives hot 
 b2-networking,NETWORKING,N,STARTS,noun,iş için insanlarla tanışıp bağlantı kurma,Networking at conferences can help you find a new job.,Konferanslarda iş çevresi edinmek yeni bir iş bulmanıza yardımcı olabilir.,3,,business
 b2-nitrogen,NITROGEN,N,STARTS,noun,havanın büyük kısmını oluşturan renksiz gaz,Nitrogen makes up about 78 percent of the air we breathe.,"Azot, soluduğumuz havanın yaklaşık yüzde 78'ini oluşturur.",4,,ideas
 b2-nonfiction,NONFICTION,N,STARTS,noun,"gerçeklere dayanan, kurgu olmayan yazılar","She mostly reads nonfiction, such as biographies and history books.",Çoğunlukla biyografi ve tarih kitabı gibi kurgu olmayan eserler okuyor.,3,,ideas
-b2-kidnap,KIDNAP,K,STARTS,verb,bir kişiyi zorla kaçırıp alıkoymak,Two men tried to kidnap the businessman outside his hotel.,İki adam iş insanını otelinin önünde kaçırmaya çalıştı.,3,sensitive,society-law
+b2-kidnap,KIDNAP,K,STARTS,verb,bir kişiyi zorla kaçırıp alıkoymak,Two men tried to kidnap a rich tourist outside the hotel.,İki adam zengin bir turisti otelin önünde kaçırmaya çalıştı.,3,sensitive,society-law
 b2-knit,KNIT,K,STARTS,verb,yün ipliğini şişle örmek,My grandmother used to knit scarves for the whole family.,Büyükannem bütün aile için atkı örürdü.,3,,hobbies
 b2-knowingly,KNOWINGLY,K,STARTS,adv,"bile bile, farkında olarak",He would never knowingly hurt anyone.,"O, kimseyi bile bile asla incitmez.",4,,adjectives
 b2-tenant,TENANT,T,STARTS,noun,ev sahibine kira ödeyerek oturan kişi,The tenant paid the rent on the first day of every month.,Kiracı kirayı her ayın ilk günü ödüyordu.,3,,economy
@@ -65,7 +65,7 @@ b2-organic,ORGANIC,O,STARTS,adj,kimyasal gübre kullanılmadan yetiştirilen,We 
 b2-offensive,OFFENSIVE,O,STARTS,adj,"insanları rahatsız eden, saygısız",His offensive jokes made several guests leave.,Saygısız şakaları birkaç konuğun ayrılmasına yol açtı.,4,,adjectives
 b2-optional,OPTIONAL,O,STARTS,adj,"zorunlu olmayan, isteğe bağlı",Joining the workshop is optional.,Atölye çalışmasına katılmak isteğe bağlıdır.,3,,adjectives
 b2-overflow,OVERFLOW,O,STARTS,verb,dolup kenarlarından taşmak,"After the storm, the river began to overflow.",Fırtınadan sonra nehir taşmaya başladı.,4,,verbs
-b2-overtake,OVERTAKE,O,STARTS,verb,yolda önündeki aracı hızla geçmek,It is dangerous to overtake on a bend.,Virajda öndeki aracı geçmek tehlikelidir.,4,,travel
+b2-overtake,OVERTAKE,O,STARTS,verb,yolda önündeki aracı hızla geçmek,It is dangerous to overtake on a curve.,Virajda öndeki aracı geçmek tehlikelidir.,4,,travel
 b2-odor,ODOR,O,STARTS,noun,genellikle hoş olmayan koku,A strange odor was coming from the fridge.,Buzdolabından garip bir koku geliyordu.,4,,ideas
 b2-haggle,HAGGLE,H,STARTS,verb,satıcıyla fiyat üzerinde tartışıp pazarlık etmek,Tourists often haggle with the sellers at the bazaar.,Turistler çarşıda satıcılarla sık sık pazarlık eder.,4,,travel
 b2-hassle,HASSLE,H,STARTS,noun,"can sıkan zahmet, dert",Renewing a visa can be a real hassle.,Vize yenilemek gerçek bir dert olabilir.,4,,ideas

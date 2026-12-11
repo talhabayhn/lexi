@@ -3,7 +3,7 @@ a2-race,RACE,R,STARTS,noun,kimin daha hızlı olduğunu belirleyen yarış,Ali r
 a2-reach,REACH,R,STARTS,verb,gidilen bir yere varmak,We reach the village at noon.,Köye öğlen varıyoruz.,3,,travel
 a2-reason,REASON,R,STARTS,noun,bir şeyin neden olduğunu açıklayan sebep,He gave a good reason for being late.,Geç kaldığı için iyi bir sebep gösterdi.,3,,daily-life
 a2-record,RECORD,R,STARTS,noun,müziğin kaydedildiği plak,I bought a record of old songs.,Eski şarkıların olduğu bir plak aldım.,3,,hobbies
-a2-rent,RENT,R,STARTS,verb,bir şeyi ücret karşılığında geçici olarak kullanmak,We rent a flat near the sea.,Deniz kenarında bir daire kiralıyoruz.,3,,home
+a2-rent,RENT,R,STARTS,verb,bir şeyi ücret karşılığında geçici olarak kullanmak,We rent an apartment near the sea.,Deniz kenarında bir daire kiralıyoruz.,3,,home
 a2-repair,REPAIR,R,STARTS,verb,bozulan bir şeyi tamir etmek,Dad can repair my bike.,Babam bisikletimi tamir edebilir.,3,,home
 a2-report,REPORT,R,STARTS,noun,bir olay ya da konu hakkında yazılan rapor,I must write a report for school.,Okul için bir rapor yazmam lazım.,3,,school-work
 a2-result,RESULT,R,STARTS,noun,bir sınav ya da yarışmanın sonunda çıkan netice,The exam result is good.,Sınav sonucu iyi.,3,,school-work
@@ -26,7 +26,7 @@ a2-fairy,FAIRY,R,CONTAINS,noun,masallarda sihirli güçleri olan küçük kanatl
 a2-scary,SCARY,R,CONTAINS,adj,"korku veren, ürkütücü",The film was too scary for me.,Film benim için çok korkutucuydu.,2,,adjectives
 a2-safe,SAFE,S,STARTS,adj,"zarar görme tehlikesi olmayan, güvenli",The park is safe for children.,Park çocuklar için güvenli.,2,,adjectives
 a2-sail,SAIL,S,STARTS,verb,yelkenli ile denizde ilerlemek,They sail on the sea every summer.,Her yaz yelkenliyle denizde gezerler.,3,,travel
-a2-sale,SALE,S,STARTS,noun,"ucuz fiyatla yapılan satış, indirim",There is a sale at the shoe shop.,Ayakkabı dükkânında indirim var.,2,,clothes-shopping
+a2-sale,SALE,S,STARTS,noun,"ucuz fiyatla yapılan satış, indirim",There is a sale at the shoe store.,Ayakkabı mağazasında indirim var.,2,,clothes-shopping
 a2-sauce,SAUCE,S,STARTS,noun,yemeğin üstüne eklenen sıvı,I like tomato sauce on pasta.,Makarnanın üstüne domates sosunu severim.,2,,food-drink
 a2-score,SCORE,S,STARTS,noun,bir maçta atılan gol ya da kazanılan sayılar,The score was two to one at halftime.,Devre arasında skor ikiye birdi.,2,,hobbies
 a2-season,SEASON,S,STARTS,noun,yılın dört bölümünden biri,Summer is my favorite season.,Yaz en sevdiğim mevsim.,2,,time-weather
@@ -58,7 +58,7 @@ a2-space,SPACE,S,STARTS,noun,içine bir şey sığabilen boşluk,There is no spa
 a2-speaker,SPEAKER,S,STARTS,noun,sesi yükselten hoparlör ya da konuşmacı,The speaker on my phone is too quiet.,Telefonumdaki hoparlör çok kısık.,3,,hobbies
 a2-speech,SPEECH,S,STARTS,noun,topluluk önünde yapılan konuşma,The teacher gave a short speech.,Öğretmen kısa bir konuşma yaptı.,3,,school-work
 a2-stadium,STADIUM,S,STARTS,noun,büyük spor karşılaşmalarının yapıldığı yapı,The stadium is full tonight.,Stadyum bu gece dolu.,3,,hobbies
-a2-staff,STAFF,S,STARTS,noun,bir işyerinde çalışan kişiler,The hotel staff are friendly.,Otel personeli sıcakkanlı.,3,,school-work
+a2-staff,STAFF,S,STARTS,noun,bir işyerinde çalışan kişiler,The hotel staff is friendly.,Otel personeli sıcakkanlı.,3,,school-work
 a2-stage,STAGE,S,STARTS,noun,"tiyatroda oyuncuların çıktığı yükseltilmiş yer, sahne",The singer walked onto the stage.,Şarkıcı sahneye çıktı.,3,,hobbies
 a2-steal,STEAL,S,STARTS,verb,başkasına ait bir şeyi izinsiz almak,A man tried to steal my bike.,Bir adam bisikletimi çalmaya çalıştı.,3,,verbs
 a2-step,STEP,S,STARTS,noun,yürürken atılan adım ya da merdiven basamağı,Take one step back.,Bir adım geri çekil.,2,,daily-life

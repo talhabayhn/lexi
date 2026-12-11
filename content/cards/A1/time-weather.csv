@@ -1,9 +1,9 @@
 id,answer,letter,rule,pos,clue_tr,example_en,example_tr,difficulty,tags,category
 a1-autumn,AUTUMN,A,STARTS,noun,yazdan sonra gelen mevsim,Leaves drop in autumn.,Yapraklar sonbaharda dökülür.,2,,time-weather
-a1-cold,COLD,C,STARTS,adj,sıcaklığı çok düşük olan,"The Arctic is freezing cold, so explorers pack parkas.","Kuzey Kutbu dondurucu soğuk, bu yüzden kaşifler parka alır.",1,,time-weather
+a1-cold,COLD,C,STARTS,adj,sıcaklığı çok düşük olan,My hands are cold.,Ellerim soğuk.,1,,time-weather
 a1-hot,HOT,H,STARTS,adj,sıcaklığı çok yüksek olan,The pan is hot.,Tava sıcak.,1,,time-weather
 a1-day,DAY,D,STARTS,noun,yirmi dört saatlik zaman dilimi,Have a lovely day!,Güzel bir gün geçir!,1,,time-weather
-a1-evening,EVENING,E,STARTS,noun,gün batarken başlayan zaman,Bats emerge in the evening to hunt.,Yarasalar avlanmak için akşam çıkar.,1,,time-weather
+a1-evening,EVENING,E,STARTS,noun,gün batarken başlayan zaman,Selin reads books in the evening.,Selin akşamları kitap okur.,1,,time-weather
 a1-night,NIGHT,N,STARTS,noun,"karanlık olan, uyuduğumuz zaman",The stars shine at night.,Yıldızlar geceleyin parlar.,1,,time-weather
 a1-rain,RAIN,R,STARTS,noun,bulutlardan damla damla düşen su,Rain is coming.,Yağmur geliyor.,1,,time-weather
 a1-snow,SNOW,S,STARTS,noun,kışın beyaz pul gibi yağan yağış,Children slide in the snow.,Çocuklar karda kayıyor.,1,,time-weather
@@ -31,7 +31,7 @@ a1-august,AUGUST,A,STARTS,noun,yılın sekizinci ayı,Grandpa comes in August.,D
 a1-september,SEPTEMBER,S,STARTS,noun,yılın dokuzuncu ayı,Ali travels in September.,Ali Eylül'de seyahat ediyor.,1,,time-weather
 a1-november,NOVEMBER,N,STARTS,noun,yılın on birinci ayı,It is misty in November.,Kasımda hava sisli olur.,1,,time-weather
 a1-december,DECEMBER,D,STARTS,noun,yılın son ayı,Santa Claus visits children in December.,Noel Baba Aralık'ta çocukları ziyaret eder.,1,,time-weather
-a1-february,FEBRUARY,F,STARTS,noun,yılın en kısa ayı,Sweethearts swap Valentine cards in February.,Sevgililer şubatta Sevgililer Günü kartlarını birbirine verir.,1,,time-weather
+a1-february,FEBRUARY,F,STARTS,noun,yılın en kısa ayı,Mert visits Ayşe in February.,"Mert, şubatta Ayşe'yi ziyaret ediyor.",1,,time-weather
 a1-june,JUNE,J,STARTS,noun,yılın altıncı ayı,Schools shut in June.,Okullar Haziran'da kapanır.,1,,time-weather
 a1-march,MARCH,M,STARTS,noun,yılın üçüncü ayı,Flowers bloom in March.,Mart ayında çiçekler açar.,1,,time-weather
 a1-may,MAY,M,STARTS,noun,yılın beşinci ayı,We have a trip in May.,Mayıs ayında bir gezimiz var.,1,,time-weather

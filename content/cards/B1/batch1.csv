@@ -43,13 +43,13 @@ b1-aware,AWARE,A,STARTS,adj,bir durumun farkında olan,Are you aware of the prob
 b1-accidentally,ACCIDENTALLY,A,STARTS,adv,"istemeden, kazara",I accidentally broke her glasses.,Yanlışlıkla gözlüğünü kırdım.,4,,adjectives
 b1-background,BACKGROUND,B,STARTS,noun,bir resmin arkası; kişinin geçmişi ve geldiği çevre,He has a good educational background.,İyi bir eğitim geçmişi var.,3,,daily-life
 b1-balance,BALANCE,B,STARTS,noun,dengede durabilme hali,It is hard to keep your balance on ice.,Buzda dengeni korumak zor.,3,,body-health
-b1-barbecue,BARBECUE,B,STARTS,noun,açık havada ateşte et pişirilen yemek,We had a barbecue in the garden.,Bahçede mangal yaptık.,3,,food-drink
+b1-barbecue,BARBECUE,B,STARTS,noun,açık havada ateşte et pişirilen yemek,We had a barbecue in the yard.,Bahçede mangal yaptık.,3,,food-drink
 b1-bargain,BARGAIN,B,STARTS,noun,normal fiyatının çok altında alınan ürün,This coat was a real bargain.,Bu mont gerçek bir kelepirdi.,3,,daily-life
 b1-behave,BEHAVE,B,STARTS,verb,belirli bir biçimde davranmak,The children know how to behave at a party.,Çocuklar partide nasıl davranılacağını biliyor.,3,,family-people
 b1-behaviour,BEHAVIOR,B,STARTS,noun,bir kişinin davranış biçimi,His behavior in class is very good.,Sınıftaki davranışı çok iyi.,3,,school-work
 b1-belong,BELONG,B,STARTS,verb,bir kişiye ait olmak,Does this bag belong to your sister?,Bu çanta kız kardeşine mi ait?,3,,verbs
 b1-benefit,BENEFIT,B,STARTS,noun,bir şeyden sağlanan yarar,Exercise has a clear benefit for your health.,Egzersizin sağlığa açık bir yararı var.,3,,body-health
-b1-biography,BIOGRAPHY,B,STARTS,noun,bir kişinin hayatını anlatan kitap,I am reading a biography of Atatürk.,Atatürk'ün biyografisini okuyorum.,4,,school-work
+b1-biography,BIOGRAPHY,B,STARTS,noun,bir kişinin hayatını anlatan kitap,I am reading a biography of a famous singer.,Ünlü bir şarkıcının biyografisini okuyorum.,4,,school-work
 b1-blame,BLAME,B,STARTS,verb,kötü bir şeyin suçunu birine yüklemek,Don't blame me for the mistake.,Hata için beni suçlama.,3,,verbs
 b1-blank,BLANK,B,STARTS,adj,"üzerinde hiçbir şey yazılı olmayan, boş",Please leave the last page blank.,Lütfen son sayfayı boş bırakın.,3,,school-work
 b1-blind,BLIND,B,STARTS,adj,gözleri görmeyen,The blind man crossed the road with a stick.,Görme engelli adam bastonla karşıdan karşıya geçti.,3,,body-health
@@ -75,11 +75,11 @@ b1-beat,BEAT,B,STARTS,verb,bir oyunda rakibi yenmek,Our team will beat them tomo
 b1-doubt,DOUBT,B,CONTAINS,noun,"bir şeyden emin olmama durumu, kuşku",I have no doubt that she will win.,Onun kazanacağından hiç şüphem yok.,3,,daily-life
 b1-debate,DEBATE,B,CONTAINS,noun,bir konu üzerinde yapılan tartışma,There was a long debate about school uniforms.,Okul üniformaları hakkında uzun bir tartışma oldu.,3,,school-work
 b1-publish,PUBLISH,B,CONTAINS,verb,bir kitabı veya yazıyı basıp yayımlamak,They will publish her first novel next year.,İlk romanını gelecek yıl yayımlayacaklar.,3,,school-work
-b1-suburb,SUBURB,B,CONTAINS,noun,bir şehrin merkez dışındaki yerleşim bölgesi,They live in a quiet suburb of London.,Londra'nın sakin bir banliyösünde yaşıyorlar.,3,,city-transport
+b1-suburb,SUBURB,B,CONTAINS,noun,bir şehrin merkez dışındaki yerleşim bölgesi,They live in a quiet suburb of the city.,Şehrin sakin bir banliyösünde yaşıyorlar.,3,,city-transport
 b1-absent,ABSENT,B,CONTAINS,adj,bulunması gereken yerde olmayan,Three students were absent today.,Bugün üç öğrenci yoktu.,3,,school-work
 b1-cabin,CABIN,B,CONTAINS,noun,gemi veya uçaktaki küçük oda; ormandaki küçük ev,Our cabin on the ship was tiny.,Gemideki kabinimiz çok küçüktü.,3,,travel
 b1-tablet,TABLET,B,CONTAINS,noun,"ince, dokunmatik ekranlı taşınabilir bilgisayar",She reads the news on her tablet.,Haberleri tabletinden okuyor.,3,,business
-b1-disabled,DISABLED,B,CONTAINS,adj,bedensel bir engeli olan,The building has a lift for disabled people.,Binada engelli insanlar için bir asansör var.,4,,body-health
+b1-disabled,DISABLED,B,CONTAINS,adj,bedensel bir engeli olan,The building has a ramp for disabled people.,Binada engelli insanlar için bir rampa var.,4,,body-health
 b1-obvious,OBVIOUS,B,CONTAINS,adj,"herkesin kolayca anlayabileceği, açık",The answer is obvious.,Cevap çok açık.,3,,school-work
 b1-celebrity,CELEBRITY,B,CONTAINS,noun,ünlü kişi,She wants to marry a celebrity.,Ünlü biriyle evlenmek istiyor.,3,,hobbies
 b1-baggage,BAGGAGE,B,STARTS,noun,yolculukta taşınan çanta ve valizler,Your baggage is on the next plane.,Bagajınız bir sonraki uçakta.,3,,travel
