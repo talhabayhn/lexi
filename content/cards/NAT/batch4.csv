@@ -88,7 +88,7 @@ nat-pertinent,PERTINENT,P,STARTS,adj,"(soru, bilgi) tam yerinde, konuyla ilgili"
 nat-peruse,PERUSE,P,STARTS,verb,"(menü, belge) dikkatle gözden geçirmek",Take a moment to peruse the menu.,Menüyü gözden geçirmek için biraz zaman ayır.,5,,general
 nat-pervasive,PERVASIVE,P,STARTS,adj,"(koku, hava, fikir) her yere işlemiş, kaçınılmaz",The smell of smoke was pervasive.,Duman kokusu her köşeye sinmişti.,5,,general
 nat-petulant,PETULANT,P,STARTS,adj,çocuksu biçimde huysuz ve alıngan,He gave a petulant shrug.,Çocuksu bir huysuzlukla omuz silkti.,5,,general
-nat-pious,PIOUS,P,STARTS,adj,"dinine çok bağlı, sofu",Her grandmother was a pious woman.,Büyükannesi dinine çok bağlı bir kadındı.,4,,general
+nat-pious,PIOUS,P,STARTS,adj,"dinine çok bağlı, ibadetlerini aksatmayan",Her grandmother was a pious woman.,Büyükannesi dinine çok bağlı bir kadındı.,4,,general
 nat-pithy,PITHY,P,STARTS,adj,"(söz, yorum) kısa ve özlü",He made a pithy comment.,Kısa ve özlü bir yorum yaptı.,5,,general
 nat-platitude,PLATITUDE,P,STARTS,noun,"basmakalıp, içi boş söz","""Everything happens for a reason"" is a platitude.","""Her şey bir sebeple olur"" basmakalıp bir sözdür.",5,,general
 nat-poignant,POIGNANT,P,STARTS,adj,"(an, anı) içe dokunan, hüzünlü",It was a poignant moment.,İçe dokunan bir andı.,4,,general
