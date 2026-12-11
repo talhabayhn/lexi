@@ -51,9 +51,9 @@ a1-goat,GOAT,G,STARTS,noun,sakallı ve boynuzlu çiftlik hayvanı,A goat is eati
 a1-headache,HEADACHE,H,STARTS,noun,başta duyulan ağrı,Loud noise gives me a terrible headache.,Yüksek ses bana korkunç bir baş ağrısı veriyor.,2,,body-health
 a1-bottle,BOTTLE,B,STARTS,noun,su ya da süt konulan dar ağızlı kap,The bottle is on the shelf.,Şişe rafta.,1,,home
 a1-twenty,TWENTY,T,STARTS,noun,yirmi,Ali is twenty.,Ali yirmi yaşında.,1,,colors-numbers
-a1-thirty,THIRTY,T,STARTS,noun,otuz,Ali has thirty books.,Ali'nin otuz kitabı var.,1,,colors-numbers
-a1-hundred,HUNDRED,H,STARTS,noun,yüz,The file has a hundred pages.,Dosya yüz sayfa.,1,,colors-numbers
-a1-fifteen,FIFTEEN,F,STARTS,noun,on beş,He paid fifteen lira.,On beş lira ödedi.,1,,colors-numbers
+a1-thirty,THIRTY,T,STARTS,adj,otuz,Ali has thirty books.,Ali'nin otuz kitabı var.,1,,colors-numbers
+a1-hundred,HUNDRED,H,STARTS,adj,yüz,The file has a hundred pages.,Dosya yüz sayfa.,1,,colors-numbers
+a1-fifteen,FIFTEEN,F,STARTS,adj,on beş,He paid fifteen lira.,On beş lira ödedi.,1,,colors-numbers
 a1-sunny,SUNNY,S,STARTS,adj,güneşin açık olduğu,It is sunny in Antalya.,Antalya'da hava güneşli.,1,,time-weather
 a1-windy,WINDY,W,STARTS,adj,rüzgârın çok estiği,The summit is windy.,Zirve rüzgârlı.,1,,time-weather
 a1-cloudy,CLOUDY,C,STARTS,adj,gökyüzünün bulutlarla kaplı olduğu,It is cloudy in Bursa.,Bursa'da hava bulutlu.,1,,time-weather

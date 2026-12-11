@@ -33,7 +33,7 @@ a1-kilometre,KILOMETER,K,STARTS,noun,bin metreye eşit uzunluk birimi,The pharma
 a1-kick,KICK,K,STARTS,verb,ayakla vurmak,Do not kick the fence.,Çite tekme atma.,2,,verbs
 a1-match,MATCH,M,STARTS,noun,iki takımın oynadığı karşılaşma,The match was exciting.,Maç heyecanlıydı.,2,,daily-life
 a1-move,MOVE,M,STARTS,verb,bulunduğu yerden başka yere kıpırdamak,Be still and do not move; the wasp is on you.,Hareketsiz dur ve kıpırdama; yaban arısı üzerinde.,2,,verbs
-a1-million,MILLION,M,STARTS,noun,bin kere bin,Selin has a million questions.,Selin'in bir milyon sorusu var.,2,,colors-numbers
+a1-million,MILLION,M,STARTS,adj,bin kere bin,Selin has a million questions.,Selin'in bir milyon sorusu var.,2,,colors-numbers
 a1-ninth,NINTH,N,STARTS,adj,dokuzuncu,Ali was ninth in the race.,Ali yarışta dokuzuncu oldu.,2,,colors-numbers
 a1-noodles,NOODLES,N,STARTS,noun,ince uzun hamurdan yapılan yemek,The noodles are tasty.,Erişteler lezzetli.,2,,food-drink
 a1-oven,OVEN,O,STARTS,noun,yemeğin pişirildiği kapalı ısıtıcı,The pie is in the oven.,Turta fırında.,2,,home

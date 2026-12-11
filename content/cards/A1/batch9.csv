@@ -66,7 +66,7 @@ a1-turn,TURN,T,STARTS,verb,bir şeyi çevirmek ya da yön değiştirmek,"Turn th
 a1-well,WELL,W,STARTS,adv,"iyi bir biçimde, güzelce",Selin sings well.,Selin iyi şarkı söylüyor.,2,,adjectives
 a1-what,WHAT,W,STARTS,phrase,bir nesnenin ne olduğunu soran sözcük,"What is that, Ali?","Bu ne, Ali?",1,,daily-life
 a1-when,WHEN,W,STARTS,phrase,zamanı soran sözcük,When is Selin's concert?,Selin'in konseri ne zaman?,1,,daily-life
-a1-where,WHERE,W,STARTS,phrase,yeri soran sözcük,Where is Ali?,Ali nerede?,1,,daily-life
+a1-where,WHERE,W,STARTS,adv,yeri soran sözcük,Where is Ali?,Ali nerede?,1,,daily-life
 a1-which,WHICH,W,STARTS,phrase,birkaç seçenek arasından seçimi soran sözcük,Which song is Ali's?,Hangi şarkı Ali'nin?,2,,daily-life
 a1-who,WHO,W,STARTS,phrase,bir kişinin kim olduğunu soran sözcük,Who called Selin?,Selin'i kim aradı?,1,,daily-life
 a1-why,WHY,W,STARTS,phrase,bir şeyin nedenini soran sözcük,Why is Ali crying?,Ali neden ağlıyor?,1,,daily-life

@@ -18,6 +18,6 @@ a1-taxi,TAXI,X,CONTAINS,noun,ücretle binilen sarı araç,The taxi is waiting.,T
 a1-station,STATION,S,STARTS,noun,tren durağı,The station is crowded with travelers.,İstasyon yolcularla dolu.,1,,city-transport
 a1-north,NORTH,N,STARTS,noun,pusulada yukarıyı gösteren yön,Trabzon is in the north.,Trabzon kuzeydedir.,1,,city-transport
 a1-left,LEFT,L,STARTS,adv,sağın zıddı yön,The pharmacy is on the left.,Eczane solda.,1,,city-transport
-a1-right,RIGHT,R,STARTS,adv,solun zıddı yön,The stadium is on the right.,Stadyum sağda.,1,,city-transport
+a1-right,RIGHT,R,STARTS,adv,solun zıddı yön,Ali turned right.,Ali sağa döndü.,1,,city-transport
 a1-near,NEAR,N,STARTS,adj,uzak olmayan,The bakery is near the mosque.,Fırın camiye yakın.,1,,city-transport
 a1-town,TOWN,T,STARTS,noun,şehirden küçük yerleşim,My town is tiny.,Kasabam çok küçük.,1,,city-transport
