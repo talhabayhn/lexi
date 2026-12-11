@@ -251,3 +251,24 @@ pos,b1-turquoise,B1,example_en,The water near the island was a bright turquoise.
 pos,b1-turquoise,B1,example_tr,Adanın yakınındaki su parlak bir turkuaz renkteydi.,Adanın yakınındaki su parlak turkuazdı.,example now uses TURQUOISE as an adjective to match pos adj (EN-B1-05)
 pos,b1-waltz,B1,example_en,They learned to waltz before their wedding.,They danced a waltz at their wedding.,example now uses WALTZ as a noun to match pos noun (EN-B1-09)
 pos,b1-waltz,B1,example_tr,Düğünlerinden önce vals yapmayı öğrendiler.,Düğünlerinde vals yaptılar.,example now uses WALTZ as a noun to match pos noun (EN-B1-09)
+clue_tr,a1-centre,A1,clue_tr,bir yerin tam orta kısmı,şehrin en kalabalık orta bölgesi,clue_tr now the city-center sense of the example and EN clue (EN-A1-06; owner decision 7)
+clue_tr,a1-healthy,A1,clue_tr,"hasta olmayan, sağlığı yerinde","sağlığa yararlı, vücuda iyi gelen","clue_tr now the ""good for you"" sense of the example (EN-A1-05; owner decision 7)"
+clue_tr,a1-pasta,A1,clue_tr,İtalyan usulü haşlanan hamur yemeği,suda haşlanan hamur yemeği,clue_tr no longer names a country (EN-A1-07; owner decision 7)
+clue_tr,a2-yard,A2,clue_tr,evin yanındaki taş döşeli açık alan,"evin yanındaki, çoğu zaman çimenli açık alan",clue_tr and example_tr now the US grass-yard sense (EN-A2-03; owner decision 7; example_tr from the review)
+clue_tr,a2-yard,A2,example_tr,Avlumuz çok küçük.,Bahçemiz çok küçük.,clue_tr and example_tr now the US grass-yard sense (EN-A2-03; owner decision 7; example_tr from the review)
+clue_tr,b1-bother,B1,clue_tr,rahatsız etmek veya zahmete girmek,birini rahatsız etmek,clue_tr keeps only the sense of the example (EN-B1-03; owner decision 7)
+clue_tr,b1-innocent,B1,clue_tr,suçsuz; saf,"suçsuz, suç işlememiş olan",clue_tr keeps only the sense of the example (EN-B1-03; owner decision 7)
+clue_tr,b1-release,B1,clue_tr,serbest bırakmak veya yayımlamak,yeni film ya da şarkıyı yayımlamak,clue_tr keeps only the sense of the example (EN-B1-04; owner decision 7)
+clue_tr,b1-shame,B1,clue_tr,utanç; yazık,yazık denecek üzücü durum,"clue_tr keeps only the ""pity"" sense of the example (owner decision 7)"
+clue_tr,b2-appeal,B2,clue_tr,bir şeyin çekiciliği; yardım çağrısı,"bir şeyin çekiciliği, ilgi çekme gücü",clue_tr keeps only the attraction sense of the example (EN-B2-06; owner decision 7)
+clue_tr,b2-umpire,B2,clue_tr,tenis ve kriket maçını yöneten hakem,tenis maçını yüksek sandalyeden yöneten hakem,"clue_tr names tennis only, like the EN clue (EN-B2-05; owner decision 7)"
+clue_tr,b2-urge,B2,clue_tr,fiil: birine bir şey yapması için ısrarla yüklenmek,birini bir şey yapmaya ısrarla çağırmak,"stray ""fiil:"" prefix removed (EN-B2-01; owner decision 7)"
+labels,a1-chips,A1,clue_en,"thin, dry pieces of potato cooked in hot oil",the British word for long pieces of potato cooked in hot oil,EN clue takes the fries sense of clue_tr/example; British word (US: fries) (owner decision 5)
+labels,a1-toilet,A1,clue_en,a small room with a bowl you sit on,the British word for a small room with a bowl you sit on,"room sense is British (US: restroom, bathroom); label added (owner decision 5)"
+labels,a2-cough,A2,clue_en,to make a short sound with air from your mouth when ill,"to push air out of your mouth with a short, hard sound","drop UK-leaning ""when ill""; same sense (owner decision 5)"
+labels,a2-transport,A2,clue_en,a way of moving people or things from place to place,the British word for a way of moving people or things,British word (US: transportation); label added (owner decision 5)
+labels,b1-keeper,B1,clue_en,the player who stands in the goal and tries to stop the ball,a British word for the player in the goal who stops the ball,British word (US: goalie); label added (owner decision 5)
+labels,b2-scheme,B2,clue_en,"an official plan to do something, run by a city or a group",a British word for an official plan run by a city or group,official-plan sense is British (US scheme = dishonest plan); label added (owner decision 5)
+labels,b2-top-up,B2,clue_en,to add money to a phone or card so you can still use it,to add money to a phone or card so you can use it (British),"British phrasal verb (US: add money, reload); label added (owner decision 5)"
+labels,b2-turnover,B2,clue_en,the total money a company gets from sales in a year,a British word for a company's total sales in a year,sales sense is British (US: revenue); label added (owner decision 5)
+labels,b2-write-off,B2,clue_en,to decide that something is too damaged to be worth fixing,to decide a car is too damaged to be worth fixing (British),"car sense is British (US: total); label added, clue names the car of the example (owner decision 5)"

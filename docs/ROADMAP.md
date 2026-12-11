@@ -223,7 +223,7 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
 - [ ] EN store listing without "Turkish clues", with "English definitions" and "American spelling"; new screenshots
   in EN mode; ASO keywords (vocabulary, word game, spelling, ESL, English practice, alphabet quiz, word wheel),
   `docs/research/ASO.md` extended
-- [ ] Optional: neutralise the 162 examples with Turkish names/places
+- [x] ~~Optional: neutralise the 162 examples with Turkish names/places~~ won't do (owner decision 2026-12-11: names and places are allowed; brands, politics and real famous people are not)
 
 ### Phase 5 — beta
 - [ ] TestFlight external + Play closed test (non-Turkish volunteers, ESL communities)

@@ -6,8 +6,16 @@ neutral clue_tr, EN clue and example; (4) every example change from the EN revie
 real people/places/works, religious feasts, unneeded family/gender roles, too-hard A1 examples) is applied, and pos
 errors are fixed so pos matches the example.
 
+Follow-up owner decisions 2026-12-11: (5) card senses never switch; where a card's sense (clue_tr, example) is
+British-only, sense, answer, clue_tr and example_tr stay and only the EN clue gets "(British)" / "a/the British word
+for …" where an American would not use the word that way; a1-chips' EN clue takes the fries sense of its clue_tr and
+example; (6) cross-level duplicates PAJAMAS, JUDGMENT, JELLY stay, place names and "lira" in examples stay, no `prep`
+pos (`phrase` stays); (7) the clue_tr-only tidy-ups are done per CONTENT.md "Clue standard (TR)"; (8) a second
+content-curator reviews every changed row. Names and places in examples are allowed; brands, politics and real famous
+people are not (ROADMAP Phase 4 "neutralise the 162 examples" closed as won't-do).
+
 Machine-readable list (one row per changed cell, `old` = HEAD value): `CLEANUP-2026-12.csv`.
-Rows per topic: answers 8, clues 4, examples 218, pos 22.
+Rows per topic: answers 8, clues 4, examples 218, pos 22, labels 9, clue_tr 12.
 
 ## answers
 
@@ -281,6 +289,48 @@ Rows per topic: answers 8, clues 4, examples 218, pos 22.
 | b1-waltz | example_en | They learned to waltz before their wedding. | They danced a waltz at their wedding. | example now uses WALTZ as a noun to match pos noun (EN-B1-09) |
 | b1-waltz | example_tr | Düğünlerinden önce vals yapmayı öğrendiler. | Düğünlerinde vals yaptılar. | example now uses WALTZ as a noun to match pos noun (EN-B1-09) |
 
+## labels
+
+Owner decision 5. EN clue only; answer, clue_tr and example unchanged. All ≤ 60 chars.
+
+| id | field | old | new | why |
+|---|---|---|---|---|
+| a1-chips | clue_en | thin, dry pieces of potato cooked in hot oil | the British word for long pieces of potato cooked in hot oil | EN clue takes the fries sense of clue_tr/example; British word (US: fries) (owner decision 5) |
+| a1-toilet | clue_en | a small room with a bowl you sit on | the British word for a small room with a bowl you sit on | room sense is British (US: restroom, bathroom); label added (owner decision 5) |
+| a2-cough | clue_en | to make a short sound with air from your mouth when ill | to push air out of your mouth with a short, hard sound | drop UK-leaning "when ill"; same sense (owner decision 5) |
+| a2-transport | clue_en | a way of moving people or things from place to place | the British word for a way of moving people or things | British word (US: transportation); label added (owner decision 5) |
+| b1-keeper | clue_en | the player who stands in the goal and tries to stop the ball | a British word for the player in the goal who stops the ball | British word (US: goalie); label added (owner decision 5) |
+| b2-scheme | clue_en | an official plan to do something, run by a city or a group | a British word for an official plan run by a city or group | official-plan sense is British (US scheme = dishonest plan); label added (owner decision 5) |
+| b2-top-up | clue_en | to add money to a phone or card so you can still use it | to add money to a phone or card so you can use it (British) | British phrasal verb (US: add money, reload); label added (owner decision 5) |
+| b2-turnover | clue_en | the total money a company gets from sales in a year | a British word for a company's total sales in a year | sales sense is British (US: revenue); label added (owner decision 5) |
+| b2-write-off | clue_en | to decide that something is too damaged to be worth fixing | to decide a car is too damaged to be worth fixing (British) | car sense is British (US: total); label added, clue names the car of the example (owner decision 5) |
+
+Checked, no label: b2-head-off (leaving sense is everyday US English too; the review rejected the draft "(British)"),
+a1-pound (the currency has the same name in US English; the clue already fixes the sense). Already labelled, kept:
+b1-revise, b1-nursery, a1-jelly, a2-jelly.
+
+## clue_tr
+
+Owner decision 7 (CONTENT.md "Clue standard (TR)"). a1-chips: its clue_tr already gives the fries sense that decision
+5 keeps, so the "patates cipsi" fix of EN-A1-03 is dropped and clue_tr is unchanged. a2-yard: example_tr changed with
+the clue (review finding: "avlu" is a paved courtyard, the US yard is a "bahçe"). b1-shame ends on the generic head
+"durum" (clue_scan C3, advisory): the natural head for "It is a shame …", kept after review.
+
+| id | field | old | new | why |
+|---|---|---|---|---|
+| a1-centre | clue_tr | bir yerin tam orta kısmı | şehrin en kalabalık orta bölgesi | clue_tr now the city-center sense of the example and EN clue (EN-A1-06; owner decision 7) |
+| a1-healthy | clue_tr | hasta olmayan, sağlığı yerinde | sağlığa yararlı, vücuda iyi gelen | clue_tr now the "good for you" sense of the example (EN-A1-05; owner decision 7) |
+| a1-pasta | clue_tr | İtalyan usulü haşlanan hamur yemeği | suda haşlanan hamur yemeği | clue_tr no longer names a country (EN-A1-07; owner decision 7) |
+| a2-yard | clue_tr | evin yanındaki taş döşeli açık alan | evin yanındaki, çoğu zaman çimenli açık alan | clue_tr and example_tr now the US grass-yard sense (EN-A2-03; owner decision 7; example_tr from the review) |
+| a2-yard | example_tr | Avlumuz çok küçük. | Bahçemiz çok küçük. | clue_tr and example_tr now the US grass-yard sense (EN-A2-03; owner decision 7; example_tr from the review) |
+| b1-bother | clue_tr | rahatsız etmek veya zahmete girmek | birini rahatsız etmek | clue_tr keeps only the sense of the example (EN-B1-03; owner decision 7) |
+| b1-innocent | clue_tr | suçsuz; saf | suçsuz, suç işlememiş olan | clue_tr keeps only the sense of the example (EN-B1-03; owner decision 7) |
+| b1-release | clue_tr | serbest bırakmak veya yayımlamak | yeni film ya da şarkıyı yayımlamak | clue_tr keeps only the sense of the example (EN-B1-04; owner decision 7) |
+| b1-shame | clue_tr | utanç; yazık | yazık denecek üzücü durum | clue_tr keeps only the "pity" sense of the example (owner decision 7) |
+| b2-appeal | clue_tr | bir şeyin çekiciliği; yardım çağrısı | bir şeyin çekiciliği, ilgi çekme gücü | clue_tr keeps only the attraction sense of the example (EN-B2-06; owner decision 7) |
+| b2-umpire | clue_tr | tenis ve kriket maçını yöneten hakem | tenis maçını yüksek sandalyeden yöneten hakem | clue_tr names tennis only, like the EN clue (EN-B2-05; owner decision 7) |
+| b2-urge | clue_tr | fiil: birine bir şey yapması için ısrarla yüklenmek | birini bir şey yapmaya ısrarla çağırmak | stray "fiil:" prefix removed (EN-B2-01; owner decision 7) |
+
 ## Other UK spelling variants found (unchanged)
 
 Scan of every answer in `content/cards/*/*.csv` for spelling-only UK forms (-our, -re, -ise/-yse, -ogue, -ence/-ense,
@@ -309,63 +359,44 @@ Label added: a1-biscuit (US: cookie; a US "biscuit" is a soft bread roll), a2-du
 (mainly British).
 
 No label (US word differs, but Americans know the British word, or the clue already fixes the sense): a1-football,
-a1-motorbike, a1-chips (EN clue uses the US sense), a1-holiday, a1-film, a1-autumn, a1-garden, a1-shop, a1-toilet,
+a1-motorbike, a1-holiday, a1-film, a1-autumn, a1-garden, a1-shop,
 a1-cupboard, a1-cinema, a2-bin, a2-bookshop, a2-footballer, a2-postman, a2-pupil, a2-jug, a2-packet, a2-parcel,
 a2-kettle, a2-wardrobe, a2-seaside, a2-railway, a2-timetable, a2-primary, a2-hall, a2-pudding, b1-booking,
-b1-leaflet, b1-litter, b2-top-up (phrasal verb, guessable; card sense is open anyway), b2-overdraft, c1-hooligan,
-nat-underhand, nat-shambles. Reviewer check 2026-12-11: no label for a2-footballer and a2-primary either
+b1-leaflet, b1-litter, b2-overdraft, c1-hooligan,
+nat-underhand, nat-shambles. Label added later the same day (owner decision 5): a1-chips, a1-toilet (see "labels").
+Reviewer check 2026-12-11: no label for a2-footballer and a2-primary either
 (Americans know the words; the clues already pin the sense).
 
-## Not done / open for owner
+## Closed by owner decisions 5–8 (2026-12-11)
 
-**pos: no `prep` value in the schema.** a1-about, a1-between, a1-into, b1-despite, a2-towards stay `phrase`;
-a1-plus stays `noun` (the follow-up asked for `prep`). Needs a schema decision.
+- **pos `prep`:** no new value; a1-about, a1-between, a1-into, b1-despite, a2-towards stay `phrase`, a1-plus stays
+  `noun` (decision 6).
+- **Number cards:** pos as listed above; "lira" (a1-fifteen, a1-fifty), the church bell (a1-eleven) and "Grandpa Ali"
+  (a1-eighty) stay (decision 6: names and places allowed).
+- **Examples kept:** a1-film, a1-toilet, a2-transport, a2-weak, a2-cough (EN clue fixed instead, see "labels"),
+  b1-guarantee, b1-support, a2-return (Rome stays, decision 6).
+- **Card senses kept (decision 5):** b2-write-off, b2-scheme, b2-turnover, b2-top-up, b1-keeper, a1-chips, a1-toilet,
+  a2-transport labelled; b2-head-off, b1-revise, b1-nursery, a1-pound, a1-jelly, a2-jelly unchanged (see "labels").
+- **clue_tr tidy-ups:** done (see "clue_tr").
+- **Answer swaps for British words:** none; the answers stay and the label check above covers them (decision 5).
+- **Cross-level duplicates:** a1-jelly/a2-jelly and b1-judgement/b2-judgment (JUDGMENT) stay; PAJAMAS stays (decision 6).
+- **ROADMAP Phase 4** "neutralise the 162 examples with Turkish names/places": won't-do (decision 6).
 
-**Number cards (A1).** Every A1 number card whose example puts the number before a noun is now `adj`: changed
-a1-two, three, four, five, nine, eleven, fifteen, sixteen, thirty, hundred, million (joining one, thirteen, fourteen,
-seventeen, eighteen, nineteen, forty, fifty, sixty, seventy, eighty, ninety, thousand). Still `noun`, correctly:
-a1-six, seven, eight, ten ("at eight"), a1-zero, a1-twelve/a1-twenty ("She is twelve"). EN clues ("the number …")
-unchanged; en_pilot check passes. Other number-card notes (open): a1-fifteen/a1-fifty use "lira", a1-eleven a church
-bell, a1-eighty "Grandpa Ali".
+## Still open (not covered by decisions 5–8)
 
-**Example changes not made.**
-- a1-film: "film → movie" is impossible at A1 (MOVIE is an A1 answer, other-answer leak); "funny film" leaks FUNNY. Kept.
-- a1-toilet: any short US-natural rewrite ("Where is the toilet, please?") leaks A1 answers; US prefers "restroom". Owner decision on the card sense.
-- a2-transport: "good public transport" leaks PUBLIC (A2 answer) and is still UK; US says "transportation". Answer swap or keep.
-- a2-weak: "After the flu / being sick" leaks FLU / SICK (A2 answers). Kept "After being ill".
-- a2-cough: EN clue "when ill" (UK-leaning); "sick" is not an A1 word. Kept.
-- b1-guarantee: kept ("guarantee" is valid US English next to "warranty").
-- b1-support: no sense switch (reviewer: US "Which team do you support?" is fine); only the example was neutralised.
-- a2-return: example names Rome; outside the follow-ups, open.
-- a1-chips: clue_tr and example_tr mean fries while the answer/EN clue mean US chips; TR-mode change not in the owner's list, open.
-- b1-keeper: US "goalie"; another sense needs a new clue_tr and EN clue.
-- b2-write-off, b2-head-off, b2-scheme, b2-turnover, b2-top-up, b1-revise, b1-nursery, a1-pound, a1-jelly, a2-jelly: card-sense switches that need a new clue_tr. (a2-block was switched to the US city-block sense, clue_tr and EN clue updated.)
-
-**clue_tr-only tidy-ups (not done):** a1-chips, a1-healthy, a1-centre, a1-pasta, a2-yard, b1-shame, b1-innocent,
-b1-bother, b1-release, b2-urge ("fiil:" prefix), b2-umpire, b2-appeal. (clue_tr changes made: nat-pious; forced by an
-example change: a2-block, c1-redundant, nat-venerate.)
-
-**Answer swaps for British words:** a1-cooker, a1-flat, a1-trousers, a1-lorry, a1-mum, a1-biscuit, a1-football,
-a1-motorbike, a2-takeaway, a2-underground, a2-trainer, a2-lift, a2-torch, a2-queue, a2-zebra-crossing, a2-jumper,
-a2-post, a2-tin, a2-rubbish, a2-caravan, a2-tap, a2-mark, a2-wardrobe, a2-seaside, a2-bookshop, a2-dustbin,
-a2-footballer, a2-postman, a2-railway, a2-timetable, a2-primary, a2-jug, a2-parcel, a2-packet, a2-bin, b1-motorway,
-b1-booking, c1-timescale, c1-envisage, nat-underhand. Spelling: a2-axe, a2-omelette, c1-sizeable (see above).
-
-**Alternative answers:** a1-great (GRAND), a2-terrible (HORRIBLE), a2-anyway (ANYHOW), b1-mainly (MOSTLY), b2-hold-on
-(HANG ON), b2-head-off (HEAD OUT), b2-stand-out (STICK OUT), b2-uncover (UNEARTH), b2-unite (UNIFY), b2-crop-up
-(COME UP), b2-shareholder (STOCKHOLDER).
-
-**Cross-level duplicate answers:** a1-jelly/a2-jelly (open). b1-judgement is now JUDGMENT, the same answer as b2-judgment. Earlier lists: A1/A2
-overlap (INSECT, UNHAPPY, PLUS, OIL, OWN, VIOLIN, LUCKY, FIX, SUIT, and the A2 ids in EN-A2-03 … EN-A2-09: adult, skin,
-lazy, van, yard, owner, dust, important, stone, olive, popcorn, rose, mix, spicy, yoga, life, sign, iron, sound,
-extra, dozen, comb, jelly, museum, nut, piece, crazy, invite, wood, snowman, view, fox, copy, size, button, exit,
-voice, yummy, candy, jungle, mud).
-
-**Owner confirmations / other:** religion cards a1-christmas, a2-mosque, a2-church, b1-temple; brand a2-jeep;
-a2-sailor (wider sense); a2-parcel; c1-hinder/c1-hamper overlap; c1-excerpt, c1-compel (watch); nat-illicit (clue
-names marriage); b2-no-brainer spelling; b1-recognise (answer RELY; is a RECOGNIZE card missing?); b1-wallpaper
-category; b1-cigarette tag; legacy/UK-spelled ids (a1-rubber, a2-fireman, a1-kilometre and c1-mobilise renames,
-other UK-spelled ids are internal keys, no action).
+- **Spelling variants:** a2-axe, a2-omelette, c1-sizeable (see "Other UK spelling variants").
+- **Alternative answers:** a1-great (GRAND), a2-terrible (HORRIBLE), a2-anyway (ANYHOW), b1-mainly (MOSTLY), b2-hold-on
+  (HANG ON), b2-head-off (HEAD OUT), b2-stand-out (STICK OUT), b2-uncover (UNEARTH), b2-unite (UNIFY), b2-crop-up
+  (COME UP), b2-shareholder (STOCKHOLDER).
+- **A1/A2 overlap answers** (other than JELLY): INSECT, UNHAPPY, PLUS, OIL, OWN, VIOLIN, LUCKY, FIX, SUIT, and the A2 ids
+  in EN-A2-03 … EN-A2-09 (adult, skin, lazy, van, yard, owner, dust, important, stone, olive, popcorn, rose, mix, spicy,
+  yoga, life, sign, iron, sound, extra, dozen, comb, museum, nut, piece, crazy, invite, wood, snowman, view, fox, copy,
+  size, button, exit, voice, yummy, candy, jungle, mud).
+- **Owner confirmations / other:** religion cards a1-christmas, a2-mosque, a2-church, b1-temple; brand a2-jeep;
+  a2-sailor (wider sense); c1-hinder/c1-hamper overlap; c1-excerpt, c1-compel (watch); nat-illicit (clue names
+  marriage); b2-no-brainer spelling; b1-recognise (answer RELY; is a RECOGNIZE card missing?); b1-wallpaper category;
+  b1-cigarette tag; legacy/UK-spelled ids (a1-rubber, a2-fireman, a1-kilometre and c1-mobilise renames, other
+  UK-spelled ids are internal keys, no action).
 
 ## Checks
 
@@ -374,3 +405,7 @@ other UK-spelled ids are internal keys, no action).
 - Script check on every changed example: contains its answer as a whole word, no other answer of the same level
   (base + exam-pack cards, `leak-exempt.txt` honoured), STARTS/CONTAINS still valid for the four new answers.
 - Replay of this CSV topic by topic onto HEAD reproduces the edited files byte for byte.
+- Follow-up (decisions 5–8): `en_pilot.py check` on the 20 touched ids: no findings, exit 0; `qa.py` 0 errors, 314
+  warnings (unchanged); `clue_scan.py`: no new C1/C2; content-compiler 0 errors, EN 5033/5033, TR full; second
+  content-curator review of all 21 cells: 18 OK, 3 findings applied (b2-head-off label dropped, b1-shame head noun,
+  a2-yard example_tr). `contentVersion` 43 → 44.
