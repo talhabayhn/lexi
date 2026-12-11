@@ -1,0 +1,6 @@
+id,reasons
+nat-astute,editor:fix|solver:also_fits
+nat-duplicity,solver:also_fits
+nat-guile,editor:fix|solver:also_fits
+nat-ludicrous,editor:reject
+nat-tortuous,editor:fix

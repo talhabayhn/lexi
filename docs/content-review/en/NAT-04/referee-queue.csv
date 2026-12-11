@@ -1,0 +1,15 @@
+id,reasons
+nat-astute,editor:fix|solver:also_fits
+nat-bungle,solver:wrong
+nat-devoid,editor:fix
+nat-dogged,editor:fix
+nat-duplicity,solver:wrong
+nat-guile,editor:fix
+nat-leery,solver:also_fits
+nat-ludicrous,editor:reject
+nat-muse,editor:fix|solver:also_fits
+nat-soliloquy,editor:fix
+nat-staunch,editor:fix
+nat-tenuous,editor:fix
+nat-tortuous,editor:fix
+nat-ungainly,editor:fix
