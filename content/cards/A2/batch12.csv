@@ -1,5 +1,5 @@
 id,answer,letter,rule,pos,clue_tr,example_en,example_tr,difficulty,tags,category
-a2-pyjamas,PYJAMAS,J,CONTAINS,noun,gece yatarken giyilen giysi takımı,Ali wears blue pyjamas at night.,Ali geceleri mavi pijama giyiyor.,3,,clothes-shopping
+a2-pyjamas,PAJAMAS,J,CONTAINS,noun,gece yatarken giyilen giysi takımı,Ali wears blue pajamas at night.,Ali geceleri mavi pijama giyiyor.,3,,clothes-shopping
 a2-bicycle,BICYCLE,Y,CONTAINS,noun,pedalla giden iki tekerlekli taşıt,Selin goes to school by bicycle.,Selin okula bisikletle gidiyor.,2,,city-transport
 a2-quack,QUACK,Q,STARTS,noun,ördeğin çıkardığı ses,The duck gives a quack.,Ördek vak diye ses çıkarıyor.,3,,animals
 a2-squid,SQUID,Q,CONTAINS,noun,"kalamar, denizde yaşayan yumuşakça hayvan",We eat fried squid by the sea.,Denizin kenarında kızarmış kalamar yiyoruz.,3,,animals

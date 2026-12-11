@@ -25,7 +25,7 @@ b1-galaxy,GALAXY,G,STARTS,noun,milyarlarca yıldızdan oluşan gök topluluğu,O
 b1-generation,GENERATION,G,STARTS,noun,aynı yaş grubundaki insanlar,My generation grew up with computers.,Benim kuşağım bilgisayarlarla büyüdü.,4,,family-people
 b1-goods,GOODS,G,STARTS,noun,"satılan mallar, eşyalar",The shop sells sports goods.,Mağaza spor malzemeleri satıyor.,4,,economy
 b1-greedy,GREEDY,G,STARTS,adj,"hep daha fazlasını isteyen, açgözlü",Don't be greedy; leave some cake for me.,Açgözlü olma; bana da biraz kek bırak.,3,,feelings
-b1-judgement,JUDGEMENT,J,STARTS,noun,"doğru karar verebilme yeteneği, sağduyu",Trust your own judgement.,Kendi sağduyuna güven.,4,,daily-life
+b1-judgement,JUDGMENT,J,STARTS,noun,"doğru karar verebilme yeteneği, sağduyu",Trust your own judgment.,Kendi sağduyuna güven.,4,,daily-life
 b1-legend,LEGEND,L,STARTS,noun,"geçmişten kalan, doğruluğu kesin olmayan efsane",The legend says a dragon lived here.,Efsaneye göre burada bir ejderha yaşardı.,3,,hobbies
 b1-likely,LIKELY,L,STARTS,adj,gerçekleşme ihtimali yüksek,It is likely to rain tonight.,Bu gece yağmur yağması muhtemel.,3,,adjectives
 b1-limited,LIMITED,L,STARTS,adj,sınırlı sayıda ya da miktarda,We have limited time.,Sınırlı zamanımız var.,3,,business

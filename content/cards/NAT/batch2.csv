@@ -44,7 +44,7 @@ nat-elucidate,ELUCIDATE,E,STARTS,verb,(resmi dilde) karmaşık bir konuya ışı
 nat-elude,ELUDE,E,STARTS,verb,"(başarı, uyku) bir türlü ele geçmemek",Success continued to elude him.,Başarı bir türlü ona nasip olmadı.,4,,general
 nat-embellish,EMBELLISH,E,STARTS,verb,(hikâyeye) uydurma ayrıntılar katıp süslemek,He likes to embellish his stories.,Hikâyelerini süsleyip püslemeyi sever.,4,,general
 nat-emulate,EMULATE,E,STARTS,verb,hayran olduğu birini örnek alıp ona benzemeye çalışmak,Young players try to emulate their heroes.,Genç oyuncular kahramanlarını örnek almaya çalışır.,4,,general
-nat-enamoured,ENAMOURED,E,STARTS,adj,"(bir şeye) vurgun, hayran",I'm not enamoured of the idea.,Bu fikre pek hayran değilim.,5,,general
+nat-enamoured,ENAMORED,E,STARTS,adj,"(bir şeye) vurgun, hayran",I'm not enamored of the idea.,Bu fikre pek hayran değilim.,5,,general
 nat-encroach,ENCROACH,E,STARTS,verb,"başkasının alanına yavaş yavaş girmek, yayılmak",The city continues to encroach on the forest.,Şehir ormana doğru yayılmaya devam ediyor.,5,,general
 nat-endemic,ENDEMIC,E,STARTS,adj,"(sorun) bir yerde kökleşmiş, yerleşik",Corruption is endemic in the system.,Yolsuzluk sistemde kökleşmiş.,5,,general
 nat-engender,ENGENDER,E,STARTS,verb,"(duygu, durum) doğurmak, yol açmak",Such policies engender distrust.,Böyle politikalar güvensizlik doğurur.,5,,general
