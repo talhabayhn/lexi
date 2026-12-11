@@ -59,6 +59,8 @@ NAT: defining words up to B2 (enforced by `check`).
 | nat-insolent | Example "The insolent pupil laughed at the teacher." ("pupil" reads UK). | "The insolent student laughed at the teacher." |
 | nat-gaffe | Example "The minister made a terrible gaffe on live TV." touches politics. | "The host made a terrible gaffe on live TV." |
 
+Status 2026-12-11: done — nat-insolent, nat-gaffe (see CLEANUP-2026-12.md).
+
 ## Rule changes (proposals for CONTENT.md; not edited)
 
 1. **Check the position for CONTAINS rivals.** The editor flagged SKIRT for SHIRK, but SKIRT has K at 2, SHIRK at 5.

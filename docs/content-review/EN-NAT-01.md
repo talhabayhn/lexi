@@ -67,3 +67,5 @@ NAT: defining words up to B2 (enforced by `check`). First NAT batch (100 cards).
 | nat-pander | Example "Politicians often pander to voters' fears." is political (not flagged by the drafter). | e.g. "Some shows pander to the lowest tastes." |
 | nat-gruelling, nat-lacklustre | Ids use UK spelling; answers are US GRUELING, LACKLUSTER. Ids are never renamed (§2). | No action for the game; note it so no one "fixes" the ids. |
 | tooling (`en_pilot.py check`) | The vocabulary check splits "don't" into "don" and flags inflected forms such as "using"/"used". | Strip contractions (n't, 's, 're, 'll) before lookup and map regular -ing/-ed forms to their base. |
+
+Status 2026-12-11: done — nat-hedonism, nat-morose, nat-tryst, nat-venerate, nat-vitriolic, nat-muzzle, nat-pander (see CLEANUP-2026-12.md).

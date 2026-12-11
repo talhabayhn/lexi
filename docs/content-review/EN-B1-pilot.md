@@ -64,6 +64,8 @@ None of the five words is an answer at any level, so only this file lets them in
 | b1-suburb | (names London) | place name in the example; culture-neutral rule | a city without a name |
 | b1-director | The director of the film is Spanish. | clue now says "movie"; "film" is fine in US English too | The director of the movie is Spanish. (optional) |
 
+Status 2026-12-11: done — b1-casual, b1-khaki, b1-owe, b1-kennel, b1-suburb, b1-director (see CLEANUP-2026-12.md).
+
 These cards are fine for the pilot. The examples were written before EN clues were planned, so expect more of this
 in later batches; a scan for UK forms in `example_en` (trousers, pounds, at weekends, flat, holiday, queue, pavement, lorry) is
 worth running before each EN batch.

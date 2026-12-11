@@ -70,6 +70,8 @@ Drafts quoted from commit `33e368d0`. NAT: defining words up to B2 (enforced by 
 | nat-dejected | Example "left the pitch" reads UK. | "… left the field." |
 | nat-sacrosanct | Example "My Sunday lie-in is sacrosanct" reads UK. | "My Sunday morning sleep-in is sacrosanct." |
 
+Status 2026-12-11: done — nat-unsavoury, nat-eyesore, nat-dejected, nat-sacrosanct (see CLEANUP-2026-12.md).
+
 ## Rule changes (proposals for CONTENT.md; not edited)
 
 1. **Stem giveaways the tool does not catch.** "brave" for BRAVADO passed `check` because BRAVADO is not a regular

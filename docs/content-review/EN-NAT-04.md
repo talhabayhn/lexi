@@ -66,6 +66,8 @@ Drafts quoted from commit `6e4b1f40`. NAT: defining words up to B2 (enforced by 
 | nat-maverick | Example "The new senator is a political maverick" touches politics. | "She is a maverick in the fashion world." |
 | nat-staunch | Example "a staunch supporter of the party" is mildly political (the clue avoids it with "a fan of a team"). | Optional: "He is a staunch supporter of the local team." |
 
+Status 2026-12-11: done — nat-loathe, nat-guzzle, nat-soliloquy, nat-maverick, nat-staunch (see CLEANUP-2026-12.md).
+
 ## Rule changes (proposals for CONTENT.md; not edited)
 
 1. **Check a fix against every same-pattern word, not only the one it removes.** The editor removed TWISTING from

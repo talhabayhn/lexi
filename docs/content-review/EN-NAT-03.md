@@ -71,6 +71,8 @@ NAT: defining words up to B2 (enforced by `check`).
 | nat-pious | The word is about religion, which the clue standard keeps out; the clue cannot avoid "religion" ("devoted to religion and careful to follow its rules"). Example "Her grandmother …" also adds a family role. | Product decision: keep (clue is neutral, names no faith) or retire the card. If kept, example could be "He was a pious man who prayed every day." |
 | nat-clamour, nat-dishevelled | Ids use UK spelling; answers are US CLAMOR, DISHEVELED. Ids are never renamed (§2). | No action; noted so no one "fixes" the ids. |
 
+Status 2026-12-11: done — nat-enamoured, nat-quibble, nat-pious; open — nat-underhand (see CLEANUP-2026-12.md).
+
 ## Rule changes (proposals for CONTENT.md; not edited)
 
 1. **Singular clue for a noun that is mostly heard in the plural or in a list.** "one of the main beliefs" pulled the

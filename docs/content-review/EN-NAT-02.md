@@ -66,3 +66,5 @@ NAT: defining words up to B2 (enforced by `check`).
 | nat-badger | Example "your father" adds a family role. | "Don't badger them about the trip." |
 | nat-illicit | Clue "as a relationship outside marriage" names a family role (clue rule: no family roles where not needed); example "an illicit affair". | Possible later clue: "secret and not accepted, as a hidden love affair" (would need round 2 and a vocabulary check). Left as is: solved high, sense is the card's own. |
 | nat-sombre | Id uses UK spelling; answer is US SOMBER. Ids are never renamed (§2). | No action; note it so no one "fixes" the id. |
+
+Status 2026-12-11: done — nat-vexed, nat-harrowing, nat-badger; open — nat-illicit (see CLEANUP-2026-12.md).
