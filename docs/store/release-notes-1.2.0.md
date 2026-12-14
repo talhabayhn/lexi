@@ -18,14 +18,16 @@ EN blocks follow `listing-1.2-en.md` "What's new 1.2" and never mention Turkish;
 
 ## App Store: Promotional Text (≤ 170)
 
+Same text as `listing-1.2-tr.md` / `listing-1.2-en.md` (one source; the store page sells, the notes tell what changed).
+
 ### TR
 ```
-Artık İngilizce ipuçlarıyla da oynayabilirsin: her kelimenin kısa bir İngilizce tanımı var. İpucu dilini Ayarlar'dan seç, A'dan Z'ye çarkı bitir.
+Türkçe ipucunu oku, İngilizce kelimeyi bul, A'dan Z'ye çarkı bitir. Reklam yok, üyelik yok. Yeni: istersen İngilizce ipuçlarıyla oyna.
 ```
 
 ### EN
 ```
-Play in English only: every word now has a short English definition. Read the clue, find the word, clear the A–Z wheel from A1 to native level.
+Read a short clue, guess the English word, clear the A–Z wheel. Nearly 5,000 words from A1 to native, a new Daily Wheel every day and no ads.
 ```
 
 ## App Store: What's New (≤ 4000)

@@ -68,36 +68,49 @@ SIZES = {
     "appstore/iphone-6.3": (1206, 2622),
 }
 
-# (source, band colour, headline). "feature/<module>/<file>" = Roborazzi shot, "footage:<frame>" = footage frame,
-# "footage:combo" = the footage frame at the combo burst
-# (falls back to the second entry when the footage was not captured).
+# (source, band colour, headline[, layout]). "feature/<module>/<file>" = Roborazzi shot, "footage:<frame>" = footage
+# frame, "footage:combo" = the footage frame at the combo burst (falls back to the second entry when the footage was
+# not captured). Layout "hero" = the first image: the game board zoomed (HERO_CROP of the screen) plus the BADGE strip.
+# Order and captions: docs/store/conversion-1.2.md (search results show the first three images, so each of them
+# sells a different thing: the mechanic, the size of the course, the learning loop).
 SCREENS = {
     "tr": [
-        ("feature/game/GameScreen.png", RED, "Türkçe ipucu,\nİngilizce kelime"),
-        ("feature/game/GameMotionComboBurst.png", BLUE, "Seri yap,\npuanı katla"),
-        ("feature/home/HomeScreen.png", YELLOW, "Her gün yeni\nGünün Çarkı"),
-        ("feature/levels/CategoryPicker.png", INK, "A1'den ana dile\naltı seviye"),
-        ("feature/game/ResultScreen.png", RED, "Her oyundan sonra\ntekrar listesi"),
-        ("feature/notebook/Notebook.png", BLUE, "Aralıklı tekrarlı\nkelime defteri"),
+        ("feature/game/GameScreen.png", RED, "Türkçe ipucunu oku,\nİngilizce kelimeyi bul", "hero"),
+        ("feature/levels/CategoryPicker.png", INK, "5.000'e yakın kelime,\nA1'den ana dile"),
+        ("feature/game/ResultScreen.png", BLUE, "Bilemediğin kelime\ndefterine eklenir"),
+        ("feature/game/GameMotionComboBurst.png", YELLOW, "Seri yap,\npuanı katla"),
+        ("feature/notebook/Notebook.png", RED, "Aralıklı tekrarla\nkalıcı öğren"),
+        ("feature/home/HomeScreen.png", BLUE, "Her gün yeni çark,\narkadaşınla düello"),
         ("feature/stats/Stats.png", YELLOW, "İlerlemeni\nadım adım gör"),
         ("feature/game/JokerSheet.png", INK, "Takıldın mı?\nJoker kullan"),
     ],
     "en": [
         # English UI and clue language English (1.2, docs/store/listing-1.2-en.md "Screenshots").
-        ("store:game/Game.png", RED, "Read the clue.\nFind the word."),
-        ("footage:combo", BLUE, "Build streaks,\nscore more"),
-        ("store:home/Home.png", YELLOW, "A new Daily Wheel\nevery day"),
-        ("feature/levels/CategoryPickerEn.png", INK, "Six levels,\nA1 to native"),
-        ("store:game/Result.png", RED, "Review every\nword you missed"),
-        ("store:notebook/Notebook.png", BLUE, "A notebook with\nspaced repetition"),
+        ("store:game/Game.png", RED, "Read the clue.\nGuess the word.", "hero"),
+        ("feature/levels/CategoryPickerEn.png", INK, "Nearly 5,000 words,\nA1 to native"),
+        ("store:game/Result.png", BLUE, "Every missed word\ngoes to your notebook"),
+        ("footage:combo", YELLOW, "Build streaks,\nscore more"),
+        ("store:notebook/Notebook.png", RED, "Spaced repetition\nmakes words stick"),
+        ("store:home/Home.png", BLUE, "A daily wheel and\nduels with friends"),
         ("feature/stats/StatsEn.png", YELLOW, "Watch your\nprogress grow"),
         ("feature/game/JokerSheetEnglish.png", INK, "Stuck?\nUse a joker"),
     ],
 }
 
+# Facts of the release build (no ads, no account, all content on the device): docs/store/listing-*.md. No price
+# words ("free"): App Store guideline 2.3.7 and Play's metadata policy keep pricing out of images and titles.
+BADGE = {
+    "tr": "REKLAMSIZ  ·  İNTERNETSİZ  ·  ÜYELİKSİZ",
+    "en": "NO ADS  ·  WORKS OFFLINE  ·  NO SIGN-UP",
+}
+
+# Part of the game screen the hero image shows (fractions of its height): wheel, clue, answer and keyboard; not the
+# timer row and the bottom buttons, so the board is as large as the image allows.
+HERO_CROP = (0.088, 0.84)
+
 FEATURE = {
-    "tr": ("A'dan Z'ye İngilizce", "Türkçe ipucu, İngilizce kelime. A1'den ana dile."),
-    "en": ("From A to Z in English", "Short definitions. A1 to native."),
+    "tr": ("A'dan Z'ye İngilizce", "Türkçe ipucu, İngilizce kelime. Reklamsız, internetsiz."),
+    "en": ("From A to Z in English", "Short clues, nearly 5,000 words. No ads."),
 }
 
 
@@ -250,6 +263,39 @@ def screenshot(src: Image.Image, size: tuple[int, int], band, headline: str) -> 
     return img
 
 
+def hero(src: Image.Image, size: tuple[int, int], band, headline: str, badge: str) -> Image.Image:
+    """First image: shorter band, the HERO_CROP part of the game screen as large as it fits, and an ink BADGE strip."""
+    w, h = size
+    u = w / 1080
+    img = Image.new("RGB", size, CREAM)
+    d = ImageDraw.Draw(img)
+    band_h = int(h * 0.19)
+    badge_h = int(h * 0.065)
+    crop = src.crop((0, int(src.height * HERO_CROP[0]), src.width, int(src.height * HERO_CROP[1])))
+    gap = int(44 * u)
+    avail_h = h - band_h - badge_h - 2 * gap
+    screen_w = min(int(w * 0.92), int(avail_h * crop.width / crop.height))
+    screen_h = int(screen_w * crop.height / crop.width)
+    x = (w - screen_w) // 2
+    top = band_h + gap + (avail_h - screen_h) // 2
+    r = int(190 * u)
+    aa_ellipse(img, (w - r, top + int(80 * u), w + r, top + int(80 * u) + 2 * r), YELLOW)
+    d.rectangle((-int(60 * u), top + screen_h - int(420 * u), int(130 * u), top + screen_h - int(200 * u)), fill=BLUE)
+    headline_band(img, (0, 0, w, band_h), band, headline, u)
+    d.rectangle((0, band_h, w, band_h + int(8 * u)), fill=INK)
+    border = max(4, int(8 * u))
+    shadow = int(18 * u)
+    d.rectangle((x + shadow, top + shadow, x + screen_w + shadow, top + screen_h + shadow), fill=INK)
+    d.rectangle((x - border, top - border, x + screen_w + border - 1, top + screen_h + border - 1), fill=INK)
+    img.paste(crop.resize((screen_w, screen_h), Image.LANCZOS), (x, top))
+    d.rectangle((0, h - badge_h, w, h), fill=INK)
+    f = fit_text(d, badge, w - int(120 * u), int(badge_h * 0.46), int(64 * u))
+    tb = d.textbbox((0, 0), badge, font=f)
+    d.text(((w - (tb[2] - tb[0])) / 2 - tb[0], h - badge_h + (badge_h - (tb[3] - tb[1])) / 2 - tb[1]), badge,
+           font=f, fill=YELLOW)
+    return img
+
+
 def logo_tiles(img: Image.Image, x0: int, y0: int, tile: int, gap: int) -> None:
     """Wordmark L E X I (13-logo-and-icon): square, circle, leaf, ink block."""
     d = ImageDraw.Draw(img)
@@ -329,10 +375,14 @@ def main() -> None:
         save(app_icon(1024), ios_icon)
     for lang in ("tr", "en"):
         save(feature_graphic(lang), out / "play" / f"feature-graphic-{lang}.png")
-        for i, (name, band, headline) in enumerate(SCREENS[lang], start=1):
+        for i, (name, band, headline, *layout) in enumerate(SCREENS[lang], start=1):
             src = source(name, args.screens_dir, lang)
             for folder, size in SIZES.items():
-                save(screenshot(src, size, band, headline), out / folder / f"{lang}-{i:02d}.png")
+                if layout == ["hero"]:
+                    img = hero(src, size, band, headline, BADGE[lang])
+                else:
+                    img = screenshot(src, size, band, headline)
+                save(img, out / folder / f"{lang}-{i:02d}.png")
 
 
 if __name__ == "__main__":
