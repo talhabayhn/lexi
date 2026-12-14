@@ -9,7 +9,7 @@ speakers, from A1 to native-level idioms — playable solo, on one phone with a 
 - Secondary (later): other clue languages (Spanish first). The data model already has `clue_lang`.
 
 ## Store positioning
-- Title pattern: **"Lexi: İngilizce Passaparola"** (TR) / **"Lexi: English Alphabet Quiz"** (EN).
+- Store names (1.2): **"Lexi: İngilizce Kelime Oyunu"** (TR) / **"Lexi: English Vocabulary Game"** (EN); see `docs/DECISIONS.md`.
 - Never use "Rosco"/"Pasapalabra" (licensed TV formats). Run a TÜRKPATENT + store search before release.
 - References / competitors: Palabras, Cadev Games "Passaparola". Our edge: real CEFR levels, learning
   loop (notebook + SRS), smart letter keys, exam packs, daily wheel, Bauhaus UI, friend play.

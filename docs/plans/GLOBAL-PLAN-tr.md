@@ -108,7 +108,7 @@ o dilde ayrı bir çift kontrol hattı gerekir. Hangi dilin önce geleceğine la
 
 ### K7. Marka ve yasal konular
 - Ön marka araması yapıldı (§10 MARKA). Sahibin kararı: Lexi ile devam, tescile şimdilik girilmez. LEXILE ve
-  TÜRKPATENT kontrolü açık. Mağaza adı ("Lexi: English Alphabet Quiz") kalır.
+  TÜRKPATENT kontrolü açık. 1.2 ile EN mağaza adı "Lexi: English Vocabulary Game" (2026-12-14, `docs/store/conversion-1.2.md`).
 - Gizlilik politikası İngilizce sürümüyle global için yeterli. GDPR (AB) için Firebase izin akışı zaten var.
 - Kod tarafı yeni bir SDK eklemiyor. Bu yüzden Play Data safety ve App Privacy beyanları değişmiyor.
   Ama ileride reklam SDK'sı eklenirse (K6) beyanlar güncellenmeli (CLAUDE.md kural 11).

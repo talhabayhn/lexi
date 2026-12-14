@@ -230,6 +230,9 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
 ### Phase 5 — beta
 - [x] 1.2.0 release candidate: `e6bbd0ae` (EN clues shipping, contentVersion 46; CI green; code-reviewer APPROVE).
   Notes `docs/store/release-notes-1.2.0.md`, owner checklist `docs/release/1.2-test-checklist.md`; waiting for "GO RELEASE"
+- [ ] Store listing 1.2 (`docs/store/conversion-1.2.md`): default store language English on both stores; new names
+  ("Lexi: English Vocabulary Game" / "Lexi: İngilizce Kelime Oyunu"), texts, screenshots and videos (store-graphics run
+  with commit); then the Play icon experiment and the day-14/day-30 conversion check
 - [ ] TestFlight external + Play closed test (non-Turkish volunteers, ESL communities)
 - [ ] Firebase (`clue_lang = en`): wheel completion, accuracy vs TR, D1/D7 retention, level-test placement vs TR
   (ADR 0029, level-test calibration)
@@ -240,6 +243,19 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
   hot-fixed from tag `v1.1.5` (never from main)
 - [ ] Ship before April 2027 or move to Xcode 27 first (App Store SDK requirement)
 **Done when:** EN→EN passes coverage in all six levels, the beta gates hold and 1.2 ships with the flag on.
+
+### 1.2.1 — streak and clue review (2026-12)
+- [x] Streak reminder copy matches the rule: "complete a wheel" (a time-up doesn't count); `notif_streak_3` says "today"
+  (it fires on the bonus day, it said "tomorrow"); EN combo badge "×N COMBO" / "best combo" (COPY.md, 2026-10 decision)
+- [x] `game_finish` sends `end` (all_answered, time_up, …): the completed-wheel share behind the day streak, daily goal
+  and streak jokers
+- [x] Home's exam tile follows a clue language changed in Settings; reminder meanings cut after a whole word at 60
+- [ ] Home "N tekrar" and the review reminder count also count due exam-pack-only cards (LGS, 851 cards, no English
+  clue) that the notebook and review wheel hide in English mode: count only cards with a clue in the clue language
+- [ ] Owner decision with day-14 `end` data: does a day need a completed wheel (all 26 letters answered), or does a
+  finished timed wheel count too? A 180 s Daily of mixed levels is rarely completed
+- [ ] Owner decision: show the current day streak somewhere (Home has none by design, Stats shows only the longest;
+  reminders, share card and the joker bonus already use it); needs design
 
 ## New clue languages (X→EN, after 1.2, ADR 0029)
 - [ ] UI + store localisation first for the top 2–3 markets by launch data, clue language after (same QA pipeline)

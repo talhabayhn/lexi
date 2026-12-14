@@ -1,5 +1,6 @@
 # Store metadata 1.1.6 — ASO draft (TR + EN)
 
+> **Superseded at 1.2 by `listing-1.2-tr.md` and `listing-1.2-en.md` (why: `conversion-1.2.md`).**
 > Owner decision 2026-12-09: no store build before 1.2. Use now: Google Play (all fields) and the App Store
 > promotional text. App Store name, subtitle and keywords need a version: at 1.2 use the "1.2 preview" texts for EN
 > and the TR texts below.
@@ -219,7 +220,7 @@ Use the current 1.1 screens (new Home and picker); the old v1.0 screenshots show
 
 Submit only when EN→EN ships (Phase 6). Turkish disappears from the EN page; TR page keeps its texts.
 
-**Superseded by `docs/store/listing-1.2-en.md`** (final 1.2 EN texts; the name stays "Lexi: English Alphabet Quiz").
+**Superseded by `docs/store/listing-1.2-en.md`** (final 1.2 EN texts; the 1.2 name is "Lexi: English Vocabulary Game").
 
 | Field | Draft | len |
 |---|---|---|

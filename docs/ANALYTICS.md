@@ -17,7 +17,7 @@ The event list is closed: a new event or parameter is added here first, then to 
 | `onboarding_complete` | `clue_lang` | Onboarding ends: level picked, skipped, or the level-test result accepted (`OnboardingViewModel`, `LevelTestResultViewModel`) |
 | `level_test_complete` | `level` | The placement test ends with a placement (`LevelTestViewModel`) |
 | `game_start` | `mode`, `level`, `clue_lang` | A new wheel starts (not a restored one) (`GameViewModel`) |
-| `game_finish` | `mode`, `level`, `correct`, `duration_s`, `clue_lang` | A wheel ends for any reason (all answered, time up, Hardcore wrong, forfeit) (`GameViewModel`) |
+| `game_finish` | `mode`, `level`, `correct`, `duration_s`, `clue_lang`, `end` | A wheel ends for any reason (all answered, time up, Hardcore wrong, forfeit) (`GameViewModel`) |
 | `share` | `type` | The share sheet was shown: the result card (`ResultViewModel`, `type=result`) or Home's "Davet et" invite (`HomeViewModel`, `type=invite`) |
 | `reminder_enabled` | – | The daily reminder was turned on: Settings switch with permission, or pre-prompt accepted and granted |
 | `rating_prompt_requested` | – | The store rating API was invoked (`RequestInAppReview`, `GAME_RULES.md` §14); the OS decides whether the player sees it, so it says nothing about a rating |
@@ -35,6 +35,7 @@ The event list is closed: a new event or parameter is added here first, then to 
 | `level` | string | `A1`, `A2`, `B1`, `B2`, `C1`, `NAT` (review: the level of the wheel's first card) |
 | `correct` | int | correct answers of the wheel |
 | `duration_s` | int | wall-clock seconds from the start to the end of the wheel |
+| `end` | string | how the wheel ended: `all_answered` (a completed wheel: counts for the day streak and the daily goal), `time_up`, `hardcore_wrong`, `forfeit`, `empty_wheel` (since 1.2.1; omitted when unknown) |
 | `type` | string | `joker_used`: `reveal_letter`, `remove_distractors`, `example`, `listen`; `share`: `result`, `invite` (an enum code, no new data type: still app interactions) |
 | `clock_s` | int | the duel's clock per player in seconds: `90`, `150`, `240` |
 | `result_type` | string | `win` (decided by the §8 rules), `draw`, `forfeit` |

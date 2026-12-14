@@ -13,6 +13,7 @@ import dev.talhabayhan.lexi.core.domain.daily.GetDailyWheel
 import dev.talhabayhan.lexi.core.domain.game.GameConfig
 import dev.talhabayhan.lexi.core.domain.game.GameEngine
 import dev.talhabayhan.lexi.core.domain.game.GameMode
+import dev.talhabayhan.lexi.core.domain.game.GameOverReason
 import dev.talhabayhan.lexi.core.domain.game.GameStatus
 import dev.talhabayhan.lexi.core.domain.game.JokerInventory
 import dev.talhabayhan.lexi.core.domain.game.JokerType
@@ -719,6 +720,7 @@ class GameViewModelTest {
                     correct = 3,
                     durationSeconds = 42,
                     clueLanguage = ClueLanguage.TR,
+                    end = GameOverReason.ALL_ANSWERED,
                 ),
             ),
             analytics.events,
@@ -1132,6 +1134,7 @@ class GameViewModelTest {
                     correct = 1,
                     durationSeconds = 0,
                     clueLanguage = ClueLanguage.TR,
+                    end = GameOverReason.FORFEIT,
                 ),
                 analytics.events.last(),
             )

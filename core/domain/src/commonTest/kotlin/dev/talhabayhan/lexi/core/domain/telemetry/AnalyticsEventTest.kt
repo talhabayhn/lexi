@@ -1,6 +1,7 @@
 package dev.talhabayhan.lexi.core.domain.telemetry
 
 import dev.talhabayhan.lexi.core.domain.game.GameMode
+import dev.talhabayhan.lexi.core.domain.game.GameOverReason
 import dev.talhabayhan.lexi.core.domain.game.JokerType
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
@@ -43,8 +44,16 @@ class AnalyticsEventTest {
                 "correct" to 17L,
                 "duration_s" to 95L,
                 "clue_lang" to "tr",
+                "end" to "time_up",
             ),
-            AnalyticsEvent.GameFinish(GameMode.DAILY, Level.A2, 17, durationSeconds = 95, ClueLanguage.TR).params,
+            AnalyticsEvent.GameFinish(
+                GameMode.DAILY,
+                Level.A2,
+                17,
+                durationSeconds = 95,
+                ClueLanguage.TR,
+                GameOverReason.TIME_UP,
+            ).params,
         )
         assertEquals(
             mapOf<String, Any>("type" to "remove_distractors"),
@@ -64,8 +73,22 @@ class AnalyticsEventTest {
 
     @Test
     fun `a negative duration is sent as zero`() {
-        val event = AnalyticsEvent.GameFinish(GameMode.CLASSIC, Level.A1, 0, durationSeconds = -3, ClueLanguage.TR)
+        val event =
+            AnalyticsEvent.GameFinish(GameMode.CLASSIC, Level.A1, 0, durationSeconds = -3, ClueLanguage.TR, end = null)
         assertEquals(0L, event.params["duration_s"])
+    }
+
+    @Test
+    fun `game_finish sends how the wheel ended and omits it when unknown`() {
+        fun end(reason: GameOverReason?) =
+            AnalyticsEvent.GameFinish(GameMode.CLASSIC, Level.A1, 0, durationSeconds = 1, ClueLanguage.TR, reason)
+                .params["end"]
+
+        assertEquals(
+            listOf("all_answered", "time_up", "hardcore_wrong", "forfeit", "empty_wheel"),
+            GameOverReason.entries.map(::end),
+        )
+        assertEquals(null, end(null))
     }
 
     @Test
@@ -75,7 +98,14 @@ class AnalyticsEventTest {
             AnalyticsEvent.OnboardingComplete(ClueLanguage.TR),
             AnalyticsEvent.LevelTestComplete(Level.A1),
             AnalyticsEvent.GameStart(GameMode.REVIEW, Level.C1, ClueLanguage.EN),
-            AnalyticsEvent.GameFinish(GameMode.PRACTICE, Level.B2, 1, durationSeconds = 1, ClueLanguage.EN),
+            AnalyticsEvent.GameFinish(
+                GameMode.PRACTICE,
+                Level.B2,
+                1,
+                durationSeconds = 1,
+                ClueLanguage.EN,
+                GameOverReason.ALL_ANSWERED,
+            ),
             AnalyticsEvent.Share(AnalyticsEvent.ShareType.RESULT),
             AnalyticsEvent.Share(AnalyticsEvent.ShareType.INVITE),
             AnalyticsEvent.ReminderEnabled,

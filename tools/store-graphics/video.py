@@ -3,13 +3,14 @@
 
     pip install pillow numpy      # + ffmpeg on PATH
     python3 tools/store-graphics/video.py
+    python3 tools/store-graphics/video.py --out docs/store/graphics-1.2  # the 1.2 videos (English course in EN)
 
 Needs the gameplay footage from StoreFootageCapture (feature/game/build/store-footage/<lang>/: frame_*.png,
 splash_*.png, timeline.txt), which only CI records: Actions -> store-graphics (docs/RELEASE.md §9). Every pixel of
 the phone area is a real app frame or Roborazzi screenshot; sounds are the app's own WAVs at the moments the screen
 played them.
 
-Outputs (docs/store/graphics):
+Outputs (docs/store/graphics, or --out):
   appstore/preview/<lang>-886x1920.mp4   App Store app preview, iPhone 6.9" slot (886 x 1920 portrait, 30 fps,
                                          H.264 High, AAC stereo, ~24 s; Apple: 15-30 s, <= 500 MB, up to 3)
   play/promo-video-<lang>-1920x1080.mp4  Google Play preview video: upload to YouTube (public or unlisted, ads off)
@@ -17,6 +18,7 @@ Outputs (docs/store/graphics):
 """
 from __future__ import annotations
 
+import argparse
 import subprocess
 import wave
 from pathlib import Path
@@ -37,24 +39,26 @@ SPLASH_HOLD_S = 1.8
 
 SCENES = {
     "tr": {
-        "game": "Türkçe ipucu,\nİngilizce kelime",
+        # Captions follow the 1.2 screenshot set (docs/store/listing-1.2-tr.md).
+        "game": "Türkçe ipucunu oku,\nİngilizce kelimeyi bul",
         "end": "Hemen\noyna",
         "stills": [
-            ("feature/home/HomeScreen.png", YELLOW, "Her gün yeni\nGünün Çarkı"),
-            ("feature/levels/CategoryPicker.png", BLUE, "A1'den ana dile\naltı seviye"),
-            ("feature/game/ResultScreen.png", RED, "Her oyundan sonra\ntekrar listesi"),
-            ("feature/notebook/Notebook.png", INK, "Aralıklı tekrarlı\nkelime defteri"),
+            ("feature/levels/CategoryPicker.png", BLUE, "5.000'e yakın kelime,\nA1'den ana dile"),
+            ("feature/game/ResultScreen.png", RED, "Bilemediğin kelime\ndefterine eklenir"),
+            ("feature/notebook/Notebook.png", INK, "Aralıklı tekrarla\nkalıcı öğren"),
+            ("feature/home/HomeScreen.png", BLUE, "Her gün yeni çark,\narkadaşınla düello"),
             ("feature/stats/Stats.png", YELLOW, "İlerlemeni\nadım adım gör"),
         ],
     },
     "en": {
-        "game": "A Turkish clue.\nAn English answer.",
+        # English course (English clues, StoreFootageCapture WORDS_EN); never mentions Turkish (listing-1.2-en.md).
+        "game": "Read the clue.\nGuess the word.",
         "end": "Play\nnow",
         "stills": [
-            ("store:home/Home.png", YELLOW, "A new Daily Wheel\nevery day"),
-            ("feature/levels/CategoryPickerEn.png", BLUE, "Six levels,\nA1 to native"),
-            ("store:game/Result.png", RED, "Review every\nword you missed"),
-            ("store:notebook/Notebook.png", INK, "A notebook with\nspaced repetition"),
+            ("feature/levels/CategoryPickerEn.png", BLUE, "Nearly 5,000 words,\nA1 to native"),
+            ("store:game/Result.png", RED, "Every missed word\ngoes to your notebook"),
+            ("store:notebook/Notebook.png", INK, "Spaced repetition\nmakes words stick"),
+            ("store:home/Home.png", BLUE, "A daily wheel and\nduels with friends"),
             ("feature/stats/StatsEn.png", YELLOW, "Watch your\nprogress grow"),
         ],
     },
@@ -224,11 +228,14 @@ def render(lang: str, size: tuple[int, int], out: Path, tmp: Path) -> None:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Generate store videos into docs/store/graphics")
+    ap.add_argument("--out", type=Path, default=OUT, help="output folder (default docs/store/graphics)")
+    out = ap.parse_args().out.resolve()
     tmp = ROOT / "build" / "store-video"
     tmp.mkdir(parents=True, exist_ok=True)
     for lang in ("tr", "en"):
-        render(lang, (886, 1920), OUT / "appstore" / "preview" / f"{lang}-886x1920.mp4", tmp)
-        render(lang, (1920, 1080), OUT / "play" / f"promo-video-{lang}-1920x1080.mp4", tmp)
+        render(lang, (886, 1920), out / "appstore" / "preview" / f"{lang}-886x1920.mp4", tmp)
+        render(lang, (1920, 1080), out / "play" / f"promo-video-{lang}-1920x1080.mp4", tmp)
 
 
 if __name__ == "__main__":

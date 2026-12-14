@@ -577,6 +577,7 @@ internal class GameViewModel(
                 correct = final.summary?.correct ?: 0,
                 durationSeconds = durationMs / MS_PER_SECOND,
                 clueLanguage = clueLanguage,
+                end = final.summary?.reason,
             ),
         )
     }
