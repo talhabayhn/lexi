@@ -59,4 +59,22 @@ class ReminderWordPickerTest {
         assertTrue(shown.endsWith("…"))
         assertEquals("mutfak", ReminderWordPicker.displayMeaning("  mutfak "))
     }
+
+    @Test
+    fun `a clue of the content's maximum length is shown whole`() {
+        // Content clues are at most 60 characters (CardRules.MAX_CLUE_LENGTH); English ones are often over 48.
+        val clue = "a large bird that cannot fly and lives in African countries"
+        assertEquals(clue, ReminderWordPicker.displayMeaning(clue))
+        val sixty = "b".repeat(60)
+        assertEquals(sixty, ReminderWordPicker.displayMeaning(sixty))
+    }
+
+    @Test
+    fun `a long meaning is cut after a whole word`() {
+        val long = "the room in a house where you cook food and sometimes eat your meals"
+        assertEquals(
+            "the room in a house where you cook food and sometimes eat…",
+            ReminderWordPicker.displayMeaning(long),
+        )
+    }
 }

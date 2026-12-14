@@ -46,7 +46,8 @@ string resource (UI language).
 reminder sheet). Daily/review reminders of the next 7 days show one word instead of their text: a due notebook word, else
 a word the player already answered, seeded per day, never repeated in the window, cards tagged `sensitive`/`mature` left
 out (content.db is already blocklist-checked at build). Streak/comeback texts are unchanged. Body is the same in all
-variants, `{word}` = lowercase English answer, `{meaning}` = clue cut to 48 chars with "…"; the title rotates.
+variants, `{word}` = lowercase English answer, `{meaning}` = clue in the clue language, cut to 60 chars after a whole
+word with "…" (content clues are ≤ 60, so normally whole); the title rotates.
 
 | Key | TR | EN | Budget |
 |---|---|---|---|

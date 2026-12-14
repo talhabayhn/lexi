@@ -376,6 +376,20 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun `exam tile follows a clue language changed while Home stays open`() = runHomeTest {
+        examPacks.packs = listOf(testExamPack("lgs", sort = 0, clueLanguages = setOf("tr")))
+        settings.update { it.copy(clueLanguage = ClueLanguage.EN) }
+        val viewModel = viewModel(storedLanguageRepository(listOf(ClueLanguage.TR, ClueLanguage.EN)))
+        assertEquals(emptyList(), viewModel.state.value.examPackTitles)
+
+        settings.update { it.copy(clueLanguage = ClueLanguage.TR) }
+        assertEquals(listOf("lgs"), viewModel.state.value.examPackTitles.map { it.forLanguage("tr") })
+
+        settings.update { it.copy(clueLanguage = ClueLanguage.EN) }
+        assertEquals(emptyList(), viewModel.state.value.examPackTitles)
+    }
+
+    @Test
     fun `daily wheel state is available when ready and sends NavigateToDaily on OpenDaily`() = runHomeTest {
         val viewModel = viewModel()
         viewModel.state.test {

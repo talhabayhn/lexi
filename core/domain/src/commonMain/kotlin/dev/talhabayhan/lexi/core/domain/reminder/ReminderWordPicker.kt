@@ -13,8 +13,11 @@ public object ReminderWordPicker {
     /** Reminders that show a word are scheduled for today .. today + 6. */
     public const val WINDOW_DAYS: Int = 7
 
-    /** Longest meaning shown in a notification; longer ones end with an ellipsis. */
-    public const val MAX_MEANING_CHARS: Int = 48
+    /**
+     * Longest meaning shown in a notification (the content's longest clue, `CardRules.MAX_CLUE_LENGTH`); longer ones
+     * are cut after a whole word and end with an ellipsis.
+     */
+    public const val MAX_MEANING_CHARS: Int = 60
 
     /** Extra candidates drawn so skipped (sensitive, removed) cards can be replaced. */
     public const val SPARE_CANDIDATES: Int = 8
@@ -41,9 +44,16 @@ public object ReminderWordPicker {
     /** The English answer as written in the notification: "KITCHEN" ⇒ "kitchen". */
     public fun displayWord(answer: String): String = answer.trim().lowercase()
 
-    /** The clue (Turkish meaning), trimmed and cut to [MAX_MEANING_CHARS]. */
+    /**
+     * The clue in the clue language, trimmed and cut to [MAX_MEANING_CHARS] with the ellipsis: after the last whole
+     * word that fits, or mid-word when that would keep less than half.
+     */
     public fun displayMeaning(clue: String): String {
         val text = clue.trim()
-        return if (text.length <= MAX_MEANING_CHARS) text else text.take(MAX_MEANING_CHARS - 1).trimEnd() + ELLIPSIS
+        if (text.length <= MAX_MEANING_CHARS) return text
+        val cut = text.take(MAX_MEANING_CHARS - ELLIPSIS.length + 1)
+        val space = cut.lastIndexOf(' ')
+        val kept = if (space >= MAX_MEANING_CHARS / 2) cut.take(space) else cut.dropLast(1)
+        return kept.trimEnd().trimEnd(',', ';', ':', '—', '-').trimEnd() + ELLIPSIS
     }
 }

@@ -35,6 +35,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -129,6 +130,16 @@ internal class HomeViewModel(
         }
 
         viewModelScope.launch { loadExamPackTitles() }
+
+        viewModelScope.launch {
+            // Home stays in the back stack while Settings changes the clue language: list that language's packs.
+            settings.settings
+                .map { it.clueLanguage }
+                .distinctUntilChanged()
+                .drop(1)
+                .catch { }
+                .collect { loadExamPackTitles() }
+        }
 
         viewModelScope.launch {
             settings.settings
