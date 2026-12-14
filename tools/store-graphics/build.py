@@ -79,8 +79,8 @@ SCREENS = {
         ("feature/levels/CategoryPicker.png", INK, "5.000'e yakın kelime,\nA1'den ana dile"),
         ("feature/game/ResultScreen.png", BLUE, "Bilemediğin kelime\ndefterine eklenir"),
         ("feature/game/GameMotionComboBurst.png", YELLOW, "Seri yap,\npuanı katla"),
-        # Turkish UI, English clue (StoreHiResCapture.gameTrEnglishClue): the 1.2 option for Turkish learners.
-        ("store:game/GameEnglishClue.png", RED, "İstersen İngilizce\nipuçlarıyla oyna"),
+        # Onboarding step 1 on a Turkish device (feature/onboarding StoreHiResCapture): the clue language is a choice.
+        ("store:onboarding/ClueLanguage.png", RED, "İpucu dilini sen seç:\nTürkçe ya da İngilizce"),
         ("feature/notebook/Notebook.png", BLUE, "Aralıklı tekrarla\nkalıcı öğren"),
         ("feature/stats/Stats.png", YELLOW, "İlerlemeni\nadım adım gör"),
         ("feature/game/JokerSheet.png", INK, "Takıldın mı?\nJoker kullan"),
