@@ -250,7 +250,7 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
 - [x] `game_finish` sends `end` (all_answered, time_up, …): the completed-wheel share behind the day streak, daily goal
   and streak jokers
 - [x] Home's exam tile follows a clue language changed in Settings; reminder meanings cut after a whole word at 60
-- [ ] Home "N tekrar" and the review reminder count also count due exam-pack-only cards (LGS, 851 cards, no English
+- [x] Home "N tekrar" and the review reminder count also count due exam-pack-only cards (LGS, 851 cards, no English
   clue) that the notebook and review wheel hide in English mode: count only cards with a clue in the clue language
 - [ ] Owner decision with day-14 `end` data: does a day need a completed wheel (all 26 letters answered), or does a
   finished timed wheel count too? A 180 s Daily of mixed levels is rarely completed

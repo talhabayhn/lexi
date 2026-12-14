@@ -15,9 +15,13 @@ import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageUnavailableExceptio
  * In-memory [CardRepository] over level [cards] (no exam-pack-only cards); results are sorted by id. While [failing]
  * is true every read throws [IllegalStateException] (an unreadable content database). Clues don't depend on the
  * language unless [cluesByLanguage] has one for a card; [languagesRead] records the language of each clue read (null =
- * the current one).
+ * the current one). [idsWithClue] has every card except those in [missingClues]; a null language there is resolved
+ * through [clueLanguages] (TR without one).
  */
-public class FakeCardRepository(cards: Collection<Card> = emptyList()) : CardRepository {
+public class FakeCardRepository(
+    cards: Collection<Card> = emptyList(),
+    public var clueLanguages: ClueLanguageRepository? = null,
+) : CardRepository {
     /** Failure injection: every read throws while true. */
     public var failing: Boolean = false
 
@@ -26,6 +30,9 @@ public class FakeCardRepository(cards: Collection<Card> = emptyList()) : CardRep
 
     /** The `language` argument of every clue read ([wheelPool], [levelCards], [cards]), in order. */
     public val languagesRead: MutableList<ClueLanguage?> = mutableListOf()
+
+    /** Cards without a clue in a language (e.g. exam-pack-only cards in EN): left out of [idsWithClue]. */
+    public val missingClues: MutableSet<Pair<ClueLanguage, CardId>> = mutableSetOf()
 
     /** Number of reads, failed ones included. */
     public var reads: Int = 0
@@ -66,6 +73,12 @@ public class FakeCardRepository(cards: Collection<Card> = emptyList()) : CardRep
 
     override suspend fun categoryOfCards(level: Level): Map<CardId, CategoryId> =
         read().let { cards }.filter { it.level == level }.associate { it.id to it.category }
+
+    override suspend fun idsWithClue(language: ClueLanguage?): Set<CardId> {
+        read()
+        val lang = language ?: clueLanguages?.current() ?: ClueLanguage.TR
+        return cards.map { it.id }.filterTo(mutableSetOf()) { (lang to it) !in missingClues }
+    }
 }
 
 /**

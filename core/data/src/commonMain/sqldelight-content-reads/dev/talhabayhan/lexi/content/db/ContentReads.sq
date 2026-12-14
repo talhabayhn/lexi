@@ -47,6 +47,9 @@ SELECT category_id, lang, name FROM category_name;
 clueLanguages:
 SELECT lang, shipping FROM clue_language ORDER BY shipping DESC, lang;
 
+cardIdsWithClue:
+SELECT card_id FROM clue WHERE lang = :lang;
+
 clueLanguagesOfCard:
 SELECT lang FROM clue WHERE card_id = :cardId ORDER BY lang;
 

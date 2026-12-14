@@ -9,6 +9,7 @@ import dev.talhabayhan.lexi.core.domain.model.ExamPackId
 import dev.talhabayhan.lexi.core.domain.model.LetterRule
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.model.PartOfSpeech
+import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.testing.FakeClueLanguageRepository
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -17,6 +18,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
 class ContentRepositoriesTest {
     private val io = StandardTestDispatcher()
@@ -24,7 +26,13 @@ class ContentRepositoriesTest {
         io = io,
         contentVersion = 4,
         cards = listOf(
-            FixtureCard("a1-apple", "APPLE", category = "food", tags = "fruit|red"),
+            FixtureCard(
+                "a1-apple",
+                "APPLE",
+                category = "food",
+                tags = "fruit|red",
+                otherClues = mapOf("en" to ("a red or green fruit" to null)),
+            ),
             FixtureCard("a1-bread", "BREAD", category = "food", exampleTr = null),
             FixtureCard("a1-box", "BOX", category = "things", rule = "STARTS", pos = "noun"),
             FixtureCard("a1-six", "SIX", letter = 'X', rule = "CONTAINS", category = "things", pos = "adj"),
@@ -131,6 +139,16 @@ class ContentRepositoriesTest {
         // The index reads ids only: a card with a broken column elsewhere still counts toward its category total.
         assertEquals(mapOf(CardId("b1-bill") to CategoryId("travel")), cards.categoryOfCards(Level.B1))
         assertEquals(emptyMap(), cards.categoryOfCards(Level.NAT))
+    }
+
+    @Test
+    fun `ids with a clue cover every card with a clue in the language, exam-pack-only ones included`() = runTest(io) {
+        val tr = cards.idsWithClue()
+
+        assertEquals(7, tr.size)
+        assertTrue(CardId("b1-exam") in tr)
+        assertEquals(setOf(CardId("a1-apple")), cards.idsWithClue(ClueLanguage.EN))
+        assertSame(tr, cards.idsWithClue(ClueLanguage.TR))
     }
 
     @Test

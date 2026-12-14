@@ -47,6 +47,8 @@ internal class CardRepositoryImpl(
 
     /** The last language's level cards; keyed by language, so a changed setting never serves the old clues. */
     private var cachedLevelCards: Pair<ClueLanguage, List<Card>>? = null
+    private val idsWithClueLock = Mutex()
+    private val cachedIdsWithClue = HashMap<ClueLanguage, Set<CardId>>()
 
     private suspend fun ClueLanguage?.orCurrent(): ClueLanguage = this ?: clueLanguages.current()
 
@@ -102,6 +104,16 @@ internal class CardRepositoryImpl(
 
     override suspend fun categoryOfCards(level: Level): Map<CardId, CategoryId> = read {
         levelCardCategories(level.name).executeAsList().associate { CardId(it.id) to CategoryId(it.category_id) }
+    }
+
+    // Read-only content: one read per language, kept (a failed read is retried).
+    override suspend fun idsWithClue(language: ClueLanguage?): Set<CardId> {
+        val lang = language.orCurrent()
+        return idsWithClueLock.withLock {
+            cachedIdsWithClue.getOrPut(lang) {
+                read { cardIdsWithClue(lang.code).executeAsList().mapTo(HashSet(), ::CardId) }
+            }
+        }
     }
 
     private fun List<Result<Card>>.valid(): List<Card> = mapNotNull { result ->

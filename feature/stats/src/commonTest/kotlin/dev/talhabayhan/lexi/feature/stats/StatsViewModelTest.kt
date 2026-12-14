@@ -199,6 +199,8 @@ class StatsViewModelTest {
             override suspend fun levelTotals(): Map<Level, Int> = error("broken")
 
             override suspend fun categoryOfCards(level: Level): Map<CardId, CategoryId> = error("broken")
+
+            override suspend fun idsWithClue(language: ClueLanguage?): Set<CardId> = error("broken")
         }
 
         val state = viewModel(cards = broken).state.value

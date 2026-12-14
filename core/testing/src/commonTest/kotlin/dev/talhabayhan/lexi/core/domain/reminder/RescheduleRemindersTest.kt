@@ -160,7 +160,7 @@ class RescheduleRemindersTest {
     @Test
     fun `due notebook cards drive the review variant`() = runTest {
         progress.save(
-            List(5) { CardProgress(CardId("c$it"), box = 1, dueEpochDay = today - 1) } +
+            List(5) { CardProgress(CardId("a$it"), box = 1, dueEpochDay = today - 1) } +
                 CardProgress(CardId("mastered"), box = 4, dueEpochDay = today - 1, mastered = true) +
                 CardProgress(CardId("removed"), box = null, dueEpochDay = null),
         )
@@ -171,8 +171,36 @@ class RescheduleRemindersTest {
     }
 
     @Test
+    fun `the review count leaves out due cards without a clue in the clue language`() = runTest {
+        clueLanguages.current = ClueLanguage.EN
+        cards.missingClues += ClueLanguage.EN to CardId("a5")
+        progress.save(List(6) { CardProgress(CardId("a$it"), box = 1, dueEpochDay = today - 1) })
+
+        reschedule()
+
+        assertEquals("notif_review_1_body:5", scheduler.scheduled.first().body)
+
+        clueLanguages.current = ClueLanguage.TR
+        reschedule()
+
+        assertEquals("notif_review_1_body:6", scheduler.scheduled.first().body)
+    }
+
+    @Test
+    fun `the review count keeps every due card when the clue ids can't be read`() = runTest {
+        clueLanguages.unavailable = true
+        cards.clueLanguages = clueLanguages
+        cards.missingClues += ClueLanguage.TR to CardId("a5")
+        progress.save(List(6) { CardProgress(CardId("a$it"), box = 1, dueEpochDay = today - 1) })
+
+        reschedule()
+
+        assertEquals("notif_review_1_body:6", scheduler.scheduled.first().body)
+    }
+
+    @Test
     fun `review variants are left out when the review setting is off`() = runTest {
-        progress.save(List(12) { CardProgress(CardId("c$it"), box = 1, dueEpochDay = today) })
+        progress.save(List(12) { CardProgress(CardId("a$it"), box = 1, dueEpochDay = today) })
         settings.update { it.copy(reviewReminders = false) }
 
         reschedule()

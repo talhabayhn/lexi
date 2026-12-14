@@ -315,8 +315,9 @@ the app goes to background.
   and the notebook reads the same `progress` rows; a removed card keeps its count but leaves the tab until it is
   missed again. In-app: the Hard tab shows the rule line "Words you answer wrong or pass are saved to your notebook. Words
   answered wrong 2 or more times count as Hard; passes don't count." and its empty state repeats it. "Tümü": every notebook card (box ≠ null; mastered ones last). "Tekrar": the
-  due cards, most overdue first. Due count drives home & notebook badges. Rows show 1–4 bars = box + 1 (box 4 and
-  mastered both 4; red at 1, yellow at 2, blue from 3). The word sheet's "Defterden çıkar" (`Srs.removeFromNotebook`)
+  due cards, most overdue first. Due count drives home & notebook badges and the review reminders; it counts only cards
+  with a clue in the clue language (`CardRepository.idsWithClue`; exam-pack-only cards have no EN clue), like the tab.
+  Rows show 1–4 bars = box + 1 (box 4 and mastered both 4; red at 1, yellow at 2, blue from 3). The word sheet's "Defterden çıkar" (`Srs.removeFromNotebook`)
   clears box and due day, keeps the counters; a later wrong or passed answer brings the card back into box 0.
 - Review wheel (`GameMode.REVIEW`, started from the notebook as `GameRoute.review()`): the game reads the due cards at
   start, `WheelGenerator.review` builds the wheel, the game's level is the first card's level; nothing due ⇒ the game

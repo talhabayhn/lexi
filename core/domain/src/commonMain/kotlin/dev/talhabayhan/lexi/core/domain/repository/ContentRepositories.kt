@@ -53,6 +53,13 @@ public interface CardRepository {
      * count) and, with the player's progress, their learned counts (`Stats.categoryProgress`). Light: no clues.
      */
     public suspend fun categoryOfCards(level: Level): Map<CardId, CategoryId>
+
+    /**
+     * Ids of every card (exam-pack-only cards included) that has a clue in [language] (null =
+     * [ClueLanguageRepository.current]): the cards [cards] can return in it. Due counts (Home, review reminders) count
+     * only these, like the notebook and the review wheel. Light: no clues; kept in memory per language.
+     */
+    public suspend fun idsWithClue(language: ClueLanguage? = null): Set<CardId>
 }
 
 public interface CategoryRepository {

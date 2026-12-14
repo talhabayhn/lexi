@@ -98,6 +98,10 @@ public class RescheduleReminders(
 
     private suspend fun build(inputs: Inputs): List<ScheduledReminder> {
         val now = clock.nowMs()
+        // The texts and the word's meaning are in the clue language; null (not readable) gets the English copy.
+        val language = clueLanguages.currentOrNull()
+        // The count and the words use the cards the notebook and the review wheel show.
+        val dueCards = showableDueCards(inputs.dueCards, language)
         val plan = ReminderPlanner.plan(
             ReminderInput(
                 enabled = inputs.enabled,
@@ -106,15 +110,13 @@ public class RescheduleReminders(
                 today = clock.epochDay(now),
                 nowMinuteOfDay = clock.minuteOfDay(now),
                 playDays = inputs.playDays,
-                reviewDueDays = inputs.dueDays,
+                reviewDueDays = dueCards.map { it.second }.sorted(),
                 streakBonusEvery = streakBonusEvery,
             ),
         )
         val today = clock.epochDay(now)
-        // The texts and the word's meaning are in the clue language; null (not readable) gets the English copy.
-        val language = clueLanguages.currentOrNull()
         val wordSlots = plan.withIndex().filter { (_, p) -> p.carriesWord(today) }.map { it.index }
-        val words = if (inputs.showWord) pickWords(inputs, today, wordSlots.size, language) else emptyList()
+        val words = if (inputs.showWord) pickWords(inputs, dueCards, today, wordSlots.size, language) else emptyList()
         return plan.mapIndexed { index, planned ->
             val slot = wordSlots.indexOf(index)
             val word = slot.takeIf { it >= 0 }?.let(words::getOrNull)
@@ -138,6 +140,25 @@ public class RescheduleReminders(
         }
     }
 
+    /**
+     * The due notebook cards with a clue in [language], the ones the notebook and the review wheel show (exam-pack-only
+     * cards have none in EN); like Home's count. Ids that can't be read keep every due card.
+     */
+    private suspend fun showableDueCards(
+        dueCards: List<Pair<CardId, Long>>,
+        language: ClueLanguage?,
+    ): List<Pair<CardId, Long>> {
+        if (dueCards.isEmpty()) return emptyList()
+        val withClue = try {
+            cards.idsWithClue(language)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            null
+        }
+        return if (withClue == null) dueCards else dueCards.filter { it.first in withClue }
+    }
+
     /** Daily and review reminders of the next [ReminderWordPicker.WINDOW_DAYS] days show a word. */
     private fun PlannedReminder.carriesWord(today: Long): Boolean =
         (variant.isDaily || variant.isReview) && epochDay < today + ReminderWordPicker.WINDOW_DAYS
@@ -147,9 +168,15 @@ public class RescheduleReminders(
      * rebuilding on the same day with the same progress gives the same words. A failing content read shows no words
      * (the regular texts are used).
      */
-    private suspend fun pickWords(inputs: Inputs, today: Long, slots: Int, language: ClueLanguage?): List<Card> {
+    private suspend fun pickWords(
+        inputs: Inputs,
+        dueCards: List<Pair<CardId, Long>>,
+        today: Long,
+        slots: Int,
+        language: ClueLanguage?,
+    ): List<Card> {
         if (slots == 0 || inputs.answeredIds.isEmpty()) return emptyList()
-        val due = inputs.dueWords.filter { it.second <= today }.map { it.first }
+        val due = dueCards.filter { it.second <= today }.map { it.first }
         val ids = ReminderWordPicker.pick(
             due = due,
             answered = inputs.answeredIds,
@@ -172,31 +199,26 @@ public class RescheduleReminders(
         val minuteOfDay: Int,
         val reviewReminders: Boolean,
         val playDays: List<Long>,
-        val dueDays: List<Long>,
+        /** Notebook cards that can fall due (mirrors `CardProgress.isDue`), with their due day, by id. */
+        val dueCards: List<Pair<CardId, Long>>,
         val showWord: Boolean,
         /** The stored clue language: a change rebuilds the texts (null = none stored, the resolved one is used). */
         val clueLanguage: ClueLanguage?,
         /** Ids of answered cards (`seen > 0`) when [showWord], else empty: only a new word reschedules. */
         val answeredIds: List<CardId>,
-        /** Notebook cards that can fall due, with their due day, when [showWord]. */
-        val dueWords: List<Pair<CardId, Long>>,
     ) {
         constructor(settings: Settings, playDays: List<Long>, cards: List<CardProgress>) : this(
             enabled = settings.dailyReminder,
             minuteOfDay = settings.reminderMinuteOfDay,
             reviewReminders = settings.reviewReminders,
             playDays = playDays,
-            dueDays = cards.dueDays(),
+            dueCards = cards.mapNotNull { p ->
+                p.dueEpochDay?.takeIf { p.box != null && !p.mastered }?.let { p.cardId to it }
+            }.sortedBy { it.first.value },
             showWord = settings.reminderShowWord,
             clueLanguage = settings.clueLanguage,
             answeredIds = if (settings.reminderShowWord) {
                 cards.filter { it.seen > 0 }.map { it.cardId }.sortedBy { it.value }
-            } else {
-                emptyList()
-            },
-            dueWords = if (settings.reminderShowWord) {
-                cards.mapNotNull { p -> p.dueEpochDay?.takeIf { p.box != null && !p.mastered }?.let { p.cardId to it } }
-                    .sortedBy { it.first.value }
             } else {
                 emptyList()
             },
@@ -212,9 +234,5 @@ public class RescheduleReminders(
             (base shl attempt.coerceAtMost(MAX_SHIFT).toInt()).coerceAtMost(MAX_RETRY_DELAY_MS)
 
         private const val MAX_SHIFT = 16L
-
-        /** Due day of every notebook card that can fall due (mirrors `CardProgress.isDue`). */
-        internal fun List<CardProgress>.dueDays(): List<Long> =
-            mapNotNull { p -> p.dueEpochDay?.takeIf { p.box != null && !p.mastered } }.sorted()
     }
 }

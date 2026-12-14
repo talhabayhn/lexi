@@ -44,6 +44,7 @@ import dev.talhabayhan.lexi.core.testing.FakeSettingsRepository
 import dev.talhabayhan.lexi.core.testing.FakeShareService
 import dev.talhabayhan.lexi.core.testing.FakeStreakRepository
 import dev.talhabayhan.lexi.core.testing.testAlphabetPool
+import dev.talhabayhan.lexi.core.testing.testCard
 import dev.talhabayhan.lexi.core.testing.testExamPack
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -118,6 +119,7 @@ class HomeViewModelTest {
         shouldShowReminderPrePrompt = shouldShowPrePrompt,
         requestInAppReview = requestInAppReview,
         examPacks = examPacks,
+        cards = cards,
         clueLanguages = clueRepository,
         loadClueChoices = choices,
         flags = FeatureFlags(),
@@ -464,6 +466,7 @@ class HomeViewModelTest {
             shouldShowReminderPrePrompt = shouldShowPrePrompt,
             requestInAppReview = requestInAppReview,
             examPacks = examPacks,
+            cards = cards,
             clueLanguages = clueLanguages,
             loadClueChoices = loadClueChoices,
             flags = FeatureFlags(),
@@ -505,7 +508,7 @@ class HomeViewModelTest {
 
     @Test
     fun `total score and due reviews come from the repositories and follow their changes`() = runHomeTest {
-        progress.save(listOf(card("a", correct = 2), card("b", box = 0, due = today, correct = 1)))
+        progress.save(listOf(card("a1-axy", correct = 2), card("a1-bxy", box = 0, due = today, correct = 1)))
         sessions.record(session())
         viewModel().state.test {
             val state = expectMostRecentItem()
@@ -519,7 +522,7 @@ class HomeViewModelTest {
 
     @Test
     fun `due reviews move on to the new day when the screen is refreshed after midnight`() = runHomeTest {
-        progress.save(listOf(card("b", box = 0, due = today + 1, correct = 1)))
+        progress.save(listOf(card("a1-bxy", box = 0, due = today + 1, correct = 1)))
         val viewModel = viewModel()
         viewModel.state.test {
             assertEquals(0, expectMostRecentItem().dueReviews)
@@ -528,6 +531,41 @@ class HomeViewModelTest {
             viewModel.onIntent(HomeIntent.Refresh)
 
             assertEquals(1, expectMostRecentItem().dueReviews)
+        }
+    }
+
+    @Test
+    fun `due reviews count only cards with a clue in the clue language and follow a changed language`() = runHomeTest {
+        val packOnly = testCard("LESSON", id = "lgs-lesson")
+        cards.cards = cards.cards + packOnly
+        cards.missingClues += ClueLanguage.EN to packOnly.id
+        val repository = storedLanguageRepository(listOf(ClueLanguage.TR, ClueLanguage.EN))
+        cards.clueLanguages = repository
+        settings.update { it.copy(clueLanguage = ClueLanguage.EN) }
+        progress.save(listOf(card("a1-bxy", box = 0, due = today), card("lgs-lesson", box = 0, due = today)))
+
+        viewModel(repository).state.test {
+            assertEquals(1, expectMostRecentItem().dueReviews)
+
+            settings.update { it.copy(clueLanguage = ClueLanguage.TR) }
+
+            assertEquals(2, expectMostRecentItem().dueReviews)
+        }
+    }
+
+    @Test
+    fun `due reviews fall back to every due card when the clue ids can't be read`() = runHomeTest {
+        // A stored language this build lacks: the ids can't be read until the player picks one in the sheet.
+        settings.update { it.copy(clueLanguage = de) }
+        cards.missingClues += de to CardId("a1-bxy")
+        progress.save(listOf(card("a1-bxy", box = 0, due = today), card("a1-cxy", box = 0, due = today)))
+        cards.clueLanguages = storedLanguageRepository(listOf(ClueLanguage.TR, ClueLanguage.EN))
+        val readsBefore = cards.reads
+        val viewModel = unavailableViewModel(listOf(ClueLanguage.TR, ClueLanguage.EN))
+
+        assertTrue(cards.reads > readsBefore)
+        viewModel.state.test {
+            assertEquals(2, expectMostRecentItem().dueReviews)
         }
     }
 

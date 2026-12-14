@@ -10,6 +10,7 @@ import dev.talhabayhan.lexi.core.domain.joker.JokerGrantReason
 import dev.talhabayhan.lexi.core.domain.platform.ShareService
 import dev.talhabayhan.lexi.core.domain.rating.RequestInAppReview
 import dev.talhabayhan.lexi.core.domain.reminder.ShouldShowReminderPrePrompt
+import dev.talhabayhan.lexi.core.domain.repository.CardRepository
 import dev.talhabayhan.lexi.core.domain.repository.ClueLanguageRepository
 import dev.talhabayhan.lexi.core.domain.repository.DailyRepository
 import dev.talhabayhan.lexi.core.domain.repository.ExamPackRepository
@@ -20,6 +21,7 @@ import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguageUnavailableException
 import dev.talhabayhan.lexi.core.domain.settings.LoadClueLanguageChoices
 import dev.talhabayhan.lexi.core.domain.settings.courseClueLanguage
+import dev.talhabayhan.lexi.core.domain.srs.CardProgress
 import dev.talhabayhan.lexi.core.domain.stats.Stats
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsEvent
 import dev.talhabayhan.lexi.core.domain.telemetry.AnalyticsTracker
@@ -38,6 +40,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -60,6 +63,7 @@ internal class HomeViewModel(
     private val shouldShowReminderPrePrompt: ShouldShowReminderPrePrompt,
     private val requestInAppReview: RequestInAppReview,
     private val examPacks: ExamPackRepository,
+    private val cards: CardRepository,
     private val clueLanguages: ClueLanguageRepository,
     private val loadClueChoices: LoadClueLanguageChoices,
     private val flags: FeatureFlags,
@@ -85,7 +89,11 @@ internal class HomeViewModel(
 
     init {
         viewModelScope.launch {
-            combine(progress.observeAll(), today) { cards, day -> cards.count { it.isDue(day) } }
+            // The clue language is a key only: a change re-counts, the ids themselves are read in the current one.
+            val clueLanguage = settings.settings.map { it.clueLanguage }.distinctUntilChanged().catch { emit(null) }
+            @OptIn(ExperimentalCoroutinesApi::class)
+            combine(progress.observeAll(), today, clueLanguage) { cards, day, _ -> cards.filter { it.isDue(day) } }
+                .mapLatest(::countShowable)
                 // A broken read keeps the last numbers (zeros at first); the menu itself still works.
                 .catch { }
                 .collect { due -> mutableState.update { it.copy(dueReviews = due) } }
@@ -152,6 +160,22 @@ internal class HomeViewModel(
         viewModelScope.launch {
             checkDailyGift()
         }
+    }
+
+    /**
+     * Due cards the notebook and the review wheel show: only those with a clue in the clue language (exam-pack-only
+     * cards have none in EN). Ids that can't be read (incl. a clue language this build lacks) count every due card.
+     */
+    private suspend fun countShowable(due: List<CardProgress>): Int {
+        if (due.isEmpty()) return 0
+        val withClue = try {
+            cards.idsWithClue()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            return due.size
+        }
+        return due.count { it.cardId in withClue }
     }
 
     /**
