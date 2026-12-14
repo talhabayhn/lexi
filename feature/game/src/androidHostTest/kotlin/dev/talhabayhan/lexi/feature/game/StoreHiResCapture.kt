@@ -37,6 +37,10 @@ class StoreHiResCapture {
     @Config(qualifiers = "en-w390dp-h844dp-xxxhdpi")
     fun gameEn() = game("en/Game", GameSamples.english)
 
+    /** Turkish UI with English clues: the Turkish store set's "play with English clues" image (conversion-1.2.md). */
+    @Test
+    fun gameTrEnglishClue() = game("tr/GameEnglishClue", GameSamples.english)
+
     @Test
     fun resultTr() = result("tr/ResultScreen", ResultSamples.design)
 

@@ -48,6 +48,7 @@ row when a decision is made; change `Status` instead of deleting rows (`Accepted
 |---|---|---|---|---|
 | 2026-10 | **Store images show real Turkish clues with English captions** | Real UI sells the mechanic; the English caption serves EN/TR viewers | Lorem/fake clues; separate TR/EN renders | Accepted |
 | 2026-10 | Store names `Lexi: English Alphabet Quiz` / `Lexi: İngilizce Kelime Çarkı`; no third-party format names (Rosco, Pasapalabra) | Trademark safety | Earlier "Passaparola" title | Accepted; TÜRKPATENT check pending (`owner-checklist.md`) |
+| 2026-12 | **1.2 store names `Lexi: English Vocabulary Game` / `Lexi: İngilizce Kelime Oyunu`**, default store language English, no price words in names/subtitles/images | App Store funnel: 6 % impression → page view; "alphabet" drew kids' ABC searches; global readers must not land on the Turkish page (`docs/store/conversion-1.2.md`) | Keep "English Alphabet Quiz" | Accepted (owner, 2026-12-14) |
 
 ## Process & tooling
 

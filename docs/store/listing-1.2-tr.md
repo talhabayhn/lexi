@@ -101,8 +101,8 @@ https://talhabayhn.github.io/lexi
 | 2 | Category picker | 5.000'e yakın kelime,\nA1'den ana dile |
 | 3 | Result (missed words added to the notebook) | Bilemediğin kelime\ndefterine eklenir |
 | 4 | Combo burst | Seri yap,\npuanı katla |
-| 5 | Notebook | Aralıklı tekrarla\nkalıcı öğren |
-| 6 | Home (Daily Wheel, two players) | Her gün yeni çark,\narkadaşınla düello |
+| 5 | Game board, Turkish UI with an English clue | İstersen İngilizce\nipuçlarıyla oyna |
+| 6 | Notebook | Aralıklı tekrarla\nkalıcı öğren |
 | 7 | Stats | İlerlemeni\nadım adım gör |
 | 8 | Joker sheet | Takıldın mı?\nJoker kullan |
 

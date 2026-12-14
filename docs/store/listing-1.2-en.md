@@ -9,10 +9,9 @@
 
 ## Decisions
 
-- **Name (owner decision pending, `conversion-1.2.md` §3):** recommended "Lexi: English Vocabulary Game". "Alphabet"
-  in the name draws kids' ABC searches that never tap (impression → page view 6%); "alphabet" and "quiz" stay indexed
-  through the subtitle, so the little ranking we have is kept. If the owner keeps "Lexi: English Alphabet Quiz", use
-  the "keep the name" subtitle and keywords below.
+- **Name: "Lexi: English Vocabulary Game"** (owner decision 2026-12-14, `conversion-1.2.md` §2). "Alphabet" in the
+  name drew kids' ABC searches that never tap (impression → page view 6 %); "alphabet" and "quiz" stay indexed through
+  the subtitle. Play title and App Store name change together with 1.2.
 - No price words ("free") in name, subtitle, keywords or images (App Store guideline 2.3.7, Play metadata policy).
 - Clue wording: "short English definitions", "American spelling". No "coming soon" language promises.
 - Exam packs: none in the EN text (LGS is Turkish-only and hidden for English clues).
@@ -34,18 +33,6 @@ Alphabet word quiz, no ads
 learn,esl,spelling,definition,cefr,a2,b1,b2,c1,flashcards,offline,puzzle,wheel,idioms,practice,test
 ```
 
-If the name stays "Lexi: English Alphabet Quiz":
-
-**Subtitle, keep the name (≤30)**
-```
-Vocabulary word game, no ads
-```
-
-**Keywords, keep the name (≤100 incl. commas)**
-```
-learn,esl,spelling,definition,cefr,a2,b1,b2,c1,flashcards,offline,puzzle,wheel,idioms,practice,test
-```
-
 **Promotional text (≤170)**
 ```
 Read a short clue, guess the English word, clear the A–Z wheel. Nearly 5,000 words from A1 to native, a new Daily Wheel every day and no ads.
@@ -57,7 +44,6 @@ Read a short clue, guess the English word, clear the A–Z wheel. Nearly 5,000 w
 ```
 Lexi: English Vocabulary Game
 ```
-(Same name as the App Store; "Lexi: English Alphabet Quiz" if the owner keeps it.)
 
 **Short description (≤80)**
 ```

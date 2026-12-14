@@ -46,7 +46,7 @@ it; conversion work multiplies whatever reach we get.
 
 | Field | TR | EN |
 |---|---|---|
-| Name / title | Lexi: İngilizce Kelime Oyunu | **Lexi: English Vocabulary Game** (owner decision; else keep "Lexi: English Alphabet Quiz") |
+| Name / title | Lexi: İngilizce Kelime Oyunu | **Lexi: English Vocabulary Game** (was "Lexi: English Alphabet Quiz"; owner decision 2026-12-14) |
 | App Store subtitle | Reklamsız kelime ezberleme | Alphabet word quiz, no ads (keeps "alphabet" and "quiz" indexed) |
 | Play short description | Türkçe ipucu, İngilizce kelime: A–Z çarkıyla ezberle. Reklamsız, internetsiz. | Guess English words from short clues on an A–Z wheel. No ads, works offline. |
 | Promotional text | leads with the mechanic + no ads, then "Yeni: İngilizce ipuçları" | mechanic, 5,000 words, Daily Wheel, no ads |
@@ -62,14 +62,13 @@ Apple keyword fields never repeat a word of the name or subtitle.
 | 1 | Game board zoomed (+25 % size), badge **REKLAMSIZ · İNTERNETSİZ · ÜYELİKSİZ** | same, **NO ADS · WORKS OFFLINE · NO SIGN-UP** | the mechanic + trust |
 | 2 | Level picker: "5.000'e yakın kelime, A1'den ana dile" | "Nearly 5,000 words, A1 to native" | size, every level |
 | 3 | Result: "Bilemediğin kelime defterine eklenir" | "Every missed word goes to your notebook" | it teaches |
-| 4–8 | streak, notebook, Home (daily + duel), stats, jokers | same | depth |
+| 4–8 | streak, **Turkish UI with an English clue** ("İstersen İngilizce ipuçlarıyla oyna"), notebook, stats, jokers | streak, notebook, Home (daily + duel), stats, jokers | depth; TR shows the new option |
 
 The English Home capture now shows no exam pack. Feature graphic subtitles mention no ads.
 
 ## 4. Owner steps at the 1.2 submission
 
-1. Decide the EN name (`listing-1.2-en.md` "Decisions"). Recommendation: **Lexi: English Vocabulary Game**. Only 28
-   iOS installs ride on the old name, so a rename costs almost nothing now and gets harder every month.
+1. EN name: **Lexi: English Vocabulary Game** (decided 2026-12-14; only 28 iOS installs rode on the old name).
 2. Run **Actions → store-graphics** (commit = true) once this branch is on main; it rebuilds `graphics-1.2` from the
    4x captures (the English Home is re-captured without LGS).
 3. Set the default/primary store language to English (§4b), then App Store Connect, version 1.2, tr and en-US (copy en-US to en-GB): name, subtitle, keywords, promotional text,
