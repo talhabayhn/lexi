@@ -210,7 +210,7 @@ About row `about_link_rate` (TR "Uygulamayı puanla", EN "Rate the app"), which 
 | `home_streak_badge` | {n} gün seri | {n}-day streak | 14 |
 | `home_daily_goal_progress` | Bugün {done}/{goal} | Today {done}/{goal} | 16 |
 | `home_daily_goal_reached` | Hedefe ulaşıldı | Goal reached | 20 |
-| `game_combo_badge` | x{n} SERİ | x{n} COMBO | 10 |
+| `game_combo_badge` | ×{n} SERİ | ×{n} COMBO | 10 |
 | `result_best_streak` | en iyi serin ×{n} | best combo ×{n} | 24 |
 | `home_joker_gift_daily` | Günün hediyesi: +{n} joker | Daily gift: +{n} joker | 36 |
 | `home_joker_gift_streak` | 7 günlük seri bonusu: +{n} joker | 7-day streak bonus: +{n} joker | 42 |
