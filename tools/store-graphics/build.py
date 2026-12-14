@@ -185,6 +185,23 @@ def app_icon(size: int) -> Image.Image:
     return img.resize((size, size), Image.LANCZOS)
 
 
+def icon_wheel(size: int) -> Image.Image:
+    """Play icon experiment B (conversion-1.2.md §5): design 13-logo-and-icon option 2 "Mini çark" in LexiColors,
+    180 px units: blue field, cream ring, ink-bordered yellow square on the ring (the current letter), cream "L"."""
+    ss = 4
+    s = size * ss / 180
+    img = Image.new("RGB", (size * ss, size * ss), BLUE)
+    d = ImageDraw.Draw(img)
+    d.ellipse((28 * s, 28 * s, 152 * s, 152 * s), outline=CREAM, width=int(6 * s))
+    d.rectangle((76 * s, 20 * s, 104 * s, 48 * s), fill=INK)
+    d.rectangle((79 * s, 23 * s, 101 * s, 45 * s), fill=YELLOW)
+    f = font("ExtraBold", int(72 * s))
+    tb = d.textbbox((0, 0), "L", font=f)
+    d.text(((size * ss - (tb[2] - tb[0])) / 2 - tb[0], (size * ss - (tb[3] - tb[1])) / 2 - tb[1]), "L", font=f,
+           fill=CREAM)
+    return img.resize((size, size), Image.LANCZOS)
+
+
 def fit_text(draw: ImageDraw.ImageDraw, text: str, max_w: int, max_h: int, start: int) -> ImageFont.FreeTypeFont:
     size = start
     while size > 12:
@@ -368,6 +385,7 @@ def main() -> None:
     out = args.out.resolve()
 
     save(app_icon(512), out / "play" / "icon-512.png")
+    save(icon_wheel(512), out / "play" / "icon-test-wheel-512.png")  # store listing experiment only, not the app icon
     save(app_icon(1024), out / "appstore" / "app-icon-1024.png")
     # The iOS app icon is the same art, so iOS and Android show the same icon in the current palette (default run only).
     if out == OUT:

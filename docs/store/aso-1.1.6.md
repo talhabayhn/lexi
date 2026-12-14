@@ -1,5 +1,6 @@
 # Store metadata 1.1.6 — ASO draft (TR + EN)
 
+> **Superseded at 1.2 by `listing-1.2-tr.md` and `listing-1.2-en.md` (why: `conversion-1.2.md`).**
 > Owner decision 2026-12-09: no store build before 1.2. Use now: Google Play (all fields) and the App Store
 > promotional text. App Store name, subtitle and keywords need a version: at 1.2 use the "1.2 preview" texts for EN
 > and the TR texts below.
