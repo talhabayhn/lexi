@@ -34,8 +34,8 @@ T = {
         "html_lang": "en",
         "tagline": "English vocabulary, A to Z",
         "hero": "Learn English words with a fun A–Z wheel.",
-        "lead": "Read a Turkish clue, find the English word for the current letter and type it with the "
-        "letter keys. Six levels, from A1 to native.",
+        "lead": "Read a short clue, find the English word for the current letter and type it with the "
+        "letter keys. Nearly 5,000 words in six levels, from A1 to native. No ads, no sign-up.",
         "features": [
             ("Six levels", "A1, A2, B1, B2, C1 and Native (idioms, phrasal verbs)."),
             ("Game modes", "Classic, Practice, Hardcore, Daily Wheel, Review Wheel and a same-device duel."),
@@ -62,7 +62,7 @@ T = {
         "tagline": "A'dan Z'ye İngilizce",
         "hero": "A–Z çarkıyla İngilizce kelime öğren.",
         "lead": "Türkçe ipucunu oku, o harfin İngilizce kelimesini bul ve harf tuşlarıyla yaz. "
-        "A1'den ana dil seviyesine altı seviye.",
+        "A1'den ana dil seviyesine altı seviye; istersen İngilizce ipuçlarıyla oyna. Reklam yok, üyelik yok.",
         "features": [
             ("Altı seviye", "A1, A2, B1, B2, C1 ve Native (deyimler, phrasal verb'ler)."),
             ("Oyun modları", "Klasik, Alıştırma, Hardcore, Günün Çarkı, Tekrar Çarkı ve aynı cihazda düello."),

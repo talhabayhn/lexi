@@ -77,11 +77,12 @@ class StoreFootageCapture {
 
     private fun capture(lang: String) {
         assumeTrue(System.getenv("LEXI_STORE_FOOTAGE") == "1")
-        runComposeUiTest { Footage(this, File("build/store-footage/$lang")).play() }
+        val words = if (lang == "en") WORDS_EN else WORDS_TR
+        runComposeUiTest { Footage(this, File("build/store-footage/$lang"), words).play() }
     }
 
-    private class Footage(private val test: ComposeUiTest, private val dir: File) {
-        private var state by mutableStateOf(turnState('K', KITCHEN, typed = 0, score = 120, passedSoFar = PASSED))
+    private class Footage(private val test: ComposeUiTest, private val dir: File, private val words: SampleWords) {
+        private var state by mutableStateOf(turnState('K', words.kitchen, typed = 0, score = 120, passedSoFar = PASSED))
         private var clock by mutableStateOf(clockAt(START_MS))
         private val harness = MotionHarness()
         private val timeline = StringBuilder()
@@ -105,11 +106,11 @@ class StoreFootageCapture {
                 }
             }
             hold(IDLE_MS)
-            type('K', KITCHEN, score = 120, passedSoFar = PASSED)
-            answer('K', next = 'L', nextWord = LEMON, score = 130, passedSoFar = PASSED)
+            type('K', words.kitchen, score = 120, passedSoFar = PASSED)
+            answer('K', next = 'L', nextWord = words.lemon, score = 130, passedSoFar = PASSED)
             hold(IDLE_MS)
-            type('L', LEMON, score = 130, passedSoFar = PASSED)
-            answer('L', next = 'M', nextWord = MIRROR, score = 140, passedSoFar = PASSED)
+            type('L', words.lemon, score = 130, passedSoFar = PASSED)
+            answer('L', next = 'M', nextWord = words.mirror, score = 140, passedSoFar = PASSED)
             effect(GameEffect.ComboReached(3), "combo")
             hold(COMBO_MS)
             File(dir, "timeline.txt").writeText(timeline.toString())
@@ -167,15 +168,26 @@ class StoreFootageCapture {
         }
     }
 
-    /** A sample card; the clue stays Turkish in every locale, exactly as the game shows it. */
+    /** A sample card with the clue in the course's clue language, exactly as the game shows it. */
     private data class Word(val clue: String, val answer: String, val keys: String, val pos: PartOfSpeech)
 
+    private class SampleWords(val kitchen: Word, val lemon: Word, val mirror: Word)
+
     private companion object {
-        // Sample cards (not user-facing strings of the app); clues are Turkish in every locale, like the game.
-        val KITCHEN = Word("mutfak", "KITCHEN", "CKHENSITOR", PartOfSpeech.NOUN)
-        val LEMON = Word("limon", "LEMON", "OALMRTEISN", PartOfSpeech.NOUN)
+        // Sample cards (not user-facing strings of the app). The Turkish footage plays the Turkish course, the English
+        // footage the English course (1.2: English UI, English clues; content/clues/en/A1 for a1-kitchen/lemon/mirror),
+        // so no English store video shows a Turkish clue.
+        val WORDS_TR = SampleWords(
+            kitchen = Word("mutfak", "KITCHEN", "CKHENSITOR", PartOfSpeech.NOUN),
+            lemon = Word("limon", "LEMON", "OALMRTEISN", PartOfSpeech.NOUN),
+            mirror = Word("ayna", "MIRROR", "RIMAOTRSEL", PartOfSpeech.NOUN),
+        )
+        val WORDS_EN = SampleWords(
+            kitchen = Word("the room in a house where you cook food", "KITCHEN", "CKHENSITOR", PartOfSpeech.NOUN),
+            lemon = Word("a yellow fruit that is not sweet", "LEMON", "OALMRTEISN", PartOfSpeech.NOUN),
+            mirror = Word("a glass in which you can see your face", "MIRROR", "RIMAOTRSEL", PartOfSpeech.NOUN),
+        )
         val PASSED = setOf('C', 'H')
-        val MIRROR = Word("ayna", "MIRROR", "RIMAOTRSEL", PartOfSpeech.NOUN)
 
         const val STEP_MS = 33L
         const val START_MS = 112_000L

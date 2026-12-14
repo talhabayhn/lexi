@@ -72,12 +72,32 @@ The English Home capture now shows no exam pack. Feature graphic subtitles menti
    iOS installs ride on the old name, so a rename costs almost nothing now and gets harder every month.
 2. Run **Actions → store-graphics** (commit = true) once this branch is on main; it rebuilds `graphics-1.2` from the
    4x captures (the English Home is re-captured without LGS).
-3. App Store Connect, version 1.2, tr and en-US (copy en-US to en-GB): name, subtitle, keywords, promotional text,
+3. Set the default/primary store language to English (§4b), then App Store Connect, version 1.2, tr and en-US (copy en-US to en-GB): name, subtitle, keywords, promotional text,
    description, screenshots (`iphone-6.9`, or `iphone-6.3` if only that slot is offered). If the app preview video is
-   regenerated for 1.2 (`video.py` in the same workflow), upload it as the first preview: it autoplays in search results.
+   regenerated for 1.2 (`video.py --out docs/store/graphics-1.2` in the same workflow), upload it as the first preview: it
+   autoplays in search results. Play: upload `play/promo-video-<lang>-1920x1080.mp4` to YouTube (unlisted, ads off)
+   and paste the link per language.
 4. Play Console → Main store listing, tr-TR and en-US: title, short and full description, 8 phone screenshots, feature
    graphic. Play applies listing changes after review, independently of the build.
 5. Release notes: `release-notes-1.2.0.md` (its promotional text equals the listing's).
+
+## 4b. People who have nothing to do with Turkish
+
+A store shows the localization that matches the reader's language and falls back to the **default (primary)
+language** for every other language. Lexi's Play listing default is tr-TR (Play Console release screen, 2026-11), so a
+German, Spanish or Arabic reader gets the Turkish page today. Checklist for 1.2:
+
+| Where | Before | 1.2 |
+|---|---|---|
+| Play default listing language | tr-TR | **en-US** (Store presence → Store listings → Main store listing → Manage translations → Change default language); tr-TR stays a translation |
+| App Store primary language | check (App Information) | **English (U.S.)**; Turkish stays a localization |
+| EN texts | "Turkish clues", LGS | course-neutral, no Turkish, no LGS (`listing-1.2-en.md`) |
+| EN images | English clues; Home showed "LGS English" | English clues everywhere; Home without an exam pack |
+| EN preview videos | Turkish clues ("mutfak") and "A Turkish clue. An English answer." | English clues (`StoreFootageCapture` WORDS_EN), English captions; written to `graphics-1.2` |
+| Website (talhabayhn.github.io/lexi) EN | "Read a Turkish clue" | "Read a short clue …" (deploys on push to main: merge close to the 1.2 release) |
+| App, non-TR device | English UI, onboarding offers English only (`clue-language-notes.md`) | unchanged |
+
+Settings still lists Türkçe as one of the clue languages by its own name, as any language list does.
 
 ## 5. Tests after release (no build needed)
 
