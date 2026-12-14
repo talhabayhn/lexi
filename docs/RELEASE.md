@@ -159,17 +159,19 @@ Local preview: `python docs/site/build.py --out _site` and open `_site/index.htm
 **Regenerate (after any UI or colour change):** GitHub → **Actions → store-graphics → Run workflow** (~20 min).
 It re-records every Roborazzi screenshot with the current `LexiTheme`, records real gameplay footage
 (`StoreFootageCapture`), builds all images and videos, and uploads the **`store-graphics`** artifact
-(run page → Summary → Artifacts → download zip). The images are committed under `docs/store/graphics-1.2/` (the 1.2
-set: EN screenshots in an English course, `docs/store/listing-1.2-en.md`); `docs/store/graphics/` keeps the live
-1.1.5 images and the videos. Locally (needs footage from CI for the videos): `pip install pillow numpy`, record the
+(run page → Summary → Artifacts → download zip). Images and videos are committed under `docs/store/graphics-1.2/`
+(the 1.2 set: EN screenshots and videos in an English course, order and captions in `docs/store/conversion-1.2.md`);
+`docs/store/graphics/` keeps the live 1.1.5 set. Locally (needs footage from CI for the videos): `pip install pillow numpy`, record the
 store sources with `LEXI_STORE_FOOTAGE=1 ./gradlew recordRoborazziAndroidHostTest`, then
-`python tools/store-graphics/build.py --out docs/store/graphics-1.2` and `python tools/store-graphics/video.py`
+`python tools/store-graphics/build.py --out docs/store/graphics-1.2` and
+`python tools/store-graphics/video.py --out docs/store/graphics-1.2`
 (ffmpeg on PATH). The file names below are the same in both folders.
 Required sizes are listed in the `build.py` header.
 
 | File | Store | Where to upload |
 |---|---|---|
 | `play/icon-512.png` | Play | Play Console → Grow users → Store presence → Main store listing → App icon |
+| `play/icon-test-wheel-512.png` | Play | not the app icon: variant B of the store listing experiment (`conversion-1.2.md` §5) |
 | `play/feature-graphic-{tr,en}.png` (1024×500) | Play | same page → Feature graphic (per language: Translations / Manage translations) |
 | `play/phone/{tr,en}-01…08.png` (2160×3840) | Play | same page → Phone screenshots (2–8, in this order) |
 | `play/promo-video-{tr,en}-1920x1080.mp4` | Play | upload to **YouTube** (Public or Unlisted, ads/monetisation off, embeddable), paste the video URL into Main store listing → Video |

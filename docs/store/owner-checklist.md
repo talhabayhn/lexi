@@ -17,7 +17,7 @@
 ## B. Decisions
 | # | Decision | Recommendation | Where |
 |---|---|---|---|
-| 1 | Store names (EN/TR) | `Lexi: English Alphabet Quiz` / `Lexi: İngilizce Kelime Çarkı`. `PRODUCT.md` still lists a title with a word you told me not to use — update it | Play listing, ASC name; do trademark (TÜRKPATENT) + store search first |
+| 1 | Store names (EN/TR) | 1.2: `Lexi: English Vocabulary Game` / `Lexi: İngilizce Kelime Oyunu` (`docs/store/conversion-1.2.md`; before 1.2: `Lexi: English Alphabet Quiz` / `Lexi: İngilizce Kelime Çarkı`) | Play listing, ASC name; do trademark (TÜRKPATENT) + store search first |
 | 2 | ATT on iOS | Yes, with UMP first (`app-privacy-apple.md` §2) | ASC → App Privacy, `Info.plist` |
 | 3 | Target audience | 13+, not Made for Kids | Play → App content → Target audience; ASC Age Rating |
 | 4 | Interstitial ads | `PRODUCT.md` allows one every 3 games; privacy/data-safety text says rewarded only — decide and align | Docs + AdMob units |

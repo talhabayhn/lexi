@@ -34,10 +34,10 @@ it; conversion work multiplies whatever reach we get.
    English-clue users never see.
 5. **Subtitles described, not sold**: "Harf çarkıyla öğren, ezberle" and "Vocabulary game, Turkish clues" (the
    second also tells the whole world the game is not for them, which was right before 1.2 and wrong after).
-6. **EN name "English Alphabet Quiz"** attracts kids' ABC searches (alphabet apps for toddlers), who see a vocabulary
+6. **EN name "English Alphabet Quiz"** probably attracts kids' ABC searches (alphabet apps for toddlers), who see a vocabulary
    game and scroll on. That is consistent with a low tap rate, though we have no search-term data to prove it.
 7. **No ratings yet**: rows without stars get fewer taps. The in-app review prompt exists
-   (`RequestInAppReview`), so ratings should follow as installs grow.
+   (`RequestInAppReview`), but its rules are strict, so ratings may come slowly (§6).
 8. **Icon**: a plain "L" in a circle says nothing about words or a wheel. Worth testing, not worth changing blind.
 
 ## 3. What changes with 1.2 (done in the repo)
@@ -72,9 +72,9 @@ The English Home capture now shows no exam pack. Feature graphic subtitles menti
 2. Run **Actions → store-graphics** (commit = true) once this branch is on main; it rebuilds `graphics-1.2` from the
    4x captures (the English Home is re-captured without LGS).
 3. Set the default/primary store language to English (§4b), then App Store Connect, version 1.2, tr and en-US (copy en-US to en-GB): name, subtitle, keywords, promotional text,
-   description, screenshots (`iphone-6.9`, or `iphone-6.3` if only that slot is offered). If the app preview video is
+   description, screenshots from `iphone-6.3` (App Store Connect's single iPhone slot rejects the 6.9" files, `RELEASE.md` §9). If the app preview video is
    regenerated for 1.2 (`video.py --out docs/store/graphics-1.2` in the same workflow), upload it as the first preview: it
-   autoplays in search results. Play: upload `play/promo-video-<lang>-1920x1080.mp4` to YouTube (unlisted, ads off)
+   autoplays in search results; set its poster frame to a game-board frame (the poster is what shows before it plays). Play: upload `play/promo-video-<lang>-1920x1080.mp4` to YouTube (unlisted, ads off)
    and paste the link per language.
 4. Play Console → Main store listing, tr-TR and en-US: title, short and full description, 8 phone screenshots, feature
    graphic. Play applies listing changes after review, independently of the build.
@@ -109,7 +109,20 @@ Settings still lists Türkçe as one of the clue languages by its own name, as a
 
 One experiment at a time per store; each change otherwise blurs the next reading.
 
-## 6. Measure
+## 6. Ratings and other levers (no build)
+
+- **Ratings.** Rows without stars get fewer taps. `RatingPromptPolicy` asks only after 5 completed wheels (every letter
+  answered), 3 days after install and after a completed wheel, at most every 120 days. That is safe but slow: with
+  ~50 installs few players reach it. Day 14: compare Firebase `rating_prompt_requested` with active users; if it is near
+  zero, lower it to 3 wheels / 2 days in 1.2.1 (`GAME_RULES.md` §14, engine tests first). Until then, ask friends,
+  classmates and teachers who really play to rate (never incentivised: both stores forbid it).
+- **Reply to every review** within 48 h, in the reviewer's language; replies show on the page.
+- **App Store In-App Events** (no build): an event card ("Günün Çarkı" / "Daily Wheel", or an exam-season week) can
+  show in search results and on the product page, an extra impression source. Needs a 1920×1080 card and 16:9 or 9:16
+  media; plan after the listing test settles.
+- **Play promo video** shows the feature graphic as its cover and plays on the listing; worth uploading for both languages.
+
+## 7. Measure
 
 Baseline (App Store, to 2026-12-07): page-view rate 6.0 %, page → download 29 %, conversion 2.45 %.
 

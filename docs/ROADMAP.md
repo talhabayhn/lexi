@@ -230,6 +230,9 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
 ### Phase 5 — beta
 - [x] 1.2.0 release candidate: `e6bbd0ae` (EN clues shipping, contentVersion 46; CI green; code-reviewer APPROVE).
   Notes `docs/store/release-notes-1.2.0.md`, owner checklist `docs/release/1.2-test-checklist.md`; waiting for "GO RELEASE"
+- [ ] Store listing 1.2 (`docs/store/conversion-1.2.md`): default store language English on both stores; new names
+  ("Lexi: English Vocabulary Game" / "Lexi: İngilizce Kelime Oyunu"), texts, screenshots and videos (store-graphics run
+  with commit); then the Play icon experiment and the day-14/day-30 conversion check
 - [ ] TestFlight external + Play closed test (non-Turkish volunteers, ESL communities)
 - [ ] Firebase (`clue_lang = en`): wheel completion, accuracy vs TR, D1/D7 retention, level-test placement vs TR
   (ADR 0029, level-test calibration)

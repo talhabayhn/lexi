@@ -1,16 +1,16 @@
 # Store listing 1.2 — English (global page)
 
-> DRAFT for Phase 4 (`docs/plans/GLOBAL-PLAN-tr.md`). Submit with 1.2, when EN→EN ships. Counts are verified by
-> `check-limits.py` (it reads `listing-*.md`). Replaces the "1.2 preview" table of `aso-1.1.6.md`.
+> Final for the 1.2 submission (why: `conversion-1.2.md`). Counts are verified by `check-limits.py` (it reads
+> `listing-*.md`). Replaces the "1.2 preview" table of `aso-1.1.6.md`.
 > Facts on main 2026-12-11: 5,033 cards with English clues in all six levels, nearly 5,000 unique words; modes, Daily
-> Wheel, review, duel, notebook, placement test unchanged; no ads, no Pro. The TR page keeps `aso-1.1.6.md`.
+> Wheel, review, duel, notebook, placement test unchanged; no ads, no Pro. The TR page: `listing-1.2-tr.md`.
 > The EN page never mentions Turkish: a global reader gets the course in their own terms. The picker offers Turkish to
 > Turkish devices by itself.
 
 ## Decisions
 
 - **Name: "Lexi: English Vocabulary Game"** (owner decision 2026-12-14, `conversion-1.2.md` §2). "Alphabet" in the
-  name drew kids' ABC searches that never tap (impression → page view 6 %); "alphabet" and "quiz" stay indexed through
+  name likely draws kids' ABC searches that never tap (impression → page view 6 %; no search-term data yet); "alphabet" and "quiz" stay indexed through
   the subtitle. Play title and App Store name change together with 1.2.
 - No price words ("free") in name, subtitle, keywords or images (App Store guideline 2.3.7, Play metadata policy).
 - Clue wording: "short English definitions", "American spelling". No "coming soon" language promises.
@@ -30,7 +30,7 @@ Alphabet word quiz, no ads
 
 **Keywords (≤100 incl. commas)**
 ```
-learn,esl,spelling,definition,cefr,a2,b1,b2,c1,flashcards,offline,puzzle,wheel,idioms,practice,test
+vocab,learn,esl,spelling,definition,cefr,b1,b2,c1,flashcards,offline,puzzle,wheel,idioms,practice
 ```
 
 **Promotional text (≤170)**
