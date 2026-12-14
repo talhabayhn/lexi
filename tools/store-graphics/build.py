@@ -90,7 +90,7 @@ SCREENS = {
         ("store:game/Game.png", RED, "Read the clue.\nGuess the word.", "hero"),
         ("feature/levels/CategoryPickerEn.png", INK, "Nearly 5,000 words,\nA1 to native"),
         ("store:game/Result.png", BLUE, "Every missed word\ngoes to your notebook"),
-        ("footage:combo", YELLOW, "Build streaks,\nscore more"),
+        ("footage:combo", YELLOW, "Build combos,\nscore more"),
         ("store:notebook/Notebook.png", RED, "Spaced repetition\nmakes words stick"),
         ("store:home/Home.png", BLUE, "A daily wheel and\nduels with friends"),
         ("feature/stats/StatsEn.png", YELLOW, "Watch your\nprogress grow"),

@@ -114,7 +114,7 @@ Store images show real app states (owner decision 2026-10-17); the EN set is cap
 | 1 | Game board, zoomed, + badge "NO ADS · WORKS OFFLINE · NO SIGN-UP" | Read the clue.\nGuess the word. |
 | 2 | Category picker | Nearly 5,000 words,\nA1 to native |
 | 3 | Result (missed words added to the notebook) | Every missed word\ngoes to your notebook |
-| 4 | Combo burst | Build streaks,\nscore more |
+| 4 | Combo burst | Build combos,\nscore more |
 | 5 | Notebook (English definitions) | Spaced repetition\nmakes words stick |
 | 6 | Home (Daily Wheel, two players; no exam pack) | A daily wheel and\nduels with friends |
 | 7 | Stats | Watch your\nprogress grow |

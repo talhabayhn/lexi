@@ -19,7 +19,8 @@ until the user returns). Title = app name by default on iOS; the title below is 
 **Wired (M7, ADR 0021):** time options 08:00–21:30 in 30-min steps, default 20:00, reminder off by default. Quiet-hours
 row (`reminder_quiet_hours_*`) deferred until it has a design. Planner: play = completed wheel or streak day; from 3 days
 without play only comeback 3/7/14, then stop; daily priority streak > review > daily (`epochDay % 3`); no same key on
-consecutive days; never-played user treated as played yesterday; `notif_goal` not used yet.
+consecutive days; never-played user treated as played yesterday; `notif_goal` not used yet. Streak copy says
+"complete" (tamamla): only a completed wheel (every letter answered) keeps the streak, a time-up doesn't (`GAME_RULES.md` §11).
 
 **Language (ADR 0029, 2C):** the copy is in the player's clue language, not the UI language. It lives in
 `shared/src/commonMain/composeResources/files/reminders/<code>.txt` (`key=value` lines, the keys below); a new clue
@@ -31,9 +32,9 @@ string resource (UI language).
 | `notif_daily_1_title/_body` | Daily wheel not played, usual hour | Günün Çarkı hazır | Bugünün 26 harfi seni bekliyor. 3 dakikan var mı? | Today's wheel is ready | 26 letters for today. Got 3 minutes? | 30 / 70 |
 | `notif_daily_2_title/_body` | Daily wheel not played (alternate) | Bugünkü çark | Herkesle aynı çark, senin hızın. Hadi bir bak. | Today's wheel | Same wheel for everyone, at your pace. | 30 / 70 |
 | `notif_daily_3_title/_body` | Daily wheel not played (alternate) | A'dan Z'ye, bir tur | Günlük çarkın hazır; tek deneme hakkın var. | A to Z, one lap | Your daily wheel is ready — one try today. | 30 / 70 |
-| `notif_streak_1_title/_body` | Streak ≥ 2, today not played, evening | {n} günlük serin sürüyor | Bugünkü çarkı oynarsan seri devam eder. | Your {n}-day streak is on | Play today's wheel to keep it going. | 40 / 70 |
-| `notif_streak_2_title/_body` | Streak ≥ 2, evening, last reminder window | Seriyi korumak için bir tur | Gece yarısına kadar bir çark yeter. | One lap keeps your streak | Any wheel before midnight counts. | 40 / 70 |
-| `notif_streak_3_title/_body` | Streak is a multiple of 7 minus 1 | Yarın {n}. gün | Bir çark daha, bonus jokerin yolda. | Day {n} is tomorrow | One more wheel and a bonus joker is yours. | 40 / 70 |
+| `notif_streak_1_title/_body` | Streak ≥ 2, today no completed wheel yet | {n} günlük serin sürüyor | Bugün bir çark tamamla, serin devam etsin. | Your {n}-day streak is on | Complete a wheel today to keep it going. | 40 / 70 |
+| `notif_streak_2_title/_body` | Streak ≥ 2 (alternates with `_1` by day) | Seriyi korumak için bir çark | Gece yarısına kadar bir çarkı tamamlaman yeter. | One wheel keeps your streak | Complete any wheel before midnight. | 40 / 70 |
+| `notif_streak_3_title/_body` | Streak + today = a multiple of 7 (the bonus day) | Bugün {n}. gün | Bir çark tamamla, bonus jokerin yolda. | Today is day {n} | Complete a wheel and a bonus joker is yours. | 40 / 70 |
 | `notif_review_1_title/_body` | ≥ 5 notebook cards due | {n} kelime tekrar bekliyor | Defterindeki kelimeler tazelenmeye hazır. | {n} words ready to review | Your notebook words are due for a refresher. | 40 / 70 |
 | `notif_review_2_title/_body` | ≥ 10 cards due | Tekrar Çarkı hazır | Unutmadan pekiştir: {n} kelime sırada. | Review wheel is ready | Lock them in before they fade: {n} words. | 40 / 70 |
 | `notif_comeback_3d_title/_body` | 3 days without play | Küçük bir mola mı? | Hazır olduğunda 5 dakikalık bir çark seni bekliyor. | Taking a short break? | A 5-minute wheel is here when you are. | 40 / 70 |
@@ -209,6 +210,7 @@ About row `about_link_rate` (TR "Uygulamayı puanla", EN "Rate the app"), which 
 | `home_daily_goal_progress` | Bugün {done}/{goal} | Today {done}/{goal} | 16 |
 | `home_daily_goal_reached` | Hedefe ulaşıldı | Goal reached | 20 |
 | `game_combo_badge` | x{n} SERİ | x{n} COMBO | 10 |
+| `result_best_streak` | en iyi serin ×{n} | best combo ×{n} | 24 |
 | `home_joker_gift_daily` | Günün hediyesi: +{n} joker | Daily gift: +{n} joker | 36 |
 | `home_joker_gift_streak` | 7 günlük seri bonusu: +{n} joker | 7-day streak bonus: +{n} joker | 42 |
 | `home_joker_gift_combined` | Günün hediyesi ve seri bonusu: +{n} joker | Daily gift & streak bonus: +{n} jokers | 48 |

@@ -18,7 +18,7 @@ public data class ReminderInput(
     val playDays: Collection<Long>,
     /** Due day of every notebook card that can fall due (`CardProgress.dueEpochDay` where `isDue` may become true). */
     val reviewDueDays: Collection<Long> = emptyList(),
-    /** `JokerGiftConfig.streakBonusEvery`: `STREAK_3` the day before a streak reaches a multiple of it; 0 = off. */
+    /** `JokerGiftConfig.streakBonusEvery`: `STREAK_3` on a day whose wheel makes the streak a multiple; 0 = off. */
     val streakBonusEvery: Int = JokerGiftConfig().streakBonusEvery,
 )
 
@@ -38,11 +38,12 @@ public data class PlannedReminder(
  * Rules, for a day D whose last play before D was L (gap = D − L):
  * - Disabled ⇒ nothing. At most one reminder per day, always at the chosen time.
  * - Played today ⇒ nothing today; the time already passed today ⇒ start tomorrow.
- * - gap 1–2: candidates in priority order — streak (gap 1 and streak ≥ [STREAK_MIN]: `STREAK_3` the day before a
- *   streak-bonus day, then `STREAK_1`/`STREAK_2` alternating by day parity), review (setting on; ≥ [REVIEW_MIN_DUE]
- *   due ⇒ `REVIEW_1`, ≥ [REVIEW_WHEEL_MIN_DUE] ⇒ `REVIEW_1`/`REVIEW_2` alternating by day parity), daily
- *   (`DAILY_{D mod 3 + 1}`). The first candidate that differs from the previous day's key wins, so a key never
- *   repeats on two consecutive days (the daily rotation always differs from yesterday's daily).
+ * - gap 1–2: candidates in priority order — streak (gap 1 and streak ≥ [STREAK_MIN]: `STREAK_3` when a completed
+ *   wheel that day makes the streak a multiple of `streakBonusEvery`, then `STREAK_1`/`STREAK_2` alternating by day
+ *   parity), review (setting on; ≥ [REVIEW_MIN_DUE] due ⇒ `REVIEW_1`, ≥ [REVIEW_WHEEL_MIN_DUE] ⇒
+ *   `REVIEW_1`/`REVIEW_2` alternating by day parity), daily (`DAILY_{D mod 3 + 1}`). The first candidate that
+ *   differs from the previous day's key wins, so a key never repeats on two consecutive days (the daily rotation
+ *   always differs from yesterday's daily).
  * - gap ≥ 3: only `COMEBACK_3D` / `_7D` / `_14D` on gaps 3, 7 and 14; nothing on other days or after 14.
  * - Never completed a wheel: treated as a play yesterday (two daily reminders, then the comeback series), so an
  *   idle new player isn't reminded every day.

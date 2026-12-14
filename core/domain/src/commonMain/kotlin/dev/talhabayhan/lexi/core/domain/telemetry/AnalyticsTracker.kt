@@ -1,6 +1,7 @@
 package dev.talhabayhan.lexi.core.domain.telemetry
 
 import dev.talhabayhan.lexi.core.domain.game.GameMode
+import dev.talhabayhan.lexi.core.domain.game.GameOverReason
 import dev.talhabayhan.lexi.core.domain.game.JokerType
 import dev.talhabayhan.lexi.core.domain.model.Level
 import dev.talhabayhan.lexi.core.domain.settings.ClueLanguage
@@ -39,21 +40,36 @@ public sealed class AnalyticsEvent(public val name: String) {
             get() = mapOf(PARAM_MODE to mode.code, PARAM_LEVEL to level.name, PARAM_CLUE_LANG to clueLanguage.code)
     }
 
+    /**
+     * A wheel ended; [end] is how (`end` parameter, omitted when unknown). `end=all_answered` is the "completed" wheel
+     * that counts for the day streak and the daily goal (`GAME_RULES.md` §11).
+     */
     public data class GameFinish(
         val mode: GameMode,
         val level: Level,
         val correct: Int,
         val durationSeconds: Long,
         val clueLanguage: ClueLanguage,
+        val end: GameOverReason?,
     ) : AnalyticsEvent("game_finish") {
         override val params: Map<String, Any>
-            get() = mapOf(
-                PARAM_MODE to mode.code,
-                PARAM_LEVEL to level.name,
-                "correct" to correct.toLong(),
-                "duration_s" to durationSeconds.coerceAtLeast(0),
-                PARAM_CLUE_LANG to clueLanguage.code,
-            )
+            get() = buildMap {
+                put(PARAM_MODE, mode.code)
+                put(PARAM_LEVEL, level.name)
+                put("correct", correct.toLong())
+                put("duration_s", durationSeconds.coerceAtLeast(0))
+                put(PARAM_CLUE_LANG, clueLanguage.code)
+                end?.let { put("end", it.code) }
+            }
+
+        private val GameOverReason.code: String
+            get() = when (this) {
+                GameOverReason.ALL_ANSWERED -> "all_answered"
+                GameOverReason.TIME_UP -> "time_up"
+                GameOverReason.WRONG_IN_HARDCORE -> "hardcore_wrong"
+                GameOverReason.FORFEIT -> "forfeit"
+                GameOverReason.EMPTY_WHEEL -> "empty_wheel"
+            }
     }
 
     /** A share sheet was shown: the result card ([ShareType.RESULT]) or Home's invite ([ShareType.INVITE]). */

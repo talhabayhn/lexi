@@ -6,7 +6,7 @@
     <string name="game_button_backspace">Delete letter</string>
     <string name="game_button_pass">PASS</string>
     <!-- motion.md #7: combo badge at streak 3, 5 and 10 (15-motion: "×3 SERİ"). -->
-    <string name="game_combo_badge">×%1$d STREAK</string>
+    <string name="game_combo_badge">×%1$d COMBO</string>
     <string name="game_score_description">Score: %1$d</string>
     <!-- Unscored modes (Practice, Review): the score badge counts correct answers; the timer bar has no clock -->
     <string name="game_correct_description">Correct: %1$d</string>
@@ -124,7 +124,7 @@
     <string name="result_reason_forfeit">GAVE UP</string>
     <string name="result_reason_empty_wheel">EMPTY WHEEL</string>
     <string name="result_points">points</string>
-    <string name="result_best_streak">best streak ×%1$d</string>
+    <string name="result_best_streak">best combo ×%1$d</string>
     <string name="result_time_left">time left %1$s</string>
     <string name="result_correct">correct</string>
     <string name="result_wrong">wrong</string>
