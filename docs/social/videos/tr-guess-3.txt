@@ -1,0 +1,5 @@
+A2: SLEEPY  (uykusu gelmiş)
+B1: AUDIENCE  (konser veya oyunu izleyen seyirci topluluğu)
+B2: NORM  (toplumda kabul gören davranış kuralı)
+C1: TESTIMONY  (mahkemede verilen ifade)
+NAT: UNCANNY  ((benzerlik) ürkütücü derecede, doğaüstü gibi)

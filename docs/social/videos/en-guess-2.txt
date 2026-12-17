@@ -1,0 +1,5 @@
+A2: ENVELOPE  (a flat paper bag you put a letter in)
+B1: PROVIDE  (to give people what they need)
+B2: CLASH  (a sudden fight or argument between two groups)
+C1: OFFSIDE  (in soccer, in a position not allowed by the rules)
+NAT: ACQUIESCE  (to accept something quietly without arguing, though unhappy)

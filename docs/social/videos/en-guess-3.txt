@@ -1,0 +1,5 @@
+A2: SLEEPY  (tired and wanting to go to bed)
+B1: AUDIENCE  (the people who watch or listen to a show or concert)
+B2: NORM  (the usual or expected way of behaving in a place)
+C1: TESTIMONY  (a formal statement a witness makes to a judge)
+NAT: UNCANNY  (strange in a way that is hard to explain and a bit scary)

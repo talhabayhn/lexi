@@ -1,0 +1,5 @@
+A2: ENVELOPE  (mektubu içine koyduğumuz kâğıt zarf)
+B1: PROVIDE  (ihtiyacı olan şeyi sağlamak)
+B2: CLASH  (taraflar arasında ani ve sert çatışma)
+C1: OFFSIDE  (futbolda kural dışı ileri konumda olan)
+NAT: ACQUIESCE  (itiraz etmeden, gönülsüzce razı olmak)

@@ -75,7 +75,7 @@ Puan: etki × uygunluk ÷ emek (1–5). Sıra puana göre.
 - **Format B, gerçek oyun (haftada 1–2, sahip kaydı):** Son saniye heyecanı, düello, "B2 çarkını 3 dakikada bitirebilir
   misin?".
 - **Diller:** Ana hesap İngilizce (global). Aynı şablon Türkçe ipucuyla TR hesaba da üretilir; ek emek sıfıra yakın.
-- **Üretim:** `tools/social-video/` (Python + ffmpeg, `content.db` + marka stili). Her gün 2 video, 30 günlük kuyruk ve
+- **Üretim:** `tools/store-graphics/social_video.py` (Python + ffmpeg, `content/` kartları + marka stili; bkz. `docs/social/reels.md`). Her gün 2 video, 30 günlük kuyruk ve
   başlık/hashtag dosyası. Sahip TikTok ve Meta Business Suite'in ücretsiz zamanlayıcısıyla haftada bir yükler.
 - **Ölçüt (30 gün):** Ortalama izlenme, izlenme süresi, profil ziyareti → bağlantı tıklaması → kampanya bağlantısından
   edinme. En iyi 3 video ileride ücretli reklam adayı olur.

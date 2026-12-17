@@ -1,0 +1,5 @@
+A2: DESSERT  (sweet food that you eat at the end of a meal)
+B1: SATISFIED  (pleased because you got what you wanted)
+B2: REVENUE  (the total money a business takes in from sales)
+C1: ENDORSE  (to say in public that you support a person or product)
+NAT: BADGER  (to keep asking someone for something again and again)

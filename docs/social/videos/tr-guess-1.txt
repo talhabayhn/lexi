@@ -1,0 +1,5 @@
+A2: DESSERT  (yemekten sonra yenen tatlı)
+B1: SATISFIED  (durumdan memnun olan)
+B2: REVENUE  (bir şirketin geliri)
+C1: ENDORSE  (bir kişiyi veya ürünü açıkça desteklemek)
+NAT: BADGER  (bir şey için birinin başının etini yemek)
