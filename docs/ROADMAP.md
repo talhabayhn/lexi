@@ -258,6 +258,12 @@ passes coverage. Plan and batches (2A content pipeline, 2B data/domain, 2C UI): 
   finished timed wheel count too? A 180 s Daily of mixed levels is rarely completed
 - [ ] Owner decision: show the current day streak somewhere (Home has none by design, Stats shows only the longest;
   reminders, share card and the joker bonus already use it); needs design
+- [ ] Release AAB with native debug symbols (`ndk.debugSymbolLevel = "SYMBOL_TABLE"`, NDK in the release job): Play warns
+  that 10201 has native code (SQLite, Firebase) without symbols, so native crashes/ANRs are unsymbolicated
+- [ ] Day-14 store check (around 2026-12-31): Play growth overview + store listing (90 days: impressions, visitors,
+  conversion, Explore vs search, countries), App Store Connect analytics (impressions, page views, downloads by source
+  and territory); baseline before 1.2.1: Play 1,760 impressions, 53 visitors, 19 installs (36 %), 10 of 20
+  acquisitions from Explore, 7-day retention 1 device
 
 ## New clue languages (X→EN, after 1.2, ADR 0029)
 - [ ] UI + store localisation first for the top 2–3 markets by launch data, clue language after (same QA pipeline)
