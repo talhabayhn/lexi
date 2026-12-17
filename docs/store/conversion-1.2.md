@@ -71,7 +71,7 @@ The English Home capture now shows no exam pack. Feature graphic subtitles menti
 1. EN name: **Lexi: English Vocabulary Game** (decided 2026-12-14; only 28 iOS installs rode on the old name).
 2. Run **Actions → store-graphics** (commit = true) once this branch is on main; it rebuilds `graphics-1.2` from the
    4x captures (the English Home is re-captured without LGS).
-3. Set the default/primary store language to English (§4b), then App Store Connect, version 1.2, tr and en-US (copy en-US to en-GB): name, subtitle, keywords, promotional text,
+3. Set the default/primary store language to English (§4b), then App Store Connect, version 1.2, tr and en-US (en-GB not needed: other English storefronts fall back to the primary language): name, subtitle, keywords, promotional text,
    description, screenshots from `iphone-6.3` (App Store Connect's single iPhone slot rejects the 6.9" files, `RELEASE.md` §9). If the app preview video is
    regenerated for 1.2 (`video.py --out docs/store/graphics-1.2` in the same workflow), upload it as the first preview: it
    autoplays in search results; set its poster frame to a game-board frame (the poster is what shows before it plays). Play: upload `play/promo-video-<lang>-1920x1080.mp4` to YouTube (unlisted, ads off)

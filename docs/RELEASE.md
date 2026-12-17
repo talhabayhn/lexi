@@ -178,7 +178,9 @@ Required sizes are listed in the `build.py` header.
 | `appstore/iphone-6.9/{tr,en}-01…08.png` (1320×2868) | App Store | App Store Connect → app → version page → Previews and Screenshots → iPhone 6.9" Display (per localization: Turkish / English) |
 | `appstore/iphone-6.3/{tr,en}-01…08.png` (1206×2622) | App Store | **upload set**: App Store Connect rejects the 1320×2868 files ("File dimensions are invalid") and accepts 1206×2622 in its single iPhone slot |
 | `appstore/iphone-6.5/…` (1284×2778) | App Store | only if App Store Connect asks for the 6.5" set |
-| `appstore/preview/{tr,en}-886x1920.mp4` | App Store | same section, drag into the 6.9" slot as App Preview (15–30 s, H.264, ≤ 500 MB). Optional: choose the poster frame |
+| `appstore/preview/{tr,en}-886x1920.mp4` | App Store | same section, drag into the same iPhone slot ("Previews and Screenshots", not "Attachment") as App Preview (15–30 s, H.264, ≤ 500 MB). Optional: choose the poster frame |
+| `appstore/creative/{tr,en}-header-3840x1646.png` | App Store | App Store Connect → app → Header and Search Results → **Header** → image (per localization). Built by `python tools/store-graphics/creative_assets.py --out docs/store/graphics-1.2` from the `-01` hero; art safe area 1646×661 at (1097, 493) |
+| `appstore/creative/{tr,en}-search-3840x2560.png` | App Store | same page → **Search Results** → image. Safe area 2168×1030 at (836, 765). Optional: without it search shows the screenshots / preview video; test it with Product Page Optimization before making it the default |
 | `appstore/app-icon-1024.png` | App Store | not uploaded: the icon comes from the build (`iosApp/.../AppIcon.appiconset`); the file is for reference/marketing |
 
 Upload from Windows: open the files from the downloaded artifact (or the repo folder) and drag them into the
