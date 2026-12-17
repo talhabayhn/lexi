@@ -47,7 +47,7 @@ Lexi: English Vocabulary Game
 
 **Short description (≤80)**
 ```
-Guess English words from short clues on an A–Z wheel. No ads, works offline.
+Guess English words from short clues on an A-Z wheel. No ads, works offline.
 ```
 
 **Full description (≤4000)**
