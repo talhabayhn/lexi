@@ -5,6 +5,8 @@
 
 Input: <out>/appstore/iphone-6.9/<lang>-01.png (the finished hero), so only real game UI is shown.
 Output: docs/social/posts/<lang>-pin-1..3.png. Captions: docs/social/pinned-posts.md.
+--ratio 4x5 makes 1080 x 1350 copies (<lang>-pin-<n>-4x5.png) for accounts whose iPhone feed still crops 3:4
+posts to 4:5; the 3:4 grid then trims only the side margins.
 """
 from __future__ import annotations
 
@@ -95,7 +97,7 @@ def post_how(lang: str, screen: Image.Image) -> Image.Image:
     """2: the wheel close-up and three numbered steps."""
     t = TEXT[lang]
     img = base(lang, BLUE, t["how"])
-    side = 560
+    side = 560 - (1440 - SIZE[1])  # 470 on 4:5 so the steps clear the strip
     wheel = plain_screen(screen).crop(WHEEL).resize((side, side), Image.LANCZOS)
     img.paste(wheel, ((SIZE[0] - side) // 2, BAND_H + 50))
     d = ImageDraw.Draw(img)
@@ -137,14 +139,20 @@ def post_why(lang: str) -> Image.Image:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Instagram pinned intro posts")
     ap.add_argument("--out", type=Path, default=ROOT / "docs" / "store" / "graphics-1.2")
+    ap.add_argument("--ratio", choices=("3x4", "4x5"), default="3x4")
     args = ap.parse_args()
+    global SIZE
+    suffix = ""
+    if args.ratio == "4x5":
+        SIZE = (1080, 1350)
+        suffix = "-4x5"
     dest = ROOT / "docs" / "social" / "posts"
     for lang in ("en", "tr"):
         hero = Image.open(args.out.resolve() / "appstore" / "iphone-6.9" / f"{lang}-01.png").convert("RGB")
         screen = hero.crop(HERO_SCREEN)
-        save(post_board(lang, screen), dest / f"{lang}-pin-1.png")
-        save(post_how(lang, screen), dest / f"{lang}-pin-2.png")
-        save(post_why(lang), dest / f"{lang}-pin-3.png")
+        save(post_board(lang, screen), dest / f"{lang}-pin-1{suffix}.png")
+        save(post_how(lang, screen), dest / f"{lang}-pin-2{suffix}.png")
+        save(post_why(lang), dest / f"{lang}-pin-3{suffix}.png")
 
 
 if __name__ == "__main__":

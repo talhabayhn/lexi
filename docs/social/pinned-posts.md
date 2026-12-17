@@ -4,6 +4,10 @@ Images: `docs/social/posts/<lang>-pin-1..3.png` (1080 × 1440, 3:4 profile grid)
 `python3 tools/store-graphics/social_posts.py` from the finished 1.2 hero (real game UI only).
 Plan: `docs/plans/ORGANIC-GROWTH-tr.md`.
 
+**4:5 copies:** `<lang>-pin-<n>-4x5.png` (1080 × 1350, `social_posts.py --ratio 4x5`). Use them when an
+account's iPhone feed cuts the bottom strip of the 3:4 posts (seen on the TR account); the grid then trims only the
+side margins.
+
 **Order:** post 3, then 2, then 1, then pin them in the same order (3, 2, 1). Instagram shows the last pinned post
 first, so the grid reads 1 · 2 · 3 from the left. Paste each caption as is; no links in captions (Instagram doesn't
 make them clickable), the bio link comes later with the campaign links. At most 5 hashtags per post (Instagram's
