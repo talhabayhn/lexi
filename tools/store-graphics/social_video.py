@@ -7,7 +7,7 @@
 
 Each video: five words from A2 up to Native, one per level. The clue and the starting letter show, a timer bar runs
 out, then the answer fills in. The same words go to both accounts: the EN video uses the English clue, the TR video
-the Turkish clue. Ends on the logo and the store line. 1080 x 1920, 30 fps, about 23 s; text stays out of the
+the Turkish clue. Ends on the logo, the store line and "link in bio". 1080 x 1920, 30 fps, about 23 s; text stays out of the
 areas the Reels/TikTok buttons and caption cover (top 220 px, bottom 360 px, right 120 px).
 
 Outputs: docs/social/videos/<lang>-guess-<n>.mp4 and docs/social/videos/<lang>-guess-<n>.txt (answers, for the
@@ -33,6 +33,7 @@ from video import FPS, RATE, ease_out, mix
 OUT = ROOT / "docs" / "social" / "videos"
 CONTENT = ROOT / "content"
 W, H = 1080, 1920
+RED_TEXT = (0xD4, 0x2D, 0x25)  # tokens.md redText: red text on cream
 LEVELS = ("A2", "B1", "B2", "C1", "NAT")
 THINK_S = 2.8
 REVEAL_S = 1.3
@@ -46,6 +47,7 @@ TEXT = {
         "comment": "Write your score in the comments",
         "store": "Free · No ads · Works offline",
         "stores": "App Store & Google Play",
+        "link": "Link in bio",
     },
     "tr": {
         "headline": "5 kelime, A2'den ana dile.\nNereye kadar gidebilirsin?",
@@ -53,6 +55,7 @@ TEXT = {
         "comment": "Skorunu yorumlara yaz",
         "store": "Ücretsiz · Reklamsız · İnternetsiz",
         "stores": "App Store ve Google Play",
+        "link": "Link profilde",
     },
 }
 
@@ -202,6 +205,7 @@ def outro(lang: str, t: float) -> Image.Image:
         logo_tiles(img, (W - 4 * tile - 3 * gap) // 2, 1010, tile, gap)
         centered(d, 1240, text["store"], font("ExtraBold", 52), INK)
         centered(d, 1320, text["stores"], font("Medium", 46), INK)
+        centered(d, 1410, text["link"], font("ExtraBold", 64), RED_TEXT)
     return img
 
 

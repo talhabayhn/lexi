@@ -23,6 +23,9 @@ so a video never changes once posted).
 - Sound: the video has the app's sounds. On Instagram you can add a popular track at low volume (10–20 %) if the
   account type allows it.
 - Answer every comment in the first hour; ask "which one got you?".
+- Reels can't carry a clickable link. Right after posting: pin a comment ("Free on iPhone & Android: link in
+  bio" / "iPhone ve Android'de ücretsiz: link profilde"), and share the Reel to the Story with a Link sticker
+  (`tinyurl.com/...` from the bio) and keep it in a "Download" / "İndir" highlight.
 
 ## Captions
 
@@ -33,6 +36,7 @@ so a video never changes once posted).
 Read the clue. Guess the word. Beat the clock. ⏱️
 
 Lexi: an A–Z word wheel for learning English. Nearly 5,000 words from A1 to native. No ads, works offline.
+Free on iPhone & Android: link in bio
 
 #learnenglish #englishvocabulary #wordgame #esl #englishwords
 ```
@@ -42,6 +46,7 @@ Lexi: an A–Z word wheel for learning English. Nearly 5,000 words from A1 to na
 5 words, A2 to Native. How far can you get? 🔤
 
 Each clue starts with the letter shown. Write your score in the comments 👇
+Free on iPhone & Android: link in bio
 
 #englishvocabulary #learnenglish #vocabularyquiz #esl #wordgame
 ```
@@ -53,6 +58,7 @@ Each clue starts with the letter shown. Write your score in the comments 👇
 İpucunu oku, kelimeyi bul, süreyi yen. ⏱️
 
 Lexi: A'dan Z'ye harf çarkıyla İngilizce kelime oyunu. A1'den ana dile 5.000'e yakın kelime. Reklamsız, internetsiz.
+iPhone ve Android'de ücretsiz: link profilde
 
 #ingilizce #ingilizcekelime #ingilizceöğren #kelimeoyunu #lgsingilizce
 ```
@@ -62,6 +68,7 @@ Lexi: A'dan Z'ye harf çarkıyla İngilizce kelime oyunu. A1'den ana dile 5.000'
 5 kelime, A2'den ana dile. Nereye kadar gidebilirsin? 🔤
 
 Harf ve Türkçe ipucu ekranda, İngilizce kelimeyi bul. Skorunu yorumlara yaz 👇
+iPhone ve Android'de ücretsiz: link profilde
 
 #ingilizce #ingilizcekelime #ingilizceöğren #kelimeoyunu #lgsingilizce
 ```
