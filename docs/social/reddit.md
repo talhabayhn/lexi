@@ -15,6 +15,7 @@ developer, one post per community, read each sidebar's rules first, and answer e
 | When | Community | Post |
 |---|---|---|
 | Week 2 | r/Kotlin (and r/KotlinMultiplatform if active) | Post A: tech story |
+| Week 1 (day 3–4) | r/WordGames | Post D: word-game players; the feed is mostly devs sharing their games |
 | Week 2 | r/playmygame | Post B: feedback request |
 | Week 3 | r/IndieDev | Post B, reworded |
 | After the gate | r/EnglishLearning, r/ENGLISH, r/languagelearning (only where the rules allow, or in their promo threads) | Post C |
@@ -58,6 +59,27 @@ What I'd love feedback on:
 
 [site link]
 ```
+
+## Post D: word-game players (r/WordGames)
+
+Title: `I made an A–Z word wheel: 26 letters, one clock. The Native level is hard even for native speakers`
+
+Attach `docs/social/videos/en-guess-1.mp4` (or the promo). Body:
+
+```
+Hi r/WordGames! Lexi is my word game: 26 letters around a wheel, a short clue for each, and one clock. Find the
+word for every letter (it starts with that letter, or contains it for the tricky ones). Stuck? Pass and come back
+on the next lap.
+
+- Daily Wheel: the same puzzle for everyone each day, so you can compare scores
+- Six levels from beginner to Native (idioms, phrasal verbs, rare words)
+- No ads, no account, works offline. iOS and Android, free
+
+I'm a solo dev and would love to hear what you think, especially of the clues. Post your Daily Wheel score if you
+try it! Link in the comments.
+```
+
+First comment (yours): the site link and one line on what's next.
 
 ## Post C: learners (after the gate)
 
