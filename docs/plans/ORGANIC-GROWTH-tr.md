@@ -1,19 +1,24 @@
 # Ücretsiz büyüme planı (organik, 2026-12-17)
 
 > `GLOBAL-PLAN-tr.md` §5'in uygulama planı. Ücretli reklam kapıları (§5.2) aynen geçerli; bu belge yalnızca bütçesiz
-> kanalları sıralar. Veriler: Play Console 90 gün (2026-12-16), Firebase genel bakış; App Store verisi 1.2.1 sonrası eklenecek.
+> kanalları sıralar. Veriler: App Store Connect (yayından 2026-12-07'ye, `docs/store/conversion-1.2.md` §1), Play Console
+> 90 gün (2026-12-16), Firebase genel bakış (iki platform birlikte).
 
 ## 1. Durum
 
-| | Değer | Anlamı |
-|---|---|---|
-| Play gösterim (90 gün) | 1.760, Kasım'dan beri düşüyor | Aramada neredeyse yokuz; 1.2.1 İngilizce sayfa + tüm ülkeler bu havuzu açar |
-| Gösterim → sayfa | %3 (53 ziyaretçi) | Arama sonucunda tıklanmıyoruz (ikon, başlık, puan yok) |
-| Sayfa → yükleme | %36 | Sayfa iyi; sorun sayfaya gelmeyen trafik |
-| Edinme | 20, bunun 10'u Keşfet | Google bizi deniyor; kalite sinyali (tutma, puan) bu trafiği büyütür |
-| 7. gün tutma | 16 ilk açılıştan 1 | Örneklem küçük ama en büyük risk: deliği olan kovaya su dökmek |
-| Puan | Yok denecek kadar az | Arama satırında yıldız yok, tıklama düşük |
-| Bütçe / gelir | Yok / yok | Her kanal emek ister; emek darboğaz |
+| | App Store | Google Play | Anlamı |
+|---|---|---|---|
+| Gösterim | 1.590 | 1.760 (Kasım'dan beri düşüyor) | Toplam ~3.350; iki mağazada da aramada neredeyse yokuz. 1.2.1 İngilizce sayfa + tüm ülkeler bu havuzu açar |
+| Gösterim → sayfa | **%6** (95) | **%3** (53) | Asıl sızıntı iki platformda da burada: arama sonucunda tıklanmıyoruz (ikon, başlık, puan yok) |
+| Sayfa → indirme | %29 (28) | %36 (19) | Sayfa iki mağazada da iyi |
+| İndirme | 28 | 20, bunun 10'u Keşfet | iOS biraz önde (~%58). Google bizi Keşfet'te deniyor; kalite sinyali (tutma, puan) bu trafiği büyütür |
+| 7. gün tutma | — | 16 ilk açılıştan 1 | Firebase iki platformda da günlük 0–3 aktif kullanıcı gösteriyor; örneklem küçük ama en büyük risk bu |
+| Puan | Yok denecek kadar az | Yok denecek kadar az | Arama satırında yıldız yok, tıklama düşük |
+| Bütçe / gelir | Yok / yok | | Her kanal emek ister; emek darboğaz |
+
+Sonuç: İki platformun hunisi aynı şekli taşıyor (ilk tıklama zayıf, sayfa iyi, tutma belirsiz), o yüzden kanallar
+ortak. iOS indirmelerin yarısından fazlası olduğu için App Store'a özgü ücretsiz araçlar (K1: In-App Event, Custom
+Product Page, Featuring nomination) önceliklidir.
 
 Elimizdeki kozlar:
 - **Reklamsız, ücretsiz, internetsiz, üyeliksiz.** Kelime oyunu kategorisinde nadir; ebeveyn ve öğretmenin en sevdiği cümle.
