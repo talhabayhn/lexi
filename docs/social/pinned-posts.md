@@ -6,7 +6,8 @@ Plan: `docs/plans/ORGANIC-GROWTH-tr.md`.
 
 **Order:** post 3, then 2, then 1, then pin them in the same order (3, 2, 1). Instagram shows the last pinned post
 first, so the grid reads 1 · 2 · 3 from the left. Paste each caption as is; no links in captions (Instagram doesn't
-make them clickable), the bio link comes later with the campaign links.
+make them clickable), the bio link comes later with the campaign links. At most 5 hashtags per post (Instagram's
+limit); the keywords in the first lines of the caption and the alt text do more for search than hashtags.
 
 ## EN account
 
@@ -19,7 +20,7 @@ Lexi is an A–Z word wheel for learning English: every letter is a question, ev
 Nearly 5,000 words from A1 to native. No ads, no account, works offline.
 Find "Lexi: English Vocabulary Game" on the App Store and Google Play.
 
-#learnenglish #englishvocabulary #vocabulary #wordgame #esl #englishlearning #wordpuzzle #englishwords
+#learnenglish #englishvocabulary #wordgame #esl #englishwords
 ```
 
 **Post 2** (`en-pin-2.png`)
@@ -32,7 +33,7 @@ How to play Lexi 👇
 
 Stuck? Pass and come back on the next lap, or use a joker. Which level would you start with: A2, B2 or C1?
 
-#learnenglish #vocabulary #wordgame #esl #englishquiz #brainteaser #wordpuzzle
+#learnenglish #vocabulary #wordgame #englishquiz #wordpuzzle
 ```
 
 **Post 3** (`en-pin-3.png`)
@@ -45,7 +46,7 @@ What's inside Lexi:
 
 Six levels, A1 to native, with idioms and phrasal verbs at the top.
 
-#englishvocabulary #learnenglish #esl #ielts #toefl #wordgame #dailypuzzle
+#englishvocabulary #learnenglish #ielts #wordgame #dailypuzzle
 ```
 
 ## TR account
@@ -59,7 +60,7 @@ Lexi, A'dan Z'ye bir kelime çarkı: her harf bir soru, her kelimenin kısa bir 
 5.000'e yakın kelime, A1'den ana dile. Ücretsiz, reklamsız, internetsiz, üyeliksiz.
 App Store ve Google Play'de "Lexi: İngilizce Kelime Oyunu".
 
-#ingilizce #ingilizcekelime #ingilizceöğren #kelimeoyunu #ingilizceöğreniyorum #lgsingilizce #yds
+#ingilizce #ingilizcekelime #ingilizceöğren #kelimeoyunu #lgsingilizce
 ```
 
 **Gönderi 2** (`tr-pin-2.png`)
@@ -85,5 +86,5 @@ Lexi'nin içinde neler var:
 
 Günün Çarkı her gün herkes için aynı: skorunu arkadaşlarınla karşılaştır.
 
-#lgs #lgsingilizce #8sınıf #ingilizcekelime #ingilizceöğren #ingilizceöğretmeni
+#lgs #lgsingilizce #8sınıf #ingilizcekelime #ingilizceöğretmeni
 ```
