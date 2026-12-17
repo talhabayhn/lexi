@@ -41,7 +41,7 @@ Lexi: İngilizce Kelime Oyunu
 
 **Kısa açıklama (≤80)**
 ```
-Türkçe ipucu, İngilizce kelime: A-Z çarkıyla ezberle. Reklamsız, internetsiz.
+Türkçe ipucu, İngilizce kelime: A'dan Z'ye ezberle. Reklamsız, internetsiz.
 ```
 
 **Tam açıklama (≤4000)**
