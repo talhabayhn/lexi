@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import math
 import subprocess
+import tempfile
 import wave
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -20,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from build import BLUE, CREAM, INK, RED, WHITE, YELLOW, font, logo_tiles
-from music import RATE, bed
+from music import BEAT, RATE, bed
 from video import load_wav
 
 W, H = 1080, 1920
@@ -73,13 +74,27 @@ class Clip:
             (int(a), b)
             for a, b in (ln.split() for ln in (folder / "sounds.txt").read_text().splitlines() if ln.strip())
         ]
-        raw = subprocess.run(
-            ["ffmpeg", "-v", "error", "-i", str(folder / "frames.mp4"), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+        # Decoded to a temp file and memory-mapped: a clip is ~1-4 GB raw, too much to keep in RAM per reel.
+        self._raw = tempfile.NamedTemporaryFile(suffix=".rgb")
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-y",
+                "-i",
+                str(folder / "frames.mp4"),
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                self._raw.name,
+            ],
             check=True,
-            capture_output=True,
-        ).stdout
-        n = len(raw) // (SCREEN_W * SCREEN_H * 3)
-        self.frames = np.frombuffer(raw, np.uint8)[: n * SCREEN_W * SCREEN_H * 3].reshape(n, SCREEN_H, SCREEN_W, 3)
+        )
+        size = SCREEN_W * SCREEN_H * 3
+        n = Path(self._raw.name).stat().st_size // size
+        self.frames = np.memmap(self._raw.name, np.uint8, "r", shape=(n, SCREEN_H, SCREEN_W, 3))
 
     def frame(self, ms: float) -> Image.Image:
         """The frame on screen at [ms] (the capture's own clock; frame N shows from starts[N-1] + its step)."""
@@ -466,13 +481,19 @@ def render(scenes: list[Scene], card: EndCard, footage: Footage, out: Path, seed
         stdin=subprocess.PIPE,
     )
     events: list[tuple[float, str, float]] = []
-    t0 = 0
+    # Cut on the beat: every scene ends on the music's beat grid (the source holds its last frame for the extra ms).
+    beat, bounds = BEAT * 1000, [0]
+    for scene in scenes:
+        bounds.append(round(math.ceil((bounds[-1] / FPS * 1000 + scene.duration) / beat - 0.05) * beat * FPS / 1000))
+    t0 = 0.0
     for si, scene in enumerate(scenes):
         src = footage.get(scene.source)
+        frames = bounds[si + 1] - bounds[si]  # in frames
+        duration = frames * 1000 / FPS
         if scene.source_sounds:
             for ms, name in src.sounds:
                 at = scene.scene_ms(ms)
-                if ms >= scene.start and at < scene.duration:
+                if ms >= scene.start and at < duration:
                     events.append(((t0 + at) / 1000, name, 0.8))
         for ms, name in scene.sounds:
             events.append(((t0 + ms) / 1000, name, 0.8))
@@ -485,11 +506,14 @@ def render(scenes: list[Scene], card: EndCard, footage: Footage, out: Path, seed
                 events.append(((t0 + c.at + i * 1000) / 1000, "tick", 0.6))
         if si > 0:
             events.append((t0 / 1000 - WIPE_MS / 2000, "dialog_open", 0.4))
-        frames = int(scene.duration * FPS / 1000)
+        cams = scene.cams
+        if len(cams) == 1:  # never a dead still: a slow 3 % push-in over the scene
+            c = cams[0]
+            cams = [c, Cam(int(duration), c.scale * 1.03, c.fx, c.fy, c.ay, c.ax)]
         for f in range(frames):
             t = int(f * 1000 / FPS)
             canvas = background(t0 + t, seed)
-            cam = camera(scene.cams, t)
+            cam = camera(cams, t)
             geo = device(canvas, src.frame(scene.source_ms(t)), cam)
             draw_rings(canvas, scene.rings, t, geo)
             draw_taps(canvas, scene.taps, t, geo)
@@ -499,10 +523,10 @@ def render(scenes: list[Scene], card: EndCard, footage: Footage, out: Path, seed
             if si > 0 and t < WIPE_MS / 2:
                 wipe(canvas, scene.wipe, 1 + t / (WIPE_MS / 2))
             nxt = scenes[si + 1].wipe if si + 1 < len(scenes) else "ink"
-            if scene.duration - t <= WIPE_MS / 2:
-                wipe(canvas, nxt, 1 - (scene.duration - t) / (WIPE_MS / 2))
+            if duration - t <= WIPE_MS / 2:
+                wipe(canvas, nxt, 1 - (duration - t) / (WIPE_MS / 2))
             ff.stdin.write(canvas.tobytes())
-        t0 += frames * 1000 // FPS
+        t0 += frames * 1000 / FPS
     events.append((t0 / 1000 + 0.12, "win", 0.6))
     for f in range(int(card.duration * FPS / 1000)):
         t = int(f * 1000 / FPS)
@@ -533,6 +557,10 @@ def render(scenes: list[Scene], card: EndCard, footage: Footage, out: Path, seed
             str(tmp_audio),
             "-c:v",
             "copy",
+            "-af",
+            "loudnorm=I=-14:TP=-1.5:LRA=11",  # the -14 LUFS that Instagram, TikTok and YouTube play at
+            "-ar",
+            str(RATE),
             "-c:a",
             "aac",
             "-b:a",

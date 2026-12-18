@@ -1,6 +1,9 @@
 # Short videos: Reels, TikTok, Shorts (EN and TR accounts)
 
 Two sets, all 1080 × 1920, 9:16, 30 fps, with the app's own sounds and a music bed (CC0 samples).
+Real-screen reels are mastered to -14 LUFS (the level Instagram, TikTok and YouTube play at), the music is EQ'd for
+phone speakers, scenes cut on the beat, and answers and callouts stay above the bottom ~420 px that the app's
+caption overlay covers.
 
 **Real-screen reels (use these).** Built from the real app: the `SocialFootageCapture` host tests record the game
 and feature screens frame by frame (EN and TR), `tools/store-graphics/reel_engine.py` puts them on a branded
@@ -15,15 +18,15 @@ repos/talhabayhn/lexi/releases/assets/<id> > footage.zip`) → `python3 social_r
 
 | Reel | What it shows | Length |
 |---|---|---|
-| `guess-1..3` | 5 words on the real board, A2 → B1 → B2 → C1 → NAT, 3-2-1 countdown, then the typed answer | 37 s |
-| `duel` | Play together: Home card → names, level, time → player 1's turn → hand the phone over → player 2 → result and tie rule | 24 s |
-| `notebook` | A missed word → shown answer → "saved" on the result screen → notebook list and word card (memory box) → review wheel | 20 s |
-| `review` | Last letter → result header (score, streak, time) → correct / wrong / pass words with meaning and example → audio → play again or share | 17 s |
+| `guess-1..3` | 5 words on the real board, A2 → B1 → B2 → C1 → NAT, 3-2-1 countdown, then the typed answer | 42 s |
+| `duel` | Play together: Home card → names, level, time → player 1's turn → hand the phone over → player 2 → result and tie rule | 27 s |
+| `notebook` | A missed word → shown answer → "saved" on the result screen → notebook list and word card (memory box) → review wheel | 21 s |
+| `review` | Last letter → result header (score, streak, time) → correct / wrong / pass words with meaning and example → audio → play again or share | 18 s |
 | `daily` | Daily Wheel card → one try → daily result → share card → "come back tomorrow" → streak and stats | 21 s |
-| `settings` | Sound, vibration, pronunciation → clue language with live preview → daily reminder → daily goal and accent | 19 s |
-| `levels` | 6 levels and topic wheels → Classic and Hardcore → NAT → level test → "start at your level" | 21 s |
+| `settings` | Sound, vibration, pronunciation → clue language with live preview → daily reminder → daily goal and accent | 20 s |
+| `levels` | 6 levels and topic wheels → Classic and Hardcore → NAT → level test → "start at your level" | 23 s |
 | `jokers` | The joker sheet: reveal a letter, clear the decoys, example sentence → example sentence in the clue card | 12 s |
-| `exams` (TR only) | LGS: Home "Sınavlar" → LGS İngilizce pack | 9 s |
+| `exams` (TR only) | LGS: Home "Sınavlar" → LGS İngilizce pack | 10 s |
 
 Old set (plain template, replaced): `docs/social/videos/<lang>-promo.mp4` (the 1.2 App Store preview, still fine
 as a Reel) and `<lang>-guess-<n>.mp4` from `tools/store-graphics/social_video.py`.

@@ -45,6 +45,11 @@ def zoom(at: int, scale: float, fy: float, ay: float = 1150, fx: float = 585) ->
 GAME_TOP, GAME_SCALE = 440, 0.70  # the game screen with its HUD just below the caption, keys at the bottom
 
 
+def answer(at: int, scale: float = 0.76) -> Cam:
+    """The game screen framed on clue, answer cells and keys, high enough to clear the app's bottom overlay."""
+    return Cam(at, scale, 585, 1600, 1250)
+
+
 def game(at: int, scale: float = GAME_SCALE, anchor: float = 1300) -> Cam:
     """The game screen zoomed about screen y [anchor], which stays where the base framing puts it."""
     return Cam(at, scale, 585, anchor, GAME_TOP + anchor * GAME_SCALE)
@@ -71,12 +76,12 @@ LEVEL_NOTE = {
 def guess(lang: str, n: int, footage: Footage) -> tuple[list[Scene], EndCard]:
     clip = footage.get(f"guess{n}")
     m = clip.marks
-    intro, extra = 1400, 1000  # an opening hold on word 1, and 1 s more thinking time per word (3.6 s in all)
-    holds = [(0, intro)]
-    scene = Scene(f"guess{n}", 0, holds=holds, source_sounds=True)
+    intro, extra, reveal, outro = 1400, 800, 700, 1300  # holds: opening, thinking, the typed answer, the end
+    scene = Scene(f"guess{n}", 0, holds=[(0, intro)])
     for i in range(5):
-        holds.append((m[f"think{i}"] + 900 + intro + i * extra, extra))
-    scene.holds = holds
+        scene.holds.append((scene.scene_ms(m[f"think{i}"] + 900), extra))  # 3.4 s to think in all
+        scene.holds.append((scene.scene_ms(m[f"correct{i}"] - 30), reveal))  # the answer stays readable
+    scene.holds.append((scene.scene_ms(clip.duration - 40), outro))
     scene.duration = scene.scene_ms(clip.duration)
     cams = [game(0)]
     caps = [
@@ -95,24 +100,19 @@ def guess(lang: str, n: int, footage: Footage) -> tuple[list[Scene], EndCard]:
         correct = scene.scene_ms(m[f"correct{i}"])
         caps.append(Caption(think, f"{i + 1} / 5", "white" if i < 4 else "red", LEVEL_NOTE[lang][i]))
         downs.append(Countdown(typing - 3000, 3))
-        cams += [
-            game(think),
-            game(typing - 150, 0.73, 1350),
-            game(typing + 250, 0.72, 1700),
-            game(correct, 0.75, 1500),
-            game(correct + 400),
-        ]
+        cams += [game(think), game(typing - 400, 0.73, 1350), answer(typing + 100)]
+        if i < 4:
+            cams.append(answer(correct + 250))
     end = scene.duration
     caps.append(
         Caption(
-            end - 1500,
+            end - 2300,
             t(lang, "How many did you get?", "Kaç tanesini bildin?"),
             "red",
             t(lang, "Drop your score in the comments", "Skorunu yorumlara yaz"),
         )
     )
-    cams.append(game(end - 1500, 0.64, 1266))
-    scene.cams, scene.captions, scene.countdowns, scene.rings = cams, caps, downs, rings
+    scene.cams, scene.captions, scene.countdowns, scene.rings = sorted(cams, key=lambda c: c.at), caps, downs, rings
     return [scene], END[lang]
 
 
@@ -169,7 +169,7 @@ def duel(lang: str, footage: Footage) -> tuple[list[Scene], EndCard]:
             correct + 900 - p1,
             start=p1,
             wipe="blue",
-            cams=[game(0), game(correct - p1 - 1200, 0.73, 1600), game(correct - p1, 0.75, 1550)],
+            cams=[game(0), answer(correct - p1 - 1400)],
             captions=[
                 Caption(
                     0,
@@ -207,7 +207,7 @@ def duel(lang: str, footage: Footage) -> tuple[list[Scene], EndCard]:
             clip.duration - p2,
             start=p2,
             wipe="blue",
-            cams=[game(0), game(2500, 0.73, 1600)],
+            cams=[game(0), answer(1700)],
             captions=[
                 Caption(
                     0,
@@ -253,12 +253,12 @@ def notebook(lang: str, footage: Footage) -> tuple[list[Scene], EndCard]:
         Scene(
             "wrong",
             w.duration,
-            cams=[game(0), game(wrong_at, 0.76, 1620)],
+            cams=[game(0), answer(wrong_at - 200)],
             captions=[
                 Caption(0, t(lang, "Don't know a word?", "Kelimeyi bilemedin mi?"), "yellow"),
                 Caption(wrong_at + 150, t(lang, "You see the answer", "Doğrusunu görürsün"), "red"),
             ],
-            rings=[Ring(wrong_at + 300, w.duration, CELLS, t(lang, "The answer", "Doğru cevap"), "red")],
+            rings=[Ring(wrong_at + 300, w.duration, CELLS, t(lang, "The answer", "Doğru cevap"), "red", "below")],
         ),
         Scene(
             "Result",
@@ -359,7 +359,7 @@ def review(lang: str, footage: Footage) -> tuple[list[Scene], EndCard]:
             "guess1",
             g.duration - start,
             start=start,
-            cams=[game(0, 0.73, 1600)],
+            cams=[answer(0)],
             captions=[Caption(0, t(lang, "Last letter…", "Son harf…"), "yellow")],
         ),
         Scene(
@@ -464,7 +464,7 @@ def daily(lang: str, footage: Footage) -> tuple[list[Scene], EndCard]:
             g.marks["correct1"] + 900 - start,
             start=start,
             wipe="yellow",
-            cams=[game(0)],
+            cams=[game(0), answer(600)],
             captions=[
                 Caption(
                     0,
@@ -515,7 +515,7 @@ def daily(lang: str, footage: Footage) -> tuple[list[Scene], EndCard]:
             "Stats",
             3000,
             wipe="blue",
-            cams=[zoom(0, 0.66, 1200, 1250)],
+            cams=[zoom(0, 0.66, 1200, 1250), zoom(1500, 0.66, 1900, 1150)],
             captions=[
                 Caption(
                     0,
@@ -602,6 +602,7 @@ def settings(lang: str, footage: Footage) -> tuple[list[Scene], EndCard]:
                     (55, 1535, 1115, 1700),
                     t(lang, "With a word to learn", "Bildirimde bir kelime"),
                     "yellow",
+                    "below",
                 ),
                 Ring(rsheet + 1800, rem.duration + 600, (55, 1885, 1115, 2065), None, "blue"),
             ],
@@ -611,7 +612,7 @@ def settings(lang: str, footage: Footage) -> tuple[list[Scene], EndCard]:
             "Settings",
             3200,
             wipe="yellow",
-            cams=[zoom(0, 0.66, 1900, 1250)],
+            cams=[zoom(0, 0.66, 1900, 1250), zoom(1500, 0.66, 2250, 1250)],
             captions=[
                 Caption(
                     0,
