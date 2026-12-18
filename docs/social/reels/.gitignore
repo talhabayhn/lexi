@@ -1,0 +1,2 @@
+# Rendered reels are large (3-12 MB each); rebuild them with tools/store-graphics/social_reels.py.
+*.mp4
