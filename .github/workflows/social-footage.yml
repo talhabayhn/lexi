@@ -54,6 +54,7 @@ jobs:
         if: always()
         run: |
           sudo apt-get install -y --no-install-recommends ffmpeg zip >/dev/null
+          shopt -s nullglob
           mkdir -p out
           for root in feature/*/build/social-footage; do
             [ -d "$root" ] || continue
