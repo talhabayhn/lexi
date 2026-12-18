@@ -1,0 +1,87 @@
+name: social-footage
+
+# Real-screen footage for the social reels (docs/social/reels.md). Runs the SocialFootageCapture tests
+# (LEXI_SOCIAL_FOOTAGE=1) in every feature module, packs each clip's frames into a near-lossless video plus its
+# timing files, and uploads footage.zip to the draft release "social-footage-raw" (never published, no tag), from
+# where tools/store-graphics/social_reels.py builds the reels.
+on:
+  push:
+    branches: ['claude/**']
+    paths:
+      - '**/SocialFootageCapture.kt'
+      - '.github/workflows/social-footage.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  footage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+      - name: Capture footage
+        env:
+          LEXI_SOCIAL_FOOTAGE: '1'
+        run: |
+          F="--tests *SocialFootageCapture*"
+          ./gradlew --continue -Proborazzi.test.record=true \
+            :feature:game:testAndroidHostTest $F \
+            :feature:notebook:testAndroidHostTest $F \
+            :feature:settings:testAndroidHostTest $F \
+            :feature:home:testAndroidHostTest $F \
+            :feature:levels:testAndroidHostTest $F \
+            :feature:exams:testAndroidHostTest $F \
+            :feature:stats:testAndroidHostTest $F \
+            :feature:onboarding:testAndroidHostTest $F
+
+      - name: Pack footage
+        if: always()
+        run: |
+          sudo apt-get install -y --no-install-recommends ffmpeg zip >/dev/null
+          mkdir -p out
+          for root in feature/*/build/social-footage; do
+            [ -d "$root" ] || continue
+            for lang in "$root"/*; do
+              l=$(basename "$lang")
+              mkdir -p "out/$l"
+              cp "$lang"/*.png "out/$l/" 2>/dev/null || true
+              for clip in "$lang"/*/; do
+                c=$(basename "$clip")
+                mkdir -p "out/$l/$c"
+                cp "$clip"/*.txt "out/$l/$c/"
+                ffmpeg -v error -y -framerate 30 -i "$clip/frame_%04d.png" -c:v libx264 -preset slow -crf 10 \
+                  -pix_fmt yuv444p "out/$l/$c/frames.mp4"
+              done
+            done
+          done
+          find out -type f | sort
+          (cd out && zip -qr ../footage.zip .)
+          ls -la footage.zip
+
+      - name: Upload to the draft release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f footage.zip ] || exit 0
+          if ! gh release view social-footage-raw >/dev/null 2>&1; then
+            gh release create social-footage-raw --draft --title "Social footage (raw, temporary)" \
+              --notes "Build input for the social reels; not a release. Safe to delete." --target "$GITHUB_SHA"
+          fi
+          gh release upload social-footage-raw footage.zip --clobber
