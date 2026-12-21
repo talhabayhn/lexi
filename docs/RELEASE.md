@@ -187,3 +187,8 @@ Upload from Windows: open the files from the downloaded artifact (or the repo fo
 browser pages above. Play accepts PNG/JPEG without alpha (all files here are RGB); App Store accepts PNG/JPEG
 screenshots and .mp4 previews. Apple requires app previews to show the app itself; these videos use only
 real app frames and the app's own sounds.
+
+**Do not upload the `preview/*.mp4` files as they are.** 1.2.1 was rejected under guideline 2.3.4 (2026-12-20)
+because the preview puts the screen capture inside a frame (background band and headline around the phone).
+An App Store preview must be a full-screen screen capture; it may only add text overlays or narration on top of it.
+Until `video.py` renders that layout, ship without an app preview (screenshots may keep their frames and headlines).
